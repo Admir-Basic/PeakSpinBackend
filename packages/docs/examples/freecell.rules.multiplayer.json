@@ -1,0 +1,33 @@
+{
+  "deal": {
+    "columns": 8,
+    "cells": 4
+  },
+  "play": {
+    "autoFoundation": true,
+    "fromFoundation": false,
+    "buildBy": "alternate",
+    "emptyColumn": "any",
+    "undos": 0
+  },
+  "scoring": {
+    "foundationPoints": 1000,
+    "comboWindowSec": 5,
+    "comboCap": 5,
+    "timeBonusPerSecond": 200,
+    "movesPar": 100,
+    "moveBonus": 300
+  },
+  "time": {
+    "limitSec": 480
+  },
+  "race": {
+    "endMode": "timer"
+  },
+  "room": {
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "reconnectGraceSec": 30,
+    "leaveCountsAsLoss": true
+  }
+}

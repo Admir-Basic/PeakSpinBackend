@@ -1,0 +1,58 @@
+{
+  "name": "@peakspin/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PeakSpin server: Fastify (HTTP) + Colyseus (realtime sobe), autoritet online mečeva",
+  "scripts": {
+    "dev": "tsx watch --tsconfig tsconfig.json src/main.ts",
+    "start": "tsx --tsconfig tsconfig.json src/main.ts",
+    "test": "tsx --tsconfig tsconfig.json --test \"packages/*/test/*.test.ts\" \"test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "db:up": "docker compose up -d",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "gen:json": "tsx --tsconfig tsconfig.json packages/scripts/generate-json.ts",
+    "simulate": "tsx --tsconfig tsconfig.json scripts/simulate.ts 1000",
+    "lan:bot": "tsx --tsconfig tsconfig.json scripts/lan-bot.ts",
+    "convert:levels": "tsx --tsconfig tsconfig.json scripts/convert-prototype-levels.ts ../../testsolitarie/src/data packages/docs/examples/layouts",
+    "shared:check": "node packages/sync.mjs",
+    "shared:push": "node packages/sync.mjs push",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@colyseus/core": "^0.18.29",
+    "@colyseus/ws-transport": "^0.18.5",
+    "@fastify/cors": "^11.4.3",
+    "@peakspin/engine-core": "workspace:*",
+    "@peakspin/engine-freecell": "workspace:*",
+    "@peakspin/engine-kockice": "workspace:*",
+    "@peakspin/engine-spider": "workspace:*",
+    "@peakspin/engine-peaks": "workspace:*",
+    "@peakspin/engine-spinyamb": "workspace:*",
+    "@peakspin/net": "workspace:*",
+    "@peakspin/protocol": "workspace:*",
+    "@peakspin/rng": "workspace:*",
+    "@peakspin/rules-schema": "workspace:*",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "fastify": "^5.12.8",
+    "jose": "^6.2.18",
+    "pg": "^8.16.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@colyseus/sdk": "^0.18.10",
+    "prisma": "7.10.1",
+    "@types/pg": "^8.15.0",
+    "@peakspin/bots": "workspace:*",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

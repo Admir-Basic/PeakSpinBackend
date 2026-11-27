@@ -1,0 +1,95 @@
+{
+  "deck": {
+    "deckCount": 1,
+    "aceWraps": true
+  },
+  "play": {
+    "pilePriority": 1,
+    "wrongTapPenalty": 1000,
+    "wrongTapBreaksStreak": false,
+    "scoreFloor": 0
+  },
+  "secondPile": {
+    "enabled": true,
+    "streakTrigger": 5,
+    "repeat": true
+  },
+  "scoring": {
+    "cardPoints": {
+      "2": 200,
+      "3": 300,
+      "4": 400,
+      "5": 500,
+      "6": 600,
+      "7": 700,
+      "8": 800,
+      "9": 900,
+      "10": 1000,
+      "A": 1100,
+      "J": 1000,
+      "Q": 1000,
+      "K": 1400
+    },
+    "streakCapEnabled": true,
+    "streakMultiplierCap": 10
+  },
+  "endBonus": {
+    "onlyWhenCleared": true,
+    "timeBonusEnabled": true,
+    "timeBonusPerSecond": 500,
+    "deckBonusEnabled": true,
+    "deckCardBonus": 1000
+  },
+  "keys": {
+    "keyCountsForStreak": false,
+    "keyBreaksStreak": false
+  },
+  "time": {
+    "limitSec": 120
+  },
+  "boosters": {
+    "enabled": false,
+    "maxPerMatch": {
+      "undo": 1,
+      "addTime": 1,
+      "wildToPile": 1,
+      "peekDeck": 1
+    },
+    "addTimeSec": 15,
+    "peekCount": 3
+  },
+  "race": {
+    "endMode": "timer"
+  },
+  "golf": {
+    "aceWraps": false,
+    "secondPile": false
+  },
+  "pyramid": {
+    "kingAlone": true,
+    "pairWithPile": true,
+    "redeals": 1
+  },
+  "mahjong": {
+    "pairPoints": 1000,
+    "specialPairPoints": 2000,
+    "comboWindowSec": 6,
+    "shuffles": 2,
+    "shufflePenalty": 2000,
+    "limitSec": 360,
+    "pairTimeBonusSec": 0
+  },
+  "obstacles": {
+    "bombEndsGame": false,
+    "bombPenalty": 3000,
+    "goldPoints": 2000,
+    "clockSec": 10,
+    "wildCountsForStreak": true
+  },
+  "room": {
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "reconnectGraceSec": 30,
+    "leaveCountsAsLoss": true
+  }
+}

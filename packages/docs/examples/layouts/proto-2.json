@@ -1,0 +1,320 @@
+{
+  "id": "proto-2",
+  "name": {
+    "bs": "Prototip nivo 2",
+    "en": "Prototype level 2"
+  },
+  "version": 1,
+  "stars": [
+    70000,
+    100000,
+    155000
+  ],
+  "pools": [
+    "campaign",
+    "quick"
+  ],
+  "campaignOrder": 2,
+  "tags": [
+    "prototype"
+  ],
+  "tiles": [
+    {
+      "id": "t23",
+      "kind": "card",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "coveredBy": [
+        "t24",
+        "t25"
+      ]
+    },
+    {
+      "id": "t24",
+      "kind": "card",
+      "x": 1.5,
+      "y": 1.5,
+      "z": 1,
+      "coveredBy": [
+        "t26",
+        "t27"
+      ]
+    },
+    {
+      "id": "t25",
+      "kind": "card",
+      "x": 2.5,
+      "y": 1.5,
+      "z": 1,
+      "coveredBy": [
+        "t27",
+        "t28"
+      ]
+    },
+    {
+      "id": "t26",
+      "kind": "card",
+      "x": 1,
+      "y": 2,
+      "z": 2,
+      "coveredBy": [
+        "t29",
+        "t30"
+      ]
+    },
+    {
+      "id": "t27",
+      "kind": "card",
+      "x": 2,
+      "y": 2,
+      "z": 2,
+      "coveredBy": [
+        "t30",
+        "t31"
+      ]
+    },
+    {
+      "id": "t28",
+      "kind": "card",
+      "x": 3,
+      "y": 2,
+      "z": 2,
+      "coveredBy": [
+        "t31",
+        "t32"
+      ]
+    },
+    {
+      "id": "t29",
+      "kind": "card",
+      "x": 0.5,
+      "y": 2.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t30",
+      "kind": "card",
+      "x": 1.5,
+      "y": 2.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t31",
+      "kind": "card",
+      "x": 2.5,
+      "y": 2.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t32",
+      "kind": "card",
+      "x": 3.5,
+      "y": 2.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t33",
+      "kind": "card",
+      "x": 6,
+      "y": 1,
+      "z": 0,
+      "coveredBy": [
+        "t34",
+        "t35"
+      ]
+    },
+    {
+      "id": "t34",
+      "kind": "card",
+      "x": 5.5,
+      "y": 1.5,
+      "z": 1,
+      "coveredBy": [
+        "t36",
+        "t37"
+      ]
+    },
+    {
+      "id": "t35",
+      "kind": "card",
+      "x": 6.5,
+      "y": 1.5,
+      "z": 1,
+      "coveredBy": [
+        "t37",
+        "t38"
+      ]
+    },
+    {
+      "id": "t36",
+      "kind": "card",
+      "x": 5,
+      "y": 2,
+      "z": 2,
+      "coveredBy": [
+        "t39",
+        "t40"
+      ]
+    },
+    {
+      "id": "t37",
+      "kind": "card",
+      "x": 6,
+      "y": 2,
+      "z": 2,
+      "coveredBy": [
+        "t40",
+        "t41"
+      ]
+    },
+    {
+      "id": "t38",
+      "kind": "card",
+      "x": 7,
+      "y": 2,
+      "z": 2,
+      "coveredBy": [
+        "t41",
+        "t42"
+      ]
+    },
+    {
+      "id": "t39",
+      "kind": "card",
+      "x": 4.5,
+      "y": 2.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t40",
+      "kind": "card",
+      "x": 5.5,
+      "y": 2.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t41",
+      "kind": "card",
+      "x": 6.5,
+      "y": 2.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t42",
+      "kind": "card",
+      "x": 7.5,
+      "y": 2.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t43",
+      "kind": "card",
+      "x": 2.5,
+      "y": 4,
+      "z": 0,
+      "coveredBy": [
+        "t47"
+      ]
+    },
+    {
+      "id": "t44",
+      "kind": "card",
+      "x": 3.5,
+      "y": 4,
+      "z": 0,
+      "coveredBy": [
+        "t47",
+        "t48"
+      ]
+    },
+    {
+      "id": "t45",
+      "kind": "card",
+      "x": 4.5,
+      "y": 4,
+      "z": 0,
+      "coveredBy": [
+        "t48",
+        "t49"
+      ]
+    },
+    {
+      "id": "t46",
+      "kind": "card",
+      "x": 5.5,
+      "y": 4,
+      "z": 0,
+      "coveredBy": [
+        "t49"
+      ]
+    },
+    {
+      "id": "t47",
+      "kind": "card",
+      "x": 3,
+      "y": 4.5,
+      "z": 1,
+      "coveredBy": [
+        "t50"
+      ]
+    },
+    {
+      "id": "t48",
+      "kind": "card",
+      "x": 4,
+      "y": 4.5,
+      "z": 1,
+      "coveredBy": [
+        "t50",
+        "t51"
+      ]
+    },
+    {
+      "id": "t49",
+      "kind": "card",
+      "x": 5,
+      "y": 4.5,
+      "z": 1,
+      "coveredBy": [
+        "t51"
+      ]
+    },
+    {
+      "id": "t50",
+      "kind": "card",
+      "x": 3.5,
+      "y": 5,
+      "z": 2,
+      "coveredBy": [
+        "t52"
+      ]
+    },
+    {
+      "id": "t51",
+      "kind": "card",
+      "x": 4.5,
+      "y": 5,
+      "z": 2,
+      "coveredBy": [
+        "t52"
+      ]
+    },
+    {
+      "id": "t52",
+      "kind": "card",
+      "x": 4,
+      "y": 5.5,
+      "z": 3,
+      "coveredBy": []
+    }
+  ]
+}

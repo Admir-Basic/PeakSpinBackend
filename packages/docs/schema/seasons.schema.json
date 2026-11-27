@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Seasons enabled",
+      "label": {
+        "bs": "Sezone uključene",
+        "en": "Seasons enabled"
+      }
+    },
+    "countBest": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "title": "Number of best games that count",
+      "label": {
+        "bs": "Broj najboljih partija koje se sabiraju",
+        "en": "Number of best games that count"
+      },
+      "help": {
+        "bs": "Bodovi sezone su zbir ovoliko najboljih rezultata u mjesecu (po igri).",
+        "en": "Season points are the sum of this many best results in the month (per game)."
+      },
+      "unit": "count"
+    },
+    "minGames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "title": "Minimum games for a prize",
+      "label": {
+        "bs": "Najmanje partija za nagradu",
+        "en": "Minimum games for a prize"
+      },
+      "unit": "count"
+    },
+    "prizes": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "upToRank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "title": "Up to rank (inclusive)",
+            "label": {
+              "bs": "Do mjesta (uključivo)",
+              "en": "Up to rank (inclusive)"
+            },
+            "unit": "count"
+          },
+          "coins": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "title": "Coins",
+            "label": {
+              "bs": "Coinsi",
+              "en": "Coins"
+            },
+            "unit": "count"
+          },
+          "xp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "title": "XP",
+            "label": {
+              "bs": "XP",
+              "en": "XP"
+            },
+            "unit": "count"
+          }
+        },
+        "required": [
+          "upToRank",
+          "coins",
+          "xp"
+        ],
+        "title": "Prize for rank",
+        "label": {
+          "bs": "Nagrada za mjesto",
+          "en": "Prize for rank"
+        }
+      },
+      "title": "Prizes by rank (per game)",
+      "label": {
+        "bs": "Nagrade po mjestu (po igri)",
+        "en": "Prizes by rank (per game)"
+      },
+      "help": {
+        "bs": "Prvi red čiji je \"do mjesta\" ≥ mjesto igrača. Isti bodovi = isto mjesto.",
+        "en": "The first row whose \"up to rank\" ≥ the player rank applies. Equal points = equal rank."
+      }
+    }
+  },
+  "required": [
+    "enabled",
+    "countBest",
+    "minGames",
+    "prizes"
+  ]
+}

@@ -1,0 +1,218 @@
+import { Room, type Client } from '@colyseus/core';
+import type { TokenService } from './auth/tokens';
+import { ONLINE_MESSAGE, RoomHost, randomRoomCode, systemClock, type PeerHandle } from '@peakspin/net';
+import { ClientMessageSchema, type ClientMessage, type MatchSetup } from '@peakspin/protocol';
+import { generateSeed } from '@peakspin/rng';
+import type { ServerConfig } from './config';
+import type { ContentStore } from './content';
+import type { ResultStore } from './results';
+import type { ProgressService } from './progress';
+import type { RewardService } from './rewards';
+
+export interface RaceRoomOptions {
+  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider';
+  /** quick = javni brzi meč (joinOrCreate), private = soba sa kodom (create + joinById) */
+  mode: 'quick' | 'private';
+  /**
+   * Peaks: 'mahjong' = Mahjong utrka (u aplikaciji posebna igra), 'classic' = TriPeaks, Golf ili Piramida.
+   * Klijent ga uvijek šalje za Peaks: Colyseus filterBy ne filtrira po polju koje klijent nije poslao.
+   */
+  variant?: 'mahjong' | 'classic';
+  /** access token iz /auth (gost ili registrovan) */
+  accessToken?: string;
+}
+
+/** Ko je igrač (iz access tokena), postavlja se u onAuth. */
+interface ClientAuth {
+  playerId: string;
+  name: string;
+}
+
+export interface RaceRoomDeps {
+  config: ServerConfig;
+  results: ResultStore;
+  content: ContentStore;
+  tokens: TokenService;
+  rewards: RewardService;
+  progress: ProgressService;
+}
+
+/** Deps se postavljaju jednom pri pokretanju servera (Colyseus sam pravi instance soba). */
+let deps: RaceRoomDeps | null = null;
+export const setRaceRoomDeps = (d: RaceRoomDeps) => (deps = d);
+
+/**
+ * Colyseus soba za utrku (Peaks i Spin Yamb). Sva logika meča je u RoomHost (isti kod kao
+ * LAN host na telefonu); soba samo prenosi poruke, upravlja ulazom i brzim startom.
+ * roomId je kod sobe, pa se privatnoj sobi pridružuje sa joinById(KOD).
+ */
+export class RaceRoom extends Room {
+  private host!: RoomHost;
+  private handles = new Map<string, PeerHandle>();
+  /** zadnji join po sesiji: poslije ponovnog spajanja ga ponovimo (host vrati start + akcije) */
+  private joins = new Map<string, Extract<ClientMessage, { t: 'join' }>>();
+  private mode: RaceRoomOptions['mode'] = 'quick';
+  private quickTimer: { clear(): void } | null = null;
+  /** igrači sa nalogom u ovoj sobi (svi online igrači su prijavljeni, bar kao gost) */
+  private accounts = new Set<string>();
+
+  onCreate(options: RaceRoomOptions) {
+    if (!deps) throw new Error('RaceRoom: deps nisu postavljeni');
+    const { results, content } = deps;
+    const gameId = options.gameId === 'peaks' || options.gameId === 'freecell' || options.gameId === 'kockice' || options.gameId === 'spider' ? options.gameId : 'spinyamb';
+    this.mode = options.mode === 'private' ? 'private' : 'quick';
+    const code = randomRoomCode(5);
+    this.roomId = code;
+
+    const variant = gameId === 'peaks' && options.variant === 'mahjong' ? 'mahjong' : undefined;
+    // pravila: objavljeni RuleSet za mod "race" (admin), inače ugrađeni default.
+    // Mahjong i Peaks se ne miješaju: Mahjong soba bira samo Mahjong nivoe, Peaks soba sve ostale.
+    const layouts = variant ? content.quickLayouts('mahjong') : content.quickLayouts().filter((l) => l.variant !== 'mahjong');
+    if (gameId === 'peaks' && layouts.length === 0) throw new Error('NO_LAYOUT');
+    let ruleSet: { id: string; version: number };
+    let match: MatchSetup;
+    if (gameId === 'peaks') {
+      const rs = content.resolve('peaks', 'race');
+      ruleSet = rs;
+      match = { gameId, rules: rs.rules, setup: { layout: layouts[Math.floor(Math.random() * layouts.length)]! } };
+    } else if (gameId === 'freecell') {
+      // FreeCell: partija je samo seed (isti za sve u sobi)
+      const rs = content.resolve('freecell', 'race');
+      ruleSet = rs;
+      match = { gameId, rules: rs.rules, setup: {} };
+    } else if (gameId === 'spider') {
+      // Spider: partija je samo seed (isti za sve u sobi), utrka bez undo
+      const rs = content.resolve('spider', 'race');
+      ruleSet = rs;
+      match = { gameId, rules: rs.rules, setup: {} };
+    } else if (gameId === 'kockice') {
+      // Kockice: isti seed za sve, svako baca svoje (iste kocke za iste izbore)
+      const rs = content.resolve('kockice', 'race');
+      ruleSet = rs;
+      match = { gameId, rules: rs.rules, setup: {} };
+    } else {
+      const rs = content.resolve('spinyamb', 'race');
+      ruleSet = rs;
+      match = { gameId, rules: rs.rules, setup: { streamKey: 'shared' } };
+    }
+
+    this.maxClients = match.rules.room.maxPlayers;
+    this.autoDispose = true;
+    this.host = new RoomHost({
+      code,
+      matchId: `on-${code}-${Date.now().toString(36)}`,
+      seed: generateSeed(),
+      rulesVersion: ruleSet.version,
+      match,
+      clock: systemClock,
+      onChange: (room) => {
+        if (room.status !== 'lobby') void this.lock();
+        if (this.mode === 'quick') this.scheduleQuickStart();
+      },
+      onEnd: (ranking, replays) => {
+        const h = this.host;
+        void results
+          .record({ matchId: h.matchId, seed: h.seed, rulesVersion: h.rulesVersion, ruleSetId: ruleSet.id, match: h.match }, 'online', ranking, replays, this.accounts)
+          .then(async (rec) => {
+            console.log(`[race] ${rec.matchId} kraj, verifikovano=${rec.verified}, sumnjivo=${rec.suspicious}`);
+            const valid = new Map(rec.verdicts.map((v) => [v.playerId, v.valid]));
+            const rows = ranking.map((r) => ({ playerId: r.playerId, place: r.place, valid: valid.get(r.playerId) === true }));
+            await deps!.rewards.grantRace(rec.matchId, rows, this.accounts);
+            for (const r of rows) {
+              if (!r.valid || !this.accounts.has(r.playerId)) continue;
+              const score = ranking.find((x) => x.playerId === r.playerId)?.score;
+              await deps!.progress.record(r.playerId, { gameId: h.match.gameId, score, raceWin: r.place === 1 && rows.length > 1 });
+            }
+          })
+          .catch((e) => console.error('[race] rezultat nije sačuvan', e));
+      },
+    });
+    void this.setMetadata({ gameId, variant, mode: this.mode, code });
+    if (this.mode === 'private') void this.setPrivate(true);
+
+    this.onMessage(ONLINE_MESSAGE, (client: Client, payload: unknown) => {
+      const r = ClientMessageSchema.safeParse(payload);
+      const handle = this.handles.get(client.sessionId);
+      if (!r.success || !handle) return client.send(ONLINE_MESSAGE, { t: 'error', code: 'BAD_MESSAGE', message: 'Neispravna poruka' });
+      let msg = r.data;
+      // identitet dolazi iz tokena (onAuth), ne iz poruke: klijent ne može glumiti drugog igrača
+      if (msg.t === 'join') {
+        const who = client.auth as ClientAuth;
+        msg = { ...msg, playerId: who.playerId, name: who.name };
+        this.joins.set(client.sessionId, msg);
+      }
+      handle.receive(msg);
+    });
+  }
+
+  /** Ulaz samo sa ispravnim access tokenom (gost je dovoljan za utrku). */
+  async onAuth(_client: Client, options: Partial<RaceRoomOptions>): Promise<ClientAuth> {
+    const claims = await deps!.tokens.verifyAccess(options?.accessToken);
+    if (!claims) throw new Error('UNAUTHORIZED');
+    return { playerId: claims.sub, name: claims.nick ?? `guest${claims.gn}` };
+  }
+
+  onJoin(client: Client) {
+    this.accounts.add((client.auth as ClientAuth).playerId);
+    this.attach(client);
+  }
+
+  private attach(client: Client) {
+    const handle = this.host.attach({
+      send: (msg) => client.send(ONLINE_MESSAGE, msg),
+      close: () => client.leave(),
+    });
+    this.handles.set(client.sessionId, handle);
+  }
+
+  private detach(client: Client) {
+    this.handles.get(client.sessionId)?.closed();
+    this.handles.delete(client.sessionId);
+  }
+
+  /** Prekid veze: igrač ima reconnectGraceSec da se vrati, za to vrijeme host ga vodi kao odsutnog. */
+  async onDrop(client: Client) {
+    this.detach(client);
+    if (this.host.status === 'lobby') return;
+    const grace = this.host.match.rules.room.reconnectGraceSec;
+    if (grace > 0) await this.allowReconnection(client, grace);
+  }
+
+  onReconnect(client: Client) {
+    this.attach(client);
+    const join = this.joins.get(client.sessionId);
+    if (join) this.handles.get(client.sessionId)!.receive(join);
+  }
+
+  onLeave(client: Client) {
+    this.detach(client);
+    this.joins.delete(client.sessionId);
+  }
+
+  onDispose() {
+    this.quickTimer?.clear();
+    this.host.close();
+  }
+
+  /** Brzi meč: kreni kad je soba puna, ili `quickStartMs` poslije što ih je dovoljno. */
+  private scheduleQuickStart() {
+    const info = this.host.info;
+    if (info.status !== 'lobby') return;
+    const connected = info.players.filter((p) => p.connected).length;
+    if (connected >= info.maxPlayers) {
+      this.quickTimer?.clear();
+      this.quickTimer = null;
+      this.host.start();
+      return;
+    }
+    if (connected < info.minPlayers) {
+      this.quickTimer?.clear();
+      this.quickTimer = null;
+      return;
+    }
+    this.quickTimer ??= this.clock.setTimeout(() => {
+      this.quickTimer = null;
+      this.host.start();
+    }, deps!.config.quickStartMs);
+  }
+}

@@ -1,0 +1,101 @@
+# PeakSpin: mreža (protocol, net, LAN)
+
+## Paketi
+
+| Paket | Šta je |
+|---|---|
+| `packages/protocol` | Zod šeme poruka (`ClientMessage`, `HostMessage`), NDJSON (`encodeLine`, `LineDecoder`), LAN konstante i poziv (`lanInviteUrl`, `parseLanInvite`). Isto za LAN i online. |
+| `packages/net` | `RoomHost` (autoritet meča, čist TS), `Transport` interfejs, `LoopbackTransport`, `LanHostServer` i `LanClientTransport` (TCP modul se ubacuje: `node:net` ili `react-native-tcp-socket`), `OnlineTransport` (Colyseus soba se ubacuje), `verifyMatch` (replay + hash + tempo). |
+| `backend` | Colyseus soba `race` koja omota isti `RoomHost` + Fastify REST. |
+
+`RoomHost` nema I/O: poruke ulaze kroz `attach(link)`, vrijeme kroz `Clock`. Isti kod vrti LAN domaćin na telefonu i Colyseus soba na serveru.
+
+## Model
+
+- Host vrti **engine za svakog igrača**. Klijent igra lokalno (odmah vidi potez) i šalje svaku akciju (`action`). Host je primijeni na svoju kopiju. Engine je deterministički, pa je stanje isto.
+- Host ne vjeruje klijentu: poruke se provjeravaju šemom, akcije enginom, `at` ne smije biti ispred sata hosta (> 3 s), a `start`, `nextRound`, `raceEnd` i `eliminate` šalje samo host.
+- Ostalima ide samo **napredak** (`progress`: bodovi, % stola ili cilja runde). Tuđe karte i rolne se ne šalju.
+- Sat meča: `start.startsInMs` je vrijeme do `at = 0` (odbrojavanje 3 s). Klijent računa `at` od tog trenutka.
+- Istek vremena: klijent sam šalje `tick`. Host čeka još 1,5 s, pa sam tiče igrače koji nisu (diskonekt, spor telefon).
+- **Povratak u meč**: `LanClientTransport` se sam ponovo spaja (do 30 s) i ponovo šalje `join` sa istim `playerId`. Host vrati `start` sa `actions`, a to je sve što je primijenio na stanje tog igrača (njegove akcije, plus `tick`, `nextRound` i `raceEnd`). Klijent ih odigra i ima isto stanje.
+- Veza: klijent pinga svake 2 s (RTT). Host zatvara vezu bez poruka duže od 8 s.
+
+### Spin Yamb: sinhronizovane runde
+Host tjera `timer.startsOn = 'roundStart'`. Kad svi završe rundu (`isRoundFinishedForAll`), šalje `roundStandings` sa planiranim `nextRoundAt` (pauza + odbrojavanje). Ako su svi povezani kliknuli `ready`, runda kreće ranije. `nextRound{at}` ide svima 3 s prije `at`, a klijent ga primijeni tačno kad njegov sat stigne do `at`. Uz `sync.elimination` host poslije runde šalje `eliminated{at, playerIds}`: samo navedeni igrači kod sebe primijene `eliminate`. Na kraju dolazi `end` sa `raceRanking`.
+
+### Peaks: utrka
+Isti seed i layout za sve. `race.endMode = 'firstClear'`: kad neko očisti sto, host svima pošalje `raceEnd{at}`. U modu `timer` svi igraju do kraja vremena. Poredak: bodovi, pa očišćene karte.
+
+## LAN na telefonu (`app/src/net/match.ts`)
+
+- **Domaćin**: `RoomHost` + `LanHostServer` na portu 47820. Objava preko mDNS-a (`_peakspin._tcp`, TXT: code, game, host). Na ekranu su QR (`peakspin://lan?h=IP&p=PORT&c=KOD`), IP:port i kod. Domaćin igra kroz `LoopbackTransport`.
+- **Gost**: sobe u blizini (mDNS) ili ručni unos `IP KOD`. Skeniranje QR kamerom još ne postoji.
+- Android: dozvole donose biblioteke. iOS: `NSLocalNetworkUsageDescription` i `NSBonjourServices` su u `Info.plist`.
+
+## Testiranje bez dva telefona (`pnpm lan:bot`)
+
+```bash
+# telefon/emulator je domaćin, bot ulazi
+adb forward tcp:47820 tcp:47820
+pnpm lan:bot join 127.0.0.1 KOD
+
+# računar je domaćin (bot), emulator ulazi ručno na "10.0.2.2 KOD"
+pnpm lan:bot host spinyamb   # ili peaks
+```
+
+Na pravoj mreži: `pnpm lan:bot join 192.168.x.y KOD`, ili telefon ulazi na IP računara. mDNS ne radi kroz NAT emulatora, zato je tu ručni unos.
+
+## Server (`backend`)
+
+```bash
+pnpm start           # (u backend/) Colyseus ws://0.0.0.0:2567 + REST http://0.0.0.0:2568
+pnpm dev             # isto, sa restartom na izmjenu
+pnpm lan:bot online KOD              # bot ulazi u online sobu (SERVER_URL=ws://...)
+pnpm lan:bot online quick spinyamb   # bot traži brzi meč
+```
+
+- **Soba `race`** (`RaceRoom.ts`): `filterBy(['gameId', 'mode', 'variant'])`. Opcije su `{ gameId: 'peaks' | 'spinyamb' | 'freecell', mode: 'quick' | 'private', variant? }` (Peaks: `variant` = `mahjong` | `classic`). FreeCell utrka radi kao Peaks: svako igra svoje stanje istog seeda, napredak = karte u kućama / 52, `race.endMode` = `timer` | `firstSolve`. `PROTOCOL_VERSION = 7` (5: prepreke u rasporedu i nova pravila; 6: Kockice; 7: Spider). Spider utrka radi kao FreeCell (napredak = nizovi / 8, `race.endMode` timer | firstSolve). Kockice utrka radi kao FreeCell: svako igra svoje stanje istog seeda, napredak = upisani bodovi / cilj, `race.endMode` = `timer` | `firstTarget`.
+  - `quick`: `joinOrCreate` spaja igrače. Kreće sama kad je soba puna, ili `quickStartMs` (10 s) poslije što ih je dovoljno.
+  - `private`: `create` pa `joinById(KOD)`. **Kod sobe je `roomId`** (5 znakova). Pokreće je vlasnik (prvi igrač) porukom `{ t: 'start' }`. Ako ne može, dobije `startFailed`.
+  - Kad meč počne, soba se zaključa. Pravila bira server (`config.ts`), nikad klijent.
+- **Prekid veze**: Colyseus SDK se sam ponovo spaja (`allowReconnection`, `room.reconnectGraceSec` = 30 s). Server tada ponovo pošalje `start` sa svim akcijama igrača, a usred pauze i tabelu poretka. Klijent odigra akcije i nastavlja.
+- **Kraj meča**: `RoomHost.onEnd` daje replay svakog igrača. Server ga ponovo odigra (`verifyMatch`: `verifyReplay` + hash pravila/setupa + tempo: 5 ljudskih akcija zaredom brže od 80 ms je "sumnjivo"). Rezultat čuva u Postgresu (`Match`, `MatchPlayer`).
+- **REST** (Fastify, port 2568):
+  - `GET /health`
+  - `GET /rooms` (javne sobe koje čekaju)
+  - `GET /matches/:id` (poredak, `verified`, `suspicious`, presude)
+  - `POST /replays` (LAN meč poslan naknadno: provjeri se i sačuva kao `transport: 'lan'`, nikad `verified`; podmetnut rezultat dobija 422)
+  - `GET /rules/:game?mode=` (pravila koja važe), `GET /layouts` (nivoi za brzu igru i utrku)
+  - `GET /content`: sve za aplikaciju u jednom odgovoru (pravila za `quick` i `race` za obje igre + nivoi brze igre i kampanje), `ETag`; uz `If-None-Match` vraća 304
+  - `/admin/*` (header `x-admin-token`): RuleSet CRUD + objava + `resolve`, nivoi (snimanje kroz `compileLayout`), lista mečeva. Koristi ga `dashboard`.
+- Colyseus i Fastify su na različitim portovima jer Colyseus 0.18 sam vodi `/matchmake` rute na svom HTTP serveru.
+
+## Nalozi
+
+- `POST /auth/guest` napravi gosta `guest{broj}`. Odgovor je `{ player, accessToken, refreshToken }`.
+- `POST /auth/refresh` rotira refresh token. `POST /auth/logout` ga opoziva.
+- `POST /auth/email/start` šalje kod (SMTP iz `SMTP_URL`/`MAIL_FROM`, bez njih ispis u konzolu; greška slanja je 503 `MAIL_FAILED`), a `POST /auth/email/verify` ga potvrđuje (uz Bearer gosta: registracija istog igrača).
+- `POST /auth/google` i `POST /auth/apple` primaju `{ idToken }` sa telefona. Server provjerava potpis, issuer i audience preko JWKS-a.
+- `GET /me` vraća profil. `PATCH /me { nickname }` postavlja nadimak (samo registrovani, jedinstven).
+- `GET /client-config` daje `{ gameUrl, providers }`.
+- Colyseus: `create`, `joinOrCreate` i `joinById` šalju `{ accessToken }` u opcijama. Bez ispravnog tokena nema ulaza.
+- Prijatelji (samo registrovani): `GET /friends`, `POST /friends { nickname }`, `POST /friends/:id/accept|decline`, `DELETE /friends/:id`, `POST /friends/:id/invite { gameId, roomCode }`, `GET /invites`, `DELETE /invites/:id`.
+- Grupe: `GET/POST /groups`, `POST /groups/join { code }`, `GET/PATCH/DELETE /groups/:id`, `POST /groups/:id/code`, `POST /groups/:id/leave`, `PATCH/DELETE /groups/:id/members/:playerId`.
+- Solo i nagrade: `POST /solo/start { gameId, variant? }` (karta: seed i nivo od servera; `variant` = način Peaksa `tripeaks|golf|pyramid|mahjong`, nivo iz skupa tog načina, 404 `NO_LAYOUT` ako ga nema), `POST /solo/results { token?, gameId, ruleSetId, rulesVersion, seed, layoutId?, layoutVersion?, actions }` vraća `{ score, granted, wallet, leaderboard, completed }` (`completed` = misije i dostignuća završena tom partijom). `GET /me` sadrži `wallet` (coins, xp, level).
+- Rang liste (svaki način Peaksa ima svoju; način određuje nivo na serveru, ne klijent): `GET /leaderboard?game=peaks|peaks-golf|peaks-pyramid|peaks-mahjong|spinyamb|freecell&period=day|week|all&scope=global|friends|group&groupId=`.
+- Kampanja: `POST /campaign/results { layoutId, layoutVersion, ruleSetId, rulesVersion, seed, actions }`. Server odigra replay; vraća `score`, `stars`, `passed`, `improved`. `GET /campaign/progress` vraća najbolje po nivou.
+- Misije i dostignuća: `GET /missions` vraća `{ daily, weekly, achievements }` sa napretkom (dnevno/sedmično u UTC, sedmica po ISO).
+- Liga: `GET /league` vraća ligu ove sedmice (`tier`, `rows`, `promote`, `demote`, `prizes`, `endsAt`). Bodovi su XP osvojen te sedmice.
+- Grupni izazov: `GET /groups/:id/challenge`, `POST /groups/:id/challenge/claim` (član sa dovoljnim doprinosom, jednom po sedmici).
+- Turniri (igraju samo registrovani): `GET /tournaments`, `GET /tournaments/:id` (poredak + moji pokušaji), `POST /tournaments/:id/start` vraća `{ attempt, seed, layout, ruleSetId, rulesVersion, rules, gameId }`, `POST /tournaments/:id/results { attempt, actions }`.
+- Sezone (kalendarski mjesec, UTC): `GET /season?game=<rang lista, kao gore>&season=YYYY-MM&scope=global|friends|group&groupId` vraća `{ season, countBest, minGames, prizes, rows, me }`. Bodovi = zbir `countBest` najboljih rezultata u mjesecu; nagrade po mjestu se dijele jednom poslije kraja mjeseca.
+- Brisanje naloga: `DELETE /me` (briše igrača i sve vezano; grupa dobija novog vlasnika ili se briše). Aplikacija poslije pravi novog gosta.
+- Admin: `GET/PUT /admin/rewards`, `GET/PUT /admin/missions`, `GET/PUT /admin/seasons`, `GET/POST /admin/tournaments`, `GET /admin/tournaments/:id`.
+
+## Online u aplikaciji
+
+- Početni ekran → 🌐 Online: brzi meč, privatna soba ili ulaz sa kodom. Lobi je isti kao za LAN.
+- Adresa servera je HTTP adresa API-ja: na emulatoru `http://10.0.2.2:2568`, na telefonu IP računara ili produkcijski `https://…`. Adresu za igru aplikacija dobije iz `/client-config`.
+- `@colyseus/sdk` u RN-u ima dvije zamke:
+  - Metro mapira Node `ws` na prazan modul, jer RN ima globalni `WebSocket` (`metro.config.js`).
+  - Klijentu se adresa daje kao objekat (`parseServerUrl`), ne kao string, jer RN-ov `URL` nema `hostname`/`port`.

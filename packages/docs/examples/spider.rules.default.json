@@ -1,0 +1,28 @@
+{
+  "deal": {
+    "suits": 2,
+    "noEmptyToDeal": true
+  },
+  "play": {
+    "undos": 3
+  },
+  "scoring": {
+    "runPoints": 5000,
+    "revealPoints": 300,
+    "timeBonusPerSecond": 100,
+    "movesPar": 250,
+    "moveBonus": 100
+  },
+  "time": {
+    "limitSec": 900
+  },
+  "race": {
+    "endMode": "timer"
+  },
+  "room": {
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "reconnectGraceSec": 30,
+    "leaveCountsAsLoss": true
+  }
+}

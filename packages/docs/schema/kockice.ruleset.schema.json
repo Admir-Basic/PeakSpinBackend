@@ -1,0 +1,445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "game": {
+      "type": "string",
+      "const": "kockice"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "global"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "modes"
+            },
+            "modes": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "campaign",
+                  "quick",
+                  "race",
+                  "challenge",
+                  "tournament"
+                ]
+              }
+            }
+          },
+          "required": [
+            "type",
+            "modes"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "eventId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "eventId"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "groupPreset"
+            },
+            "presetKey": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "presetKey"
+          ]
+        }
+      ]
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "validTo": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "rulesHash": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "dice": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 6,
+              "title": "Number of dice",
+              "label": {
+                "bs": "Broj kocki",
+                "en": "Number of dice"
+              },
+              "lockedInRanked": true
+            }
+          },
+          "required": [
+            "count"
+          ]
+        },
+        "scoring": {
+          "type": "object",
+          "properties": {
+            "single1": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Single 1",
+              "label": {
+                "bs": "Jedinica",
+                "en": "Single 1"
+              },
+              "unit": "pts"
+            },
+            "single5": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Single 5",
+              "label": {
+                "bs": "Petica",
+                "en": "Single 5"
+              },
+              "unit": "pts"
+            },
+            "triple1": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Three 1s",
+              "label": {
+                "bs": "Tri jedinice",
+                "en": "Three 1s"
+              },
+              "unit": "pts"
+            },
+            "tripleFace": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Three of a kind (per face)",
+              "label": {
+                "bs": "Tri iste (po broju na kocki)",
+                "en": "Three of a kind (per face)"
+              },
+              "unit": "pts"
+            },
+            "four": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "title": "Four of a kind (× three)",
+              "label": {
+                "bs": "Četiri iste (× tri iste)",
+                "en": "Four of a kind (× three)"
+              },
+              "unit": "x"
+            },
+            "five": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "title": "Five of a kind (× three)",
+              "label": {
+                "bs": "Pet istih (× tri iste)",
+                "en": "Five of a kind (× three)"
+              },
+              "unit": "x"
+            },
+            "six": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "title": "Six of a kind (× three)",
+              "label": {
+                "bs": "Šest istih (× tri iste)",
+                "en": "Six of a kind (× three)"
+              },
+              "unit": "x"
+            },
+            "straight": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Straight 1–6",
+              "label": {
+                "bs": "Skala 1–6",
+                "en": "Straight 1–6"
+              },
+              "unit": "pts"
+            },
+            "threePairs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Three pairs",
+              "label": {
+                "bs": "Tri para",
+                "en": "Three pairs"
+              },
+              "unit": "pts"
+            }
+          },
+          "required": [
+            "single1",
+            "single5",
+            "triple1",
+            "tripleFace",
+            "four",
+            "five",
+            "six",
+            "straight",
+            "threePairs"
+          ]
+        },
+        "turns": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 30,
+              "title": "Turns",
+              "label": {
+                "bs": "Broj poteza",
+                "en": "Turns"
+              },
+              "unit": "count",
+              "lockedInRanked": true
+            },
+            "openingMin": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000,
+              "title": "Opening minimum",
+              "label": {
+                "bs": "Najmanji prvi upis",
+                "en": "Opening minimum"
+              },
+              "help": {
+                "bs": "Dok igrač nema bodova, upis mora biti bar ovoliki. 0 = bez uslova.",
+                "en": "Until a player has points, a bank must be at least this much. 0 = no condition."
+              },
+              "unit": "pts"
+            }
+          },
+          "required": [
+            "count",
+            "openingMin"
+          ]
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "points": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 100000,
+              "title": "Target",
+              "label": {
+                "bs": "Cilj",
+                "en": "Target"
+              },
+              "unit": "pts"
+            },
+            "bonusPerTurnLeft": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Bonus per turn left (target reached)",
+              "label": {
+                "bs": "Bonus po preostalom potezu (cilj dostignut)",
+                "en": "Bonus per turn left (target reached)"
+              },
+              "unit": "pts"
+            }
+          },
+          "required": [
+            "points",
+            "bonusPerTurnLeft"
+          ]
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "limitSec": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 3600,
+              "title": "Time limit",
+              "label": {
+                "bs": "Trajanje partije",
+                "en": "Time limit"
+              },
+              "unit": "s",
+              "lockedInRanked": true
+            }
+          },
+          "required": [
+            "limitSec"
+          ]
+        },
+        "race": {
+          "type": "object",
+          "properties": {
+            "endMode": {
+              "type": "string",
+              "enum": [
+                "timer",
+                "firstTarget"
+              ],
+              "title": "Race end mode",
+              "label": {
+                "bs": "Kraj utrke",
+                "en": "Race end mode"
+              },
+              "help": {
+                "bs": "timer: svi igraju svoje poteze (ili do kraja vremena). firstTarget: prvi koji dostigne cilj zaustavlja partiju.",
+                "en": "timer: everyone plays their turns (or until time runs out). firstTarget: the first to reach the target ends the match."
+              }
+            }
+          },
+          "required": [
+            "endMode"
+          ]
+        },
+        "room": {
+          "type": "object",
+          "properties": {
+            "minPlayers": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 6,
+              "title": "Min players per room",
+              "label": {
+                "bs": "Min. igrača u sobi",
+                "en": "Min players per room"
+              },
+              "unit": "players"
+            },
+            "maxPlayers": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 6,
+              "title": "Max players per room",
+              "label": {
+                "bs": "Max. igrača u sobi",
+                "en": "Max players per room"
+              },
+              "unit": "players"
+            },
+            "reconnectGraceSec": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 300,
+              "title": "Reconnect grace",
+              "label": {
+                "bs": "Vrijeme za povratak",
+                "en": "Reconnect grace"
+              },
+              "help": {
+                "bs": "Koliko sekundi igrač ima da se vrati u sync meč prije nego mu se rezultat zamrzne.",
+                "en": "Seconds a player has to reconnect before their result is frozen."
+              },
+              "unit": "s"
+            },
+            "leaveCountsAsLoss": {
+              "type": "boolean",
+              "title": "Leaving counts as loss",
+              "label": {
+                "bs": "Napuštanje = poraz",
+                "en": "Leaving counts as loss"
+              }
+            }
+          },
+          "required": [
+            "minPlayers",
+            "maxPlayers",
+            "reconnectGraceSec",
+            "leaveCountsAsLoss"
+          ]
+        }
+      },
+      "required": [
+        "dice",
+        "scoring",
+        "turns",
+        "target",
+        "time",
+        "race",
+        "room"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "game",
+    "version",
+    "status",
+    "name",
+    "target",
+    "rules"
+  ]
+}

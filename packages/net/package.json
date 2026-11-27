@@ -1,0 +1,23 @@
+{
+  "name": "@peakspin/net",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Transport (LAN, kasnije online) i RoomHost: autoritet meča koji vrti engine",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@peakspin/engine-core": "workspace:*",
+    "@peakspin/engine-freecell": "workspace:*",
+    "@peakspin/engine-kockice": "workspace:*",
+    "@peakspin/engine-spider": "workspace:*",
+    "@peakspin/engine-peaks": "workspace:*",
+    "@peakspin/engine-spinyamb": "workspace:*",
+    "@peakspin/protocol": "workspace:*",
+    "@peakspin/rng": "workspace:*",
+    "@peakspin/rules-schema": "workspace:*"
+  }
+}

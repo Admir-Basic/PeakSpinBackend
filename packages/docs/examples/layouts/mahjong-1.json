@@ -1,0 +1,692 @@
+{
+  "id": "mahjong-1",
+  "name": {
+    "bs": "Toranj",
+    "en": "Tower"
+  },
+  "variant": "mahjong",
+  "version": 1,
+  "stars": [
+    149500,
+    162500,
+    206000
+  ],
+  "pools": [
+    "campaign",
+    "quick"
+  ],
+  "campaignOrder": 6,
+  "tags": [
+    "mahjong"
+  ],
+  "tiles": [
+    {
+      "id": "m000",
+      "kind": "card",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m001",
+      "kind": "card",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m002",
+      "kind": "card",
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m003",
+      "kind": "card",
+      "x": 4,
+      "y": 0,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m004",
+      "kind": "card",
+      "x": 5,
+      "y": 0,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m005",
+      "kind": "card",
+      "x": 6,
+      "y": 0,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m006",
+      "kind": "card",
+      "x": 7,
+      "y": 0,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m007",
+      "kind": "card",
+      "x": 8,
+      "y": 0,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m010",
+      "kind": "card",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m011",
+      "kind": "card",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "coveredBy": [
+        "m100"
+      ]
+    },
+    {
+      "id": "m012",
+      "kind": "card",
+      "x": 3,
+      "y": 1,
+      "z": 0,
+      "coveredBy": [
+        "m101",
+        "m200"
+      ]
+    },
+    {
+      "id": "m013",
+      "kind": "card",
+      "x": 4,
+      "y": 1,
+      "z": 0,
+      "coveredBy": [
+        "m102",
+        "m201"
+      ]
+    },
+    {
+      "id": "m014",
+      "kind": "card",
+      "x": 5,
+      "y": 1,
+      "z": 0,
+      "coveredBy": [
+        "m103",
+        "m202"
+      ]
+    },
+    {
+      "id": "m015",
+      "kind": "card",
+      "x": 6,
+      "y": 1,
+      "z": 0,
+      "coveredBy": [
+        "m104",
+        "m203"
+      ]
+    },
+    {
+      "id": "m016",
+      "kind": "card",
+      "x": 7,
+      "y": 1,
+      "z": 0,
+      "coveredBy": [
+        "m105"
+      ]
+    },
+    {
+      "id": "m017",
+      "kind": "card",
+      "x": 8,
+      "y": 1,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m020",
+      "kind": "card",
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m021",
+      "kind": "card",
+      "x": 2,
+      "y": 2,
+      "z": 0,
+      "coveredBy": [
+        "m110"
+      ]
+    },
+    {
+      "id": "m022",
+      "kind": "card",
+      "x": 3,
+      "y": 2,
+      "z": 0,
+      "coveredBy": [
+        "m111",
+        "m200",
+        "m210"
+      ]
+    },
+    {
+      "id": "m023",
+      "kind": "card",
+      "x": 4,
+      "y": 2,
+      "z": 0,
+      "coveredBy": [
+        "m112",
+        "m201",
+        "m211",
+        "m30"
+      ]
+    },
+    {
+      "id": "m024",
+      "kind": "card",
+      "x": 5,
+      "y": 2,
+      "z": 0,
+      "coveredBy": [
+        "m113",
+        "m202",
+        "m212",
+        "m31"
+      ]
+    },
+    {
+      "id": "m025",
+      "kind": "card",
+      "x": 6,
+      "y": 2,
+      "z": 0,
+      "coveredBy": [
+        "m114",
+        "m203",
+        "m213"
+      ]
+    },
+    {
+      "id": "m026",
+      "kind": "card",
+      "x": 7,
+      "y": 2,
+      "z": 0,
+      "coveredBy": [
+        "m115"
+      ]
+    },
+    {
+      "id": "m027",
+      "kind": "card",
+      "x": 8,
+      "y": 2,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m030",
+      "kind": "card",
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m031",
+      "kind": "card",
+      "x": 2,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m120"
+      ]
+    },
+    {
+      "id": "m032",
+      "kind": "card",
+      "x": 3,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m121",
+        "m210"
+      ]
+    },
+    {
+      "id": "m033",
+      "kind": "card",
+      "x": 4,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m122",
+        "m211"
+      ]
+    },
+    {
+      "id": "m034",
+      "kind": "card",
+      "x": 5,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m123",
+        "m212"
+      ]
+    },
+    {
+      "id": "m035",
+      "kind": "card",
+      "x": 6,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m124",
+        "m213"
+      ]
+    },
+    {
+      "id": "m036",
+      "kind": "card",
+      "x": 7,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m125"
+      ]
+    },
+    {
+      "id": "m037",
+      "kind": "card",
+      "x": 8,
+      "y": 3,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m040",
+      "kind": "card",
+      "x": 1,
+      "y": 4,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m041",
+      "kind": "card",
+      "x": 2,
+      "y": 4,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m042",
+      "kind": "card",
+      "x": 3,
+      "y": 4,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m043",
+      "kind": "card",
+      "x": 4,
+      "y": 4,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m044",
+      "kind": "card",
+      "x": 5,
+      "y": 4,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m045",
+      "kind": "card",
+      "x": 6,
+      "y": 4,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m046",
+      "kind": "card",
+      "x": 7,
+      "y": 4,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m047",
+      "kind": "card",
+      "x": 8,
+      "y": 4,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m100",
+      "kind": "card",
+      "x": 2,
+      "y": 1,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m101",
+      "kind": "card",
+      "x": 3,
+      "y": 1,
+      "z": 1,
+      "coveredBy": [
+        "m200"
+      ]
+    },
+    {
+      "id": "m102",
+      "kind": "card",
+      "x": 4,
+      "y": 1,
+      "z": 1,
+      "coveredBy": [
+        "m201"
+      ]
+    },
+    {
+      "id": "m103",
+      "kind": "card",
+      "x": 5,
+      "y": 1,
+      "z": 1,
+      "coveredBy": [
+        "m202"
+      ]
+    },
+    {
+      "id": "m104",
+      "kind": "card",
+      "x": 6,
+      "y": 1,
+      "z": 1,
+      "coveredBy": [
+        "m203"
+      ]
+    },
+    {
+      "id": "m105",
+      "kind": "card",
+      "x": 7,
+      "y": 1,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m110",
+      "kind": "card",
+      "x": 2,
+      "y": 2,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m111",
+      "kind": "card",
+      "x": 3,
+      "y": 2,
+      "z": 1,
+      "coveredBy": [
+        "m200",
+        "m210"
+      ]
+    },
+    {
+      "id": "m112",
+      "kind": "card",
+      "x": 4,
+      "y": 2,
+      "z": 1,
+      "coveredBy": [
+        "m201",
+        "m211",
+        "m30"
+      ]
+    },
+    {
+      "id": "m113",
+      "kind": "card",
+      "x": 5,
+      "y": 2,
+      "z": 1,
+      "coveredBy": [
+        "m202",
+        "m212",
+        "m31"
+      ]
+    },
+    {
+      "id": "m114",
+      "kind": "card",
+      "x": 6,
+      "y": 2,
+      "z": 1,
+      "coveredBy": [
+        "m203",
+        "m213"
+      ]
+    },
+    {
+      "id": "m115",
+      "kind": "card",
+      "x": 7,
+      "y": 2,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m120",
+      "kind": "card",
+      "x": 2,
+      "y": 3,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m121",
+      "kind": "card",
+      "x": 3,
+      "y": 3,
+      "z": 1,
+      "coveredBy": [
+        "m210"
+      ]
+    },
+    {
+      "id": "m122",
+      "kind": "card",
+      "x": 4,
+      "y": 3,
+      "z": 1,
+      "coveredBy": [
+        "m211"
+      ]
+    },
+    {
+      "id": "m123",
+      "kind": "card",
+      "x": 5,
+      "y": 3,
+      "z": 1,
+      "coveredBy": [
+        "m212"
+      ]
+    },
+    {
+      "id": "m124",
+      "kind": "card",
+      "x": 6,
+      "y": 3,
+      "z": 1,
+      "coveredBy": [
+        "m213"
+      ]
+    },
+    {
+      "id": "m125",
+      "kind": "card",
+      "x": 7,
+      "y": 3,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m200",
+      "kind": "card",
+      "x": 3,
+      "y": 1.5,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "m201",
+      "kind": "card",
+      "x": 4,
+      "y": 1.5,
+      "z": 2,
+      "coveredBy": [
+        "m30"
+      ]
+    },
+    {
+      "id": "m202",
+      "kind": "card",
+      "x": 5,
+      "y": 1.5,
+      "z": 2,
+      "coveredBy": [
+        "m31"
+      ]
+    },
+    {
+      "id": "m203",
+      "kind": "card",
+      "x": 6,
+      "y": 1.5,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "m210",
+      "kind": "card",
+      "x": 3,
+      "y": 2.5,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "m211",
+      "kind": "card",
+      "x": 4,
+      "y": 2.5,
+      "z": 2,
+      "coveredBy": [
+        "m30"
+      ]
+    },
+    {
+      "id": "m212",
+      "kind": "card",
+      "x": 5,
+      "y": 2.5,
+      "z": 2,
+      "coveredBy": [
+        "m31"
+      ]
+    },
+    {
+      "id": "m213",
+      "kind": "card",
+      "x": 6,
+      "y": 2.5,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "m30",
+      "kind": "card",
+      "x": 4,
+      "y": 2,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "m31",
+      "kind": "card",
+      "x": 5,
+      "y": 2,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "mL0",
+      "kind": "card",
+      "x": 0,
+      "y": 1.5,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "mL1",
+      "kind": "card",
+      "x": 0,
+      "y": 2.5,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "mR0",
+      "kind": "card",
+      "x": 9,
+      "y": 1.5,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "mR1",
+      "kind": "card",
+      "x": 9,
+      "y": 2.5,
+      "z": 0,
+      "coveredBy": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "enabled": true,
+  "countBest": 10,
+  "minGames": 3,
+  "prizes": [
+    {
+      "upToRank": 1,
+      "coins": 1000,
+      "xp": 200
+    },
+    {
+      "upToRank": 3,
+      "coins": 600,
+      "xp": 120
+    },
+    {
+      "upToRank": 10,
+      "coins": 300,
+      "xp": 60
+    },
+    {
+      "upToRank": 50,
+      "coins": 100,
+      "xp": 20
+    }
+  ]
+}

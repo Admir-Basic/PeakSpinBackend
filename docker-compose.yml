@@ -1,0 +1,24 @@
+# Lokalna baza za PeakSpin (pnpm db:up). Port 5440 da se ne sudara sa drugim projektima.
+# `name` drži isto ime projekta (i volumena) kao prije premještanja u backend/.
+name: peakspin
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: peakspin-postgres
+    environment:
+      POSTGRES_USER: peakspin
+      POSTGRES_PASSWORD: peakspin
+      POSTGRES_DB: peakspin
+    ports:
+      - "5440:5432"
+    volumes:
+      - peakspin-pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U peakspin"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  peakspin-pgdata:

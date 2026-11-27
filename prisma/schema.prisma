@@ -1,0 +1,390 @@
+// PeakSpin baza (PostgreSQL). Klijent: src/generated/prisma (pnpm db:generate).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────── igrači i nalozi ───────────────────────────
+
+/// Igrač. Gost je `guest{guestNumber}` zauvijek; registracija (identitet) otključava nadimak,
+/// prijatelje, grupe, rangirano i turnire. Napredak ostaje isti kad se gost registruje.
+model Player {
+  id          String   @id @default(uuid()) @db.Uuid
+  guestNumber Int      @unique @default(autoincrement())
+  /// samo za registrovane; jedinstven bez obzira na velika/mala slova (nicknameKey)
+  nickname    String?
+  nicknameKey String?  @unique
+  createdAt   DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+  /// virtualna valuta (nikad za novac) i iskustvo; mijenja ih samo server (RewardLedger)
+  coins       Int      @default(0)
+  xp          Int      @default(0)
+  /// liga: 0 Bronza … 4 Dijamant (mijenja se na kraju sedmice)
+  leagueTier  Int      @default(0)
+
+  identities    Identity[]
+  refreshTokens RefreshToken[]
+  matches       MatchPlayer[]
+  campaign      CampaignProgress[]
+  sentFriend    Friendship[]   @relation("requester")
+  gotFriend     Friendship[]   @relation("addressee")
+  groups        GroupMember[]
+  invitesSent   RoomInvite[]   @relation("inviteFrom")
+  invitesGot    RoomInvite[]   @relation("inviteTo")
+  rewards       RewardLedger[]
+  scores        ScoreEntry[]
+  stats         StatCounter[]
+  leagues       LeagueMember[]
+  tournaments   TournamentEntry[]
+  daily         DailyAttempt[]
+}
+
+/// Način prijave vezan za igrača: email, google, apple. (provider, subject) je jedinstven.
+model Identity {
+  id        String   @id @default(uuid()) @db.Uuid
+  playerId  String   @db.Uuid
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  provider  String
+  /// email (mala slova) ili `sub` iz Google/Apple tokena
+  subject   String
+  email     String?
+  createdAt DateTime @default(now())
+
+  @@unique([provider, subject])
+  @@index([playerId])
+}
+
+/// Refresh token (u bazi samo sha256). Rotira se pri svakom osvježavanju.
+model RefreshToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  playerId   String    @db.Uuid
+  player     Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  deviceName String?
+  createdAt  DateTime  @default(now())
+  expiresAt  DateTime
+  revokedAt  DateTime?
+
+  @@index([playerId])
+}
+
+/// Jednokratni kod za prijavu emailom (u bazi samo hash).
+model EmailCode {
+  id         String    @id @default(uuid()) @db.Uuid
+  email      String
+  codeHash   String
+  attempts   Int       @default(0)
+  createdAt  DateTime  @default(now())
+  expiresAt  DateTime
+  consumedAt DateTime?
+
+  @@index([email])
+}
+
+// ─────────────────────────── mečevi ───────────────────────────
+
+model Match {
+  id           String   @id
+  gameId       String
+  /// online (server autoritet) ili lan (rezultat poslan naknadno)
+  transport    String
+  verified     Boolean
+  suspicious   Boolean
+  ruleSetId    String?
+  rulesVersion Int
+  seed         String
+  /// MatchSetup (pravila + setup) sa kojim je meč odigran
+  setup        Json
+  ranking      Json
+  endedAt      DateTime @default(now())
+
+  players MatchPlayer[]
+
+  @@index([endedAt])
+  @@index([suspicious])
+}
+
+model MatchPlayer {
+  id         String  @id @default(uuid()) @db.Uuid
+  matchId    String
+  match      Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  /// id iz meča (online = Player.id; LAN = lokalni id telefona)
+  playerRef  String
+  /// nalog, ako je igrač prijavljen
+  playerId   String? @db.Uuid
+  player     Player? @relation(fields: [playerId], references: [id], onDelete: SetNull)
+  name       String
+  place      Int
+  score      Int
+  valid      Boolean
+  reason     String?
+  suspicious Boolean
+  fastestRun Int
+  /// akcije + rezultat koji je host izračunao (replay)
+  replay     Json
+
+  @@unique([matchId, playerRef])
+  @@index([playerId])
+}
+
+// ─────────────────────────── sadržaj (admin) ───────────────────────────
+
+/// Jedan zapis po verziji RuleSeta; objavljena verzija se ne mijenja.
+model RuleSet {
+  id          String
+  version     Int
+  game        String
+  status      String
+  name        String
+  target      Json
+  validFrom   DateTime?
+  validTo     DateTime?
+  rulesHash   String
+  rules       Json
+  updatedAt   DateTime  @default(now())
+  publishedAt DateTime?
+
+  @@id([id, version])
+  @@index([game, status])
+}
+
+/// Peaks nivo (već kompajliran: coveredBy).
+model Layout {
+  id        String   @id
+  version   Int
+  data      Json
+  updatedAt DateTime @default(now())
+}
+
+// ─────────────────────────── kampanja ───────────────────────────
+
+/// Najbolji rezultat igrača na nivou kampanje. Server ga dobije kao replay i sam ga ponovo odigra.
+model CampaignProgress {
+  playerId      String   @db.Uuid
+  player        Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  layoutId      String
+  layoutVersion Int
+  bestScore     Int
+  stars         Int
+  cleared       Boolean
+  /// RuleSet (id, verzija) sa kojim je odigran najbolji rezultat
+  ruleSetId     String
+  rulesVersion  Int
+  seed          String
+  replay        Json
+  suspicious    Boolean  @default(false)
+  attempts      Int      @default(1)
+  updatedAt     DateTime @default(now())
+
+  @@id([playerId, layoutId])
+}
+
+// ─────────────────────────── prijatelji i grupe (samo registrovani) ───────────────────────────
+
+/// Zahtjev za prijateljstvo (pending) ili prijateljstvo (accepted). Jedan red po paru.
+model Friendship {
+  id          String    @id @default(uuid()) @db.Uuid
+  requesterId String    @db.Uuid
+  requester   Player    @relation("requester", fields: [requesterId], references: [id], onDelete: Cascade)
+  addresseeId String    @db.Uuid
+  addressee   Player    @relation("addressee", fields: [addresseeId], references: [id], onDelete: Cascade)
+  status      String
+  createdAt   DateTime  @default(now())
+  respondedAt DateTime?
+
+  @@unique([requesterId, addresseeId])
+  @@index([addresseeId, status])
+}
+
+/// Poziv prijatelju u privatnu online sobu (kratko traje).
+model RoomInvite {
+  id        String   @id @default(uuid()) @db.Uuid
+  fromId    String   @db.Uuid
+  from      Player   @relation("inviteFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  toId      String   @db.Uuid
+  to        Player   @relation("inviteTo", fields: [toId], references: [id], onDelete: Cascade)
+  gameId    String
+  roomCode  String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([toId, expiresAt])
+}
+
+model Group {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  /// kod za ulazak (link, QR); vlasnik/admin ga može promijeniti
+  code      String   @unique
+  createdAt DateTime @default(now())
+
+  members GroupMember[]
+}
+
+model GroupMember {
+  groupId  String   @db.Uuid
+  group    Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  playerId String   @db.Uuid
+  player   Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  /// owner | admin | member
+  role     String
+  joinedAt DateTime @default(now())
+
+  @@id([groupId, playerId])
+  @@index([playerId])
+}
+
+// ─────────────────────────── nagrade i rang liste ───────────────────────────
+
+/// Svaka dodijeljena nagrada. (playerId, source, sourceId) je jedinstven: ista partija ne daje dvaput.
+model RewardLedger {
+  id        String   @id @default(uuid()) @db.Uuid
+  playerId  String   @db.Uuid
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  /// solo | offline | campaign | race
+  source    String
+  /// seed partije, id meča, layoutId…
+  sourceId  String
+  coins     Int
+  xp        Int
+  reason    String
+  createdAt DateTime @default(now())
+
+  @@unique([playerId, source, sourceId])
+  @@index([playerId, source, createdAt])
+}
+
+/// Rezultat za rang liste: samo solo partije sa serverskim seedom (verifikovane).
+model ScoreEntry {
+  id        String   @id @default(uuid()) @db.Uuid
+  playerId  String   @db.Uuid
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  gameId    String
+  score     Int
+  seed      String   @unique
+  createdAt DateTime @default(now())
+
+  @@index([gameId, createdAt])
+  @@index([playerId, gameId])
+}
+
+/// Podešavanja koja mijenja admin (npr. 'rewards' = RewardRules). Istorija: jedan red po verziji.
+model Setting {
+  key       String
+  version   Int
+  value     Json
+  updatedAt DateTime @default(now())
+
+  @@id([key, version])
+}
+
+// ─────────────────────────── misije, lige, turniri ───────────────────────────
+
+/// Brojač napretka (misije, achievementi, grupni izazov): metrika po periodu ("2026-11-25", "2026-W48", "all").
+model StatCounter {
+  playerId  String @db.Uuid
+  player    Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  periodKey String
+  /// metrika + prag/igra, npr. "peaksStreak:8", "score:500000:peaks"
+  key       String
+  value     Int    @default(0)
+
+  @@id([playerId, periodKey, key])
+  @@index([periodKey, key])
+}
+
+/// Sedmična liga: grupa od do 30 igrača iste lige; bodovi = XP zarađen te sedmice.
+model LeagueMember {
+  week     String
+  playerId String @db.Uuid
+  player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  tier     Int
+  bucket   Int
+  points   Int    @default(0)
+
+  @@id([week, playerId])
+  @@index([week, tier, bucket])
+}
+
+/// Sedmica lige je obračunata (promocije, ispadanja, nagrade).
+model LeagueWeek {
+  week      String   @id
+  settledAt DateTime @default(now())
+}
+
+model Tournament {
+  id           String   @id
+  name         Json
+  gameId       String
+  ruleSetId    String
+  rulesVersion Int
+  /// fiksni seedovi (isti za sve): [{ seed, layoutId?, layoutVersion? }], pokušaj k igra seeds[k]
+  seeds        Json
+  attempts     Int
+  /// coinsi za 1., 2., 3. … mjesto
+  prizes       Json
+  startsAt     DateTime
+  endsAt       DateTime
+  settledAt    DateTime?
+  createdAt    DateTime @default(now())
+
+  entries TournamentEntry[]
+}
+
+model TournamentEntry {
+  tournamentId String
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  playerId     String     @db.Uuid
+  player       Player     @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  attempt      Int
+  /// null dok pokušaj traje (započet, rezultat nije poslan)
+  score        Int?
+  startedAt    DateTime   @default(now())
+
+  @@id([tournamentId, playerId, attempt])
+  @@index([tournamentId, score])
+}
+
+/// Sezona (mjesec `YYYY-MM`) obračunata za igru: nagrade po mjestu su podijeljene. id = `${season}:${gameId}`.
+model SeasonSettlement {
+  id        String   @id
+  settledAt DateTime @default(now())
+}
+
+// ─────────────────────────── kontakt ───────────────────────────
+
+/// Poruka sa kontakt forme na web stranici. Admin je vidi u dashboardu (status new → done).
+model ContactMessage {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  email     String
+  /// support | bug | idea | account | other
+  topic     String
+  message   String
+  lang      String   @default("bs")
+  /// new | done
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
+/// Dnevni izazov (PLAN A5.3): isti seed i raspored za sve, jedan pokušaj po igraču, rang listi i danu (UTC).
+model DailyAttempt {
+  playerId   String    @db.Uuid
+  board      String
+  day        String
+  seed       String
+  score      Int?
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  player     Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, board, day])
+  @@index([board, day, score])
+}

@@ -1,0 +1,84 @@
+# PeakSpin backend: upute za Claude Code
+
+Server za PeakSpin (igre **Peaks** sa Mahjongom, **FreeCell**, **Spider**, **Kockice** i **Spin Yamb**): online sobe, nalozi, replay verifikacija, nagrade, rang liste, misije, lige, sezone, turniri i admin API za dashboard.
+Komunikacija je na bosanskom. Kod i nazivi mogu biti na engleskom, komentari su na bosanskom.
+
+Ovo je jedan od četiri odvojena repozitorija: `app`, `backend`, `dashboard`, `website`. Lokalno stoje jedan pored drugog (`PeakSpin/backend`, `PeakSpin/app`, ...).
+
+## Zajednički paketi (kopija!)
+`packages/` je **kopija** zajedničkih paketa, ista u `app/packages` i `dashboard/packages`:
+`rng`, `rules-schema`, `engine-core`, `engine-peaks`, `engine-spinyamb`, `engine-freecell`, `engine-kockice`, `engine-spider`, `bots`, `protocol`, `net`, plus `packages/docs` (ENGINE.md, NET.md, JSON primjeri i šeme) i `packages/scripts/generate-json.ts`.
+- Kopije moraju biti identične: server ponovo odigra replay svojim engineom, pa razlika znači odbijene partije.
+- Poslije svake izmjene u `packages/`: `pnpm shared:push` (kopira u `../app` i `../dashboard`), provjera: `pnpm shared:check`.
+- Dokumentacija enginea i protokola: `packages/docs/ENGINE.md`, `packages/docs/NET.md`.
+
+## Pravila koja se ne krše
+1. **Engine paketi su čist TS**: bez React/RN, bez I/O, bez `Date.now()`, bez `Math.random()`. Vrijeme ulazi kroz `at` u akcijama, slučajnost kroz `@peakspin/rng`.
+2. **Deterministički**: `(rules, seed, setup, akcije)` uvijek daje isto stanje. Svaka izmjena logike povećava `*_ENGINE_VERSION`.
+3. **Nepromjenjivo stanje**: `applyAction` vraća novo stanje i `events[]`.
+4. **Pogrešan potez ≠ odbijena akcija** (wrongTap u Peaksu je validna akcija sa kaznom).
+5. **Svaki parametar pravila je u Zod šemi** sa `.meta(m('bs', 'en', {...}))`. Novi parametar: šema + default + test + `pnpm gen:json` + `pnpm shared:push`.
+6. **Fer igra**: u rangiranim i turnirskim modovima nema pomagala ni kupljene prednosti; polja sa `lockedInRanked` se ne diraju.
+7. **Spin Yamb multiplayer** = sinhronizovane runde. Duela na poteze nema.
+8. Ne koristiti riječi "slot" ni "casino". Virtualna valuta se nikad ne mijenja za novac.
+
+## Komande
+```bash
+pnpm install       # + prisma generate (postinstall)
+pnpm db:up         # Postgres u dockeru (peakspin-postgres, port 5440, + baza peakspin_test)
+pnpm db:migrate    # prisma migrate dev (nova migracija poslije izmjene prisma/schema.prisma)
+pnpm start         # Colyseus :2567 + REST :2568 (admin API /admin/*)
+pnpm dev           # isto, sa restartom na izmjenu
+pnpm typecheck
+pnpm test          # paketi + test/ (treba pnpm db:up)
+pnpm gen:json      # packages/docs/examples i packages/docs/schema
+pnpm simulate      # bot statistika (težina nivoa, ciljevi rundi)
+pnpm lan:bot join 127.0.0.1 KOD   # bot igra LAN utrku; `online KOD` za online sobu
+pnpm shared:check / shared:push
+```
+Docker compose ima `name: peakspin`, pa volumen baze ostaje isti kao prije premještanja u `backend/`.
+
+## Struktura
+- `src/app.ts`: Fastify + Colyseus, sve rute; `src/main.ts` start (u produkciji odbija dev tajne, vidi `productionProblems`).
+- `src/auth`: nalozi (gost, email kod, Google/Apple ID token), tokeni, SMTP mailer, brisanje naloga.
+- `src/RaceRoom.ts`: Colyseus soba oko `RoomHost` iz `@peakspin/net`.
+- `src/content.ts`: RuleSetovi i nivoi (Postgres), `resolveRuleSet`, `GET /content` (ETag).
+- `src/solo.ts`, `campaign.ts`, `tournaments.ts`, `results.ts`: replay verifikacija i rezultati.
+- `src/rewards.ts` (nagrade, rang liste), `progress.ts` (misije, dostignuća, grupni izazov), `leagues.ts`, `seasons.ts`, `social.ts` (prijatelji, grupe, pozivi).
+- `src/contact.ts`: kontakt forma web stranice. `POST /contact` (javno, Zod, zamka `website` za botove, 5 poruka po IP na sat), poruke u `ContactMessage`; admin `GET/PATCH/DELETE /admin/contact`. Email adminu na `CONTACT_EMAIL` (treba SMTP), inače samo konzola.
+- `prisma/schema.prisma`, `prisma/migrations`, klijent u `src/generated/prisma` (Prisma 7, adapter `@prisma/adapter-pg`, `src/db.ts`).
+
+## Baza i nalozi
+- Lokalni `.env` (nije u gitu, vidi `.env.example`). `?schema=` iz URL-a ide adapteru. Sirovi SQL ne dobija šemu sam: koristi `table(db, 'Tabela')` iz `src/db.ts`.
+- Testovi: svaki fajl dobija svoju šemu u `peakspin_test` (`test/db.ts`) i **svoje portove** (`gamePort`/`httpPort`, npr. 257x1/257x2), pa se vrte paralelno. Isti port u dva fajla = `pnpm test` se zaglavi (tako je bilo sa contact/auth).
+- Access token: JWT HS256, 15 min, nosi `sub`, `gn` (broj gosta), `reg`, `nick`. Refresh token je slučajan, u bazi samo sha256, rotira se, traje 90 dana; ponovna upotreba starog gasi sve sesije.
+- Email kod: 6 cifara, 10 min, 5 pokušaja, najviše 3 koda u 15 min. SMTP (`SMTP_URL`, `MAIL_FROM`; `src/auth/mailer.ts`, bez paketa, lozinka nikad bez TLS-a); bez njih kod ide u konzolu. Greška slanja = 503 `MAIL_FAILED`.
+- Registracija veže identitet za trenutnog gosta (napredak ostaje); identitet drugog naloga = ulaz u taj nalog (`switchedAccount`).
+- `DELETE /me` briše igrača (kaskadno sve), grupa dobija novog vlasnika (najstariji admin, pa član) ili se briše, brišu se i email kodovi.
+- Online soba traži `accessToken` (onAuth); `playerId` i ime uzima iz tokena.
+- U produkciji (`NODE_ENV=production`) server ne kreće bez `DATABASE_URL` i sa dev ili kratkim (< 24) `JWT_SECRET`/`ADMIN_TOKEN`.
+
+## Sadržaj (pravila i nivoi)
+- RuleSetovi i nivoi su u Postgresu; prvo pokretanje napravi objavljene defaulte i kopira `packages/docs/examples/layouts`. Kasnije se kopiraju samo nivoi načina kojeg u bazi još nema (tako su stigli `golf-1`, `pyramid-1`, `mahjong-1` i `mahjong-2`), i nivoi sa oznakom `obstacles` kojih u bazi nema (`obst-*`, prepreke PLAN A1.11). Pri učitavanju šema dopuni stara pravila (grupe `golf`, `pyramid`) i nivoe (`variant`) defaultima.
+- FreeCell (`gameId: 'freecell'`): nema nivoa, partija je samo seed. Prvo pokretanje (i baza bez FreeCella) napravi `freecell-default` (global) i `freecell-multiplayer` (modovi race i tournament, bez undo). `builtinRules(game, mode)` u `content.ts` je isto kao ugrađena pravila u aplikaciji; turnir provjerava replay sa modom `tournament`. Nagrada za riješenu partiju: `freecellSolved`.
+- Kockice (`gameId: 'kockice'`, PLAN A6): partija je samo seed; prvo pokretanje (i baza bez Kockica) napravi `kockice-default` (isto za sve modove). Utrka radi kao FreeCell (svako igra svoje stanje istog seeda; kocke zavise od seeda, poteza i bacanja). Nagrada za dostignut cilj: `kockiceTarget`.
+- Spider (`gameId: 'spider'`, PLAN A7): partija je samo seed; prvo pokretanje (i baza bez Spidera) napravi `spider-default` i `spider-multiplayer` (race, tournament: bez undo). Nagrada za riješenu partiju: `spiderSolved`.
+- Online sobe biraju pravila preko `resolveRuleSet` (mod `race`), nivoe iz pool-a `quick`. Peaks soba ima opciju `variant` (`mahjong` | `classic`, i u `filterBy`): Mahjong soba bira samo Mahjong nivoe, Peaks soba sve ostale. Meč pamti `ruleSetId` i verziju.
+- `rulesHash` / `setupHash` = `hashString` (cyrb128) nad `stableStringify`; nije kriptografski.
+- Kampanja: nivoi sa pool-om `campaign` (`campaignOrder`), pragovi zvjezdica u `layout.stars`. Pređen nivo = bar 1★ (bez pragova: očišćen sto), isto pravilo kao u aplikaciji. Server odigra replay sa tačnom verzijom RuleSeta i nivoa; izmijenjen nivo = 409 `LAYOUT_CHANGED`.
+
+## Nagrade, rang liste, misije, lige, sezone, turniri
+- Pravila nagrada: `rules-schema/src/rewards.ts`, mijenjaju se u dashboardu (`Setting` `key: rewards`, svaka izmjena nova verzija). Isto za `missions` i `seasons`.
+- Nagrade dijeli samo server poslije replaya. `RewardLedger (playerId, source, sourceId)` je jedinstven, pa ista stvar nikad ne daje dvaput.
+- Solo: `POST /solo/start` daje potpisanu kartu (JWT, 24 h, seed i nivo bira server); `POST /solo/results` sa kartom ide u nagrade i `ScoreEntry` (osim sumnjivog tempa); bez karte samo nagrade do `offlineDailyCapCoins` dnevno.
+- Rang lista i sezona idu po `BoardId` (`peaks`, `peaks-golf`, `peaks-pyramid`, `peaks-mahjong`, `spinyamb`, `freecell`; `ScoreEntry.gameId`). Način Peaksa određuje nivo (`layout.variant`) koji server odigra, ne klijent. `POST /solo/start { gameId, variant }` bira nivo iz skupa tog načina.
+- Rang lista: najbolji rezultat po igraču, isti rezultat = isto mjesto, periodi u UTC (sedmica od ponedjeljka), `me` van top 50.
+- Misije (`progress.ts`): brojači u `StatCounter` po periodu (dan, ISO sedmica, `all`). Ne mijenjati `id` misije u toku perioda.
+- Lige (`leagues.ts`): sedmične, 30 po grupi, bodovi = XP te sedmice; obračun lijeno, `LeagueWeek` je brava.
+- Sezone (`seasons.ts`): kalendarski mjesec (UTC), bodovi = zbir `countBest` najboljih `ScoreEntry` u mjesecu (window funkcija), nagrade po mjestu za igrače sa bar `minGames` partija; obračun lijeno pri prvom `GET /season` poslije kraja mjeseca, `SeasonSettlement` je brava.
+- Izazov dana (`daily.ts`, PLAN A5.3): za svaku rang listu (`BOARD_IDS`) i UTC dan isti seed (hash dana i tajne servera) i nivo (iz quick skupa načina, stabilno po id-u), pravila brze igre. `GET /daily`, `POST /daily/start` (zapiše `DailyAttempt`; drugi start istog dana = 409 `ALREADY_PLAYED`), `POST /daily/results` (token `peakspin-daily`, replay, nagrada `dailyPlayed` + obične nagrade partije, izvor `daily`), `GET /daily/leaderboard?board=`. Prekinut pokušaj ostaje bez rezultata (potrošen).
+- Turniri (`tournaments.ts`): seedovi snimljeni pri kreiranju, pokušaj ima rok 20 min, trajanje replaya ne smije biti duže od stvarnog vremena, nagrade lijeno poslije kraja.
+- Poznato ograničenje dnevne/sedmične liste: napuštanje loših partija donekle pomaže; sezone (zbir najboljih N) to ublažavaju.
+
+## Sljedeće
+Google/Apple prijava (treba client ID-jeve), push notifikacije (FCM/APNs), Redis za rang liste kad zatreba brzina, IAP (serverska validacija).

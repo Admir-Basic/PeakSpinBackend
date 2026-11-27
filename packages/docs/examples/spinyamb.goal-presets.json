@@ -1,0 +1,59 @@
+{
+  "hard": {
+    "key": "hard",
+    "name": {
+      "bs": "Teško",
+      "en": "Hard"
+    },
+    "description": {
+      "bs": "Prvobitni ciljevi iz prototipa. Bot: 72 / 55 / 16 / 3 / 1 %",
+      "en": "Original prototype goals. Bot: 72 / 55 / 16 / 3 / 1 %"
+    },
+    "roundSec": 30,
+    "goalIncreasePercent": [
+      0,
+      25,
+      80,
+      130,
+      180
+    ]
+  },
+  "medium": {
+    "key": "medium",
+    "name": {
+      "bs": "Srednje",
+      "en": "Medium"
+    },
+    "description": {
+      "bs": "Duže runde, umjeren rast. Bot: 88 / 82 / 62 / 41 / 21 %",
+      "en": "Longer rounds, moderate growth. Bot: 88 / 82 / 62 / 41 / 21 %"
+    },
+    "roundSec": 40,
+    "goalIncreasePercent": [
+      0,
+      20,
+      45,
+      75,
+      110
+    ]
+  },
+  "easy": {
+    "key": "easy",
+    "name": {
+      "bs": "Lakše",
+      "en": "Easy"
+    },
+    "description": {
+      "bs": "Kratke runde, blag rast. Bot: 72 / 60 / 46 / 37 / 27 %",
+      "en": "Short rounds, gentle growth. Bot: 72 / 60 / 46 / 37 / 27 %"
+    },
+    "roundSec": 30,
+    "goalIncreasePercent": [
+      0,
+      15,
+      30,
+      45,
+      60
+    ]
+  }
+}

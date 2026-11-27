@@ -1,0 +1,5 @@
+# Backend je svoj repozitorij; zajednički paketi su kopija u packages/ (vidi packages/sync.mjs).
+packages:
+  - "packages/*"
+onlyBuiltDependencies:
+  - esbuild

@@ -1,0 +1,258 @@
+{
+  "reels": {
+    "count": 5,
+    "symbols": [
+      {
+        "id": "s1",
+        "name": {
+          "bs": "Planina",
+          "en": "Mountain"
+        },
+        "asset": "reel/s1",
+        "weight": 1
+      },
+      {
+        "id": "s2",
+        "name": {
+          "bs": "Balon",
+          "en": "Balloon"
+        },
+        "asset": "reel/s2",
+        "weight": 1
+      },
+      {
+        "id": "s3",
+        "name": {
+          "bs": "Kompas",
+          "en": "Compass"
+        },
+        "asset": "reel/s3",
+        "weight": 1
+      },
+      {
+        "id": "s4",
+        "name": {
+          "bs": "Fenjer",
+          "en": "Lantern"
+        },
+        "asset": "reel/s4",
+        "weight": 1
+      },
+      {
+        "id": "s5",
+        "name": {
+          "bs": "Zmaj",
+          "en": "Kite"
+        },
+        "asset": "reel/s5",
+        "weight": 1
+      },
+      {
+        "id": "s6",
+        "name": {
+          "bs": "Vatra",
+          "en": "Campfire"
+        },
+        "asset": "reel/s6",
+        "weight": 1
+      }
+    ],
+    "wild": {
+      "enabled": false,
+      "weight": 0.5,
+      "asset": "reel/wild"
+    }
+  },
+  "rolls": {
+    "maxRolls": 3,
+    "penaltyPercentByRoll": [
+      0,
+      30,
+      50
+    ]
+  },
+  "hold": {
+    "enabled": true,
+    "maxHeldReels": 5,
+    "lockAfterTurns": 0
+  },
+  "combinations": [
+    {
+      "id": "three_s1",
+      "name": {
+        "bs": "Tri ista (1)",
+        "en": "Three of a kind (1)"
+      },
+      "points": 100000,
+      "enabled": true,
+      "type": "ofAKind",
+      "count": 3,
+      "symbolId": "s1"
+    },
+    {
+      "id": "three_s2",
+      "name": {
+        "bs": "Tri ista (2)",
+        "en": "Three of a kind (2)"
+      },
+      "points": 100000,
+      "enabled": true,
+      "type": "ofAKind",
+      "count": 3,
+      "symbolId": "s2"
+    },
+    {
+      "id": "three_s3",
+      "name": {
+        "bs": "Tri ista (3)",
+        "en": "Three of a kind (3)"
+      },
+      "points": 100000,
+      "enabled": true,
+      "type": "ofAKind",
+      "count": 3,
+      "symbolId": "s3"
+    },
+    {
+      "id": "three_s4",
+      "name": {
+        "bs": "Tri ista (4)",
+        "en": "Three of a kind (4)"
+      },
+      "points": 100000,
+      "enabled": true,
+      "type": "ofAKind",
+      "count": 3,
+      "symbolId": "s4"
+    },
+    {
+      "id": "three_s5",
+      "name": {
+        "bs": "Tri ista (5)",
+        "en": "Three of a kind (5)"
+      },
+      "points": 100000,
+      "enabled": true,
+      "type": "ofAKind",
+      "count": 3,
+      "symbolId": "s5"
+    },
+    {
+      "id": "three_s6",
+      "name": {
+        "bs": "Tri ista (6)",
+        "en": "Three of a kind (6)"
+      },
+      "points": 100000,
+      "enabled": true,
+      "type": "ofAKind",
+      "count": 3,
+      "symbolId": "s6"
+    },
+    {
+      "id": "chance",
+      "name": {
+        "bs": "Džoker",
+        "en": "Joker"
+      },
+      "points": 50000,
+      "enabled": true,
+      "type": "chance"
+    },
+    {
+      "id": "pair",
+      "name": {
+        "bs": "Par",
+        "en": "Pair"
+      },
+      "points": 30000,
+      "enabled": true,
+      "type": "ofAKind",
+      "count": 2
+    },
+    {
+      "id": "full_house",
+      "name": {
+        "bs": "Ful",
+        "en": "Full house"
+      },
+      "points": 80000,
+      "enabled": true,
+      "type": "fullHouse"
+    },
+    {
+      "id": "straight",
+      "name": {
+        "bs": "Kenta",
+        "en": "All different"
+      },
+      "points": 60000,
+      "enabled": true,
+      "type": "allDifferent"
+    },
+    {
+      "id": "poker",
+      "name": {
+        "bs": "Poker",
+        "en": "Four of a kind"
+      },
+      "points": 150000,
+      "enabled": true,
+      "type": "ofAKind",
+      "count": 4
+    },
+    {
+      "id": "yamb",
+      "name": {
+        "bs": "Jamb",
+        "en": "Five of a kind"
+      },
+      "points": 250000,
+      "enabled": true,
+      "type": "ofAKind",
+      "count": 5
+    }
+  ],
+  "rounds": {
+    "count": 5,
+    "goalBase": 200000,
+    "goalIncreasePercent": [
+      0,
+      25,
+      80,
+      130,
+      180
+    ],
+    "failEndsGame": false,
+    "goalEndsRound": true,
+    "noOptionsEndsRound": true,
+    "allGoalsBonusEnabled": true,
+    "allGoalsBonus": 500000
+  },
+  "timer": {
+    "roundSec": 30,
+    "startsOn": "firstSpin",
+    "timeBonusPerSecond": 10000
+  },
+  "sync": {
+    "countdownSec": 3,
+    "intermissionSec": 10,
+    "startWhenAllReady": true,
+    "placementPointsEnabled": false,
+    "placementPoints": [
+      6,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "elimination": false
+  },
+  "room": {
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "reconnectGraceSec": 30,
+    "leaveCountsAsLoss": true
+  }
+}

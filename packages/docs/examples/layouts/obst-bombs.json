@@ -1,0 +1,318 @@
+{
+  "id": "obst-bombs",
+  "name": {
+    "bs": "Barutana",
+    "en": "Powder keg"
+  },
+  "variant": "tripeaks",
+  "version": 1,
+  "pools": [
+    "campaign",
+    "quick"
+  ],
+  "campaignOrder": 9,
+  "tags": [
+    "obstacles",
+    "bomb",
+    "key"
+  ],
+  "tiles": [
+    {
+      "id": "a0",
+      "kind": "card",
+      "x": 1.5,
+      "y": 0,
+      "z": 0,
+      "lockedByKey": "b5",
+      "coveredBy": [
+        "b0",
+        "b1"
+      ]
+    },
+    {
+      "id": "a1",
+      "kind": "card",
+      "x": 4.5,
+      "y": 0,
+      "z": 0,
+      "gold": true,
+      "coveredBy": [
+        "b2",
+        "b3"
+      ]
+    },
+    {
+      "id": "a2",
+      "kind": "card",
+      "x": 7.5,
+      "y": 0,
+      "z": 0,
+      "lockedByKey": "b0",
+      "coveredBy": [
+        "b4",
+        "b5"
+      ]
+    },
+    {
+      "id": "b0",
+      "kind": "key",
+      "x": 1,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "c0",
+        "c1"
+      ]
+    },
+    {
+      "id": "b1",
+      "kind": "card",
+      "x": 2,
+      "y": 0.5,
+      "z": 1,
+      "lockedByKey": "b5",
+      "coveredBy": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "id": "b2",
+      "kind": "card",
+      "x": 4,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "id": "b3",
+      "kind": "card",
+      "x": 5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "c4",
+        "c5"
+      ]
+    },
+    {
+      "id": "b4",
+      "kind": "card",
+      "x": 7,
+      "y": 0.5,
+      "z": 1,
+      "lockedByKey": "b0",
+      "coveredBy": [
+        "c6",
+        "c7"
+      ]
+    },
+    {
+      "id": "b5",
+      "kind": "key",
+      "x": 8,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "c7",
+        "c8"
+      ]
+    },
+    {
+      "id": "c0",
+      "kind": "card",
+      "x": 0.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "d0",
+        "d1"
+      ]
+    },
+    {
+      "id": "c1",
+      "kind": "card",
+      "x": 1.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "d1",
+        "d2"
+      ]
+    },
+    {
+      "id": "c2",
+      "kind": "card",
+      "x": 2.5,
+      "y": 1,
+      "z": 2,
+      "bomb": 12,
+      "coveredBy": [
+        "d2",
+        "d3"
+      ]
+    },
+    {
+      "id": "c3",
+      "kind": "card",
+      "x": 3.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "d3",
+        "d4"
+      ]
+    },
+    {
+      "id": "c4",
+      "kind": "card",
+      "x": 4.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "d4",
+        "d5"
+      ]
+    },
+    {
+      "id": "c5",
+      "kind": "card",
+      "x": 5.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "d5",
+        "d6"
+      ]
+    },
+    {
+      "id": "c6",
+      "kind": "card",
+      "x": 6.5,
+      "y": 1,
+      "z": 2,
+      "bomb": 12,
+      "coveredBy": [
+        "d6",
+        "d7"
+      ]
+    },
+    {
+      "id": "c7",
+      "kind": "card",
+      "x": 7.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "d7",
+        "d8"
+      ]
+    },
+    {
+      "id": "c8",
+      "kind": "card",
+      "x": 8.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "d8",
+        "d9"
+      ]
+    },
+    {
+      "id": "d0",
+      "kind": "card",
+      "x": 0,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "d1",
+      "kind": "card",
+      "x": 1,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "d2",
+      "kind": "card",
+      "x": 2,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "d3",
+      "kind": "card",
+      "x": 3,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "d4",
+      "kind": "wild",
+      "x": 4,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "d5",
+      "kind": "card",
+      "x": 5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "d6",
+      "kind": "card",
+      "x": 6,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "d7",
+      "kind": "card",
+      "x": 7,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "d8",
+      "kind": "card",
+      "x": 8,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "d9",
+      "kind": "card",
+      "x": 9,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    }
+  ],
+  "stars": [
+    73000,
+    99500,
+    127000
+  ],
+  "simStats": {
+    "runs": 300,
+    "winRate": 0.64,
+    "avgScore": 86217,
+    "p50Score": 85800,
+    "p90Score": 131300
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "dice": {
+    "count": 6
+  },
+  "scoring": {
+    "single1": 100,
+    "single5": 50,
+    "triple1": 1000,
+    "tripleFace": 100,
+    "four": 2,
+    "five": 4,
+    "six": 8,
+    "straight": 1500,
+    "threePairs": 750
+  },
+  "turns": {
+    "count": 10,
+    "openingMin": 0
+  },
+  "target": {
+    "points": 10000,
+    "bonusPerTurnLeft": 500
+  },
+  "time": {
+    "limitSec": 300
+  },
+  "race": {
+    "endMode": "timer"
+  },
+  "room": {
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "reconnectGraceSec": 30,
+    "leaveCountsAsLoss": true
+  }
+}

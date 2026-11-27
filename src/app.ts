@@ -1,0 +1,263 @@
+import cors from '@fastify/cors';
+import { Server, LocalDriver, LocalPresence, matchMaker } from '@colyseus/core';
+import { WebSocketTransport } from '@colyseus/ws-transport';
+import { ONLINE_ROOM, verifyMatch } from '@peakspin/net';
+import { MatchSetupSchema, WireActionSchema } from '@peakspin/protocol';
+import Fastify from 'fastify';
+import { z } from 'zod';
+import { authRoutes } from './auth/routes';
+import { appleVerifier, googleVerifier, type IdTokenVerifier } from './auth/idtoken';
+import { createMailer } from './auth/mailer';
+import { AuthService, type Mailer } from './auth/service';
+import { TokenService } from './auth/tokens';
+import { CampaignService, campaignRoutes } from './campaign';
+import { SocialService, socialRoutes } from './social';
+import { LeaderboardService, RewardRulesError, RewardService, leaderboardRoutes } from './rewards';
+import { SoloService, soloRoutes } from './solo';
+import { DailyService, dailyRoutes } from './daily';
+import { ProgressService, progressRoutes } from './progress';
+import { LeagueService, leagueRoutes } from './leagues';
+import { TournamentError, TournamentInputSchema, TournamentService, tournamentRoutes } from './tournaments';
+import { SeasonService, seasonRoutes } from './seasons';
+import { defaultConfig, type ServerConfig } from './config';
+import { createPrisma, type Db } from './db';
+import { ContactService, contactAdminRoutes, contactRoutes, createContactNotifier, type ContactNotifier } from './contact';
+import { ContentError, ContentStore, RuleSetInputSchema } from './content';
+import { RaceRoom, setRaceRoomDeps } from './RaceRoom';
+import { ResultStore, flatVerdict } from './results';
+
+/** LAN rezultat koji telefon pošalje kad dobije internet (domaćin je bio autoritet, seed nije sa servera). */
+const LanUploadSchema = z.object({
+  matchId: z.string().min(1).max(80),
+  seed: z.string().min(1).max(64),
+  rulesVersion: z.number().int(),
+  match: MatchSetupSchema,
+  ranking: z.array(z.object({ playerId: z.string(), name: z.string(), place: z.number().int(), score: z.number(), detail: z.number().optional() })),
+  replays: z
+    .array(z.object({ playerId: z.string().min(1).max(64), name: z.string().max(24), actions: z.array(WireActionSchema).max(5000), claimedResult: z.unknown() }))
+    .min(1)
+    .max(6),
+});
+
+/**
+ * Server: Colyseus (sobe, port gamePort) i Fastify (REST, port httpPort).
+ * Odvojeni portovi jer Colyseus 0.18 sam vodi /matchmake rute na svom HTTP serveru.
+ */
+export async function createServer(
+  over: Partial<ServerConfig> = {},
+  deps: { db?: Db; mailer?: Mailer; contactNotifier?: ContactNotifier; verifiers?: { google: IdTokenVerifier; apple: IdTokenVerifier } } = {},
+) {
+  const config = defaultConfig(over);
+  const db = deps.db ?? createPrisma(config.databaseUrl);
+  const tokens = new TokenService(config.jwtSecret);
+  const auth = new AuthService(db, tokens, deps.mailer ?? createMailer(config), deps.verifiers ?? { google: googleVerifier(config.googleClientIds), apple: appleVerifier(config.appleClientIds) });
+  const results = new ResultStore(db);
+  const content = await ContentStore.load(db, config.layouts);
+  const rewards = new RewardService(db);
+  await rewards.load();
+  const leagues = new LeagueService(db, rewards);
+  rewards.onXp(leagues);
+  const progress = new ProgressService(db, rewards);
+  await progress.load();
+  setRaceRoomDeps({ config, results, content, tokens, rewards, progress });
+
+  const game = new Server({ transport: new WebSocketTransport(), presence: new LocalPresence(), driver: new LocalDriver(), greet: false, gracefullyShutdown: false });
+  game.define(ONLINE_ROOM, RaceRoom).filterBy(['gameId', 'mode', 'variant']);
+
+  const http = Fastify({ logger: false, bodyLimit: 2 * 1024 * 1024 });
+  await http.register(cors, { origin: true });
+
+  http.get('/health', async () => {
+    await db.$queryRaw`SELECT 1`;
+    return { ok: true };
+  });
+
+  /** Aplikacija zna samo HTTP adresu servera; odavde dobije adresu Colyseusa. */
+  http.get('/client-config', async (req) => ({
+    gameUrl: config.publicGameUrl ?? `ws://${req.hostname.replace(/:\d+$/, '')}:${config.gamePort}`,
+    providers: { email: true, google: config.googleClientIds.length > 0, apple: config.appleClientIds.length > 0 },
+  }));
+
+  await authRoutes(http, auth, tokens);
+  const campaign = new CampaignService(db, content, rewards, progress);
+  await campaignRoutes(http, campaign, tokens);
+  const social = new SocialService(db);
+  await socialRoutes(http, social, tokens);
+  const solo = new SoloService(db, content, tokens, rewards, progress);
+  await soloRoutes(http, solo, tokens);
+  const daily = new DailyService(db, content, tokens, solo, rewards, `daily:${config.jwtSecret}`, progress);
+  await dailyRoutes(http, daily, tokens);
+  await progressRoutes(http, progress, tokens);
+  await leagueRoutes(http, leagues, tokens);
+  const tournaments = new TournamentService(db, content, solo, rewards, progress);
+  await tournamentRoutes(http, tournaments, tokens);
+  const boards = new LeaderboardService(db);
+  await leaderboardRoutes(http, boards, tokens);
+  const seasons = new SeasonService(db, rewards);
+  await seasons.load();
+  await seasonRoutes(http, seasons, tokens, (me, scope, groupId) => boards.scopeIds(me, scope, groupId));
+  const contact = new ContactService(db, deps.contactNotifier ?? createContactNotifier(config));
+  await contactRoutes(http, contact);
+
+  /** Javne sobe koje čekaju igrače (za listu "brzi meč" u aplikaciji). */
+  http.get('/rooms', async () => {
+    const rooms = await matchMaker.query({ name: ONLINE_ROOM });
+    return rooms.filter((r) => !r.private && !r.locked).map((r) => ({ roomId: r.roomId, clients: r.clients, maxClients: r.maxClients, metadata: r.metadata }));
+  });
+
+  http.get<{ Params: { id: string } }>('/matches/:id', async (req, reply) => {
+    const rec = await results.get(req.params.id);
+    if (!rec) return reply.code(404).send({ error: 'NOT_FOUND' });
+    return rec;
+  });
+
+  /** LAN meč: provjera replaya. Prihvata se za grupne statistike, nikad kao "verified" (rangirano). */
+  http.post('/replays', async (req, reply) => {
+    const parsed = LanUploadSchema.safeParse(req.body);
+    if (!parsed.success) return reply.code(400).send({ error: 'BAD_REQUEST', detail: parsed.error.message });
+    const b = parsed.data;
+    const info = { matchId: `lan-${b.matchId}`, seed: b.seed, rulesVersion: b.rulesVersion, match: b.match };
+    const verdicts = verifyMatch(info, b.replays);
+    if (!verdicts.every((v) => v.verdict.valid)) return reply.code(422).send({ error: 'INVALID_REPLAY', verdicts: verdicts.map(flatVerdict) });
+    const rec = await results.record(info, 'lan', b.ranking, b.replays);
+    return { matchId: rec.matchId, verified: rec.verified, suspicious: rec.suspicious };
+  });
+
+  /** Javno: pravila koja trenutno važe (aplikacija ih kasnije koristi za solo i prikaz). */
+  http.get<{ Params: { game: string }; Querystring: { mode?: string } }>('/rules/:game', async (req, reply) => {
+    const game = req.params.game;
+    if (game !== 'peaks' && game !== 'spinyamb' && game !== 'freecell' && game !== 'kockice' && game !== 'spider') return reply.code(404).send({ error: 'NOT_FOUND' });
+    const mode = (req.query.mode ?? 'quick') as 'quick';
+    const rs = content.resolve(game as 'peaks', mode);
+    return { id: rs.id, version: rs.version, rulesHash: rs.rulesHash, rules: rs.rules };
+  });
+  http.get('/layouts', async () => content.quickLayouts());
+
+  /** Sadržaj za aplikaciju u jednom odgovoru; If-None-Match → 304 kad se ništa nije promijenilo. */
+  http.get('/content', async (req, reply) => {
+    const { etag, body } = content.clientContent();
+    reply.header('etag', etag).header('cache-control', 'no-cache');
+    if (req.headers['if-none-match'] === etag) return reply.code(304).send();
+    return body;
+  });
+
+  // ─────────────────────────── admin (x-admin-token) ───────────────────────────
+  await http.register(async (admin) => {
+    admin.addHook('onRequest', async (req, reply) => {
+      if (req.headers['x-admin-token'] !== config.adminToken) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    });
+    admin.setErrorHandler((err, _req, reply) => {
+      if (err instanceof ContentError) {
+        const status = err.code === 'NOT_FOUND' ? 404 : err.code === 'INVALID' ? 422 : 409;
+        return reply.code(status).send({ error: err.code, message: err.message, issues: err.issues });
+      }
+      return reply.code(500).send({ error: 'INTERNAL', message: String(err) });
+    });
+
+    admin.get<{ Querystring: { game?: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' } }>('/rulesets', async (req) => content.listRuleSets(req.query.game));
+    admin.get<{ Params: { id: string } }>('/rulesets/:id', async (req) => ({ current: content.getRuleSet(req.params.id), versions: content.versions(req.params.id).map(({ rules: _r, ...v }) => v) }));
+    admin.post('/rulesets', async (req, reply) => {
+      const b = RuleSetInputSchema.safeParse(req.body);
+      if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST', issues: b.error.issues });
+      return content.createRuleSet(b.data);
+    });
+    admin.put<{ Params: { id: string } }>('/rulesets/:id', async (req, reply) => {
+      const b = RuleSetInputSchema.omit({ game: true }).safeParse(req.body);
+      if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST', issues: b.error.issues });
+      return content.updateRuleSet(req.params.id, b.data);
+    });
+    admin.post<{ Params: { id: string } }>('/rulesets/:id/publish', async (req) => content.publishRuleSet(req.params.id));
+    admin.get<{ Querystring: { game: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider'; mode?: string } }>('/resolve', async (req) => {
+      const mode = (req.query.mode ?? 'race') as 'race';
+      const g = req.query.game;
+      const rs = content.resolve((g === 'spinyamb' || g === 'freecell' || g === 'kockice' || g === 'spider' ? g : 'peaks') as 'peaks', mode);
+      return { id: rs.id, version: rs.version, name: rs.name };
+    });
+
+    admin.get('/layouts', async () => content.listLayouts());
+    admin.get<{ Params: { id: string } }>('/layouts/:id', async (req) => content.getLayout(req.params.id));
+    admin.put<{ Params: { id: string } }>('/layouts/:id', async (req, reply) => {
+      const body = req.body as { id?: string } | null;
+      if (!body || body.id !== req.params.id) return reply.code(400).send({ error: 'BAD_REQUEST', message: 'id u putanji i tijelu se razlikuju' });
+      return content.saveLayout(body);
+    });
+    admin.delete<{ Params: { id: string } }>('/layouts/:id', async (req) => {
+      await content.deleteLayout(req.params.id);
+      return { ok: true };
+    });
+
+    admin.get('/matches', async () => results.list(100));
+
+    // turniri: lista, detalji (poredak) i novi turnir
+    admin.get('/tournaments', async () => tournaments.list(null));
+    admin.get<{ Params: { id: string } }>('/tournaments/:id', async (req, reply) => {
+      try {
+        return await tournaments.get(req.params.id, null);
+      } catch (e) {
+        if (e instanceof TournamentError) return reply.code(404).send({ error: e.code, message: e.message });
+        throw e;
+      }
+    });
+    admin.post('/tournaments', async (req, reply) => {
+      const b = TournamentInputSchema.safeParse(req.body);
+      if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST', issues: b.error.issues });
+      try {
+        return await tournaments.create(b.data);
+      } catch (e) {
+        if (e instanceof TournamentError) return reply.code(e.code === 'EXISTS' ? 409 : 422).send({ error: e.code, message: e.message });
+        throw e;
+      }
+    });
+    // misije, dostignuća i grupni izazov (forma iz packages/docs/schema/missions.schema.json)
+    admin.get('/missions', async () => progress.load());
+    admin.put('/missions', async (req, reply) => {
+      const r = await progress.update(req.body);
+      return r.ok ? r : reply.code(422).send({ error: 'INVALID', issues: r.issues });
+    });
+    // sezone (forma iz packages/docs/schema/seasons.schema.json)
+    admin.get('/seasons', async () => seasons.load());
+    admin.put('/seasons', async (req, reply) => {
+      const r = await seasons.update(req.body);
+      return r.ok ? r : reply.code(422).send({ error: 'INVALID', issues: r.issues });
+    });
+    // poruke sa kontakt forme web stranice
+    await contactAdminRoutes(admin, contact);
+    // pravila nagrada (forma iz packages/docs/schema/rewards.schema.json)
+    admin.get('/rewards', async () => rewards.load());
+    admin.put('/rewards', async (req, reply) => {
+      try {
+        return await rewards.update(req.body);
+      } catch (e) {
+        if (e instanceof RewardRulesError) return reply.code(422).send({ error: 'INVALID', issues: e.issues });
+        throw e;
+      }
+    });
+  }, { prefix: '/admin' });
+
+  return {
+    config,
+    db,
+    auth,
+    tokens,
+    results,
+    content,
+    rewards,
+    progress,
+    leagues,
+    solo,
+    tournaments,
+    seasons,
+    game,
+    http,
+    async listen() {
+      await game.listen(config.gamePort, config.host);
+      await http.listen({ port: config.httpPort, host: config.host });
+      return { gamePort: config.gamePort, httpPort: config.httpPort };
+    },
+    async close() {
+      await http.close();
+      await game.gracefullyShutdown(false);
+      if (!deps.db) await db.$disconnect();
+    },
+  };
+}

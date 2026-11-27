@@ -1,0 +1,61 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "paths": {
+      "@peakspin/rng": [
+        "./packages/rng/src/index.ts"
+      ],
+      "@peakspin/rules-schema": [
+        "./packages/rules-schema/src/index.ts"
+      ],
+      "@peakspin/engine-core": [
+        "./packages/engine-core/src/index.ts"
+      ],
+      "@peakspin/engine-freecell": [
+        "./packages/engine-freecell/src/index.ts"
+      ],
+      "@peakspin/engine-kockice": [
+        "./packages/engine-kockice/src/index.ts"
+      ],
+      "@peakspin/engine-spider": [
+        "./packages/engine-spider/src/index.ts"
+      ],
+      "@peakspin/engine-peaks": [
+        "./packages/engine-peaks/src/index.ts"
+      ],
+      "@peakspin/engine-spinyamb": [
+        "./packages/engine-spinyamb/src/index.ts"
+      ],
+      "@peakspin/bots": [
+        "./packages/bots/src/index.ts"
+      ],
+      "@peakspin/protocol": [
+        "./packages/protocol/src/index.ts"
+      ],
+      "@peakspin/net": [
+        "./packages/net/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/test/**/*.ts",
+    "packages/scripts/**/*.ts",
+    "scripts/**/*.ts",
+    "src/**/*.ts",
+    "test/**/*.ts",
+    "prisma.config.ts"
+  ]
+}

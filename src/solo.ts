@@ -1,0 +1,251 @@
+import { PeaksEngine, type PeaksAction } from '@peakspin/engine-peaks';
+import { SpinYambEngine, type SpinYambAction } from '@peakspin/engine-spinyamb';
+import { FreeCellEngine, type FreeCellAction } from '@peakspin/engine-freecell';
+import { KockiceEngine, type KockiceAction } from '@peakspin/engine-kockice';
+import { SpiderEngine, type SpiderAction } from '@peakspin/engine-spider';
+import { timingReport } from '@peakspin/net';
+import { WireActionSchema } from '@peakspin/protocol';
+import { generateSeed } from '@peakspin/rng';
+import {
+  PeaksRulesSchema,
+  PeaksVariantSchema,
+  SpinYambRulesSchema,
+  FreeCellRulesSchema,
+  KockiceRulesSchema,
+  SpiderRulesSchema,
+  type FreeCellRules,
+  type KockiceRules,
+  type SpiderRules,
+  type GameMode,
+  peaksBoard,
+  type BoardId,
+  type PeaksRules,
+  type PeaksVariant,
+  type SpinYambRules,
+} from '@peakspin/rules-schema';
+import type { FastifyInstance } from 'fastify';
+import { z } from 'zod';
+import type { TokenService } from './auth/tokens';
+import { builtinRules, type ContentStore } from './content';
+import type { Db } from './db';
+import type { GameFacts, Completed, ProgressService } from './progress';
+import { walletOf, type RewardService } from './rewards';
+
+/** Stream rolni u solo Spin Yambu (isto kao SpinYambSession u aplikaciji). */
+export const SOLO_STREAM = 'solo';
+
+export const SoloResultSchema = z.object({
+  /** iz POST /solo/start; bez tokena (igrano bez interneta): nagrade do dnevnog limita, bez rang liste */
+  token: z.string().max(2000).optional(),
+  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider']),
+  ruleSetId: z.string().min(1).max(80),
+  rulesVersion: z.number().int().min(0),
+  seed: z.string().min(1).max(64),
+  layoutId: z.string().max(80).optional(),
+  layoutVersion: z.number().int().min(1).optional(),
+  actions: z.array(WireActionSchema).min(1).max(3000),
+});
+export type SoloResultInput = z.infer<typeof SoloResultSchema>;
+
+export class SoloError extends Error {
+  constructor(
+    readonly code: 'BAD_TOKEN' | 'UNKNOWN_RULES' | 'UNKNOWN_LAYOUT' | 'LAYOUT_CHANGED' | 'INVALID_REPLAY' | 'NOT_FINISHED' | 'NO_LAYOUT',
+    message: string = code,
+  ) {
+    super(message);
+  }
+}
+
+/**
+ * Solo partije (Peaks brza igra, Spin Yamb solo). Server daje seed (i nivo), telefon igra,
+ * pa šalje replay; server ga odigra, dodijeli nagrade i upiše rezultat u rang listu.
+ * Seed i nivo bira server, pa se ne može birati "dobar" raspored karata.
+ */
+export class SoloService {
+  constructor(
+    private readonly db: Db,
+    private readonly content: ContentStore,
+    private readonly tokens: TokenService,
+    private readonly rewards: RewardService,
+    private readonly progress?: ProgressService,
+  ) {}
+
+  /** `variant` (Peaks): igrač bira način, server bira nivo iz skupa tog načina. */
+  async start(playerId: string, gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider', variant: PeaksVariant = 'tripeaks') {
+    const seed = generateSeed();
+    let layout: { id: string; version: number } | undefined;
+    if (gameId === 'peaks') {
+      const pool = this.content.quickLayouts(variant);
+      if (pool.length === 0) throw new SoloError('NO_LAYOUT', `Nema nivoa za način ${variant}`);
+      const l = pool[Math.floor(Math.random() * pool.length)]!;
+      layout = { id: l.id, version: l.version };
+    }
+    const token = await this.tokens.signSolo({ playerId, gameId, seed, layoutId: layout?.id });
+    return { token, seed, layoutId: layout?.id, layoutVersion: layout?.version };
+  }
+
+  private rules(gameId: 'peaks', id: string, v: number, mode?: GameMode): PeaksRules;
+  private rules(gameId: 'spinyamb', id: string, v: number, mode?: GameMode): SpinYambRules;
+  private rules(gameId: 'freecell', id: string, v: number, mode?: GameMode): FreeCellRules;
+  private rules(gameId: 'kockice', id: string, v: number, mode?: GameMode): KockiceRules;
+  private rules(gameId: 'spider', id: string, v: number, mode?: GameMode): SpiderRules;
+  private rules(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider', id: string, version: number, mode: GameMode = 'quick'): PeaksRules | SpinYambRules | FreeCellRules | KockiceRules | SpiderRules {
+    // 'builtin' = ugrađena pravila (isto u aplikaciji); FreeCell turnir ih ima bez undo
+    if (id === 'builtin') return builtinRules(gameId, mode);
+    try {
+      const rs = this.content.getRuleSet(id, version);
+      if (rs.game !== gameId) throw new Error();
+      if (gameId === 'kockice') return KockiceRulesSchema.parse(rs.rules);
+      if (gameId === 'spider') return SpiderRulesSchema.parse(rs.rules);
+      return gameId === 'peaks' ? PeaksRulesSchema.parse(rs.rules) : gameId === 'freecell' ? FreeCellRulesSchema.parse(rs.rules) : SpinYambRulesSchema.parse(rs.rules);
+    } catch {
+      throw new SoloError('UNKNOWN_RULES', `Nema pravila ${id} v${version}`);
+    }
+  }
+
+  /** Ponovo odigra partiju; vraća bodove i činjenice za nagrade i misije. `layout` = snimak (turnir). */
+  replay(input: SoloResultInput, layoutOverride?: import('@peakspin/rules-schema').PeaksLayout, mode: GameMode = 'quick'): GameFacts & { score: number; board: BoardId } {
+    const check = (i: number, at: number, last: number) => {
+      if (at < last) throw new SoloError('INVALID_REPLAY', `akcija #${i}: vrijeme ide unazad`);
+    };
+    if (input.gameId === 'peaks') {
+      if (!input.layoutId || !input.layoutVersion) throw new SoloError('UNKNOWN_LAYOUT');
+      let layout = layoutOverride;
+      if (!layout) {
+        try {
+          layout = this.content.getLayout(input.layoutId);
+        } catch {
+          throw new SoloError('UNKNOWN_LAYOUT');
+        }
+        if (layout.version !== input.layoutVersion) throw new SoloError('LAYOUT_CHANGED');
+      }
+      let s = PeaksEngine.createGame({ rules: this.rules('peaks', input.ruleSetId, input.rulesVersion, mode), seed: input.seed, setup: { layout } });
+      let last = 0;
+      for (const [i, a] of input.actions.entries()) {
+        check(i, a.at, last);
+        last = a.at;
+        const r = PeaksEngine.applyAction(s, a as PeaksAction);
+        if (!r.ok) throw new SoloError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
+        s = r.state;
+      }
+      const res = PeaksEngine.getResult(s);
+      if (!res) throw new SoloError('NOT_FINISHED');
+      // rang lista po načinu (nivo određuje način, ne klijent)
+      return { gameId: 'peaks', board: peaksBoard(layout.variant ?? 'tripeaks'), score: res.score, cleared: res.cleared, maxStreak: res.maxStreak };
+    }
+    if (input.gameId === 'freecell') {
+      let s = FreeCellEngine.createGame({ rules: this.rules('freecell', input.ruleSetId, input.rulesVersion, mode), seed: input.seed, setup: {} });
+      let last = 0;
+      for (const [i, a] of input.actions.entries()) {
+        check(i, a.at, last);
+        last = a.at;
+        const r = FreeCellEngine.applyAction(s, a as FreeCellAction);
+        if (!r.ok) throw new SoloError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
+        s = r.state;
+      }
+      const res = FreeCellEngine.getResult(s);
+      if (!res) throw new SoloError('NOT_FINISHED');
+      return { gameId: 'freecell', board: 'freecell', score: res.score, solved: res.solved };
+    }
+    if (input.gameId === 'kockice') {
+      let s = KockiceEngine.createGame({ rules: this.rules('kockice', input.ruleSetId, input.rulesVersion, mode), seed: input.seed, setup: {} });
+      let last = 0;
+      for (const [i, a] of input.actions.entries()) {
+        check(i, a.at, last);
+        last = a.at;
+        const r = KockiceEngine.applyAction(s, a as KockiceAction);
+        if (!r.ok) throw new SoloError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
+        s = r.state;
+      }
+      const res = KockiceEngine.getResult(s);
+      if (!res) throw new SoloError('NOT_FINISHED');
+      return { gameId: 'kockice', board: 'kockice', score: res.score, targetReached: res.targetReached };
+    }
+    if (input.gameId === 'spider') {
+      let s = SpiderEngine.createGame({ rules: this.rules('spider', input.ruleSetId, input.rulesVersion, mode), seed: input.seed, setup: {} });
+      let last = 0;
+      for (const [i, a] of input.actions.entries()) {
+        check(i, a.at, last);
+        last = a.at;
+        const r = SpiderEngine.applyAction(s, a as SpiderAction);
+        if (!r.ok) throw new SoloError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
+        s = r.state;
+      }
+      const res = SpiderEngine.getResult(s);
+      if (!res) throw new SoloError('NOT_FINISHED');
+      return { gameId: 'spider', board: 'spider', score: res.score, solved: res.solved };
+    }
+    const rules = this.rules('spinyamb', input.ruleSetId, input.rulesVersion, mode);
+    let s = SpinYambEngine.createGame({ rules, seed: input.seed, setup: { streamKey: SOLO_STREAM } });
+    let last = 0;
+    for (const [i, a] of input.actions.entries()) {
+      check(i, a.at, last);
+      last = a.at;
+      const r = SpinYambEngine.applyAction(s, a as SpinYambAction);
+      if (!r.ok) throw new SoloError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
+      s = r.state;
+    }
+    const res = SpinYambEngine.getResult(s);
+    if (!res) throw new SoloError('NOT_FINISHED');
+    // Jamb = sve rolne iste (ofAKind sa count = broj rolni, bez zadanog simbola)
+    const yambIds = new Set(rules.combinations.filter((c) => c.type === 'ofAKind' && c.count === rules.reels.count && !c.symbolId).map((c) => c.id));
+    const picks = res.rounds.flatMap((r) => r.picks).filter((p) => yambIds.has(p.comboId));
+    return { gameId: 'spinyamb', board: 'spinyamb', score: res.totalScore, goalsReached: res.goalsReached, yambs: picks.length, yambFirstRoll: picks.filter((p) => p.roll === 1).length };
+  }
+
+  async submit(playerId: string, input: SoloResultInput) {
+    let ranked = false;
+    if (input.token) {
+      const t = await this.tokens.verifySolo(input.token);
+      if (!t || t.playerId !== playerId || t.gameId !== input.gameId || t.seed !== input.seed || (input.gameId === 'peaks' && t.layoutId !== input.layoutId)) throw new SoloError('BAD_TOKEN');
+      ranked = true;
+    }
+    const { board, ...r } = this.replay(input);
+    const suspicious = timingReport(input.actions).suspicious;
+    const { granted, wallet } = await this.rewards.grant(playerId, ranked ? 'solo' : 'offline', `${input.gameId}:${input.seed}`, this.rewards.gameItems(input.gameId, r));
+    let leaderboard = false;
+    if (ranked && !suspicious) {
+      try {
+        await this.db.scoreEntry.create({ data: { playerId, gameId: board, score: r.score, seed: input.seed } });
+        leaderboard = true;
+      } catch (e) {
+        if ((e as { code?: string }).code !== 'P2002') throw e; // isti seed poslan ponovo
+      }
+    }
+    // misije i achievementi (samo za partiju koja je prvi put nagrađena, da isti replay ne broji dvaput)
+    let completed: Completed[] = [];
+    if (this.progress && (granted.coins > 0 || granted.xp > 0)) completed = await this.progress.record(playerId, r);
+    const after = completed.length ? walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } })) : wallet;
+    return { score: r.score, granted, wallet: after, leaderboard, completed };
+  }
+}
+
+export async function soloRoutes(app: FastifyInstance, solo: SoloService, tokens: TokenService) {
+  const playerOf = async (h: string | undefined) => (await tokens.verifyAccess(h?.startsWith('Bearer ') ? h.slice(7) : null))?.sub ?? null;
+
+  app.post('/solo/start', async (req, reply) => {
+    const id = await playerOf(req.headers.authorization);
+    if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    const b = z.object({ gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider']), variant: PeaksVariantSchema.optional() }).safeParse(req.body);
+    if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST' });
+    try {
+      return await solo.start(id, b.data.gameId, b.data.variant);
+    } catch (e) {
+      if (e instanceof SoloError) return reply.code(404).send({ error: e.code, message: e.message });
+      throw e;
+    }
+  });
+
+  app.post('/solo/results', async (req, reply) => {
+    const id = await playerOf(req.headers.authorization);
+    if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    const b = SoloResultSchema.safeParse(req.body);
+    if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST', issues: b.error.issues });
+    try {
+      return await solo.submit(id, b.data);
+    } catch (e) {
+      if (e instanceof SoloError) return reply.code(e.code === 'LAYOUT_CHANGED' ? 409 : 422).send({ error: e.code, message: e.message });
+      throw e;
+    }
+  });
+}

@@ -1,0 +1,130 @@
+{
+  "runs": 1000,
+  "date": "2026-11-24T09:28:24.854Z",
+  "peaks": {
+    "proto-1": {
+      "winRate": 0.909,
+      "avgScore": 129762.8,
+      "p50Score": 129600,
+      "p90Score": 174800,
+      "avgMaxStreak": 13.647,
+      "endReasons": {
+        "cleared": 909,
+        "noMoves": 91,
+        "timeUp": 0
+      }
+    },
+    "proto-2": {
+      "winRate": 0.536,
+      "avgScore": 100992.8,
+      "p50Score": 100200,
+      "p90Score": 157500,
+      "avgMaxStreak": 11.302,
+      "endReasons": {
+        "cleared": 536,
+        "noMoves": 464,
+        "timeUp": 0
+      }
+    },
+    "proto-3": {
+      "winRate": 0.888,
+      "avgScore": 124907.6,
+      "p50Score": 126600,
+      "p90Score": 168600,
+      "avgMaxStreak": 12.708,
+      "endReasons": {
+        "cleared": 888,
+        "noMoves": 112,
+        "timeUp": 0
+      }
+    }
+  },
+  "spinyamb": {
+    "solo": {
+      "perRound": [
+        {
+          "round": 1,
+          "goal": 200000,
+          "goalRate": 0.771,
+          "avgScore": 212475,
+          "avgPicks": 3.441
+        },
+        {
+          "round": 2,
+          "goal": 250000,
+          "goalRate": 0.58,
+          "avgScore": 238785,
+          "avgPicks": 3.912
+        },
+        {
+          "round": 3,
+          "goal": 360000,
+          "goalRate": 0.171,
+          "avgScore": 261275,
+          "avgPicks": 4.351
+        },
+        {
+          "round": 4,
+          "goal": 460000,
+          "goalRate": 0.057,
+          "avgScore": 273315,
+          "avgPicks": 4.485
+        },
+        {
+          "round": 5,
+          "goal": 560000,
+          "goalRate": 0.009,
+          "avgScore": 269535,
+          "avgPicks": 4.475
+        }
+      ],
+      "avgTotal": 1410305,
+      "p50Total": 1400000,
+      "p90Total": 1720000,
+      "allGoalsRate": 0
+    },
+    "multiplayer": {
+      "perRound": [
+        {
+          "round": 1,
+          "goal": 200000,
+          "goalRate": 0.726,
+          "avgScore": 208885,
+          "avgPicks": 3.373
+        },
+        {
+          "round": 2,
+          "goal": 250000,
+          "goalRate": 0.545,
+          "avgScore": 232775,
+          "avgPicks": 3.844
+        },
+        {
+          "round": 3,
+          "goal": 360000,
+          "goalRate": 0.185,
+          "avgScore": 264925,
+          "avgPicks": 4.338
+        },
+        {
+          "round": 4,
+          "goal": 460000,
+          "goalRate": 0.04,
+          "avgScore": 263540,
+          "avgPicks": 4.369
+        },
+        {
+          "round": 5,
+          "goal": 560000,
+          "goalRate": 0.006,
+          "avgScore": 261805,
+          "avgPicks": 4.365
+        }
+      ],
+      "avgTotal": 1374610,
+      "p50Total": 1375000,
+      "p90Total": 1675000,
+      "allGoalsRate": 0
+    }
+  }
+}

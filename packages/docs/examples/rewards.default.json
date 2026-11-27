@@ -1,0 +1,50 @@
+{
+  "soloFinished": {
+    "coins": 20,
+    "xp": 10
+  },
+  "peaksCleared": {
+    "coins": 30,
+    "xp": 10
+  },
+  "spinGoalReached": {
+    "coins": 10,
+    "xp": 5
+  },
+  "freecellSolved": {
+    "coins": 30,
+    "xp": 10
+  },
+  "kockiceTarget": {
+    "coins": 30,
+    "xp": 10
+  },
+  "spiderSolved": {
+    "coins": 40,
+    "xp": 15
+  },
+  "dailyPlayed": {
+    "coins": 40,
+    "xp": 20
+  },
+  "raceFinished": {
+    "coins": 20,
+    "xp": 10
+  },
+  "raceWin": {
+    "coinsByPlayers": [
+      40,
+      60,
+      60,
+      80,
+      80
+    ],
+    "xp": 25
+  },
+  "campaignFirstStar": {
+    "coins": 50,
+    "xp": 20
+  },
+  "offlineDailyCapCoins": 300,
+  "xpPerLevel": 100
+}

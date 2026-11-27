@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "soloFinished": {
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Finished solo game: coins",
+          "label": {
+            "bs": "Završena solo partija: coinsi",
+            "en": "Finished solo game: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Finished solo game: XP",
+          "label": {
+            "bs": "Završena solo partija: XP",
+            "en": "Finished solo game: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Finished solo game",
+      "label": {
+        "bs": "Završena solo partija",
+        "en": "Finished solo game"
+      }
+    },
+    "peaksCleared": {
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Peaks: table cleared: coins",
+          "label": {
+            "bs": "Peaks: očišćen sto: coinsi",
+            "en": "Peaks: table cleared: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Peaks: table cleared: XP",
+          "label": {
+            "bs": "Peaks: očišćen sto: XP",
+            "en": "Peaks: table cleared: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Peaks: table cleared",
+      "label": {
+        "bs": "Peaks: očišćen sto",
+        "en": "Peaks: table cleared"
+      }
+    },
+    "spinGoalReached": {
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Spin Yamb: round goal reached (per round): coins",
+          "label": {
+            "bs": "Spin Yamb: dostignut cilj runde (po rundi): coinsi",
+            "en": "Spin Yamb: round goal reached (per round): coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Spin Yamb: round goal reached (per round): XP",
+          "label": {
+            "bs": "Spin Yamb: dostignut cilj runde (po rundi): XP",
+            "en": "Spin Yamb: round goal reached (per round): XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Spin Yamb: round goal reached (per round)",
+      "label": {
+        "bs": "Spin Yamb: dostignut cilj runde (po rundi)",
+        "en": "Spin Yamb: round goal reached (per round)"
+      }
+    },
+    "freecellSolved": {
+      "default": {
+        "coins": 30,
+        "xp": 10
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "FreeCell: game solved: coins",
+          "label": {
+            "bs": "FreeCell: riješena partija: coinsi",
+            "en": "FreeCell: game solved: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "FreeCell: game solved: XP",
+          "label": {
+            "bs": "FreeCell: riješena partija: XP",
+            "en": "FreeCell: game solved: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "FreeCell: game solved",
+      "label": {
+        "bs": "FreeCell: riješena partija",
+        "en": "FreeCell: game solved"
+      }
+    },
+    "kockiceTarget": {
+      "default": {
+        "coins": 30,
+        "xp": 10
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Kockice: target reached: coins",
+          "label": {
+            "bs": "Kockice: dostignut cilj: coinsi",
+            "en": "Kockice: target reached: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Kockice: target reached: XP",
+          "label": {
+            "bs": "Kockice: dostignut cilj: XP",
+            "en": "Kockice: target reached: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Kockice: target reached",
+      "label": {
+        "bs": "Kockice: dostignut cilj",
+        "en": "Kockice: target reached"
+      }
+    },
+    "spiderSolved": {
+      "default": {
+        "coins": 40,
+        "xp": 15
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Spider: game solved: coins",
+          "label": {
+            "bs": "Spider: riješena partija: coinsi",
+            "en": "Spider: game solved: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Spider: game solved: XP",
+          "label": {
+            "bs": "Spider: riješena partija: XP",
+            "en": "Spider: game solved: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Spider: game solved",
+      "label": {
+        "bs": "Spider: riješena partija",
+        "en": "Spider: game solved"
+      }
+    },
+    "dailyPlayed": {
+      "default": {
+        "coins": 40,
+        "xp": 20
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Daily challenge: played: coins",
+          "label": {
+            "bs": "Dnevni izazov: odigran: coinsi",
+            "en": "Daily challenge: played: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Daily challenge: played: XP",
+          "label": {
+            "bs": "Dnevni izazov: odigran: XP",
+            "en": "Daily challenge: played: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Daily challenge: played",
+      "label": {
+        "bs": "Dnevni izazov: odigran",
+        "en": "Daily challenge: played"
+      }
+    },
+    "raceFinished": {
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Finished online race: coins",
+          "label": {
+            "bs": "Završena online utrka: coinsi",
+            "en": "Finished online race: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Finished online race: XP",
+          "label": {
+            "bs": "Završena online utrka: XP",
+            "en": "Finished online race: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Finished online race",
+      "label": {
+        "bs": "Završena online utrka",
+        "en": "Finished online race"
+      }
+    },
+    "raceWin": {
+      "type": "object",
+      "properties": {
+        "coinsByPlayers": {
+          "minItems": 5,
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "title": "Race win: coins for 2, 3, 4, 5, 6 players",
+          "label": {
+            "bs": "Pobjeda u utrci: coinsi za 2, 3, 4, 5, 6 igrača",
+            "en": "Race win: coins for 2, 3, 4, 5, 6 players"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Race win: XP",
+          "label": {
+            "bs": "Pobjeda u utrci: XP",
+            "en": "Race win: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coinsByPlayers",
+        "xp"
+      ],
+      "title": "Race win",
+      "label": {
+        "bs": "Pobjeda u utrci",
+        "en": "Race win"
+      }
+    },
+    "campaignFirstStar": {
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Campaign: first star on a level (once): coins",
+          "label": {
+            "bs": "Kampanja: prva zvjezdica na nivou (jednom): coinsi",
+            "en": "Campaign: first star on a level (once): coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Campaign: first star on a level (once): XP",
+          "label": {
+            "bs": "Kampanja: prva zvjezdica na nivou (jednom): XP",
+            "en": "Campaign: first star on a level (once): XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Campaign: first star on a level (once)",
+      "label": {
+        "bs": "Kampanja: prva zvjezdica na nivou (jednom)",
+        "en": "Campaign: first star on a level (once)"
+      }
+    },
+    "offlineDailyCapCoins": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000,
+      "title": "Daily coin cap for offline games",
+      "label": {
+        "bs": "Dnevni limit coinsa za partije bez servera",
+        "en": "Daily coin cap for offline games"
+      },
+      "help": {
+        "bs": "Partije odigrane bez interneta (seed sa telefona) daju nagrade do ovog limita i ne ulaze u rang liste.",
+        "en": "Games played offline (phone seed) give rewards up to this cap and do not enter leaderboards."
+      },
+      "unit": "count"
+    },
+    "xpPerLevel": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 100000,
+      "title": "XP for the first level (each next +50 %)",
+      "label": {
+        "bs": "XP za prvi nivo (svaki sljedeći +50 %)",
+        "en": "XP for the first level (each next +50 %)"
+      },
+      "unit": "count"
+    }
+  },
+  "required": [
+    "soloFinished",
+    "peaksCleared",
+    "spinGoalReached",
+    "raceFinished",
+    "raceWin",
+    "campaignFirstStar",
+    "offlineDailyCapCoins",
+    "xpPerLevel"
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "missions": [
+    {
+      "id": "d-play3",
+      "name": {
+        "bs": "Odigraj 3 partije",
+        "en": "Play 3 games"
+      },
+      "metric": "gamesPlayed",
+      "target": 3,
+      "reward": {
+        "coins": 30,
+        "xp": 15
+      },
+      "enabled": true,
+      "period": "daily"
+    },
+    {
+      "id": "d-clear1",
+      "name": {
+        "bs": "Očisti sto u Peaksu",
+        "en": "Clear the table in Peaks"
+      },
+      "metric": "peaksCleared",
+      "target": 1,
+      "reward": {
+        "coins": 40,
+        "xp": 20
+      },
+      "enabled": true,
+      "period": "daily"
+    },
+    {
+      "id": "d-goals3",
+      "name": {
+        "bs": "Dostigni 3 cilja runde u Spin Yambu",
+        "en": "Reach 3 round goals in Spin Yamb"
+      },
+      "metric": "spinGoals",
+      "target": 3,
+      "reward": {
+        "coins": 40,
+        "xp": 20
+      },
+      "enabled": true,
+      "period": "daily"
+    },
+    {
+      "id": "w-streak8",
+      "name": {
+        "bs": "Niz od 8+ karata, 5 puta",
+        "en": "Streak of 8+ cards, 5 times"
+      },
+      "metric": "peaksStreak",
+      "param": 8,
+      "target": 5,
+      "reward": {
+        "coins": 150,
+        "xp": 60
+      },
+      "enabled": true,
+      "period": "weekly"
+    },
+    {
+      "id": "w-yamb3",
+      "name": {
+        "bs": "Upiši Jamb 3 puta",
+        "en": "Score a Yamb 3 times"
+      },
+      "metric": "spinYamb",
+      "target": 3,
+      "reward": {
+        "coins": 150,
+        "xp": 60
+      },
+      "enabled": true,
+      "period": "weekly"
+    },
+    {
+      "id": "w-race3",
+      "name": {
+        "bs": "Pobijedi u 3 online utrke",
+        "en": "Win 3 online races"
+      },
+      "metric": "raceWins",
+      "target": 3,
+      "reward": {
+        "coins": 200,
+        "xp": 80
+      },
+      "enabled": true,
+      "period": "weekly"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "a-games10",
+      "name": {
+        "bs": "Početnik: 10 partija",
+        "en": "Rookie: 10 games"
+      },
+      "metric": "gamesPlayed",
+      "target": 10,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true
+    },
+    {
+      "id": "a-games100",
+      "name": {
+        "bs": "Veteran: 100 partija",
+        "en": "Veteran: 100 games"
+      },
+      "metric": "gamesPlayed",
+      "target": 100,
+      "reward": {
+        "coins": 500,
+        "xp": 200
+      },
+      "enabled": true
+    },
+    {
+      "id": "a-clear25",
+      "name": {
+        "bs": "Čistač: 25 očišćenih stolova",
+        "en": "Sweeper: 25 cleared tables"
+      },
+      "metric": "peaksCleared",
+      "target": 25,
+      "reward": {
+        "coins": 300,
+        "xp": 120
+      },
+      "enabled": true
+    },
+    {
+      "id": "a-yamb1st",
+      "name": {
+        "bs": "Jamb u prvoj vrtnji",
+        "en": "Yamb on the first roll"
+      },
+      "metric": "spinYambFirstRoll",
+      "target": 1,
+      "reward": {
+        "coins": 250,
+        "xp": 100
+      },
+      "enabled": true
+    },
+    {
+      "id": "a-race10",
+      "name": {
+        "bs": "Šampion: 10 pobjeda u utrci",
+        "en": "Champion: 10 race wins"
+      },
+      "metric": "raceWins",
+      "target": 10,
+      "reward": {
+        "coins": 400,
+        "xp": 150
+      },
+      "enabled": true
+    },
+    {
+      "id": "a-stars9",
+      "name": {
+        "bs": "Zvjezdani: 9 zvjezdica u kampanji",
+        "en": "Starry: 9 campaign stars"
+      },
+      "metric": "campaignStars",
+      "target": 9,
+      "reward": {
+        "coins": 300,
+        "xp": 100
+      },
+      "enabled": true
+    }
+  ],
+  "groupChallenge": {
+    "enabled": true,
+    "name": {
+      "bs": "Grupa zajedno: 20 očišćenih stolova",
+      "en": "Group together: 20 cleared tables"
+    },
+    "metric": "peaksCleared",
+    "target": 20,
+    "minContribution": 2,
+    "reward": {
+      "coins": 200,
+      "xp": 80
+    }
+  }
+}

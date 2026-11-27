@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "missions": {
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]{2,40}$",
+            "title": "Id (do not change mid-period)",
+            "label": {
+              "bs": "Id (ne mijenjati u toku perioda)",
+              "en": "Id (do not change mid-period)"
+            }
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "bs": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "bs",
+              "en"
+            ]
+          },
+          "metric": {
+            "type": "string",
+            "enum": [
+              "gamesPlayed",
+              "peaksCleared",
+              "peaksStreak",
+              "spinGoals",
+              "spinYamb",
+              "spinYambFirstRoll",
+              "raceWins",
+              "score",
+              "campaignStars"
+            ],
+            "title": "Metric",
+            "label": {
+              "bs": "Šta se broji",
+              "en": "Metric"
+            }
+          },
+          "param": {
+            "title": "Threshold (streak / score)",
+            "label": {
+              "bs": "Prag (niz / bodovi)",
+              "en": "Threshold (streak / score)"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "gameId": {
+            "title": "Game only",
+            "label": {
+              "bs": "Samo za igru",
+              "en": "Game only"
+            },
+            "type": "string",
+            "enum": [
+              "peaks",
+              "spinyamb",
+              "freecell",
+              "kockice",
+              "spider"
+            ]
+          },
+          "target": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "title": "Target",
+            "label": {
+              "bs": "Cilj",
+              "en": "Target"
+            },
+            "unit": "count"
+          },
+          "reward": {
+            "type": "object",
+            "properties": {
+              "coins": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000,
+                "title": "Coins",
+                "label": {
+                  "bs": "Coinsi",
+                  "en": "Coins"
+                },
+                "unit": "count"
+              },
+              "xp": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000,
+                "title": "XP",
+                "label": {
+                  "bs": "XP",
+                  "en": "XP"
+                },
+                "unit": "count"
+              }
+            },
+            "required": [
+              "coins",
+              "xp"
+            ],
+            "title": "Reward",
+            "label": {
+              "bs": "Nagrada",
+              "en": "Reward"
+            }
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "label": {
+              "bs": "Uključeno",
+              "en": "Enabled"
+            }
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly"
+            ],
+            "title": "Period",
+            "label": {
+              "bs": "Period",
+              "en": "Period"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "metric",
+          "target",
+          "reward",
+          "enabled",
+          "period"
+        ]
+      },
+      "title": "Missions",
+      "label": {
+        "bs": "Misije",
+        "en": "Missions"
+      }
+    },
+    "achievements": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]{2,40}$",
+            "title": "Id (do not change mid-period)",
+            "label": {
+              "bs": "Id (ne mijenjati u toku perioda)",
+              "en": "Id (do not change mid-period)"
+            }
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "bs": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "bs",
+              "en"
+            ]
+          },
+          "metric": {
+            "type": "string",
+            "enum": [
+              "gamesPlayed",
+              "peaksCleared",
+              "peaksStreak",
+              "spinGoals",
+              "spinYamb",
+              "spinYambFirstRoll",
+              "raceWins",
+              "score",
+              "campaignStars"
+            ],
+            "title": "Metric",
+            "label": {
+              "bs": "Šta se broji",
+              "en": "Metric"
+            }
+          },
+          "param": {
+            "title": "Threshold (streak / score)",
+            "label": {
+              "bs": "Prag (niz / bodovi)",
+              "en": "Threshold (streak / score)"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "gameId": {
+            "title": "Game only",
+            "label": {
+              "bs": "Samo za igru",
+              "en": "Game only"
+            },
+            "type": "string",
+            "enum": [
+              "peaks",
+              "spinyamb",
+              "freecell",
+              "kockice",
+              "spider"
+            ]
+          },
+          "target": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "title": "Target",
+            "label": {
+              "bs": "Cilj",
+              "en": "Target"
+            },
+            "unit": "count"
+          },
+          "reward": {
+            "type": "object",
+            "properties": {
+              "coins": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000,
+                "title": "Coins",
+                "label": {
+                  "bs": "Coinsi",
+                  "en": "Coins"
+                },
+                "unit": "count"
+              },
+              "xp": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000,
+                "title": "XP",
+                "label": {
+                  "bs": "XP",
+                  "en": "XP"
+                },
+                "unit": "count"
+              }
+            },
+            "required": [
+              "coins",
+              "xp"
+            ],
+            "title": "Reward",
+            "label": {
+              "bs": "Nagrada",
+              "en": "Reward"
+            }
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "label": {
+              "bs": "Uključeno",
+              "en": "Enabled"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "metric",
+          "target",
+          "reward",
+          "enabled"
+        ]
+      },
+      "title": "Achievements",
+      "label": {
+        "bs": "Dostignuća",
+        "en": "Achievements"
+      }
+    },
+    "groupChallenge": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Group challenge enabled",
+          "label": {
+            "bs": "Grupni izazov uključen",
+            "en": "Group challenge enabled"
+          }
+        },
+        "name": {
+          "type": "object",
+          "properties": {
+            "bs": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "bs",
+            "en"
+          ]
+        },
+        "metric": {
+          "type": "string",
+          "enum": [
+            "gamesPlayed",
+            "peaksCleared",
+            "peaksStreak",
+            "spinGoals",
+            "spinYamb",
+            "spinYambFirstRoll",
+            "raceWins",
+            "score",
+            "campaignStars"
+          ],
+          "title": "Metric",
+          "label": {
+            "bs": "Šta grupa skuplja",
+            "en": "Metric"
+          }
+        },
+        "param": {
+          "title": "Threshold (streak / score)",
+          "label": {
+            "bs": "Prag (niz / bodovi)",
+            "en": "Threshold (streak / score)"
+          },
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "gameId": {
+          "title": "Game only",
+          "label": {
+            "bs": "Samo za igru",
+            "en": "Game only"
+          },
+          "type": "string",
+          "enum": [
+            "peaks",
+            "spinyamb",
+            "freecell",
+            "kockice",
+            "spider"
+          ]
+        },
+        "target": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000,
+          "title": "Group target",
+          "label": {
+            "bs": "Cilj grupe",
+            "en": "Group target"
+          },
+          "unit": "count"
+        },
+        "minContribution": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Minimum contribution for the chest",
+          "label": {
+            "bs": "Najmanji doprinos za nagradu",
+            "en": "Minimum contribution for the chest"
+          },
+          "unit": "count"
+        },
+        "reward": {
+          "type": "object",
+          "properties": {
+            "coins": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000,
+              "title": "Coins",
+              "label": {
+                "bs": "Coinsi",
+                "en": "Coins"
+              },
+              "unit": "count"
+            },
+            "xp": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000,
+              "title": "XP",
+              "label": {
+                "bs": "XP",
+                "en": "XP"
+              },
+              "unit": "count"
+            }
+          },
+          "required": [
+            "coins",
+            "xp"
+          ],
+          "title": "Reward",
+          "label": {
+            "bs": "Nagrada",
+            "en": "Reward"
+          }
+        }
+      },
+      "required": [
+        "enabled",
+        "name",
+        "metric",
+        "target",
+        "minContribution",
+        "reward"
+      ],
+      "title": "Weekly group challenge",
+      "label": {
+        "bs": "Grupni izazov sedmice",
+        "en": "Weekly group challenge"
+      }
+    }
+  },
+  "required": [
+    "missions",
+    "achievements",
+    "groupChallenge"
+  ]
+}

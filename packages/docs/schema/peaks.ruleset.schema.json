@@ -1,0 +1,898 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "game": {
+      "type": "string",
+      "const": "peaks"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "global"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "modes"
+            },
+            "modes": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "campaign",
+                  "quick",
+                  "race",
+                  "challenge",
+                  "tournament"
+                ]
+              }
+            }
+          },
+          "required": [
+            "type",
+            "modes"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "eventId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "eventId"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "groupPreset"
+            },
+            "presetKey": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "presetKey"
+          ]
+        }
+      ]
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "validTo": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "rulesHash": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "deck": {
+          "type": "object",
+          "properties": {
+            "deckCount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2,
+              "title": "Number of decks",
+              "label": {
+                "bs": "Broj špilova",
+                "en": "Number of decks"
+              },
+              "lockedInRanked": true
+            },
+            "aceWraps": {
+              "type": "boolean",
+              "title": "Ace wraps to King",
+              "label": {
+                "bs": "As se veže i sa K",
+                "en": "Ace wraps to King"
+              },
+              "help": {
+                "bs": "A se može staviti i na 2 i na K (niz ide u krug).",
+                "en": "Ace connects to both 2 and King."
+              }
+            }
+          },
+          "required": [
+            "deckCount",
+            "aceWraps"
+          ]
+        },
+        "play": {
+          "type": "object",
+          "properties": {
+            "pilePriority": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "const": 1
+                },
+                {
+                  "type": "number",
+                  "const": 2
+                }
+              ],
+              "title": "Pile priority",
+              "label": {
+                "bs": "Prioritet odlagališta",
+                "en": "Pile priority"
+              },
+              "help": {
+                "bs": "Na koje odlagalište ide karta kad odgovara na oba.",
+                "en": "Pile used when a card matches both."
+              }
+            },
+            "wrongTapPenalty": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Wrong tap penalty",
+              "label": {
+                "bs": "Kazna za pogrešan dodir",
+                "en": "Wrong tap penalty"
+              },
+              "unit": "pts"
+            },
+            "wrongTapBreaksStreak": {
+              "type": "boolean",
+              "title": "Wrong tap breaks streak",
+              "label": {
+                "bs": "Pogrešan dodir prekida streak",
+                "en": "Wrong tap breaks streak"
+              }
+            },
+            "scoreFloor": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991,
+              "title": "Score floor",
+              "label": {
+                "bs": "Najmanji mogući rezultat",
+                "en": "Score floor"
+              },
+              "unit": "pts"
+            }
+          },
+          "required": [
+            "pilePriority",
+            "wrongTapPenalty",
+            "wrongTapBreaksStreak",
+            "scoreFloor"
+          ]
+        },
+        "secondPile": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "title": "Second pile enabled",
+              "label": {
+                "bs": "Drugo odlagalište uključeno",
+                "en": "Second pile enabled"
+              }
+            },
+            "streakTrigger": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 30,
+              "title": "Streak that opens second pile",
+              "label": {
+                "bs": "Streak koji otvara drugo odlagalište",
+                "en": "Streak that opens second pile"
+              },
+              "unit": "cards"
+            },
+            "repeat": {
+              "type": "boolean",
+              "title": "Opens every time",
+              "label": {
+                "bs": "Otvara se svaki put",
+                "en": "Opens every time"
+              },
+              "help": {
+                "bs": "Uključeno: otvara se svaki put kad se napravi streak, ako nije već otvoreno. Isključeno: samo jednom po partiji.",
+                "en": "On: opens on every qualifying streak if closed. Off: once per game."
+              }
+            }
+          },
+          "required": [
+            "enabled",
+            "streakTrigger",
+            "repeat"
+          ]
+        },
+        "scoring": {
+          "type": "object",
+          "properties": {
+            "cardPoints": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "A",
+                  "J",
+                  "Q",
+                  "K"
+                ]
+              },
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "required": [
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "A",
+                "J",
+                "Q",
+                "K"
+              ],
+              "title": "Points per card",
+              "label": {
+                "bs": "Bodovi po karti",
+                "en": "Points per card"
+              },
+              "unit": "pts"
+            },
+            "streakCapEnabled": {
+              "type": "boolean",
+              "title": "Streak multiplier cap enabled",
+              "label": {
+                "bs": "Limit množioca uključen",
+                "en": "Streak multiplier cap enabled"
+              }
+            },
+            "streakMultiplierCap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "title": "Max streak multiplier",
+              "label": {
+                "bs": "Max. množilac streaka",
+                "en": "Max streak multiplier"
+              },
+              "unit": "x"
+            }
+          },
+          "required": [
+            "cardPoints",
+            "streakCapEnabled",
+            "streakMultiplierCap"
+          ]
+        },
+        "endBonus": {
+          "type": "object",
+          "properties": {
+            "onlyWhenCleared": {
+              "type": "boolean",
+              "title": "Bonuses only when cleared",
+              "label": {
+                "bs": "Bonusi samo kad je sto očišćen",
+                "en": "Bonuses only when cleared"
+              }
+            },
+            "timeBonusEnabled": {
+              "type": "boolean",
+              "title": "Time bonus enabled",
+              "label": {
+                "bs": "Bonus za preostalo vrijeme",
+                "en": "Time bonus enabled"
+              }
+            },
+            "timeBonusPerSecond": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Bonus per remaining second",
+              "label": {
+                "bs": "Bonus po preostaloj sekundi",
+                "en": "Bonus per remaining second"
+              },
+              "unit": "pts"
+            },
+            "deckBonusEnabled": {
+              "type": "boolean",
+              "title": "Deck bonus enabled",
+              "label": {
+                "bs": "Bonus za karte u špilu",
+                "en": "Deck bonus enabled"
+              }
+            },
+            "deckCardBonus": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Bonus per card left in deck",
+              "label": {
+                "bs": "Bonus po karti u špilu",
+                "en": "Bonus per card left in deck"
+              },
+              "unit": "pts"
+            }
+          },
+          "required": [
+            "onlyWhenCleared",
+            "timeBonusEnabled",
+            "timeBonusPerSecond",
+            "deckBonusEnabled",
+            "deckCardBonus"
+          ]
+        },
+        "keys": {
+          "type": "object",
+          "properties": {
+            "keyCountsForStreak": {
+              "type": "boolean",
+              "title": "Key increases streak",
+              "label": {
+                "bs": "Ključ povećava streak",
+                "en": "Key increases streak"
+              }
+            },
+            "keyBreaksStreak": {
+              "type": "boolean",
+              "title": "Key breaks streak",
+              "label": {
+                "bs": "Ključ prekida streak",
+                "en": "Key breaks streak"
+              }
+            }
+          },
+          "required": [
+            "keyCountsForStreak",
+            "keyBreaksStreak"
+          ]
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "limitSec": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 1800,
+              "title": "Time limit",
+              "label": {
+                "bs": "Trajanje partije",
+                "en": "Time limit"
+              },
+              "unit": "s",
+              "lockedInRanked": true
+            }
+          },
+          "required": [
+            "limitSec"
+          ]
+        },
+        "boosters": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "title": "Boosters allowed",
+              "label": {
+                "bs": "Pomagala dozvoljena",
+                "en": "Boosters allowed"
+              },
+              "lockedInRanked": true
+            },
+            "maxPerMatch": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "undo",
+                  "addTime",
+                  "wildToPile",
+                  "peekDeck"
+                ]
+              },
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "required": [
+                "undo",
+                "addTime",
+                "wildToPile",
+                "peekDeck"
+              ],
+              "title": "Max boosters per match",
+              "label": {
+                "bs": "Max. pomagala po partiji",
+                "en": "Max boosters per match"
+              },
+              "unit": "count"
+            },
+            "addTimeSec": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120,
+              "title": "Add-time booster",
+              "label": {
+                "bs": "+ vrijeme (pomagalo)",
+                "en": "Add-time booster"
+              },
+              "unit": "s"
+            },
+            "peekCount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "title": "Peek deck count",
+              "label": {
+                "bs": "Otkrij N karata iz špila",
+                "en": "Peek deck count"
+              },
+              "unit": "cards"
+            }
+          },
+          "required": [
+            "enabled",
+            "maxPerMatch",
+            "addTimeSec",
+            "peekCount"
+          ]
+        },
+        "race": {
+          "type": "object",
+          "properties": {
+            "endMode": {
+              "type": "string",
+              "enum": [
+                "timer",
+                "firstClear"
+              ],
+              "title": "Race end mode",
+              "label": {
+                "bs": "Kraj utrke",
+                "en": "Race end mode"
+              },
+              "help": {
+                "bs": "timer: svi igraju do kraja vremena. firstClear: prvi koji očisti sto zaustavlja partiju.",
+                "en": "timer: everyone plays until time runs out. firstClear: first to clear ends the match."
+              }
+            }
+          },
+          "required": [
+            "endMode"
+          ]
+        },
+        "golf": {
+          "default": {
+            "aceWraps": false,
+            "secondPile": false
+          },
+          "title": "Golf",
+          "label": {
+            "bs": "Golf",
+            "en": "Golf"
+          },
+          "type": "object",
+          "properties": {
+            "aceWraps": {
+              "type": "boolean",
+              "title": "Golf: Ace wraps to King",
+              "label": {
+                "bs": "Golf: As se veže i sa K",
+                "en": "Golf: Ace wraps to King"
+              }
+            },
+            "secondPile": {
+              "type": "boolean",
+              "title": "Golf: second pile",
+              "label": {
+                "bs": "Golf: drugo odlagalište",
+                "en": "Golf: second pile"
+              },
+              "help": {
+                "bs": "Uključeno: drugo odlagalište radi kao u TriPeaksu (podešavanja iznad).",
+                "en": "On: the second pile works as in TriPeaks (settings above)."
+              }
+            }
+          },
+          "required": [
+            "aceWraps",
+            "secondPile"
+          ]
+        },
+        "pyramid": {
+          "default": {
+            "kingAlone": true,
+            "pairWithPile": true,
+            "redeals": 1
+          },
+          "title": "Pyramid",
+          "label": {
+            "bs": "Piramida",
+            "en": "Pyramid"
+          },
+          "type": "object",
+          "properties": {
+            "kingAlone": {
+              "type": "boolean",
+              "title": "Pyramid: King removed alone",
+              "label": {
+                "bs": "Piramida: K se uklanja sam",
+                "en": "Pyramid: King removed alone"
+              }
+            },
+            "pairWithPile": {
+              "type": "boolean",
+              "title": "Pyramid: pair with pile",
+              "label": {
+                "bs": "Piramida: par sa odlagalištem",
+                "en": "Pyramid: pair with pile"
+              },
+              "help": {
+                "bs": "Karta sa stola može u par sa gornjom kartom sa odlagališta.",
+                "en": "A table card can pair with the top card of the pile."
+              }
+            },
+            "redeals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3,
+              "title": "Pyramid: redeals",
+              "label": {
+                "bs": "Piramida: ponovna dijeljenja",
+                "en": "Pyramid: redeals"
+              },
+              "help": {
+                "bs": "Koliko puta se odlagalište okreće nazad u špil kad se špil isprazni.",
+                "en": "How many times the pile is turned back into the deck when the deck runs out."
+              },
+              "unit": "count",
+              "lockedInRanked": true
+            }
+          },
+          "required": [
+            "kingAlone",
+            "pairWithPile",
+            "redeals"
+          ]
+        },
+        "mahjong": {
+          "default": {
+            "pairPoints": 1000,
+            "specialPairPoints": 2000,
+            "comboWindowSec": 6,
+            "shuffles": 2,
+            "shufflePenalty": 2000,
+            "limitSec": 360,
+            "pairTimeBonusSec": 0
+          },
+          "title": "Mahjong",
+          "label": {
+            "bs": "Mahjong",
+            "en": "Mahjong"
+          },
+          "type": "object",
+          "properties": {
+            "pairPoints": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Mahjong: points per pair",
+              "label": {
+                "bs": "Mahjong: bodovi za par",
+                "en": "Mahjong: points per pair"
+              },
+              "unit": "pts"
+            },
+            "specialPairPoints": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Mahjong: dragon, flower, season pair",
+              "label": {
+                "bs": "Mahjong: par zmajeva, cvijeća, godišnjih doba",
+                "en": "Mahjong: dragon, flower, season pair"
+              },
+              "unit": "pts"
+            },
+            "comboWindowSec": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 30,
+              "title": "Mahjong: combo window",
+              "label": {
+                "bs": "Mahjong: vrijeme za niz",
+                "en": "Mahjong: combo window"
+              },
+              "help": {
+                "bs": "Par u ovom roku poslije prethodnog nastavlja streak, inače streak kreće od 1.",
+                "en": "A pair within this time after the previous one continues the streak, otherwise it restarts at 1."
+              },
+              "unit": "s"
+            },
+            "shuffles": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5,
+              "title": "Mahjong: shuffles per game",
+              "label": {
+                "bs": "Mahjong: miješanja po partiji",
+                "en": "Mahjong: shuffles per game"
+              },
+              "unit": "count",
+              "lockedInRanked": true
+            },
+            "shufflePenalty": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Mahjong: shuffle penalty",
+              "label": {
+                "bs": "Mahjong: kazna za miješanje",
+                "en": "Mahjong: shuffle penalty"
+              },
+              "unit": "pts"
+            },
+            "limitSec": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 1800,
+              "title": "Mahjong: time limit",
+              "label": {
+                "bs": "Mahjong: trajanje partije",
+                "en": "Mahjong: time limit"
+              },
+              "unit": "s",
+              "lockedInRanked": true
+            },
+            "pairTimeBonusSec": {
+              "default": 0,
+              "title": "Mahjong: seconds per pair",
+              "label": {
+                "bs": "Mahjong: sekunde za par",
+                "en": "Mahjong: seconds per pair"
+              },
+              "help": {
+                "bs": "0 = isključeno.",
+                "en": "0 = off."
+              },
+              "unit": "s",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "pairPoints",
+            "specialPairPoints",
+            "comboWindowSec",
+            "shuffles",
+            "shufflePenalty",
+            "limitSec"
+          ]
+        },
+        "obstacles": {
+          "default": {
+            "bombEndsGame": false,
+            "bombPenalty": 3000,
+            "goldPoints": 2000,
+            "clockSec": 10,
+            "wildCountsForStreak": true
+          },
+          "title": "Obstacles",
+          "label": {
+            "bs": "Prepreke",
+            "en": "Obstacles"
+          },
+          "type": "object",
+          "properties": {
+            "bombEndsGame": {
+              "type": "boolean",
+              "title": "Bomb ends the game",
+              "label": {
+                "bs": "Bomba završava partiju",
+                "en": "Bomb ends the game"
+              },
+              "help": {
+                "bs": "Isključeno: eksplozija daje kaznu i prekida streak, a partija ide dalje.",
+                "en": "Off: an explosion costs points and breaks the streak, and the game goes on."
+              }
+            },
+            "bombPenalty": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Bomb explosion penalty",
+              "label": {
+                "bs": "Kazna za eksploziju bombe",
+                "en": "Bomb explosion penalty"
+              },
+              "unit": "pts"
+            },
+            "goldPoints": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Gold card points",
+              "label": {
+                "bs": "Bodovi za zlatnu kartu",
+                "en": "Gold card points"
+              },
+              "unit": "pts"
+            },
+            "clockSec": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60,
+              "title": "Clock card: extra time",
+              "label": {
+                "bs": "Sat: dodatno vrijeme",
+                "en": "Clock card: extra time"
+              },
+              "unit": "s"
+            },
+            "wildCountsForStreak": {
+              "type": "boolean",
+              "title": "Table wild increases streak",
+              "label": {
+                "bs": "Džoker na stolu povećava streak",
+                "en": "Table wild increases streak"
+              }
+            }
+          },
+          "required": [
+            "bombEndsGame",
+            "bombPenalty",
+            "goldPoints",
+            "clockSec",
+            "wildCountsForStreak"
+          ]
+        },
+        "room": {
+          "type": "object",
+          "properties": {
+            "minPlayers": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 6,
+              "title": "Min players per room",
+              "label": {
+                "bs": "Min. igrača u sobi",
+                "en": "Min players per room"
+              },
+              "unit": "players"
+            },
+            "maxPlayers": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 6,
+              "title": "Max players per room",
+              "label": {
+                "bs": "Max. igrača u sobi",
+                "en": "Max players per room"
+              },
+              "unit": "players"
+            },
+            "reconnectGraceSec": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 300,
+              "title": "Reconnect grace",
+              "label": {
+                "bs": "Vrijeme za povratak",
+                "en": "Reconnect grace"
+              },
+              "help": {
+                "bs": "Koliko sekundi igrač ima da se vrati u sync meč prije nego mu se rezultat zamrzne.",
+                "en": "Seconds a player has to reconnect before their result is frozen."
+              },
+              "unit": "s"
+            },
+            "leaveCountsAsLoss": {
+              "type": "boolean",
+              "title": "Leaving counts as loss",
+              "label": {
+                "bs": "Napuštanje = poraz",
+                "en": "Leaving counts as loss"
+              }
+            }
+          },
+          "required": [
+            "minPlayers",
+            "maxPlayers",
+            "reconnectGraceSec",
+            "leaveCountsAsLoss"
+          ]
+        }
+      },
+      "required": [
+        "deck",
+        "play",
+        "secondPile",
+        "scoring",
+        "endBonus",
+        "keys",
+        "time",
+        "boosters",
+        "race",
+        "room"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "game",
+    "version",
+    "status",
+    "name",
+    "target",
+    "rules"
+  ]
+}

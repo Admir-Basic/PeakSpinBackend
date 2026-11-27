@@ -1,0 +1,86 @@
+import { z } from 'zod';
+import { m } from './meta';
+
+export const GameIdSchema = z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider']);
+export type GameId = z.infer<typeof GameIdSchema>;
+
+/**
+ * Modovi igre.
+ * - campaign:   fiksni nivoi na mapi (samo Peaks)
+ * - quick:      solo, nasumičan layout/seed
+ * - race:       sync utrka, isti seed za sve
+ * - challenge:  async, isti seed, igra se kad ko stigne
+ * - tournament: zakazan turnir, fiksni seedovi
+ */
+export const GameModeSchema = z.enum(['campaign', 'quick', 'race', 'challenge', 'tournament']);
+export type GameMode = z.infer<typeof GameModeSchema>;
+
+export const GAME_MODES: Record<GameId, readonly GameMode[]> = {
+  peaks: ['campaign', 'quick', 'race', 'challenge', 'tournament'],
+  spinyamb: ['quick', 'race', 'challenge', 'tournament'],
+  freecell: ['quick', 'race', 'challenge', 'tournament'],
+  kockice: ['quick', 'race', 'challenge', 'tournament'],
+  spider: ['quick', 'race', 'challenge', 'tournament'],
+};
+
+/** Modovi u kojima se dijele globalne nagrade i rejting: samo uz serversku validaciju. */
+export const RANKED_MODES: readonly GameMode[] = ['tournament'];
+
+export const RoomRulesSchema = z.object({
+  minPlayers: z.number().int().min(2).max(6).meta(m('Min. igrača u sobi', 'Min players per room', { unit: 'players' })),
+  maxPlayers: z.number().int().min(2).max(6).meta(m('Max. igrača u sobi', 'Max players per room', { unit: 'players' })),
+  reconnectGraceSec: z
+    .number()
+    .int()
+    .min(0)
+    .max(300)
+    .meta(
+      m('Vrijeme za povratak', 'Reconnect grace', {
+        unit: 's',
+        helpBs: 'Koliko sekundi igrač ima da se vrati u sync meč prije nego mu se rezultat zamrzne.',
+        helpEn: 'Seconds a player has to reconnect before their result is frozen.',
+      }),
+    ),
+  leaveCountsAsLoss: z.boolean().meta(m('Napuštanje = poraz', 'Leaving counts as loss')),
+});
+export type RoomRules = z.infer<typeof RoomRulesSchema>;
+
+export const RuleSetStatusSchema = z.enum(['draft', 'published', 'archived']);
+
+/**
+ * Na šta se RuleSet odnosi. Kod rješavanja pravila za meč pobjeđuje
+ * najspecifičniji: event > groupPreset > modes > global.
+ */
+export const RuleSetTargetSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('global') }),
+  z.object({ type: z.literal('modes'), modes: z.array(GameModeSchema).min(1) }),
+  z.object({ type: z.literal('event'), eventId: z.string().min(1) }),
+  /** Preset koji admin grupe može izabrati za interni turnir (ne može ga mijenjati). */
+  z.object({ type: z.literal('groupPreset'), presetKey: z.string().min(1) }),
+]);
+export type RuleSetTarget = z.infer<typeof RuleSetTargetSchema>;
+
+export const TARGET_PRIORITY: Record<RuleSetTarget['type'], number> = {
+  event: 3,
+  groupPreset: 2,
+  modes: 1,
+  global: 0,
+};
+
+/** Omotač oko pravila jedne igre. Objavljena verzija je nepromjenjiva. */
+export function ruleSetSchema<G extends GameId, R extends z.ZodType>(game: G, rules: R) {
+  return z.object({
+    id: z.string().min(1),
+    game: z.literal(game),
+    /** raste za 1 sa svakom objavom; meč pamti verziju s kojom je počeo */
+    version: z.number().int().min(1),
+    status: RuleSetStatusSchema,
+    name: z.string().min(1),
+    target: RuleSetTargetSchema,
+    validFrom: z.iso.datetime().optional(),
+    validTo: z.iso.datetime().optional(),
+    /** sha256 kanonskog JSON-a pravila; ide u replay */
+    rulesHash: z.string().optional(),
+    rules,
+  });
+}

@@ -1,0 +1,702 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "reels": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 7,
+          "title": "Reel count",
+          "label": {
+            "bs": "Broj rolni",
+            "en": "Reel count"
+          },
+          "unit": "reels",
+          "lockedInRanked": true
+        },
+        "symbols": {
+          "minItems": 2,
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "bs": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "bs",
+                  "en"
+                ]
+              },
+              "asset": {
+                "type": "string",
+                "minLength": 1
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "asset",
+              "weight"
+            ]
+          }
+        },
+        "wild": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "title": "Wild symbol (events)",
+              "label": {
+                "bs": "Wild simbol (eventi)",
+                "en": "Wild symbol (events)"
+              },
+              "lockedInRanked": true
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Wild weight",
+              "label": {
+                "bs": "Težina wild simbola",
+                "en": "Wild weight"
+              }
+            },
+            "asset": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "weight",
+            "asset"
+          ]
+        }
+      },
+      "required": [
+        "count",
+        "symbols",
+        "wild"
+      ]
+    },
+    "rolls": {
+      "type": "object",
+      "properties": {
+        "maxRolls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "title": "Max rolls per turn",
+          "label": {
+            "bs": "Max. vrtnji po potezu",
+            "en": "Max rolls per turn"
+          },
+          "lockedInRanked": true
+        },
+        "penaltyPercentByRoll": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "title": "Penalty by roll",
+          "label": {
+            "bs": "Umanjenje po vrtnji",
+            "en": "Penalty by roll"
+          },
+          "unit": "%"
+        }
+      },
+      "required": [
+        "maxRolls",
+        "penaltyPercentByRoll"
+      ]
+    },
+    "hold": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Hold enabled",
+          "label": {
+            "bs": "Zadržavanje dozvoljeno",
+            "en": "Hold enabled"
+          }
+        },
+        "maxHeldReels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7,
+          "title": "Max held reels",
+          "label": {
+            "bs": "Max. zadržanih rolni",
+            "en": "Max held reels"
+          },
+          "unit": "reels"
+        },
+        "lockAfterTurns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "title": "Lock hold after N turns",
+          "label": {
+            "bs": "Zaključaj hold poslije N poteza",
+            "en": "Lock hold after N turns"
+          },
+          "help": {
+            "bs": "0 = isključeno. Poslije N poteza zaredom sa holdom, sljedeći potez je bez holda.",
+            "en": "0 = off. After N consecutive turns using hold, the next turn has no hold."
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "enabled",
+        "maxHeldReels",
+        "lockAfterTurns"
+      ]
+    },
+    "combinations": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "bs": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "bs",
+                  "en"
+                ]
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000,
+                "title": "Points",
+                "label": {
+                  "bs": "Bodovi",
+                  "en": "Points"
+                },
+                "unit": "pts"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "type": {
+                "type": "string",
+                "const": "ofAKind"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 7
+              },
+              "symbolId": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "points",
+              "enabled",
+              "type",
+              "count"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "bs": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "bs",
+                  "en"
+                ]
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000,
+                "title": "Points",
+                "label": {
+                  "bs": "Bodovi",
+                  "en": "Points"
+                },
+                "unit": "pts"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "type": {
+                "type": "string",
+                "const": "fullHouse"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "points",
+              "enabled",
+              "type"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "bs": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "bs",
+                  "en"
+                ]
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000,
+                "title": "Points",
+                "label": {
+                  "bs": "Bodovi",
+                  "en": "Points"
+                },
+                "unit": "pts"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "type": {
+                "type": "string",
+                "const": "allDifferent"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "points",
+              "enabled",
+              "type"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "bs": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "bs",
+                  "en"
+                ]
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000,
+                "title": "Points",
+                "label": {
+                  "bs": "Bodovi",
+                  "en": "Points"
+                },
+                "unit": "pts"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "type": {
+                "type": "string",
+                "const": "chance"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "points",
+              "enabled",
+              "type"
+            ]
+          }
+        ]
+      }
+    },
+    "rounds": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "title": "Rounds",
+          "label": {
+            "bs": "Broj rundi",
+            "en": "Rounds"
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        },
+        "goalBase": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Base round goal",
+          "label": {
+            "bs": "Osnovni cilj runde",
+            "en": "Base round goal"
+          },
+          "unit": "pts"
+        },
+        "goalIncreasePercent": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "title": "Goal increase per round",
+          "label": {
+            "bs": "Povećanje cilja po rundi",
+            "en": "Goal increase per round"
+          },
+          "unit": "%"
+        },
+        "failEndsGame": {
+          "type": "boolean",
+          "title": "Failed round ends game",
+          "label": {
+            "bs": "Propuštena runda završava igru",
+            "en": "Failed round ends game"
+          }
+        },
+        "goalEndsRound": {
+          "type": "boolean",
+          "title": "Reaching goal ends round",
+          "label": {
+            "bs": "Dostignut cilj završava rundu",
+            "en": "Reaching goal ends round"
+          }
+        },
+        "noOptionsEndsRound": {
+          "type": "boolean",
+          "title": "No options ends round",
+          "label": {
+            "bs": "Nema opcija = kraj runde",
+            "en": "No options ends round"
+          }
+        },
+        "allGoalsBonusEnabled": {
+          "type": "boolean",
+          "title": "All-goals bonus enabled",
+          "label": {
+            "bs": "Bonus za sve ciljeve",
+            "en": "All-goals bonus enabled"
+          }
+        },
+        "allGoalsBonus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "title": "All-goals bonus",
+          "label": {
+            "bs": "Bonus za sve ciljeve",
+            "en": "All-goals bonus"
+          },
+          "unit": "pts"
+        }
+      },
+      "required": [
+        "count",
+        "goalBase",
+        "goalIncreasePercent",
+        "failEndsGame",
+        "goalEndsRound",
+        "noOptionsEndsRound",
+        "allGoalsBonusEnabled",
+        "allGoalsBonus"
+      ]
+    },
+    "timer": {
+      "type": "object",
+      "properties": {
+        "roundSec": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 600,
+          "title": "Round time",
+          "label": {
+            "bs": "Trajanje runde",
+            "en": "Round time"
+          },
+          "unit": "s",
+          "lockedInRanked": true
+        },
+        "startsOn": {
+          "type": "string",
+          "enum": [
+            "firstSpin",
+            "roundStart"
+          ],
+          "title": "Timer starts on",
+          "label": {
+            "bs": "Tajmer kreće na",
+            "en": "Timer starts on"
+          },
+          "help": {
+            "bs": "firstSpin: kad igrač prvi put zavrti (solo). roundStart: kad runda počne (obavezno za multiplayer, da svi imaju isto vrijeme).",
+            "en": "firstSpin: on the first spin (solo). roundStart: when the round starts (required for multiplayer)."
+          },
+          "lockedInRanked": true
+        },
+        "timeBonusPerSecond": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Bonus per remaining second",
+          "label": {
+            "bs": "Bonus po preostaloj sekundi",
+            "en": "Bonus per remaining second"
+          },
+          "unit": "pts"
+        }
+      },
+      "required": [
+        "roundSec",
+        "startsOn",
+        "timeBonusPerSecond"
+      ]
+    },
+    "sync": {
+      "type": "object",
+      "properties": {
+        "countdownSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "title": "Countdown before round",
+          "label": {
+            "bs": "Odbrojavanje prije runde",
+            "en": "Countdown before round"
+          },
+          "unit": "s"
+        },
+        "intermissionSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "title": "Intermission",
+          "label": {
+            "bs": "Pauza između rundi",
+            "en": "Intermission"
+          },
+          "help": {
+            "bs": "Najduže čekanje sa tabelom poretka prije sljedeće runde.",
+            "en": "Maximum wait with standings before the next round."
+          },
+          "unit": "s"
+        },
+        "startWhenAllReady": {
+          "type": "boolean",
+          "title": "Start early when all ready",
+          "label": {
+            "bs": "Kreni ranije kad su svi spremni",
+            "en": "Start early when all ready"
+          }
+        },
+        "placementPointsEnabled": {
+          "type": "boolean",
+          "title": "Round placement points",
+          "label": {
+            "bs": "Bodovi za plasman u rundi",
+            "en": "Round placement points"
+          },
+          "help": {
+            "bs": "Uključeno: pobjednik je zbir bodova za plasman po rundama. Isključeno: zbir bodova igre.",
+            "en": "On: winner by sum of per-round placement points. Off: by total score."
+          }
+        },
+        "placementPoints": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "title": "Points per place",
+          "label": {
+            "bs": "Bodovi po mjestu",
+            "en": "Points per place"
+          },
+          "unit": "pts"
+        },
+        "elimination": {
+          "default": false,
+          "title": "Elimination",
+          "label": {
+            "bs": "Eliminacija",
+            "en": "Elimination"
+          },
+          "help": {
+            "bs": "Poslije svake runde ispada igrač sa najmanje bodova (kod istog rezultata svi takvi, osim ako bi ispali svi). Zadnji preostali igra do kraja.",
+            "en": "After each round the player with the lowest score is out (all tied lowest, unless that would be everyone). The last one plays to the end."
+          },
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "countdownSec",
+        "intermissionSec",
+        "startWhenAllReady",
+        "placementPointsEnabled",
+        "placementPoints"
+      ]
+    },
+    "room": {
+      "type": "object",
+      "properties": {
+        "minPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Min players per room",
+          "label": {
+            "bs": "Min. igrača u sobi",
+            "en": "Min players per room"
+          },
+          "unit": "players"
+        },
+        "maxPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Max players per room",
+          "label": {
+            "bs": "Max. igrača u sobi",
+            "en": "Max players per room"
+          },
+          "unit": "players"
+        },
+        "reconnectGraceSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300,
+          "title": "Reconnect grace",
+          "label": {
+            "bs": "Vrijeme za povratak",
+            "en": "Reconnect grace"
+          },
+          "help": {
+            "bs": "Koliko sekundi igrač ima da se vrati u sync meč prije nego mu se rezultat zamrzne.",
+            "en": "Seconds a player has to reconnect before their result is frozen."
+          },
+          "unit": "s"
+        },
+        "leaveCountsAsLoss": {
+          "type": "boolean",
+          "title": "Leaving counts as loss",
+          "label": {
+            "bs": "Napuštanje = poraz",
+            "en": "Leaving counts as loss"
+          }
+        }
+      },
+      "required": [
+        "minPlayers",
+        "maxPlayers",
+        "reconnectGraceSec",
+        "leaveCountsAsLoss"
+      ]
+    }
+  },
+  "required": [
+    "reels",
+    "rolls",
+    "hold",
+    "combinations",
+    "rounds",
+    "timer",
+    "sync",
+    "room"
+  ]
+}

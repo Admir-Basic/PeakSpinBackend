@@ -1,0 +1,17 @@
+{
+  "name": "@peakspin/engine-kockice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kockice (10.000) engine",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@peakspin/engine-core": "workspace:*",
+    "@peakspin/rng": "workspace:*",
+    "@peakspin/rules-schema": "workspace:*"
+  }
+}

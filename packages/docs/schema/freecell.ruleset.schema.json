@@ -1,0 +1,433 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "game": {
+      "type": "string",
+      "const": "freecell"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "global"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "modes"
+            },
+            "modes": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "campaign",
+                  "quick",
+                  "race",
+                  "challenge",
+                  "tournament"
+                ]
+              }
+            }
+          },
+          "required": [
+            "type",
+            "modes"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "eventId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "eventId"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "groupPreset"
+            },
+            "presetKey": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "presetKey"
+          ]
+        }
+      ]
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "validTo": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "rulesHash": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "deal": {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 10,
+              "title": "Columns",
+              "label": {
+                "bs": "Broj kolona",
+                "en": "Columns"
+              },
+              "lockedInRanked": true
+            },
+            "cells": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6,
+              "title": "Free cells",
+              "label": {
+                "bs": "Slobodne ćelije",
+                "en": "Free cells"
+              },
+              "lockedInRanked": true
+            }
+          },
+          "required": [
+            "columns",
+            "cells"
+          ]
+        },
+        "play": {
+          "type": "object",
+          "properties": {
+            "autoFoundation": {
+              "type": "boolean",
+              "title": "Safe cards go home automatically",
+              "label": {
+                "bs": "Sigurne karte same u kuću",
+                "en": "Safe cards go home automatically"
+              },
+              "help": {
+                "bs": "Karta ide sama u kuću kad su obje kuće suprotne boje bar do ranga − 1 (A i 2 uvijek).",
+                "en": "A card goes home by itself when both opposite-color foundations reach rank − 1 (aces and twos always)."
+              }
+            },
+            "fromFoundation": {
+              "type": "boolean",
+              "title": "Cards can leave the foundation",
+              "label": {
+                "bs": "Karta iz kuće se može vratiti",
+                "en": "Cards can leave the foundation"
+              }
+            },
+            "buildBy": {
+              "default": "alternate",
+              "title": "Building in columns",
+              "label": {
+                "bs": "Slaganje u kolonama",
+                "en": "Building in columns"
+              },
+              "help": {
+                "bs": "alternate: naizmjenično crveno-crno (klasično). suit: samo isti znak (teže).",
+                "en": "alternate: alternating red and black (classic). suit: same suit only (harder)."
+              },
+              "type": "string",
+              "enum": [
+                "alternate",
+                "suit"
+              ]
+            },
+            "emptyColumn": {
+              "default": "any",
+              "title": "Empty column",
+              "label": {
+                "bs": "Prazna kolona",
+                "en": "Empty column"
+              },
+              "help": {
+                "bs": "any: bilo koja karta ili niz. king: samo K (ili niz koji počinje sa K); prazne kolone tada ne povećavaju niz koji se može pomjeriti.",
+                "en": "any: any card or run. king: only a K (or a run starting with K); empty columns then do not enlarge movable runs."
+              },
+              "type": "string",
+              "enum": [
+                "any",
+                "king"
+              ]
+            },
+            "undos": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20,
+              "title": "Undos per game",
+              "label": {
+                "bs": "Undo po partiji",
+                "en": "Undos per game"
+              },
+              "unit": "count",
+              "lockedInRanked": true
+            }
+          },
+          "required": [
+            "autoFoundation",
+            "fromFoundation",
+            "undos"
+          ]
+        },
+        "scoring": {
+          "type": "object",
+          "properties": {
+            "foundationPoints": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Card to foundation",
+              "label": {
+                "bs": "Karta u kuću",
+                "en": "Card to foundation"
+              },
+              "unit": "pts"
+            },
+            "comboWindowSec": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 30,
+              "title": "Combo window",
+              "label": {
+                "bs": "Vrijeme za niz",
+                "en": "Combo window"
+              },
+              "help": {
+                "bs": "Karta u kuću u ovom roku poslije prethodne povećava množilac.",
+                "en": "A card sent home within this time after the previous one raises the multiplier."
+              },
+              "unit": "s"
+            },
+            "comboCap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "title": "Max combo multiplier",
+              "label": {
+                "bs": "Max. množilac niza",
+                "en": "Max combo multiplier"
+              },
+              "unit": "x"
+            },
+            "timeBonusPerSecond": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Bonus per remaining second",
+              "label": {
+                "bs": "Bonus po preostaloj sekundi",
+                "en": "Bonus per remaining second"
+              },
+              "unit": "pts"
+            },
+            "movesPar": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "title": "Moves par",
+              "label": {
+                "bs": "Potezi za bonus (par)",
+                "en": "Moves par"
+              },
+              "unit": "count"
+            },
+            "moveBonus": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Bonus per move under par",
+              "label": {
+                "bs": "Bonus po potezu ispod para",
+                "en": "Bonus per move under par"
+              },
+              "unit": "pts"
+            }
+          },
+          "required": [
+            "foundationPoints",
+            "comboWindowSec",
+            "comboCap",
+            "timeBonusPerSecond",
+            "movesPar",
+            "moveBonus"
+          ]
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "limitSec": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 3600,
+              "title": "Time limit",
+              "label": {
+                "bs": "Trajanje partije",
+                "en": "Time limit"
+              },
+              "unit": "s",
+              "lockedInRanked": true
+            }
+          },
+          "required": [
+            "limitSec"
+          ]
+        },
+        "race": {
+          "type": "object",
+          "properties": {
+            "endMode": {
+              "type": "string",
+              "enum": [
+                "timer",
+                "firstSolve"
+              ],
+              "title": "Race end mode",
+              "label": {
+                "bs": "Kraj utrke",
+                "en": "Race end mode"
+              },
+              "help": {
+                "bs": "timer: svi igraju do kraja vremena. firstSolve: prvi koji riješi zaustavlja partiju.",
+                "en": "timer: everyone plays until time runs out. firstSolve: the first to solve ends the match."
+              }
+            }
+          },
+          "required": [
+            "endMode"
+          ]
+        },
+        "room": {
+          "type": "object",
+          "properties": {
+            "minPlayers": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 6,
+              "title": "Min players per room",
+              "label": {
+                "bs": "Min. igrača u sobi",
+                "en": "Min players per room"
+              },
+              "unit": "players"
+            },
+            "maxPlayers": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 6,
+              "title": "Max players per room",
+              "label": {
+                "bs": "Max. igrača u sobi",
+                "en": "Max players per room"
+              },
+              "unit": "players"
+            },
+            "reconnectGraceSec": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 300,
+              "title": "Reconnect grace",
+              "label": {
+                "bs": "Vrijeme za povratak",
+                "en": "Reconnect grace"
+              },
+              "help": {
+                "bs": "Koliko sekundi igrač ima da se vrati u sync meč prije nego mu se rezultat zamrzne.",
+                "en": "Seconds a player has to reconnect before their result is frozen."
+              },
+              "unit": "s"
+            },
+            "leaveCountsAsLoss": {
+              "type": "boolean",
+              "title": "Leaving counts as loss",
+              "label": {
+                "bs": "Napuštanje = poraz",
+                "en": "Leaving counts as loss"
+              }
+            }
+          },
+          "required": [
+            "minPlayers",
+            "maxPlayers",
+            "reconnectGraceSec",
+            "leaveCountsAsLoss"
+          ]
+        }
+      },
+      "required": [
+        "deal",
+        "play",
+        "scoring",
+        "time",
+        "race",
+        "room"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "game",
+    "version",
+    "status",
+    "name",
+    "target",
+    "rules"
+  ]
+}

@@ -1,0 +1,234 @@
+import { BoardIdSchema, DEFAULT_REWARD_RULES, RewardRulesSchema, levelFromXp, type BoardId, type RewardRules } from '@peakspin/rules-schema';
+import type { FastifyInstance } from 'fastify';
+import { z } from 'zod';
+import { displayName, type TokenService } from './auth/tokens';
+import { Prisma, type Db } from './db';
+
+export type RewardSource =
+  | 'solo'
+  | 'offline'
+  | 'campaign'
+  | 'campaign-star'
+  | 'race'
+  | 'mission'
+  | 'achievement'
+  | 'group-challenge'
+  | 'league'
+  | 'tournament'
+  | 'tournament-prize'
+  | 'season-prize'
+  | 'daily';
+
+/** Ko još treba znati za XP (lige). */
+export interface XpListener {
+  addPoints(playerId: string, xp: number): Promise<void>;
+}
+export interface RewardItem {
+  coins: number;
+  xp: number;
+  reason: string;
+}
+
+export interface Wallet {
+  coins: number;
+  xp: number;
+  level: number;
+  xpIntoLevel: number;
+  xpForNext: number;
+}
+
+/** Pravila nagrada koja trenutno važe (admin ih mijenja; RewardService ih drži ažurnim). */
+let current: RewardRules = DEFAULT_REWARD_RULES;
+export const currentRewardRules = () => current;
+
+export const walletOf = (p: { coins: number; xp: number }, rules: RewardRules = current): Wallet => ({ coins: p.coins, xp: p.xp, ...levelFromXp(p.xp, rules.xpPerLevel) });
+
+export class RewardRulesError extends Error {
+  constructor(readonly issues: unknown) {
+    super('INVALID');
+  }
+}
+
+/** Izvori sa seedom sa telefona: zajednički dnevni limit coinsa (ne može se farmati izmišljenim partijama). */
+const CAPPED: RewardSource[] = ['offline', 'campaign'];
+
+/**
+ * Dodjela nagrada. Jedna partija (source + sourceId) daje nagradu samo jednom (RewardLedger je jedinstven),
+ * pa ponovno slanje istog replaya ne daje ništa.
+ */
+export class RewardService {
+  constructor(
+    private readonly db: Db,
+    rules: RewardRules = DEFAULT_REWARD_RULES,
+  ) {
+    current = rules;
+  }
+
+  get rules(): RewardRules {
+    return current;
+  }
+
+  private xpListener: XpListener | null = null;
+  onXp(l: XpListener) {
+    this.xpListener = l;
+  }
+
+  /** Učitaj zadnju verziju iz baze (Setting 'rewards'); bez nje važi default iz rules-schema. */
+  async load() {
+    const row = await this.db.setting.findFirst({ where: { key: 'rewards' }, orderBy: { version: 'desc' } });
+    const parsed = row ? RewardRulesSchema.safeParse(row.value) : null;
+    current = parsed?.success ? parsed.data : DEFAULT_REWARD_RULES;
+    return { version: row?.version ?? 0, rules: current, updatedAt: row?.updatedAt.toISOString() ?? null };
+  }
+
+  /** Admin: nova verzija pravila nagrada (važi odmah za nove partije). */
+  async update(raw: unknown) {
+    const r = RewardRulesSchema.safeParse(raw);
+    if (!r.success) throw new RewardRulesError(r.error.issues);
+    const last = await this.db.setting.findFirst({ where: { key: 'rewards' }, orderBy: { version: 'desc' } });
+    const row = await this.db.setting.create({ data: { key: 'rewards', version: (last?.version ?? 0) + 1, value: r.data as object } });
+    current = r.data;
+    return { version: row.version, rules: current, updatedAt: row.updatedAt.toISOString() };
+  }
+
+  /** Vraća dodijeljeno (0 ako je već dodijeljeno) i novi novčanik. */
+  async grant(playerId: string, source: RewardSource, sourceId: string, items: RewardItem[]): Promise<{ granted: { coins: number; xp: number; reasons: string[] }; wallet: Wallet }> {
+    let coins = items.reduce((n, i) => n + i.coins, 0);
+    const xp = items.reduce((n, i) => n + i.xp, 0);
+    const reasons = items.filter((i) => i.coins || i.xp).map((i) => i.reason);
+    try {
+      const player = await this.db.$transaction(async (tx) => {
+        if (CAPPED.includes(source) && coins > 0) {
+          const dayStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()));
+          const today = await tx.rewardLedger.aggregate({ where: { playerId, source: { in: CAPPED }, createdAt: { gte: dayStart } }, _sum: { coins: true } });
+          coins = Math.max(0, Math.min(coins, this.rules.offlineDailyCapCoins - (today._sum.coins ?? 0)));
+        }
+        await tx.rewardLedger.create({ data: { playerId, source, sourceId, coins, xp, reason: reasons.join(',') || 'none' } });
+        return tx.player.update({ where: { id: playerId }, data: { coins: { increment: coins }, xp: { increment: xp } } });
+      });
+      if (xp > 0) await this.xpListener?.addPoints(playerId, xp).catch((e) => console.error('[league]', e));
+      return { granted: { coins, xp, reasons }, wallet: walletOf(player, this.rules) };
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
+        const p = await this.db.player.findUniqueOrThrow({ where: { id: playerId } });
+        return { granted: { coins: 0, xp: 0, reasons: [] }, wallet: walletOf(p, this.rules) };
+      }
+      throw e;
+    }
+  }
+
+  /** Nagrade za završenu partiju (solo, kampanja). */
+  gameItems(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider', r: { cleared?: boolean; solved?: boolean; goalsReached?: number; targetReached?: boolean }): RewardItem[] {
+    const R = this.rules;
+    const items: RewardItem[] = [{ ...R.soloFinished, reason: 'finished' }];
+    if (gameId === 'peaks' && r.cleared) items.push({ ...R.peaksCleared, reason: 'cleared' });
+    if (gameId === 'freecell' && r.solved) items.push({ ...R.freecellSolved, reason: 'solved' });
+    if (gameId === 'kockice' && r.targetReached) items.push({ ...R.kockiceTarget, reason: 'target' });
+    if (gameId === 'spider' && r.solved) items.push({ ...R.spiderSolved, reason: 'solved' });
+    if (gameId === 'spinyamb' && r.goalsReached) items.push({ coins: R.spinGoalReached.coins * r.goalsReached, xp: R.spinGoalReached.xp * r.goalsReached, reason: `goals×${r.goalsReached}` });
+    return items;
+  }
+
+  /** Dnevni izazov: nagrada za odigran izazov dana (uz gameItems). */
+  dailyItems(): RewardItem[] {
+    return [{ ...this.rules.dailyPlayed, reason: 'daily' }];
+  }
+
+  /** Online utrka: svako ko je završio (verifikovan replay) + pobjednik(ci) po broju igrača. */
+  async grantRace(matchId: string, rows: { playerId: string; place: number; valid: boolean }[], accounts: ReadonlySet<string>) {
+    const R = this.rules;
+    const winCoins = R.raceWin.coinsByPlayers[Math.min(Math.max(rows.length, 2), 6) - 2] ?? 0;
+    for (const r of rows) {
+      if (!r.valid || !accounts.has(r.playerId)) continue;
+      const items: RewardItem[] = [{ ...R.raceFinished, reason: 'raceFinished' }];
+      if (r.place === 1 && rows.length > 1) items.push({ coins: winCoins, xp: R.raceWin.xp, reason: 'raceWin' });
+      await this.grant(r.playerId, 'race', matchId, items);
+    }
+  }
+}
+
+// ─────────────────────────── rang liste ───────────────────────────
+
+export type Period = 'day' | 'week' | 'all';
+export type Scope = 'global' | 'friends' | 'group';
+
+export function periodStart(period: Period, now = new Date()): Date | null {
+  if (period === 'all') return null;
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  if (period === 'week') d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); // ponedjeljak
+  return d;
+}
+
+export interface LeaderboardRow {
+  rank: number;
+  playerId: string;
+  name: string;
+  score: number;
+}
+
+/** Najbolji rezultat po igraču u periodu (Peaks: bodovi partije, Spin Yamb: ukupno). */
+export class LeaderboardService {
+  constructor(private readonly db: Db) {}
+
+  /** Igrači u opsegu (null = svi); i za sezone. */
+  async scopeIds(me: string | null, scope: Scope, groupId?: string): Promise<string[] | null> {
+    if (scope === 'global') return null;
+    if (!me) throw new Error('UNAUTHORIZED');
+    if (scope === 'friends') {
+      const f = await this.db.friendship.findMany({ where: { status: 'accepted', OR: [{ requesterId: me }, { addresseeId: me }] } });
+      return [me, ...f.map((x) => (x.requesterId === me ? x.addresseeId : x.requesterId))];
+    }
+    if (!groupId || !(await this.db.groupMember.findUnique({ where: { groupId_playerId: { groupId, playerId: me } } }))) throw new Error('NOT_MEMBER');
+    return (await this.db.groupMember.findMany({ where: { groupId } })).map((m) => m.playerId);
+  }
+
+  /** `gameId` = rang lista (BoardId): peaks, peaks-golf, peaks-pyramid, peaks-mahjong, spinyamb, freecell, kockice, spider. */
+  async board(input: { gameId: BoardId; period: Period; scope: Scope; groupId?: string; me: string | null; limit?: number }) {
+    const since = periodStart(input.period);
+    const ids = await this.scopeIds(input.me, input.scope, input.groupId);
+    const where: Prisma.ScoreEntryWhereInput = { gameId: input.gameId, ...(since ? { createdAt: { gte: since } } : {}), ...(ids ? { playerId: { in: ids } } : {}) };
+    const best = await this.db.scoreEntry.groupBy({ by: ['playerId'], where, _max: { score: true }, orderBy: { _max: { score: 'desc' } }, take: input.limit ?? 50 });
+    const players = await this.db.player.findMany({ where: { id: { in: best.map((b) => b.playerId) } } });
+    const byId = new Map(players.map((p) => [p.id, p]));
+    // isti rezultat = isto mjesto
+    const rows: LeaderboardRow[] = best
+      .map((b) => ({ rank: 0, playerId: b.playerId, name: displayName(byId.get(b.playerId)!), score: b._max.score ?? 0 }))
+      .sort((x, y) => y.score - x.score || x.name.localeCompare(y.name)); // stabilan redoslijed kod istog rezultata
+    rows.forEach((r, i) => (r.rank = i > 0 && rows[i - 1]!.score === r.score ? rows[i - 1]!.rank : i + 1));
+
+    let me: LeaderboardRow | null = rows.find((r) => r.playerId === input.me) ?? null;
+    if (!me && input.me) {
+      const mine = await this.db.scoreEntry.aggregate({ where: { ...where, playerId: input.me }, _max: { score: true } });
+      const myBest = mine._max.score;
+      if (myBest !== null) {
+        const better = await this.db.scoreEntry.groupBy({ by: ['playerId'], where, having: { score: { _max: { gt: myBest } } } });
+        const p = await this.db.player.findUniqueOrThrow({ where: { id: input.me } });
+        me = { rank: better.length + 1, playerId: input.me, name: displayName(p), score: myBest };
+      }
+    }
+    return { gameId: input.gameId, period: input.period, scope: input.scope, since: since?.toISOString() ?? null, rows, me };
+  }
+}
+
+export async function leaderboardRoutes(app: FastifyInstance, boards: LeaderboardService, tokens: TokenService) {
+  const Q = z.object({
+    game: BoardIdSchema,
+    period: z.enum(['day', 'week', 'all']).default('week'),
+    scope: z.enum(['global', 'friends', 'group']).default('global'),
+    groupId: z.uuid().optional(),
+  });
+  app.get('/leaderboard', async (req, reply) => {
+    const q = Q.safeParse(req.query);
+    if (!q.success) return reply.code(400).send({ error: 'BAD_REQUEST', issues: q.error.issues });
+    const h = req.headers.authorization;
+    const me = (await tokens.verifyAccess(h?.startsWith('Bearer ') ? h.slice(7) : null))?.sub ?? null;
+    try {
+      return await boards.board({ gameId: q.data.game, period: q.data.period, scope: q.data.scope, groupId: q.data.groupId, me });
+    } catch (e) {
+      const m = (e as Error).message;
+      if (m === 'UNAUTHORIZED') return reply.code(401).send({ error: m });
+      if (m === 'NOT_MEMBER') return reply.code(403).send({ error: m });
+      throw e;
+    }
+  });
+}
