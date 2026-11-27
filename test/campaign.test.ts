@@ -1,7 +1,7 @@
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { playPeaks } from '@peakspin/bots';
-import { PEAKS_DEFAULT_RULES } from '@peakspin/rules-schema';
+import { playFreeCell, playKockice, playPeaks } from '@peakspin/bots';
+import { FREECELL_DEFAULT_RULES, KOCKICE_DEFAULT_RULES, PEAKS_DEFAULT_RULES, campaignFacts, campaignStars, mergeRules, type Campaign, type CampaignLevel } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { testDatabase } from './db';
 
@@ -77,4 +77,106 @@ test('kampanja: server odigra replay, čuva najbolji, odbija podmetnut i zastari
   const stale = await call('POST', '/campaign/results', body(best), g.accessToken);
   assert.equal(stale.status, 409);
   assert.equal(stale.body.error, 'LAYOUT_CHANGED');
+});
+
+test('kampanje svih igara (PLAN A8): FreeCell fiksno dijeljenje, zvjezdice po ciljevima, nagrada za poglavlje', async () => {
+  const g = (await call('POST', '/auth/guest', {})).body;
+  const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
+  assert.deepEqual(content.campaigns.map((c: any) => c.game).sort(), ['freecell', 'kockice', 'mahjong', 'peaks', 'spider', 'spinyamb']);
+  // generisane kampanje (pnpm gen:campaign) su objavljene: više poglavlja, prvo isto kao ugrađeno
+  assert.ok(content.campaigns.every((c: any) => c.chapters.length >= 2), 'svaka igra ima bar 2 poglavlja');
+  assert.ok(content.layouts.some((l: any) => l.id.startsWith('c-')), 'rasporedi kampanja su u sadržaju');
+  const fc = content.campaigns.find((c: any) => c.game === 'freecell') as Campaign;
+  const rules = content.rules.freecell.campaign;
+  const chapter = fc.chapters[0]!;
+  const play = (level: CampaignLevel, seed = level.seed!) => playFreeCell(mergeRules(FREECELL_DEFAULT_RULES, level.rules), seed);
+  const body = (level: CampaignLevel, run: ReturnType<typeof play>, seed = level.seed!) => ({ game: 'freecell', levelId: level.id, levelVersion: level.version, ruleSetId: rules.id, rulesVersion: rules.version, seed, actions: run.actions });
+
+  // tuđe dijeljenje se odbija (nivo je slagalica sa svojim seedom)
+  const first = chapter.levels[0]!;
+  const other = play(first, 'neki-drugi-seed');
+  assert.equal((await call('POST', '/campaign/results', body(first, other, 'neki-drugi-seed'), g.accessToken)).body.error, 'WRONG_SEED');
+
+  let last: any;
+  for (const level of chapter.levels) {
+    const run = play(level);
+    assert.equal(run.result.solved, true, `bot riješi ${level.id}`);
+    const r = await call('POST', '/campaign/results', body(level, run), g.accessToken);
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    assert.equal(r.body.stars, campaignStars(level, campaignFacts('freecell', run.result)), 'server izračunao iste zvjezdice');
+    assert.equal(r.body.passed, true);
+    last = r.body;
+  }
+  assert.equal(last.chapterCompleted, 'mirna-luka');
+  assert.ok(last.completed.some((x: any) => x.id === 'a-chapter1'), 'dostignuće „Prvo poglavlje“ (PLAN A8 misije)');
+  assert.ok(last.granted.reasons.includes('chapter'));
+  // ista nagrada za poglavlje drugi put ne dolazi
+  const lastLevel = chapter.levels.at(-1)!;
+  const again = await call('POST', '/campaign/results', body(lastLevel, play(lastLevel)), g.accessToken);
+  assert.equal(again.body.chapterCompleted, null);
+
+  const mine = await call('GET', '/campaign/progress?game=freecell', undefined, g.accessToken);
+  assert.equal(mine.body.length, chapter.levels.length);
+  assert.ok(mine.body.every((p: any) => p.game === 'freecell' && p.stars >= 1));
+  assert.equal((await call('GET', '/campaign/progress', undefined, g.accessToken)).body.length, 0, 'stara aplikacija vidi samo Peaks i Mahjong');
+
+  // Kockice: seed je nov u svakom pokušaju, nivo mijenja cilj
+  const ko = content.campaigns.find((c: any) => c.game === 'kockice') as Campaign;
+  const kl = ko.chapters[0]!.levels[0]!;
+  const krun = playKockice(mergeRules(KOCKICE_DEFAULT_RULES, kl.rules), 'telefon-1');
+  const kr = await call('POST', '/campaign/results', { game: 'kockice', levelId: kl.id, levelVersion: kl.version, ruleSetId: content.rules.kockice.campaign.id, rulesVersion: content.rules.kockice.campaign.version, seed: 'telefon-1', actions: krun.actions }, g.accessToken);
+  assert.equal(kr.status, 200);
+  assert.equal(kr.body.stars, campaignStars(kl, campaignFacts('kockice', krun.result)));
+});
+
+test('admin kampanje: provjera pravila nivoa, nacrt → objava, novo poglavlje u /content', async () => {
+  const cur = (await call('GET', '/admin/campaigns/freecell-luka', undefined, undefined, true)).body.current;
+  const c = cur.campaign as Campaign;
+  const bad = structuredClone(c);
+  bad.chapters[0]!.levels[0]!.rules = { deal: { cells: 99 } };
+  const r1 = await call('PUT', '/admin/campaigns/freecell-luka', bad, undefined, true);
+  assert.equal(r1.status, 422);
+
+  const next = structuredClone(c);
+  next.chapters.push({ id: 'test-pogl', name: { bs: 'Test', en: 'Test' }, starsToUnlock: 15, levels: [{ id: 'fc-test-1', version: 1, name: { bs: 'Test 1', en: 'Test 1' }, seed: 'campaign-fc-test-1', rules: { deal: { cells: 3 } }, goals: [{ metric: 'solved', op: 'gte', value: 1 }] }], reward: { coins: 0, xp: 0, hints: 0 } });
+  const draft = await call('PUT', '/admin/campaigns/freecell-luka', next, undefined, true);
+  assert.equal(draft.status, 200, JSON.stringify(draft.body));
+  assert.equal(draft.body.status, 'draft');
+  assert.equal(draft.body.version, cur.version + 1);
+  // nacrt se ne vidi u aplikaciji dok se ne objavi
+  let content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
+  const before = c.chapters.map((ch) => ch.id);
+  assert.deepEqual(content.campaigns.find((x: any) => x.game === 'freecell').chapters.map((ch: any) => ch.id), before);
+  assert.equal((await call('POST', '/admin/campaigns/freecell-luka/publish', {}, undefined, true)).status, 200);
+  content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
+  const pub = content.campaigns.find((x: any) => x.game === 'freecell');
+  assert.deepEqual(pub.chapters.map((ch: any) => ch.id), [...before, 'test-pogl']);
+  const list = (await call('GET', '/admin/campaigns', undefined, undefined, true)).body;
+  assert.equal(list.find((x: any) => x.id === 'freecell-luka').levels, c.chapters.reduce((n, ch) => n + ch.levels.length, 0) + 1);
+});
+
+test('pomoć je potrošna (PLAN A8.6): početnih 5, troši se uz rezultat (jednom), ne ide ispod 0; 3★ i poglavlje je daju', async () => {
+  const g = (await call('POST', '/auth/guest', {})).body;
+  const me = async () => (await call('GET', '/me', undefined, g.accessToken)).body.wallet.hints as number;
+  assert.equal(await me(), 5, 'novi igrač dobije hintsStart');
+  const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
+  const fc = content.campaigns.find((c: any) => c.game === 'freecell') as Campaign;
+  const rules = content.rules.freecell.campaign;
+  const level = fc.chapters[0]!.levels[0]!;
+  const run = playFreeCell(mergeRules(FREECELL_DEFAULT_RULES, level.rules), level.seed!);
+  const body = { game: 'freecell', levelId: level.id, levelVersion: level.version, ruleSetId: rules.id, rulesVersion: rules.version, seed: level.seed, actions: run.actions, hintsUsed: 2 };
+  const r = await call('POST', '/campaign/results', body, g.accessToken);
+  assert.equal(r.status, 200);
+  const won = r.body.granted.hints as number; // 3★ (ako ih je bot dobio)
+  assert.equal(r.body.wallet.hints, 5 - 2 + won);
+  // isti rezultat poslan ponovo: ne troši opet
+  const again = await call('POST', '/campaign/results', body, g.accessToken);
+  assert.equal(again.status, 200);
+  assert.equal(await me(), 5 - 2 + won);
+  // više nego što ima: samo do 0 (solo partija bez karte)
+  const solo = playFreeCell(FREECELL_DEFAULT_RULES, 'pomoc-solo');
+  const s = await call('POST', '/solo/results', { gameId: 'freecell', ruleSetId: 'builtin', rulesVersion: 0, seed: 'pomoc-solo', actions: solo.actions, hintsUsed: 20 }, g.accessToken);
+  assert.equal(s.status, 200, JSON.stringify(s.body));
+  assert.equal(s.body.wallet.hints, 0);
+  assert.equal(await me(), 0);
 });

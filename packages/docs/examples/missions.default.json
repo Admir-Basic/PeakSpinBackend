@@ -10,7 +10,8 @@
       "target": 3,
       "reward": {
         "coins": 30,
-        "xp": 15
+        "xp": 15,
+        "hints": 1
       },
       "enabled": true,
       "period": "daily"
@@ -77,6 +78,22 @@
       "period": "weekly"
     },
     {
+      "id": "w-stars15",
+      "name": {
+        "bs": "Osvoji 15 zvjezdica u kampanjama",
+        "en": "Earn 15 campaign stars"
+      },
+      "metric": "campaignStars",
+      "target": 15,
+      "reward": {
+        "coins": 150,
+        "xp": 60,
+        "hints": 1
+      },
+      "enabled": true,
+      "period": "weekly"
+    },
+    {
       "id": "w-race3",
       "name": {
         "bs": "Pobijedi u 3 online utrke",
@@ -103,7 +120,8 @@
       "target": 10,
       "reward": {
         "coins": 100,
-        "xp": 50
+        "xp": 50,
+        "hints": 2
       },
       "enabled": true
     },
@@ -173,7 +191,53 @@
       "target": 9,
       "reward": {
         "coins": 300,
-        "xp": 100
+        "xp": 100,
+        "hints": 3
+      },
+      "enabled": true
+    },
+    {
+      "id": "a-chapter1",
+      "name": {
+        "bs": "Prvo poglavlje",
+        "en": "First chapter"
+      },
+      "metric": "campaignChapters",
+      "target": 1,
+      "reward": {
+        "coins": 100,
+        "xp": 50,
+        "hints": 2
+      },
+      "enabled": true
+    },
+    {
+      "id": "a-chapters5",
+      "name": {
+        "bs": "Putnik: 5 poglavlja",
+        "en": "Traveller: 5 chapters"
+      },
+      "metric": "campaignChapters",
+      "target": 5,
+      "reward": {
+        "coins": 400,
+        "xp": 150,
+        "hints": 3
+      },
+      "enabled": true
+    },
+    {
+      "id": "a-perfect10",
+      "name": {
+        "bs": "Savršenstvo: 10 nivoa sa 3★",
+        "en": "Perfection: 10 levels with 3★"
+      },
+      "metric": "campaignPerfect",
+      "target": 10,
+      "reward": {
+        "coins": 300,
+        "xp": 120,
+        "hints": 2
       },
       "enabled": true
     }

@@ -1,0 +1,941 @@
+{
+  "id": "freecell-luka",
+  "game": "freecell",
+  "version": 2,
+  "name": {
+    "bs": "Luka prije oluje",
+    "en": "Harbour Before the Storm"
+  },
+  "guide": {
+    "id": "kapetanica-bura",
+    "name": {
+      "bs": "Kapetanica Bura",
+      "en": "Captain Gale"
+    }
+  },
+  "chapters": [
+    {
+      "id": "mirna-luka",
+      "name": {
+        "bs": "Mirna luka",
+        "en": "Quiet Harbour"
+      },
+      "starsToUnlock": 0,
+      "intro": [
+        {
+          "text": {
+            "bs": "Hej, mornaru! Kapetanica Bura. Oluja stiže, a teret je razbacan po cijeloj palubi!",
+            "en": "Ahoy, sailor! Captain Gale here. A storm is coming and the cargo is all over the deck!"
+          }
+        },
+        {
+          "text": {
+            "bs": "Složi karte po skladištima, od asa do kralja. Četiri sanduka na palubi su ti za predah.",
+            "en": "Stack the cards in the holds, ace to king. The four crates on deck are for a breather."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Prvi brodovi su isplovili suhi. Ali vjetar jača... Spremi se za plimu!",
+            "en": "The first ships sailed off dry. But the wind is rising... get ready for the tide!"
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "fc-luka-1",
+          "version": 1,
+          "name": {
+            "bs": "Prvi brod",
+            "en": "First ship"
+          },
+          "seed": "campaign-fc-luka-1",
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 180000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 100
+            }
+          ]
+        },
+        {
+          "id": "fc-luka-2",
+          "version": 1,
+          "name": {
+            "bs": "Drugi brod",
+            "en": "Second ship"
+          },
+          "seed": "campaign-fc-luka-2",
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 180000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 96
+            }
+          ]
+        },
+        {
+          "id": "fc-luka-3",
+          "version": 1,
+          "name": {
+            "bs": "Treći brod",
+            "en": "Third ship"
+          },
+          "seed": "campaign-fc-luka-3",
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 180000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 92
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Manje poteza, manje znoja. Mornari to vole.",
+                "en": "Fewer moves, less sweat. Sailors love that."
+              }
+            }
+          ]
+        },
+        {
+          "id": "fc-luka-4",
+          "version": 1,
+          "name": {
+            "bs": "Četvrti brod",
+            "en": "Fourth ship"
+          },
+          "seed": "campaign-fc-luka-4",
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 180000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 90
+            }
+          ]
+        },
+        {
+          "id": "fc-luka-5",
+          "version": 1,
+          "name": {
+            "bs": "Peti brod",
+            "en": "Fifth ship"
+          },
+          "seed": "campaign-fc-luka-5",
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 180000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 88
+            }
+          ]
+        },
+        {
+          "id": "fc-luka-6",
+          "version": 1,
+          "name": {
+            "bs": "Šesti brod",
+            "en": "Sixth ship"
+          },
+          "seed": "campaign-fc-luka-6",
+          "rules": {
+            "play": {
+              "undos": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 180000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 85
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Zadnji brod danas. Ovaj put samo jedno \"vrati\". Bez panike!",
+                "en": "Last ship today. Only one undo this time. No panic!"
+              }
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "xp": 100,
+        "hints": 3
+      }
+    },
+    {
+      "id": "plima",
+      "name": {
+        "bs": "Plima",
+        "en": "High Tide"
+      },
+      "starsToUnlock": 8,
+      "intro": [
+        {
+          "text": {
+            "bs": "Plima diže brodove, a vjetar odnosi jedan sanduk sa palube. Sad imaš samo tri!",
+            "en": "The tide lifts the ships and the wind blows one crate off the deck. Now you have only three!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Svi teretnjaci su u luci. Ali na horizontu... crni oblaci.",
+            "en": "All freighters are in port. But on the horizon... black clouds."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "fc-plima-1",
+          "version": 1,
+          "name": {
+            "bs": "Teretnjak 1",
+            "en": "Freighter 1"
+          },
+          "seed": "campaign-fc-plima-1-2",
+          "rules": {
+            "deal": {
+              "cells": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 65
+            }
+          ]
+        },
+        {
+          "id": "fc-plima-2",
+          "version": 1,
+          "name": {
+            "bs": "Teretnjak 2",
+            "en": "Freighter 2"
+          },
+          "seed": "campaign-fc-plima-0-1",
+          "rules": {
+            "deal": {
+              "cells": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 85
+            }
+          ]
+        },
+        {
+          "id": "fc-plima-3",
+          "version": 1,
+          "name": {
+            "bs": "Teretnjak 3",
+            "en": "Freighter 3"
+          },
+          "seed": "campaign-fc-plima-8-10",
+          "rules": {
+            "deal": {
+              "cells": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 85
+            }
+          ]
+        },
+        {
+          "id": "fc-plima-4",
+          "version": 1,
+          "name": {
+            "bs": "Teretnjak 4",
+            "en": "Freighter 4"
+          },
+          "seed": "campaign-fc-plima-18-23",
+          "rules": {
+            "deal": {
+              "cells": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 85
+            }
+          ]
+        },
+        {
+          "id": "fc-plima-5",
+          "version": 1,
+          "name": {
+            "bs": "Teretnjak 5",
+            "en": "Freighter 5"
+          },
+          "seed": "campaign-fc-plima-9-11",
+          "rules": {
+            "deal": {
+              "cells": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 90
+            }
+          ]
+        },
+        {
+          "id": "fc-plima-6",
+          "version": 1,
+          "name": {
+            "bs": "Teretnjak 6",
+            "en": "Freighter 6"
+          },
+          "seed": "campaign-fc-plima-11-14",
+          "rules": {
+            "deal": {
+              "cells": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 95
+            }
+          ]
+        },
+        {
+          "id": "fc-plima-7",
+          "version": 1,
+          "name": {
+            "bs": "Teretnjak 7",
+            "en": "Freighter 7"
+          },
+          "seed": "campaign-fc-plima-19-24",
+          "rules": {
+            "deal": {
+              "cells": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 100
+            }
+          ]
+        },
+        {
+          "id": "fc-plima-8",
+          "version": 1,
+          "name": {
+            "bs": "Teretnjak 8",
+            "en": "Freighter 8"
+          },
+          "seed": "campaign-fc-plima-17-21",
+          "rules": {
+            "deal": {
+              "cells": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 105
+            }
+          ]
+        },
+        {
+          "id": "fc-plima-9",
+          "version": 1,
+          "name": {
+            "bs": "Teretnjak 9",
+            "en": "Freighter 9"
+          },
+          "seed": "campaign-fc-plima-7-9",
+          "rules": {
+            "deal": {
+              "cells": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 115
+            }
+          ]
+        },
+        {
+          "id": "fc-plima-10",
+          "version": 1,
+          "name": {
+            "bs": "Teretnjak 10",
+            "en": "Freighter 10"
+          },
+          "seed": "campaign-fc-plima-10-13",
+          "rules": {
+            "deal": {
+              "cells": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 130
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 300,
+        "xp": 150,
+        "hints": 3
+      }
+    },
+    {
+      "id": "oluja",
+      "name": {
+        "bs": "Oluja",
+        "en": "The Storm"
+      },
+      "starsToUnlock": 21,
+      "intro": [
+        {
+          "text": {
+            "bs": "Oluja je tu! Prazna kolona sad prima samo kralja, a neki brodovi traže teret iste boje.",
+            "en": "The storm is here! An empty column now takes only a king, and some ships want cargo of the same suit."
+          }
+        },
+        {
+          "text": {
+            "bs": "Drži kormilo čvrsto, mornaru!",
+            "en": "Hold the helm tight, sailor!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Preživjeli smo oluju! Luka je sigurna. Mornaru, ti si sada kapetan.",
+            "en": "We survived the storm! The harbour is safe. Sailor, you are a captain now."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "fc-oluja-1",
+          "version": 1,
+          "name": {
+            "bs": "Brod u oluji 1",
+            "en": "Ship in the Storm 1"
+          },
+          "seed": "campaign-fc-oluja-3-11",
+          "rules": {
+            "deal": {
+              "cells": 3
+            },
+            "play": {
+              "buildBy": "suit"
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 60
+            }
+          ]
+        },
+        {
+          "id": "fc-oluja-2",
+          "version": 1,
+          "name": {
+            "bs": "Brod u oluji 2",
+            "en": "Ship in the Storm 2"
+          },
+          "seed": "campaign-fc-oluja-2-7",
+          "rules": {
+            "deal": {
+              "cells": 3
+            },
+            "play": {
+              "buildBy": "suit"
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 60
+            }
+          ]
+        },
+        {
+          "id": "fc-oluja-3",
+          "version": 1,
+          "name": {
+            "bs": "Brod u oluji 3",
+            "en": "Ship in the Storm 3"
+          },
+          "seed": "campaign-fc-oluja-1-6",
+          "rules": {
+            "deal": {
+              "cells": 3
+            },
+            "play": {
+              "buildBy": "suit"
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 75
+            }
+          ]
+        },
+        {
+          "id": "fc-oluja-4",
+          "version": 1,
+          "name": {
+            "bs": "Brod u oluji 4",
+            "en": "Ship in the Storm 4"
+          },
+          "seed": "campaign-fc-oluja-7-12",
+          "rules": {
+            "deal": {
+              "cells": 3
+            },
+            "play": {
+              "emptyColumn": "king"
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 75
+            }
+          ]
+        },
+        {
+          "id": "fc-oluja-5",
+          "version": 1,
+          "name": {
+            "bs": "Brod u oluji 5",
+            "en": "Ship in the Storm 5"
+          },
+          "seed": "campaign-fc-oluja-6-9",
+          "rules": {
+            "deal": {
+              "cells": 3
+            },
+            "play": {
+              "emptyColumn": "king"
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 95
+            }
+          ]
+        },
+        {
+          "id": "fc-oluja-6",
+          "version": 1,
+          "name": {
+            "bs": "Brod u oluji 6",
+            "en": "Ship in the Storm 6"
+          },
+          "seed": "campaign-fc-oluja-8-13",
+          "rules": {
+            "deal": {
+              "cells": 3
+            },
+            "play": {
+              "emptyColumn": "king"
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 110
+            }
+          ]
+        },
+        {
+          "id": "fc-oluja-7",
+          "version": 1,
+          "name": {
+            "bs": "Brod u oluji 7",
+            "en": "Ship in the Storm 7"
+          },
+          "seed": "campaign-fc-oluja-9-14",
+          "rules": {
+            "deal": {
+              "cells": 3
+            },
+            "play": {
+              "emptyColumn": "king"
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 115
+            }
+          ]
+        },
+        {
+          "id": "fc-oluja-8",
+          "version": 1,
+          "name": {
+            "bs": "Brod u oluji 8",
+            "en": "Ship in the Storm 8"
+          },
+          "seed": "campaign-fc-oluja-8-3",
+          "rules": {
+            "deal": {
+              "cells": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 70
+            }
+          ]
+        },
+        {
+          "id": "fc-oluja-9",
+          "version": 1,
+          "name": {
+            "bs": "Brod u oluji 9",
+            "en": "Ship in the Storm 9"
+          },
+          "seed": "campaign-fc-oluja-10-6",
+          "rules": {
+            "deal": {
+              "cells": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 95
+            }
+          ]
+        },
+        {
+          "id": "fc-oluja-10",
+          "version": 1,
+          "name": {
+            "bs": "Brod u oluji 10",
+            "en": "Ship in the Storm 10"
+          },
+          "seed": "campaign-fc-oluja-7-1",
+          "rules": {
+            "deal": {
+              "cells": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 125
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 450,
+        "xp": 220,
+        "hints": 5
+      }
+    }
+  ]
+}

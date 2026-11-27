@@ -11,3 +11,5 @@ export * from './resolve';
 export * from './rewards';
 export * from './missions';
 export * from './seasons';
+export * from './campaign';
+export * from './campaign-defaults';

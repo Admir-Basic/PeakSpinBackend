@@ -29,6 +29,9 @@ export interface GameFacts {
   yambFirstRoll?: number;
   raceWin?: boolean;
   newStars?: number;
+  /** kampanja (PLAN A8): završeno poglavlje (prvi put) i nivo sa prve 3★ */
+  chaptersCompleted?: number;
+  perfectLevels?: number;
   /** false za partije koje broje samo poseban događaj (npr. nova zvjezdica bez nove partije) */
   countsAsGame?: boolean;
 }
@@ -52,6 +55,8 @@ export function contribution(g: Goal, f: GameFacts): number {
     raceWins: f.raceWin ? 1 : 0,
     score: f.countsAsGame !== false && f.score !== undefined && f.score >= p ? 1 : 0,
     campaignStars: f.newStars ?? 0,
+    campaignChapters: f.chaptersCompleted ?? 0,
+    campaignPerfect: f.perfectLevels ?? 0,
   };
   return m[g.metric];
 }

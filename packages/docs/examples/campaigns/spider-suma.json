@@ -1,0 +1,807 @@
+{
+  "id": "spider-suma",
+  "game": "spider",
+  "version": 2,
+  "name": {
+    "bs": "Mostovi Mračne šume",
+    "en": "Bridges of the Dark Forest"
+  },
+  "guide": {
+    "id": "pletilja",
+    "name": {
+      "bs": "Pletilja",
+      "en": "Weaver"
+    }
+  },
+  "chapters": [
+    {
+      "id": "sumski-rub",
+      "name": {
+        "bs": "Šumski rub",
+        "en": "Forest Edge"
+      },
+      "starsToUnlock": 0,
+      "intro": [
+        {
+          "text": {
+            "bs": "Oh, zdravo! Ne boj se, ja sam Pletilja. Pauk, da, ali od onih dobrih.",
+            "en": "Oh, hello! Don’t be scared, I’m Weaver. A spider, yes, but one of the nice ones."
+          }
+        },
+        {
+          "text": {
+            "bs": "Od svakog niza od kralja do asa ispletem jedan most. Pomozi mi da putnici nađu put kroz šumu.",
+            "en": "From every run from king to ace I weave one bridge. Help me so travellers can find their way."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Rub šume je opet prohodan! Dublje unutra grane se prepliću... tamo će trebati dvije boje.",
+            "en": "The forest edge is passable again! Deeper in, the branches tangle... we’ll need two suits there."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sp-rub-1",
+          "version": 1,
+          "name": {
+            "bs": "Prvi most",
+            "en": "First bridge"
+          },
+          "seed": "campaign-sp-rub-1",
+          "rules": {
+            "deal": {
+              "suits": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 300000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 180
+            }
+          ]
+        },
+        {
+          "id": "sp-rub-2",
+          "version": 1,
+          "name": {
+            "bs": "Drugi most",
+            "en": "Second bridge"
+          },
+          "seed": "campaign-sp-rub-2",
+          "rules": {
+            "deal": {
+              "suits": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 300000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 175
+            }
+          ]
+        },
+        {
+          "id": "sp-rub-3",
+          "version": 1,
+          "name": {
+            "bs": "Treći most",
+            "en": "Third bridge"
+          },
+          "seed": "campaign-sp-rub-3",
+          "rules": {
+            "deal": {
+              "suits": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 300000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 170
+            }
+          ]
+        },
+        {
+          "id": "sp-rub-4",
+          "version": 1,
+          "name": {
+            "bs": "Četvrti most",
+            "en": "Fourth bridge"
+          },
+          "seed": "campaign-sp-rub-4",
+          "rules": {
+            "deal": {
+              "suits": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 300000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 165
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Psst, prazna kolona je zlata vrijedna. Ne troši je olako.",
+                "en": "Psst, an empty column is worth gold. Don’t waste it."
+              }
+            }
+          ]
+        },
+        {
+          "id": "sp-rub-5",
+          "version": 1,
+          "name": {
+            "bs": "Peti most",
+            "en": "Fifth bridge"
+          },
+          "seed": "campaign-sp-rub-5",
+          "rules": {
+            "deal": {
+              "suits": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 300000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 160
+            }
+          ]
+        },
+        {
+          "id": "sp-rub-6",
+          "version": 1,
+          "name": {
+            "bs": "Šesti most",
+            "en": "Sixth bridge"
+          },
+          "seed": "campaign-sp-rub-6",
+          "rules": {
+            "deal": {
+              "suits": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 300000
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 150
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "xp": 100,
+        "hints": 3
+      }
+    },
+    {
+      "id": "isprepleteno-granje",
+      "name": {
+        "bs": "Isprepleteno granje",
+        "en": "Tangled Branches"
+      },
+      "starsToUnlock": 8,
+      "intro": [
+        {
+          "text": {
+            "bs": "Dublje u šumi grane se prepliću u dvije boje. Niz složi samo od jedne boje!",
+            "en": "Deeper in the forest, branches tangle in two suits. Build a run of one suit only!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Mostovi preko granja stoje! Još samo srce šume.",
+            "en": "The bridges over the branches hold! Only the heart of the forest is left."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sp-granje-1",
+          "version": 1,
+          "name": {
+            "bs": "Granje 1",
+            "en": "Branches 1"
+          },
+          "seed": "campaign-sp-granje-1",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-granje-2",
+          "version": 1,
+          "name": {
+            "bs": "Granje 2",
+            "en": "Branches 2"
+          },
+          "seed": "campaign-sp-granje-2",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-granje-3",
+          "version": 1,
+          "name": {
+            "bs": "Granje 3",
+            "en": "Branches 3"
+          },
+          "seed": "campaign-sp-granje-3",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-granje-4",
+          "version": 1,
+          "name": {
+            "bs": "Granje 4",
+            "en": "Branches 4"
+          },
+          "seed": "campaign-sp-granje-4",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-granje-5",
+          "version": 1,
+          "name": {
+            "bs": "Granje 5",
+            "en": "Branches 5"
+          },
+          "seed": "campaign-sp-granje-5",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-granje-6",
+          "version": 1,
+          "name": {
+            "bs": "Granje 6",
+            "en": "Branches 6"
+          },
+          "seed": "campaign-sp-granje-6",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-granje-7",
+          "version": 1,
+          "name": {
+            "bs": "Granje 7",
+            "en": "Branches 7"
+          },
+          "seed": "campaign-sp-granje-7",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-granje-8",
+          "version": 1,
+          "name": {
+            "bs": "Granje 8",
+            "en": "Branches 8"
+          },
+          "seed": "campaign-sp-granje-8",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 350,
+        "xp": 180,
+        "hints": 4
+      }
+    },
+    {
+      "id": "srce-sume",
+      "name": {
+        "bs": "Srce šume",
+        "en": "Heart of the Forest"
+      },
+      "starsToUnlock": 18,
+      "intro": [
+        {
+          "text": {
+            "bs": "U srcu šume sve četiri boje su zapetljane. Ovo je pravi ispit za pletilje.",
+            "en": "In the heart of the forest all four suits are tangled. This is a real test for weavers."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Šuma je opet puna puteva. Putnici te pozdravljaju, a ja ti pletem šal. Osam pari naočala ne laže.",
+            "en": "The forest is full of paths again. Travellers greet you, and I am knitting you a scarf. Eight pairs of glasses do not lie."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sp-srce-1",
+          "version": 1,
+          "name": {
+            "bs": "Srce šume 1",
+            "en": "Forest Heart 1"
+          },
+          "seed": "campaign-sp-srce-1",
+          "rules": {
+            "deal": {
+              "suits": 4
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-srce-2",
+          "version": 1,
+          "name": {
+            "bs": "Srce šume 2",
+            "en": "Forest Heart 2"
+          },
+          "seed": "campaign-sp-srce-2",
+          "rules": {
+            "deal": {
+              "suits": 4
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-srce-3",
+          "version": 1,
+          "name": {
+            "bs": "Srce šume 3",
+            "en": "Forest Heart 3"
+          },
+          "seed": "campaign-sp-srce-3",
+          "rules": {
+            "deal": {
+              "suits": 4
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-srce-4",
+          "version": 1,
+          "name": {
+            "bs": "Srce šume 4",
+            "en": "Forest Heart 4"
+          },
+          "seed": "campaign-sp-srce-4",
+          "rules": {
+            "deal": {
+              "suits": 4
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-srce-5",
+          "version": 1,
+          "name": {
+            "bs": "Srce šume 5",
+            "en": "Forest Heart 5"
+          },
+          "seed": "campaign-sp-srce-5",
+          "rules": {
+            "deal": {
+              "suits": 4
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-srce-6",
+          "version": 1,
+          "name": {
+            "bs": "Srce šume 6",
+            "en": "Forest Heart 6"
+          },
+          "seed": "campaign-sp-srce-6",
+          "rules": {
+            "deal": {
+              "suits": 4
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-srce-7",
+          "version": 1,
+          "name": {
+            "bs": "Srce šume 7",
+            "en": "Forest Heart 7"
+          },
+          "seed": "campaign-sp-srce-7",
+          "rules": {
+            "deal": {
+              "suits": 4
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-srce-8",
+          "version": 1,
+          "name": {
+            "bs": "Srce šume 8",
+            "en": "Forest Heart 8"
+          },
+          "seed": "campaign-sp-srce-8",
+          "rules": {
+            "deal": {
+              "suits": 4
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 500,
+        "xp": 250,
+        "hints": 5
+      }
+    }
+  ]
+}

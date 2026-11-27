@@ -1,0 +1,56 @@
+import { FreeCellEngine, type FreeCellResult } from '@peakspin/engine-freecell';
+import { KockiceEngine, type KockiceResult } from '@peakspin/engine-kockice';
+import { PeaksEngine, type PeaksResult } from '@peakspin/engine-peaks';
+import { SpiderEngine, type SpiderResult } from '@peakspin/engine-spider';
+import { SpinYambEngine, type SpinYambResult } from '@peakspin/engine-spinyamb';
+import type { GameId, PeaksLayout } from '@peakspin/rules-schema';
+
+/** Stream rolni u solo Spin Yambu (isto kao SpinYambSession u aplikaciji). */
+export const SOLO_STREAM = 'solo';
+
+export type AnyResult = PeaksResult | FreeCellResult | KockiceResult | SpiderResult | SpinYambResult;
+
+export class ReplayError extends Error {
+  constructor(
+    readonly code: 'INVALID_REPLAY' | 'NOT_FINISHED',
+    message: string = code,
+  ) {
+    super(message);
+  }
+}
+
+interface AnyEngine {
+  createGame(i: { rules: never; seed: string; setup: never }): unknown;
+  applyAction(s: never, a: never): { ok: true; state: unknown } | { ok: false; error: { code: string } };
+  getResult(s: never): AnyResult | null;
+}
+const ENGINES: Record<GameId, AnyEngine> = {
+  peaks: PeaksEngine as unknown as AnyEngine,
+  freecell: FreeCellEngine as unknown as AnyEngine,
+  kockice: KockiceEngine as unknown as AnyEngine,
+  spider: SpiderEngine as unknown as AnyEngine,
+  spinyamb: SpinYambEngine as unknown as AnyEngine,
+};
+
+/**
+ * Ponovo odigra solo partiju bilo koje igre (pravila su već provjerena šemom) i vrati rezultat enginea.
+ * Vrijeme akcija ne smije ići unazad; partija mora biti završena.
+ */
+export function replayGame(game: 'peaks', rules: unknown, seed: string, actions: readonly { at: number }[], layout: PeaksLayout): PeaksResult;
+export function replayGame(game: GameId, rules: unknown, seed: string, actions: readonly { at: number }[], layout?: PeaksLayout): AnyResult;
+export function replayGame(game: GameId, rules: unknown, seed: string, actions: readonly { at: number }[], layout?: PeaksLayout): AnyResult {
+  const engine = ENGINES[game];
+  const setup = game === 'peaks' ? { layout } : game === 'spinyamb' ? { streamKey: SOLO_STREAM } : {};
+  let state = engine.createGame({ rules: rules as never, seed, setup: setup as never });
+  let last = 0;
+  for (const [i, a] of actions.entries()) {
+    if (a.at < last) throw new ReplayError('INVALID_REPLAY', `akcija #${i}: vrijeme ide unazad`);
+    last = a.at;
+    const r = engine.applyAction(state as never, a as never);
+    if (!r.ok) throw new ReplayError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
+    state = r.state;
+  }
+  const res = engine.getResult(state as never);
+  if (!res) throw new ReplayError('NOT_FINISHED', 'Partija nije završena');
+  return res;
+}

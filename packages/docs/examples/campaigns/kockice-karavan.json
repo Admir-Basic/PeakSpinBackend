@@ -1,0 +1,471 @@
+{
+  "id": "kockice-karavan",
+  "game": "kockice",
+  "version": 2,
+  "name": {
+    "bs": "Karavan na putu",
+    "en": "Caravan on the Road"
+  },
+  "guide": {
+    "id": "kocko",
+    "name": {
+      "bs": "Kocko",
+      "en": "Dicey"
+    }
+  },
+  "chapters": [
+    {
+      "id": "konaciste",
+      "name": {
+        "bs": "Konačište",
+        "en": "The Inn"
+      },
+      "starsToUnlock": 0,
+      "intro": [
+        {
+          "text": {
+            "bs": "Zdravo! Ja sam Kocko. Kockica. Govoreća. Da, i ja sam iznenađen.",
+            "en": "Hi! I’m Dicey. A die. A talking one. Yes, I’m surprised too."
+          }
+        },
+        {
+          "text": {
+            "bs": "Karavan kreće u zoru, a mjesto u njemu se osvaja kockama. Siguran sam da će pasti šestica!",
+            "en": "The caravan leaves at dawn and a seat is won with dice. I’m sure we’ll roll a six!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Imamo mjesto u karavanu! Sljedeća stanica: planinski prolaz. Tamo igraju ozbiljnije.",
+            "en": "We’ve got a seat in the caravan! Next stop: the mountain pass. They play harder there."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "ko-konaciste-1",
+          "version": 1,
+          "name": {
+            "bs": "Izazivač 1",
+            "en": "Challenger 1"
+          },
+          "rules": {
+            "target": {
+              "points": 3000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ko-konaciste-2",
+          "version": 1,
+          "name": {
+            "bs": "Izazivač 2",
+            "en": "Challenger 2"
+          },
+          "rules": {
+            "target": {
+              "points": 4000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ko-konaciste-3",
+          "version": 1,
+          "name": {
+            "bs": "Izazivač 3",
+            "en": "Challenger 3"
+          },
+          "rules": {
+            "target": {
+              "points": 4500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Znaš kad treba stati? Ni ja. Ali kažu da pametni upišu na vrijeme.",
+                "en": "Know when to stop? Me neither. But they say the smart ones bank in time."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko-konaciste-4",
+          "version": 1,
+          "name": {
+            "bs": "Izazivač 4",
+            "en": "Challenger 4"
+          },
+          "rules": {
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ko-konaciste-5",
+          "version": 1,
+          "name": {
+            "bs": "Izazivač 5",
+            "en": "Challenger 5"
+          },
+          "rules": {
+            "target": {
+              "points": 6000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ko-konaciste-6",
+          "version": 1,
+          "name": {
+            "bs": "Izazivač 6",
+            "en": "Challenger 6"
+          },
+          "rules": {
+            "target": {
+              "points": 7000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 150,
+        "xp": 80,
+        "hints": 2
+      }
+    },
+    {
+      "id": "planinski-prolaz",
+      "name": {
+        "bs": "Planinski prolaz",
+        "en": "Mountain Pass"
+      },
+      "starsToUnlock": 8,
+      "intro": [
+        {
+          "text": {
+            "bs": "Planinski prolaz! Ovdje igraju ozbiljno: manje poteza, a prvi upis mora biti velik.",
+            "en": "The mountain pass! They play seriously here: fewer turns, and the first entry must be big."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Prošli smo prolaz! Karavan ide dalje, a ja sam i dalje siguran: sljedeća je šestica.",
+            "en": "We made it through the pass! The caravan moves on, and I am still sure: the next one is a six."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "ko-prolaz-1",
+          "version": 1,
+          "name": {
+            "bs": "Stražar",
+            "en": "The Guard"
+          },
+          "rules": {
+            "target": {
+              "points": 4000
+            },
+            "turns": {
+              "count": 8
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ko-prolaz-2",
+          "version": 1,
+          "name": {
+            "bs": "Krčmar",
+            "en": "The Innkeeper"
+          },
+          "rules": {
+            "target": {
+              "points": 5000
+            },
+            "turns": {
+              "openingMin": 350
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ko-prolaz-3",
+          "version": 1,
+          "name": {
+            "bs": "Pastir",
+            "en": "The Shepherd"
+          },
+          "rules": {
+            "target": {
+              "points": 4500
+            },
+            "turns": {
+              "count": 8,
+              "openingMin": 300
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 7
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ko-prolaz-4",
+          "version": 1,
+          "name": {
+            "bs": "Trgovac",
+            "en": "The Merchant"
+          },
+          "rules": {
+            "target": {
+              "points": 6000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ko-prolaz-5",
+          "version": 1,
+          "name": {
+            "bs": "Mudrac",
+            "en": "The Sage"
+          },
+          "rules": {
+            "target": {
+              "points": 5500
+            },
+            "turns": {
+              "count": 8,
+              "openingMin": 500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 7
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ko-prolaz-6",
+          "version": 1,
+          "name": {
+            "bs": "Vođa karavana",
+            "en": "Caravan Master"
+          },
+          "rules": {
+            "target": {
+              "points": 7000
+            },
+            "turns": {
+              "openingMin": 500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 9
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 300,
+        "xp": 150,
+        "hints": 3
+      }
+    }
+  ]
+}

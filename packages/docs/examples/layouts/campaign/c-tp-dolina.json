@@ -1,0 +1,234 @@
+{
+  "id": "c-tp-dolina",
+  "name": {
+    "bs": "Dolina",
+    "en": "The Valley"
+  },
+  "variant": "tripeaks",
+  "version": 1,
+  "pools": [
+    "campaign"
+  ],
+  "tags": [
+    "campaign"
+  ],
+  "tiles": [
+    {
+      "id": "t300",
+      "kind": "card",
+      "x": 0,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t302",
+      "kind": "card",
+      "x": 1,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t304",
+      "kind": "card",
+      "x": 2,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t306",
+      "kind": "card",
+      "x": 3,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t308",
+      "kind": "card",
+      "x": 4,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t310",
+      "kind": "card",
+      "x": 5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t312",
+      "kind": "card",
+      "x": 6,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t314",
+      "kind": "card",
+      "x": 7,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t316",
+      "kind": "card",
+      "x": 8,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t318",
+      "kind": "card",
+      "x": 9,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t201",
+      "kind": "card",
+      "x": 0.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t300",
+        "t302"
+      ]
+    },
+    {
+      "id": "t203",
+      "kind": "card",
+      "x": 1.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t302",
+        "t304"
+      ]
+    },
+    {
+      "id": "t207",
+      "kind": "card",
+      "x": 3.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t306",
+        "t308"
+      ]
+    },
+    {
+      "id": "t209",
+      "kind": "card",
+      "x": 4.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t308",
+        "t310"
+      ]
+    },
+    {
+      "id": "t211",
+      "kind": "card",
+      "x": 5.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t310",
+        "t312"
+      ]
+    },
+    {
+      "id": "t215",
+      "kind": "card",
+      "x": 7.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t314",
+        "t316"
+      ]
+    },
+    {
+      "id": "t217",
+      "kind": "card",
+      "x": 8.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t316",
+        "t318"
+      ]
+    },
+    {
+      "id": "t102",
+      "kind": "card",
+      "x": 1,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t201",
+        "t203"
+      ]
+    },
+    {
+      "id": "t108",
+      "kind": "card",
+      "x": 4,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t207",
+        "t209"
+      ]
+    },
+    {
+      "id": "t110",
+      "kind": "card",
+      "x": 5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t209",
+        "t211"
+      ]
+    },
+    {
+      "id": "t116",
+      "kind": "card",
+      "x": 8,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t215",
+        "t217"
+      ]
+    },
+    {
+      "id": "t009",
+      "kind": "card",
+      "x": 4.5,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "t108",
+        "t110"
+      ]
+    }
+  ],
+  "stars": [
+    54500,
+    76000,
+    98000
+  ]
+}

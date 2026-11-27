@@ -1,6 +1,13 @@
 import type { Db } from './db';
 import { hashJson } from '@peakspin/net';
 import {
+  CampaignSchema,
+  STARTER_CAMPAIGNS,
+  campaignEngine,
+  campaignFromLayouts,
+  mergeRules,
+  type Campaign,
+  type CampaignGame,
   PEAKS_DEFAULT_RULES,
   PeaksLayoutDraftSchema,
   PeaksLayoutSchema,
@@ -58,16 +65,22 @@ export interface ClientRules {
   rules: unknown;
 }
 
-/** GET /content: pravila po igri i modu + nivoi. */
+/** GET /content: pravila po igri i modu + nivoi + kampanje (po jedna objavljena za svaku igru). */
 export interface ClientContent {
-  rules: {
-    peaks: { quick: ClientRules; race: ClientRules; campaign: ClientRules };
-    spinyamb: { quick: ClientRules; race: ClientRules };
-    freecell: { quick: ClientRules; race: ClientRules };
-    kockice: { quick: ClientRules; race: ClientRules };
-    spider: { quick: ClientRules; race: ClientRules };
-  };
+  rules: Record<GameId, { quick: ClientRules; race: ClientRules; campaign: ClientRules }>;
   layouts: PeaksLayout[];
+  campaigns: Campaign[];
+}
+
+/** Kampanja kako je čuva server (jedan zapis po verziji; objavljena se ne mijenja, kao RuleSet). */
+export interface StoredCampaign {
+  id: string;
+  game: CampaignGame;
+  version: number;
+  status: 'draft' | 'published' | 'archived';
+  campaign: Campaign;
+  updatedAt: string;
+  publishedAt?: string;
 }
 
 export const RuleSetInputSchema = z.object({
@@ -122,11 +135,12 @@ const slug = (s: string) =>
 export class ContentStore {
   private rulesets: StoredRuleSet[] = [];
   private layouts = new Map<string, PeaksLayout>();
+  private campaigns: StoredCampaign[] = [];
 
   private constructor(private readonly db: Db) {}
 
   /** Učita sadržaj iz baze; prvo pokretanje: objavljeni defaulti iz rules-schema i nivoi iz packages/docs/examples. */
-  static async load(db: Db, seedLayouts: PeaksLayout[]): Promise<ContentStore> {
+  static async load(db: Db, seedLayouts: PeaksLayout[], campaignSeed: { layouts: PeaksLayout[]; campaigns: unknown[] } = { layouts: [], campaigns: [] }): Promise<ContentStore> {
     const store = new ContentStore(db);
     for (const r of await db.ruleSet.findMany()) {
       store.rulesets.push({
@@ -172,6 +186,15 @@ export class ContentStore {
     const have = new Set([...store.layouts.values()].map((l) => l.variant));
     for (const l of seedLayouts)
       if (!have.has(l.variant) || (l.tags.includes('obstacles') && !store.layouts.has(l.id))) await store.persistLayout(l);
+    // kampanje (PLAN A8); igra bez kampanje u bazi dobije ugrađeno prvo poglavlje (Peaks i Mahjong: iz rasporeda)
+    for (const r of await db.campaign.findMany()) {
+      const p = CampaignSchema.safeParse(r.data);
+      if (!p.success) continue; // neispravan zapis se preskače (ne ruši server)
+      store.campaigns.push({ id: r.id, game: r.game as CampaignGame, version: r.version, status: r.status as StoredCampaign['status'], campaign: p.data, updatedAt: r.updatedAt.toISOString(), publishedAt: r.publishedAt?.toISOString() });
+    }
+    for (const c of Object.values(STARTER_CAMPAIGNS))
+      if (!store.campaigns.some((x) => x.game === c.game)) await store.writeCampaign({ id: c.id, game: c.game, version: 1, status: 'published', campaign: c, updatedAt: now(), publishedAt: now() });
+    await store.seedCampaigns(campaignSeed);
     return store;
   }
 
@@ -286,6 +309,107 @@ export class ContentStore {
     return { id: 'builtin', game, version: 0, status: 'published', name: 'builtin', target: { type: 'global' }, rulesHash: hashJson(rules), rules, updatedAt: now() };
   }
 
+  // ─────────────────────────── kampanje (PLAN A8) ───────────────────────────
+
+  private async writeCampaign(c: StoredCampaign) {
+    const data = { game: c.game, status: c.status, data: c.campaign as object, updatedAt: new Date(c.updatedAt), publishedAt: c.publishedAt ? new Date(c.publishedAt) : null };
+    await this.db.campaign.upsert({ where: { id_version: { id: c.id, version: c.version } }, create: { id: c.id, version: c.version, ...data }, update: data });
+    this.campaigns = this.campaigns.filter((x) => !(x.id === c.id && x.version === c.version));
+    this.campaigns.push(c);
+  }
+
+  /**
+   * Sadržaj iz `pnpm gen:campaign` (PLAN A8.4): rasporedi kampanja kojih nema (ili su stariji), pa kampanja
+   * čija je verzija veća od zadnje u bazi postane objavljena. Izmjena iz dashboarda ima veću verziju, pa je ne pregazi.
+   */
+  private async seedCampaigns(seed: { layouts: PeaksLayout[]; campaigns: unknown[] }) {
+    for (const l of seed.layouts) if ((this.layouts.get(l.id)?.version ?? 0) < l.version) await this.persistLayout(l);
+    for (const raw of seed.campaigns) {
+      let c: Campaign;
+      try {
+        c = this.checkCampaign(raw);
+      } catch (e) {
+        console.warn('[content] kampanja iz primjera nije ispravna, preskačem:', (e as ContentError).issues ?? e);
+        continue;
+      }
+      const cur = this.campaignVersions(c.id)[0];
+      if (cur && cur.version >= c.version) continue;
+      for (const old of this.campaigns.filter((x) => x.game === c.game && x.status === 'published')) await this.writeCampaign({ ...old, status: 'archived' });
+      await this.writeCampaign({ id: c.id, game: c.game, version: c.version, status: 'published', campaign: c, updatedAt: now(), publishedAt: now() });
+    }
+  }
+
+  /** Najnovija verzija svake kampanje (admin). */
+  listCampaigns(): StoredCampaign[] {
+    const latest = new Map<string, StoredCampaign>();
+    for (const c of this.campaigns) if ((latest.get(c.id)?.version ?? 0) < c.version) latest.set(c.id, c);
+    return [...latest.values()].sort((a, b) => a.game.localeCompare(b.game) || a.id.localeCompare(b.id));
+  }
+
+  campaignVersions(id: string): StoredCampaign[] {
+    return this.campaigns.filter((c) => c.id === id).sort((a, b) => b.version - a.version);
+  }
+
+  getStoredCampaign(id: string, version?: number): StoredCampaign {
+    const v = this.campaignVersions(id);
+    const c = version === undefined ? v[0] : v.find((x) => x.version === version);
+    if (!c) throw new ContentError('NOT_FOUND', `Kampanja ${id} ne postoji`);
+    return c;
+  }
+
+  /**
+   * Objavljena kampanja igre (najnovija objava). Peaks i Mahjong bez objavljene kampanje: iz rasporeda
+   * sa pool-om `campaign`, pa novi nivo iz editora odmah ulazi u kampanju (kao prije A8).
+   */
+  campaign(game: CampaignGame): Campaign | null {
+    const pub = this.campaigns.filter((c) => c.game === game && c.status === 'published').sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))[0];
+    if (pub) return pub.campaign;
+    return game === 'peaks' || game === 'mahjong' ? campaignFromLayouts(game, this.listLayouts()) : null;
+  }
+
+  /** Šema + pravila svakog nivoa (spojena sa pravilima kampanje te igre) + rasporedi Peaksa i Mahjonga. */
+  private checkCampaign(input: unknown): Campaign {
+    const p = CampaignSchema.safeParse(input);
+    if (!p.success) throw new ContentError('INVALID', 'Kampanja nije ispravna', p.error.issues);
+    const c = p.data;
+    const engine = campaignEngine(c.game);
+    const base = this.resolve(engine as 'peaks', 'campaign').rules;
+    const issues: string[] = [];
+    for (const l of c.chapters.flatMap((ch) => ch.levels)) {
+      const r = rulesSchemaFor(engine).safeParse(mergeRules(base, l.rules));
+      if (!r.success) issues.push(`${l.id}: pravila nisu ispravna (${r.error.issues.map((i) => i.path.join('.')).join(', ')})`);
+      if (l.layoutId) {
+        const layout = this.layouts.get(l.layoutId);
+        if (!layout) issues.push(`${l.id}: raspored ${l.layoutId} ne postoji`);
+        else if ((layout.variant === 'mahjong') !== (c.game === 'mahjong')) issues.push(`${l.id}: raspored ${l.layoutId} nije za ${c.game}`);
+      }
+    }
+    if (issues.length) throw new ContentError('INVALID', 'Kampanja nije ispravna', issues);
+    return c;
+  }
+
+  /** Snima nacrt kampanje. Ako je zadnja verzija objavljena (ili arhivirana), pravi novi nacrt (verzija + 1). */
+  async saveCampaign(input: unknown): Promise<StoredCampaign> {
+    const c = this.checkCampaign(input);
+    const cur = this.campaignVersions(c.id)[0];
+    if (cur && cur.game !== c.game) throw new ContentError('CONFLICT', `Kampanja ${c.id} je za ${cur.game}`);
+    const version = !cur ? 1 : cur.status === 'draft' ? cur.version : cur.version + 1;
+    const stored: StoredCampaign = { id: c.id, game: c.game, version, status: 'draft', campaign: { ...c, version }, updatedAt: now() };
+    await this.writeCampaign(stored);
+    return stored;
+  }
+
+  /** Objava: nacrt postaje objavljen; prethodno objavljena kampanja iste igre se arhivira (jedna po igri). */
+  async publishCampaign(id: string): Promise<StoredCampaign> {
+    const cur = this.getStoredCampaign(id);
+    if (cur.status !== 'draft') throw new ContentError('NOT_DRAFT', 'Objavljuje se samo nacrt');
+    this.checkCampaign(cur.campaign);
+    for (const old of this.campaigns.filter((x) => x.game === cur.game && x.status === 'published')) await this.writeCampaign({ ...old, status: 'archived' });
+    const stored: StoredCampaign = { ...cur, status: 'published', publishedAt: now(), updatedAt: now() };
+    await this.writeCampaign(stored);
+    return stored;
+  }
+
   // ─────────────────────────── Peaks nivoi ───────────────────────────
 
   listLayouts(): PeaksLayout[] {
@@ -327,19 +451,16 @@ export class ContentStore {
 
   /**
    * Sve što aplikacija treba za solo i LAN: pravila po igri i modu + nivoi (brza igra i kampanja).
-   * `etag` se mijenja samo kad se sadržaj promijeni (objava pravila, snimljen nivo).
+   * `etag` se mijenja samo kad se sadržaj promijeni (objava pravila ili kampanje, snimljen nivo).
    */
   clientContent(): { etag: string; body: ClientContent } {
     const pick = (rs: StoredRuleSet) => ({ id: rs.id, version: rs.version, rulesHash: rs.rulesHash, rules: rs.rules });
+    const modes = (g: GameId) => ({ quick: pick(this.resolve(g as 'peaks', 'quick')), race: pick(this.resolve(g as 'peaks', 'race')), campaign: pick(this.resolve(g as 'peaks', 'campaign')) });
+    const games: CampaignGame[] = ['peaks', 'mahjong', 'freecell', 'spider', 'kockice', 'spinyamb'];
     const body: ClientContent = {
-      rules: {
-        peaks: { quick: pick(this.resolve('peaks', 'quick')), race: pick(this.resolve('peaks', 'race')), campaign: pick(this.resolve('peaks', 'campaign')) },
-        spinyamb: { quick: pick(this.resolve('spinyamb', 'quick')), race: pick(this.resolve('spinyamb', 'race')) },
-        freecell: { quick: pick(this.resolve('freecell', 'quick')), race: pick(this.resolve('freecell', 'race')) },
-        kockice: { quick: pick(this.resolve('kockice', 'quick')), race: pick(this.resolve('kockice', 'race')) },
-        spider: { quick: pick(this.resolve('spider', 'quick')), race: pick(this.resolve('spider', 'race')) },
-      },
+      rules: { peaks: modes('peaks'), spinyamb: modes('spinyamb'), freecell: modes('freecell'), kockice: modes('kockice'), spider: modes('spider') },
       layouts: this.listLayouts().filter((l) => l.pools.includes('quick') || l.pools.includes('campaign')),
+      campaigns: games.map((g) => this.campaign(g)).filter((c): c is Campaign => !!c),
     };
     return { etag: `"${hashJson(body)}"`, body };
   }

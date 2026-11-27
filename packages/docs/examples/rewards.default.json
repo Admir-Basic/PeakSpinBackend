@@ -45,6 +45,8 @@
     "coins": 50,
     "xp": 20
   },
+  "hintsStart": 5,
+  "campaignThreeStarsHints": 1,
   "offlineDailyCapCoins": 300,
   "xpPerLevel": 100
 }

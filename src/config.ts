@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_DATABASE_URL } from './db';
@@ -32,6 +32,8 @@ export interface ServerConfig {
   rulesVersion: number;
   /** layouti za utrku (skup "quick") */
   layouts: PeaksLayout[];
+  /** kampanje iz `pnpm gen:campaign` (PLAN A8.4): rasporedi i kampanje koje server objavi kad je verzija veća */
+  campaignSeed: CampaignSeed;
   /** brzi meč: koliko čekati na još igrača kad ih ima dovoljno (ms) */
   quickStartMs: number;
   /** Postgres (Prisma); lokalno `pnpm db:up` */
@@ -60,6 +62,17 @@ export function loadLayouts(dir = join(root, 'packages/docs/examples/layouts')):
     .map((f) => PeaksLayoutSchema.parse(JSON.parse(readFileSync(join(dir, f), 'utf8'))));
 }
 
+export interface CampaignSeed {
+  layouts: PeaksLayout[];
+  campaigns: unknown[];
+}
+
+/** Generisani sadržaj kampanja: `layouts/campaign/*.json` i `campaigns/*.json` (nema foldera = prazno). */
+export function loadCampaignSeed(dir = join(root, 'packages/docs/examples')): CampaignSeed {
+  const read = (d: string) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(d, f), 'utf8')) as unknown) : []);
+  return { layouts: read(join(dir, 'layouts/campaign')).map((l) => PeaksLayoutSchema.parse(l)), campaigns: read(join(dir, 'campaigns')) };
+}
+
 const DEV_SECRETS = new Set(['dev-jwt-secret-promijeni-u-produkciji', 'dev-admin']);
 
 /** U produkciji (NODE_ENV=production) server ne kreće sa dev tajnama ili prekratkim tajnama. Vraća listu problema. */
@@ -82,6 +95,7 @@ export function defaultConfig(over: Partial<ServerConfig> = {}): ServerConfig {
     rules: { peaks: PEAKS_DEFAULT_RULES, spinyamb: SPINYAMB_MULTIPLAYER_RULES, freecell: FREECELL_MULTIPLAYER_RULES, kockice: KOCKICE_DEFAULT_RULES, spider: SPIDER_MULTIPLAYER_RULES },
     rulesVersion: 1,
     layouts: loadLayouts(),
+    campaignSeed: loadCampaignSeed(),
     quickStartMs: 10_000,
     databaseUrl: process.env.DATABASE_URL ?? DEFAULT_DATABASE_URL,
     jwtSecret: process.env.JWT_SECRET ?? 'dev-jwt-secret-promijeni-u-produkciji',

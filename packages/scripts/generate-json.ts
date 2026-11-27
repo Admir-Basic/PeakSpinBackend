@@ -27,7 +27,7 @@ import {
   FREECELL_DEFAULT_RULES,
   FREECELL_MULTIPLAYER_RULES,
   FreeCellRuleSetSchema,
-  FreeCellRulesSchema, KOCKICE_DEFAULT_RULES, KockiceRulesSchema, KockiceRuleSetSchema, SPIDER_DEFAULT_RULES, SPIDER_MULTIPLAYER_RULES, SpiderRulesSchema, SpiderRuleSetSchema } from '@peakspin/rules-schema';
+  FreeCellRulesSchema, KOCKICE_DEFAULT_RULES, KockiceRulesSchema, KockiceRuleSetSchema, SPIDER_DEFAULT_RULES, SPIDER_MULTIPLAYER_RULES, SpiderRulesSchema, SpiderRuleSetSchema, CampaignSchema } from '@peakspin/rules-schema';
 
 // putanje ispod su relativne na folder packages/
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
@@ -64,4 +64,6 @@ write('docs/examples/missions.default.json', MissionRulesSchema.parse(DEFAULT_MI
 write('docs/schema/missions.schema.json', z.toJSONSchema(MissionRulesSchema, opts));
 write('docs/examples/seasons.default.json', SeasonRulesSchema.parse(DEFAULT_SEASON_RULES));
 write('docs/schema/seasons.schema.json', z.toJSONSchema(SeasonRulesSchema, opts));
+// kampanje (PLAN A8): šema za editor u dashboardu (same kampanje piše `pnpm gen:campaign`)
+write('docs/schema/campaign.schema.json', z.toJSONSchema(CampaignSchema, opts));
 console.log('JSON generisan u packages/docs/examples i packages/docs/schema');

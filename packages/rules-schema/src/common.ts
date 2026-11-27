@@ -6,7 +6,7 @@ export type GameId = z.infer<typeof GameIdSchema>;
 
 /**
  * Modovi igre.
- * - campaign:   fiksni nivoi na mapi (samo Peaks)
+ * - campaign:   kampanja: poglavlja i nivoi (PLAN A8), svaka igra svoja
  * - quick:      solo, nasumičan layout/seed
  * - race:       sync utrka, isti seed za sve
  * - challenge:  async, isti seed, igra se kad ko stigne
@@ -17,10 +17,10 @@ export type GameMode = z.infer<typeof GameModeSchema>;
 
 export const GAME_MODES: Record<GameId, readonly GameMode[]> = {
   peaks: ['campaign', 'quick', 'race', 'challenge', 'tournament'],
-  spinyamb: ['quick', 'race', 'challenge', 'tournament'],
-  freecell: ['quick', 'race', 'challenge', 'tournament'],
-  kockice: ['quick', 'race', 'challenge', 'tournament'],
-  spider: ['quick', 'race', 'challenge', 'tournament'],
+  spinyamb: ['campaign', 'quick', 'race', 'challenge', 'tournament'],
+  freecell: ['campaign', 'quick', 'race', 'challenge', 'tournament'],
+  kockice: ['campaign', 'quick', 'race', 'challenge', 'tournament'],
+  spider: ['campaign', 'quick', 'race', 'challenge', 'tournament'],
 };
 
 /** Modovi u kojima se dijele globalne nagrade i rejting: samo uz serversku validaciju. */

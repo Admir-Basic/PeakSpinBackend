@@ -1,5 +1,5 @@
 import type { Db } from '../db';
-import { walletOf, type Wallet } from '../rewards';
+import { currentRewardRules, walletOf, type Wallet } from '../rewards';
 import type { IdTokenVerifier } from './idtoken';
 import { REFRESH_TTL_DAYS, displayName, newEmailCode, newRefreshToken, sameHash, sha256, type TokenService } from './tokens';
 
@@ -77,7 +77,7 @@ export class AuthService {
   ) {}
 
   async createGuest(deviceName?: string): Promise<Session> {
-    const p = await this.db.player.create({ data: {} });
+    const p = await this.db.player.create({ data: { hints: currentRewardRules().hintsStart } });
     return this.issue(p.id, deviceName);
   }
 
@@ -177,7 +177,7 @@ export class AuthService {
     }
     let playerId = currentPlayerId;
     if (playerId && !(await this.db.player.findUnique({ where: { id: playerId } }))) playerId = null;
-    if (!playerId) playerId = (await this.db.player.create({ data: {} })).id;
+    if (!playerId) playerId = (await this.db.player.create({ data: { hints: currentRewardRules().hintsStart } })).id;
     await this.db.identity.create({ data: { playerId, provider, subject, email } });
     return this.issue(playerId, deviceName);
   }

@@ -1,0 +1,323 @@
+import { z } from 'zod';
+import { LocalizedTextSchema, m, type LocalizedText } from './meta';
+import type { PeaksLayout } from './peaks-layout';
+
+/**
+ * Kampanje (PLAN A8): svaka igra ima svoju kampanju (poglavlja → nivoi) i svoju priču.
+ * Nivo mijenja pravila kampanje te igre (`rules`), a zvjezdice daju ciljevi nad rezultatom enginea.
+ * Sve ovdje je čisto (bez I/O), pa aplikacija i server računaju isto.
+ */
+
+/** Igre sa kampanjom. Mahjong je tehnički Peaks, ali ima svoju kampanju i priču. Nova igra = nova vrijednost. */
+export const CampaignGameSchema = z.enum(['peaks', 'mahjong', 'freecell', 'spider', 'kockice', 'spinyamb']);
+export type CampaignGame = z.infer<typeof CampaignGameSchema>;
+
+/** Engine iza igre kampanje (Mahjong = Peaks engine sa `variant: 'mahjong'`). */
+export const campaignEngine = (g: CampaignGame) => (g === 'mahjong' ? 'peaks' : g);
+
+/** Polja rezultata enginea po kojima se mogu zadati ciljevi (isti nazivi kao u `*Result`). */
+export const CAMPAIGN_METRICS = {
+  peaks: ['score', 'cleared', 'maxStreak', 'timeLeftMs', 'moves'],
+  mahjong: ['score', 'cleared', 'maxStreak', 'timeLeftMs', 'moves'],
+  freecell: ['solved', 'score', 'moves', 'timeLeftMs', 'undosUsed', 'homeCards'],
+  spider: ['solved', 'score', 'runs', 'moves', 'timeLeftMs', 'undosUsed'],
+  kockice: ['targetReached', 'score', 'total', 'turnsPlayed', 'busts', 'bestTurn'],
+  spinyamb: ['totalScore', 'goalsReached'],
+} as const satisfies Record<CampaignGame, readonly string[]>;
+
+export const CampaignMetricSchema = z.enum([...new Set(Object.values(CAMPAIGN_METRICS).flat())] as [string, ...string[]]);
+
+export const CampaignGoalSchema = z.object({
+  metric: CampaignMetricSchema.meta(m('Mjera', 'Metric', { helpBs: 'Polje rezultata partije (da/ne polja: 1 = da).', helpEn: 'Result field (yes/no fields: 1 = yes).' })),
+  op: z.enum(['gte', 'lte']).default('gte').meta(m('Uslov', 'Condition', { helpBs: 'gte = najmanje, lte = najviše', helpEn: 'gte = at least, lte = at most' })),
+  value: z.number().meta(m('Vrijednost', 'Value')),
+});
+export type CampaignGoal = z.infer<typeof CampaignGoalSchema>;
+
+/** Jedna replika priče. Bez `speaker` govori vodič kampanje. */
+export const StoryLineSchema = z.object({
+  speaker: LocalizedTextSchema.optional().meta(m('Ko govori', 'Speaker', { helpBs: 'Prazno = vodič kampanje', helpEn: 'Empty = campaign guide' })),
+  text: LocalizedTextSchema.meta(m('Tekst', 'Text')),
+});
+export const StorySceneSchema = z.array(StoryLineSchema).min(1).max(8);
+export type StoryScene = z.infer<typeof StorySceneSchema>;
+
+const idSchema = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9-]{0,63}$/)
+  .meta(m('Oznaka', 'Id', { helpBs: 'mala slova, brojevi i crtica', helpEn: 'lowercase, digits and dashes' }));
+
+export const CampaignLevelSchema = z.object({
+  id: idSchema,
+  /** raste kad se nivo promijeni (stari replay više ne važi) */
+  version: z.number().int().min(1).meta(m('Verzija', 'Version')),
+  name: LocalizedTextSchema.meta(m('Naziv', 'Name')),
+  /** Peaks i Mahjong: raspored iz editora nivoa */
+  layoutId: z.string().min(1).optional().meta(m('Raspored', 'Layout', { helpBs: 'Peaks i Mahjong', helpEn: 'Peaks and Mahjong' })),
+  /** FreeCell i Spider: fiksno dijeljenje (isto u svakom pokušaju) */
+  seed: z.string().min(1).max(64).optional().meta(m('Seed', 'Seed', { helpBs: 'FreeCell i Spider: isto dijeljenje u svakom pokušaju', helpEn: 'FreeCell and Spider: same deal on every attempt' })),
+  /** izmjena pravila kampanje te igre (spaja se duboko; nizovi se zamijene) */
+  rules: z.record(z.string(), z.unknown()).optional().meta(m('Izmjena pravila', 'Rules override')),
+  /** [glavni cilj (1★), 2★, 3★]; zvjezdica se dobija samo uz glavni cilj */
+  goals: z.array(CampaignGoalSchema).min(1).max(3).meta(m('Ciljevi', 'Goals', { helpBs: 'Prvi = prelazak (1★), drugi i treći = 2★ i 3★', helpEn: 'First = pass (1★), second and third = 2★ and 3★' })),
+  story: StorySceneSchema.optional().meta(m('Replika prije nivoa', 'Line before level')),
+});
+export type CampaignLevel = z.infer<typeof CampaignLevelSchema>;
+
+export const CampaignRewardSchema = z.object({
+  coins: z.number().int().min(0).default(0).meta(m('Coinsi', 'Coins')),
+  xp: z.number().int().min(0).default(0).meta(m('XP', 'XP')),
+  hints: z.number().int().min(0).default(0).meta(m('Pomoći', 'Hints')),
+});
+
+export const CampaignChapterSchema = z.object({
+  id: idSchema,
+  name: LocalizedTextSchema.meta(m('Naziv', 'Name')),
+  /** zvjezdice iz ove kampanje potrebne za ulazak (uz pređeno prethodno poglavlje) */
+  starsToUnlock: z.number().int().min(0).default(0).meta(m('Zvjezdica za otključavanje', 'Stars to unlock', { unit: 'count' })),
+  intro: StorySceneSchema.optional().meta(m('Uvod', 'Intro')),
+  outro: StorySceneSchema.optional().meta(m('Kraj', 'Outro')),
+  levels: z.array(CampaignLevelSchema).min(1).max(60),
+  /** jednom, kad su pređeni svi nivoi poglavlja */
+  reward: CampaignRewardSchema.default({ coins: 0, xp: 0, hints: 0 }),
+});
+export type CampaignChapter = z.infer<typeof CampaignChapterSchema>;
+
+export const CampaignGuideSchema = z.object({
+  id: idSchema,
+  name: LocalizedTextSchema.meta(m('Ime vodiča', 'Guide name')),
+});
+
+export const CampaignSchema = z
+  .object({
+    id: idSchema,
+    game: CampaignGameSchema,
+    version: z.number().int().min(1),
+    name: LocalizedTextSchema.meta(m('Naziv kampanje', 'Campaign name')),
+    guide: CampaignGuideSchema,
+    chapters: z.array(CampaignChapterSchema).min(1).max(50),
+  })
+  .superRefine((c, ctx) => {
+    const allowed = new Set<string>(CAMPAIGN_METRICS[c.game]);
+    const seen = new Set<string>();
+    c.chapters.forEach((ch, ci) =>
+      ch.levels.forEach((l, li) => {
+        const path = ['chapters', ci, 'levels', li];
+        if (seen.has(l.id)) ctx.addIssue({ code: 'custom', path: [...path, 'id'], message: `Nivo ${l.id} se ponavlja` });
+        seen.add(l.id);
+        for (const [gi, g] of l.goals.entries())
+          if (!allowed.has(g.metric)) ctx.addIssue({ code: 'custom', path: [...path, 'goals', gi, 'metric'], message: `${g.metric} ne postoji u igri ${c.game}` });
+        const peaksLike = c.game === 'peaks' || c.game === 'mahjong';
+        if (peaksLike && !l.layoutId) ctx.addIssue({ code: 'custom', path: [...path, 'layoutId'], message: 'Peaks/Mahjong nivo treba raspored' });
+        if ((c.game === 'freecell' || c.game === 'spider') && !l.seed) ctx.addIssue({ code: 'custom', path: [...path, 'seed'], message: 'FreeCell/Spider nivo treba seed' });
+      }),
+    );
+  });
+export type Campaign = z.infer<typeof CampaignSchema>;
+export type CampaignInput = z.input<typeof CampaignSchema>;
+
+// ─────────────────────────── pravila nivoa ───────────────────────────
+
+const isPlain = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** Duboko spajanje: objekti se spajaju, sve ostalo (i nizovi) se zamijeni. Rezultat treba provjeriti šemom igre. */
+export function mergeRules<T>(base: T, patch: Record<string, unknown> | undefined): T {
+  if (!patch) return base;
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [k, v] of Object.entries(patch)) out[k] = isPlain(v) && isPlain(out[k]) ? mergeRules(out[k], v) : v;
+  return out as T;
+}
+
+// ─────────────────────────── ciljevi i zvjezdice ───────────────────────────
+
+/** Činjenice partije za ciljeve: brojevi iz rezultata enginea (da/ne → 1/0), samo dozvoljena polja igre. */
+export function campaignFacts(game: CampaignGame, result: object): Record<string, number> {
+  const r = result as Record<string, unknown>;
+  const out: Record<string, number> = {};
+  for (const k of CAMPAIGN_METRICS[game]) {
+    const v = r[k];
+    if (typeof v === 'number') out[k] = v;
+    else if (typeof v === 'boolean') out[k] = v ? 1 : 0;
+  }
+  return out;
+}
+
+export const goalMet = (g: CampaignGoal, facts: Record<string, number>) => {
+  const v = facts[g.metric];
+  if (v === undefined) return false;
+  return g.op === 'lte' ? v <= g.value : v >= g.value;
+};
+
+/** 0–3: glavni cilj daje 1★, svaki ispunjen dodatni cilj još po jednu (samo uz glavni). */
+export function campaignStars(level: Pick<CampaignLevel, 'goals'>, facts: Record<string, number>): 0 | 1 | 2 | 3 {
+  const [main, ...extra] = level.goals;
+  if (!main || !goalMet(main, facts)) return 0;
+  return Math.min(3, 1 + extra.filter((g) => goalMet(g, facts)).length) as 1 | 2 | 3;
+}
+
+// ─────────────────────────── tekst ciljeva (aplikacija i dashboard) ───────────────────────────
+
+type GoalLang = 'bs' | 'en';
+
+/** bs množina: 1 cilj, 2–4 cilja, 5+ ciljeva (11–14 = ciljeva). */
+export function plural(n: number, one: string, few: string, many: string): string {
+  const d = n % 10;
+  const dd = n % 100;
+  if (d === 1 && dd !== 11) return one;
+  if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return few;
+  return many;
+}
+
+const clock = (ms: number) => {
+  const s = Math.round(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+};
+
+/** Tekst cilja za ekran rezultata i mapu ("Najviše 90 poteza"). */
+export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => string = String): string {
+  const bs = lang === 'bs';
+  const v = g.value;
+  const atLeast = g.op === 'gte';
+  switch (g.metric) {
+    case 'cleared':
+      return bs ? 'Očisti sto' : 'Clear the table';
+    case 'solved':
+      return bs ? 'Riješi partiju' : 'Solve the deal';
+    case 'targetReached':
+      return bs ? 'Dostigni cilj' : 'Reach the target';
+    case 'score':
+    case 'totalScore':
+      return atLeast ? (bs ? `Najmanje ${fmt(v)} bodova` : `At least ${fmt(v)} points`) : bs ? `Najviše ${fmt(v)} bodova` : `At most ${fmt(v)} points`;
+    case 'timeLeftMs':
+      return bs ? `Završi sa bar ${clock(v)} na satu` : `Finish with ${clock(v)} left`;
+    case 'moves':
+      return atLeast ? (bs ? `Bar ${v} poteza` : `At least ${v} moves`) : bs ? `Najviše ${v} poteza` : `At most ${v} moves`;
+    case 'undosUsed':
+      if (v <= 0) return bs ? 'Bez vraćanja poteza' : 'No undo';
+      return bs ? `Najviše ${v} ${plural(v, 'vraćanje', 'vraćanja', 'vraćanja')}` : `At most ${v} undo${v === 1 ? '' : 's'}`;
+    case 'maxStreak':
+      return bs ? `Niz od bar ${v} karata` : `Streak of ${v}+ cards`;
+    case 'homeCards':
+      return bs ? `Bar ${v} karata u kućama` : `At least ${v} cards home`;
+    case 'runs':
+      return bs ? `Složi ${v} ${plural(v, 'niz', 'niza', 'nizova')}` : `Complete ${v} run${v === 1 ? '' : 's'}`;
+    case 'turnsPlayed':
+      return bs ? `U najviše ${v} poteza` : `Within ${v} turns`;
+    case 'busts':
+      if (v <= 0) return bs ? 'Bez pada' : 'No busts';
+      return bs ? `Najviše ${v} ${plural(v, 'pad', 'pada', 'padova')}` : `At most ${v} bust${v === 1 ? '' : 's'}`;
+    case 'total':
+      return bs ? `Ukupno bar ${fmt(v)}` : `Total of ${fmt(v)}+`;
+    case 'bestTurn':
+      return bs ? `Potez od bar ${fmt(v)} bodova` : `A turn worth ${fmt(v)}+`;
+    case 'goalsReached':
+      return bs ? `Dostigni ${v} ${plural(v, 'cilj', 'cilja', 'ciljeva')} rundi` : `Reach ${v} round goal${v === 1 ? '' : 's'}`;
+    default:
+      return `${g.metric} ${atLeast ? '≥' : '≤'} ${fmt(v)}`;
+  }
+}
+
+// ─────────────────────────── napredak i otključavanje ───────────────────────────
+
+/** Najbolji rezultat na nivou (telefon i server, isti oblik). */
+export interface CampaignLevelProgress {
+  levelId: string;
+  levelVersion: number;
+  stars: number;
+  bestScore: number;
+}
+export type CampaignProgressMap = Readonly<Record<string, CampaignLevelProgress | undefined>>;
+
+/** Nivo je pređen kad ima bar 1★ (glavni cilj). Izmjena nivoa ne briše prelazak. */
+export const campaignLevelPassed = (p: CampaignLevelProgress | undefined) => !!p && p.stars >= 1;
+
+export const campaignTotalStars = (c: Campaign, progress: CampaignProgressMap) =>
+  c.chapters.reduce((n, ch) => n + ch.levels.reduce((k, l) => k + Math.min(3, progress[l.id]?.stars ?? 0), 0), 0);
+
+export const campaignMaxStars = (c: Campaign) => c.chapters.reduce((n, ch) => n + ch.levels.length * 3, 0);
+
+export const chapterComplete = (ch: CampaignChapter, progress: CampaignProgressMap) => ch.levels.every((l) => campaignLevelPassed(progress[l.id]));
+
+/** Prvo poglavlje je otvoreno; ostala kad je prethodno pređeno i ima dovoljno zvjezdica. */
+export function chapterUnlocked(c: Campaign, chapterIndex: number, progress: CampaignProgressMap): boolean {
+  if (chapterIndex <= 0) return true;
+  const prev = c.chapters[chapterIndex - 1];
+  const ch = c.chapters[chapterIndex];
+  if (!prev || !ch) return false;
+  return chapterComplete(prev, progress) && campaignTotalStars(c, progress) >= ch.starsToUnlock;
+}
+
+/** Nivo je otvoren kad je poglavlje otvoreno i prethodni nivo u poglavlju pređen. */
+export function campaignLevelUnlocked(c: Campaign, chapterIndex: number, levelIndex: number, progress: CampaignProgressMap): boolean {
+  if (!chapterUnlocked(c, chapterIndex, progress)) return false;
+  if (levelIndex <= 0) return true;
+  const prev = c.chapters[chapterIndex]?.levels[levelIndex - 1];
+  return !!prev && campaignLevelPassed(progress[prev.id]);
+}
+
+/** Gdje je nivo u kampanji. */
+export function findCampaignLevel(c: Campaign, levelId: string): { chapter: CampaignChapter; chapterIndex: number; level: CampaignLevel; levelIndex: number } | null {
+  for (const [chapterIndex, chapter] of c.chapters.entries()) {
+    const levelIndex = chapter.levels.findIndex((l) => l.id === levelId);
+    if (levelIndex >= 0) return { chapter, chapterIndex, level: chapter.levels[levelIndex]!, levelIndex };
+  }
+  return null;
+}
+
+// ─────────────────────────── Peaks i Mahjong iz rasporeda ───────────────────────────
+
+const t = (bs: string, en: string): LocalizedText => ({ bs, en });
+
+/** Vodiči (PLAN A8.5). */
+export const CAMPAIGN_GUIDES = {
+  peaks: { id: 'kazaljka', name: t('Kazaljka', 'Needle') },
+  mahjong: { id: 'majstor-zad', name: t('Majstor Žad', 'Master Jade') },
+  freecell: { id: 'kapetanica-bura', name: t('Kapetanica Bura', 'Captain Gale') },
+  spider: { id: 'pletilja', name: t('Pletilja', 'Weaver') },
+  kockice: { id: 'kocko', name: t('Kocko', 'Dicey') },
+  spinyamb: { id: 'zmajko', name: t('Zmajko', 'Kitey') },
+} as const satisfies Record<CampaignGame, { id: string; name: LocalizedText }>;
+
+/** Ciljevi iz starih pragova zvjezdica rasporeda (bodovi), inače očišćen sto. */
+export function goalsFromLayout(layout: Pick<PeaksLayout, 'stars'>): CampaignGoal[] {
+  if (!layout.stars) return [{ metric: 'cleared', op: 'gte', value: 1 }];
+  return layout.stars.map((v) => ({ metric: 'score', op: 'gte' as const, value: v }));
+}
+
+/**
+ * Peaks ili Mahjong kampanja iz rasporeda sa pool-om `campaign` (redom po `campaignOrder`), dok admin
+ * ne objavi pravu kampanju. Id nivoa = id rasporeda, pa stari napredak ostaje.
+ */
+export function campaignFromLayouts(game: 'peaks' | 'mahjong', layouts: readonly PeaksLayout[]): Campaign | null {
+  const levels = layouts
+    .filter((l) => l.pools.includes('campaign') && (l.variant === 'mahjong') === (game === 'mahjong'))
+    .sort((a, b) => (a.campaignOrder ?? 999) - (b.campaignOrder ?? 999) || a.id.localeCompare(b.id))
+    .map((l): CampaignLevel => ({ id: l.id, version: l.version, name: l.name, layoutId: l.id, goals: goalsFromLayout(l) }));
+  if (levels.length === 0) return null;
+  const peaks = game === 'peaks';
+  return {
+    id: `${game}-layouts`,
+    game,
+    version: 1,
+    name: peaks ? t('Vrhovi koji spavaju', 'Sleeping Peaks') : t('Hram na brdu', 'Temple on the Hill'),
+    guide: CAMPAIGN_GUIDES[game],
+    chapters: [
+      {
+        id: peaks ? 'prvi-uspon' : 'vrata-hrama',
+        name: peaks ? t('Prvi uspon', 'First Climb') : t('Vrata hrama', 'Temple Gates'),
+        starsToUnlock: 0,
+        intro: peaks
+          ? [
+              { text: t('Ej, putniče! Ja sam Kazaljka. Malo zarđala, ali uvijek pokazujem gore.', 'Hey, traveller! I am Needle. A bit rusty, but I always point up.') },
+              { text: t('Planine su zaspale pod snijegom. Svaki očišćen sto pali vatru na jednom vrhu.', 'The mountains fell asleep under the snow. Every cleared table lights a fire on one peak.') },
+            ]
+          : [
+              { text: t('Dobro došao. Ja sam Majstor Žad, čuvar ovog hrama.', 'Welcome. I am Master Jade, keeper of this temple.') },
+              { text: t('Sjećanja hrama su zaključana u pločicama. Svaki par oslobodi jedno. Polako se daleko stiže.', 'The temple’s memories are sealed in the tiles. Every pair frees one. Slowly, one goes far.') },
+            ],
+        levels,
+        reward: { coins: 200, xp: 100, hints: 3 },
+      },
+    ],
+  };
+}

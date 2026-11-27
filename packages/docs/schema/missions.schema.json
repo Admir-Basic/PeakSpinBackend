@@ -45,7 +45,9 @@
               "spinYambFirstRoll",
               "raceWins",
               "score",
-              "campaignStars"
+              "campaignStars",
+              "campaignChapters",
+              "campaignPerfect"
             ],
             "title": "Metric",
             "label": {
@@ -113,6 +115,17 @@
                   "en": "XP"
                 },
                 "unit": "count"
+              },
+              "hints": {
+                "title": "Hints",
+                "label": {
+                  "bs": "Pomoći",
+                  "en": "Hints"
+                },
+                "unit": "count",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
               }
             },
             "required": [
@@ -205,7 +218,9 @@
               "spinYambFirstRoll",
               "raceWins",
               "score",
-              "campaignStars"
+              "campaignStars",
+              "campaignChapters",
+              "campaignPerfect"
             ],
             "title": "Metric",
             "label": {
@@ -273,6 +288,17 @@
                   "en": "XP"
                 },
                 "unit": "count"
+              },
+              "hints": {
+                "title": "Hints",
+                "label": {
+                  "bs": "Pomoći",
+                  "en": "Hints"
+                },
+                "unit": "count",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
               }
             },
             "required": [
@@ -348,7 +374,9 @@
             "spinYambFirstRoll",
             "raceWins",
             "score",
-            "campaignStars"
+            "campaignStars",
+            "campaignChapters",
+            "campaignPerfect"
           ],
           "title": "Metric",
           "label": {
@@ -427,6 +455,17 @@
                 "en": "XP"
               },
               "unit": "count"
+            },
+            "hints": {
+              "title": "Hints",
+              "label": {
+                "bs": "Pomoći",
+                "en": "Hints"
+              },
+              "unit": "count",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
             }
           },
           "required": [

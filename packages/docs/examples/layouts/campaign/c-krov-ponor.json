@@ -1,0 +1,321 @@
+{
+  "id": "c-krov-ponor",
+  "name": {
+    "bs": "Ponor",
+    "en": "The Abyss"
+  },
+  "variant": "pyramid",
+  "version": 1,
+  "pools": [
+    "campaign"
+  ],
+  "tags": [
+    "campaign",
+    "obstacles"
+  ],
+  "tiles": [
+    {
+      "id": "p00",
+      "kind": "card",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "p10"
+      ]
+    },
+    {
+      "id": "p01",
+      "kind": "card",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "p10",
+        "p11"
+      ]
+    },
+    {
+      "id": "p02",
+      "kind": "card",
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "p11",
+        "p12"
+      ]
+    },
+    {
+      "id": "p03",
+      "kind": "card",
+      "x": 4,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "p12",
+        "p13"
+      ]
+    },
+    {
+      "id": "p04",
+      "kind": "card",
+      "x": 5,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "p13",
+        "p14"
+      ]
+    },
+    {
+      "id": "p05",
+      "kind": "card",
+      "x": 6,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "p14",
+        "p15"
+      ]
+    },
+    {
+      "id": "p06",
+      "kind": "card",
+      "x": 7,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "p15"
+      ]
+    },
+    {
+      "id": "p10",
+      "kind": "card",
+      "x": 1.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "p20"
+      ]
+    },
+    {
+      "id": "p11",
+      "kind": "card",
+      "x": 2.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "p20",
+        "p21"
+      ]
+    },
+    {
+      "id": "p12",
+      "kind": "card",
+      "x": 3.5,
+      "y": 0.5,
+      "z": 1,
+      "clock": true,
+      "coveredBy": [
+        "p21",
+        "p22"
+      ]
+    },
+    {
+      "id": "p13",
+      "kind": "card",
+      "x": 4.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "p22",
+        "p23"
+      ]
+    },
+    {
+      "id": "p14",
+      "kind": "card",
+      "x": 5.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "p23",
+        "p24"
+      ]
+    },
+    {
+      "id": "p15",
+      "kind": "card",
+      "x": 6.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "p24"
+      ]
+    },
+    {
+      "id": "p20",
+      "kind": "card",
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "bomb": 12,
+      "coveredBy": [
+        "p30"
+      ]
+    },
+    {
+      "id": "p21",
+      "kind": "card",
+      "x": 3,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "p30",
+        "p31"
+      ]
+    },
+    {
+      "id": "p22",
+      "kind": "card",
+      "x": 4,
+      "y": 1,
+      "z": 2,
+      "ice": 2,
+      "coveredBy": [
+        "p31",
+        "p32"
+      ]
+    },
+    {
+      "id": "p23",
+      "kind": "card",
+      "x": 5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "p32",
+        "p33"
+      ]
+    },
+    {
+      "id": "p24",
+      "kind": "card",
+      "x": 6,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "p33"
+      ]
+    },
+    {
+      "id": "p30",
+      "kind": "card",
+      "x": 2.5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": [
+        "p40"
+      ]
+    },
+    {
+      "id": "p31",
+      "kind": "card",
+      "x": 3.5,
+      "y": 1.5,
+      "z": 3,
+      "ice": 1,
+      "coveredBy": [
+        "p40",
+        "p41"
+      ]
+    },
+    {
+      "id": "p32",
+      "kind": "card",
+      "x": 4.5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": [
+        "p41",
+        "p42"
+      ]
+    },
+    {
+      "id": "p33",
+      "kind": "card",
+      "x": 5.5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": [
+        "p42"
+      ]
+    },
+    {
+      "id": "p40",
+      "kind": "card",
+      "x": 3,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "p50"
+      ]
+    },
+    {
+      "id": "p41",
+      "kind": "card",
+      "x": 4,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "p50",
+        "p51"
+      ]
+    },
+    {
+      "id": "p42",
+      "kind": "card",
+      "x": 5,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "p51"
+      ]
+    },
+    {
+      "id": "p50",
+      "kind": "card",
+      "x": 3.5,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": [
+        "p60"
+      ]
+    },
+    {
+      "id": "p51",
+      "kind": "card",
+      "x": 4.5,
+      "y": 2.5,
+      "z": 5,
+      "bomb": 10,
+      "coveredBy": [
+        "p60"
+      ]
+    },
+    {
+      "id": "p60",
+      "kind": "card",
+      "x": 4,
+      "y": 3,
+      "z": 6,
+      "coveredBy": []
+    }
+  ],
+  "stars": [
+    14000,
+    24500,
+    48500
+  ]
+}

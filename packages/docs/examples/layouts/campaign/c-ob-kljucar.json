@@ -1,0 +1,339 @@
+{
+  "id": "c-ob-kljucar",
+  "name": {
+    "bs": "Ključar",
+    "en": "Keymaster"
+  },
+  "variant": "tripeaks",
+  "version": 1,
+  "pools": [
+    "campaign"
+  ],
+  "tags": [
+    "campaign",
+    "obstacles"
+  ],
+  "tiles": [
+    {
+      "id": "t300",
+      "kind": "card",
+      "x": 0,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t302",
+      "kind": "card",
+      "x": 1,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t304",
+      "kind": "card",
+      "x": 2,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t306",
+      "kind": "card",
+      "x": 3,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t308",
+      "kind": "card",
+      "x": 4,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t310",
+      "kind": "card",
+      "x": 5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t312",
+      "kind": "card",
+      "x": 6,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t314",
+      "kind": "card",
+      "x": 7,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t316",
+      "kind": "card",
+      "x": 8,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t318",
+      "kind": "card",
+      "x": 9,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "t201",
+      "kind": "card",
+      "x": 0.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t300",
+        "t302"
+      ]
+    },
+    {
+      "id": "t203",
+      "kind": "card",
+      "x": 1.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t302",
+        "t304"
+      ]
+    },
+    {
+      "id": "t205",
+      "kind": "card",
+      "x": 2.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t304",
+        "t306"
+      ]
+    },
+    {
+      "id": "t207",
+      "kind": "card",
+      "x": 3.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t306",
+        "t308"
+      ]
+    },
+    {
+      "id": "t209",
+      "kind": "card",
+      "x": 4.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t308",
+        "t310"
+      ]
+    },
+    {
+      "id": "t211",
+      "kind": "card",
+      "x": 5.5,
+      "y": 1,
+      "z": 2,
+      "gold": true,
+      "coveredBy": [
+        "t310",
+        "t312"
+      ]
+    },
+    {
+      "id": "t213",
+      "kind": "card",
+      "x": 6.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t312",
+        "t314"
+      ]
+    },
+    {
+      "id": "t215",
+      "kind": "card",
+      "x": 7.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t314",
+        "t316"
+      ]
+    },
+    {
+      "id": "t217",
+      "kind": "card",
+      "x": 8.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "t316",
+        "t318"
+      ]
+    },
+    {
+      "id": "t102",
+      "kind": "card",
+      "x": 1,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t201",
+        "t203"
+      ]
+    },
+    {
+      "id": "t104",
+      "kind": "card",
+      "x": 2,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t203",
+        "t205"
+      ]
+    },
+    {
+      "id": "t106",
+      "kind": "card",
+      "x": 3,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t205",
+        "t207"
+      ]
+    },
+    {
+      "id": "t108",
+      "kind": "key",
+      "x": 4,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t207",
+        "t209"
+      ]
+    },
+    {
+      "id": "t110",
+      "kind": "key",
+      "x": 5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t209",
+        "t211"
+      ]
+    },
+    {
+      "id": "t112",
+      "kind": "card",
+      "x": 6,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t211",
+        "t213"
+      ]
+    },
+    {
+      "id": "t114",
+      "kind": "card",
+      "x": 7,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t213",
+        "t215"
+      ]
+    },
+    {
+      "id": "t116",
+      "kind": "card",
+      "x": 8,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t215",
+        "t217"
+      ]
+    },
+    {
+      "id": "t003",
+      "kind": "card",
+      "x": 1.5,
+      "y": 0,
+      "z": 0,
+      "lockedByKey": "t110",
+      "coveredBy": [
+        "t102",
+        "t104"
+      ]
+    },
+    {
+      "id": "t007",
+      "kind": "card",
+      "x": 3.5,
+      "y": 0,
+      "z": 0,
+      "lockedByKey": "t110",
+      "coveredBy": [
+        "t106",
+        "t108"
+      ]
+    },
+    {
+      "id": "t011",
+      "kind": "card",
+      "x": 5.5,
+      "y": 0,
+      "z": 0,
+      "lockedByKey": "t108",
+      "coveredBy": [
+        "t110",
+        "t112"
+      ]
+    },
+    {
+      "id": "t015",
+      "kind": "card",
+      "x": 7.5,
+      "y": 0,
+      "z": 0,
+      "lockedByKey": "t108",
+      "coveredBy": [
+        "t114",
+        "t116"
+      ]
+    }
+  ],
+  "stars": [
+    64000,
+    86000,
+    116500
+  ]
+}

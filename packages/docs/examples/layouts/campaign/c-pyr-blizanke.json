@@ -1,0 +1,218 @@
+{
+  "id": "c-pyr-blizanke",
+  "name": {
+    "bs": "Blizanke",
+    "en": "Twin Pyramids"
+  },
+  "variant": "pyramid",
+  "version": 1,
+  "pools": [
+    "campaign"
+  ],
+  "tags": [
+    "campaign"
+  ],
+  "tiles": [
+    {
+      "id": "a00",
+      "kind": "card",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "a10",
+        "a11"
+      ]
+    },
+    {
+      "id": "a10",
+      "kind": "card",
+      "x": 1.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "a20",
+        "a21"
+      ]
+    },
+    {
+      "id": "a11",
+      "kind": "card",
+      "x": 2.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "a21",
+        "a22"
+      ]
+    },
+    {
+      "id": "a20",
+      "kind": "card",
+      "x": 1,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "a30",
+        "a31"
+      ]
+    },
+    {
+      "id": "a21",
+      "kind": "card",
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "a31",
+        "a32"
+      ]
+    },
+    {
+      "id": "a22",
+      "kind": "card",
+      "x": 3,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "a32",
+        "a33"
+      ]
+    },
+    {
+      "id": "a30",
+      "kind": "card",
+      "x": 0.5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "a31",
+      "kind": "card",
+      "x": 1.5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "a32",
+      "kind": "card",
+      "x": 2.5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "a33",
+      "kind": "card",
+      "x": 3.5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "b00",
+      "kind": "card",
+      "x": 6,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "b10",
+        "b11"
+      ]
+    },
+    {
+      "id": "b10",
+      "kind": "card",
+      "x": 5.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "b20",
+        "b21"
+      ]
+    },
+    {
+      "id": "b11",
+      "kind": "card",
+      "x": 6.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "b21",
+        "b22"
+      ]
+    },
+    {
+      "id": "b20",
+      "kind": "card",
+      "x": 5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "b30",
+        "b31"
+      ]
+    },
+    {
+      "id": "b21",
+      "kind": "card",
+      "x": 6,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "b31",
+        "b32"
+      ]
+    },
+    {
+      "id": "b22",
+      "kind": "card",
+      "x": 7,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "b32",
+        "b33"
+      ]
+    },
+    {
+      "id": "b30",
+      "kind": "card",
+      "x": 4.5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "b31",
+      "kind": "card",
+      "x": 5.5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "b32",
+      "kind": "card",
+      "x": 6.5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    },
+    {
+      "id": "b33",
+      "kind": "card",
+      "x": 7.5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": []
+    }
+  ],
+  "stars": [
+    33500,
+    51000,
+    66500
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "id": "spinyamb-festival",
+  "game": "spinyamb",
+  "version": 2,
+  "name": {
+    "bs": "Festival zmajeva",
+    "en": "Kite Festival"
+  },
+  "guide": {
+    "id": "zmajko",
+    "name": {
+      "bs": "Zmajko",
+      "en": "Kitey"
+    }
+  },
+  "chapters": [
+    {
+      "id": "livada",
+      "name": {
+        "bs": "Livada",
+        "en": "The Meadow"
+      },
+      "starsToUnlock": 0,
+      "intro": [
+        {
+          "text": {
+            "bs": "Juhuu! Ja sam Zmajko, zmaj od papira. Danas je festival!",
+            "en": "Woohoo! I’m Kitey, a paper kite. It’s festival day!"
+          }
+        },
+        {
+          "text": {
+            "bs": "Svaki cilj runde me digne više. Ako budem najviši, dobijamo festivalsku vrpcu!",
+            "en": "Every round goal lifts me higher. If I fly highest, we win the festival ribbon!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Livada je naša! Na Vjetrovitom brdu vjetar je jači, a takmičari spretniji.",
+            "en": "The meadow is ours! On Windy Hill the wind is stronger and the rivals sharper."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sy-livada-1",
+          "version": 1,
+          "name": {
+            "bs": "Prvi let",
+            "en": "First flight"
+          },
+          "rules": {
+            "rounds": {
+              "count": 3,
+              "goalBase": 200000,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-livada-2",
+          "version": 1,
+          "name": {
+            "bs": "Drugi let",
+            "en": "Second flight"
+          },
+          "rules": {
+            "rounds": {
+              "count": 3,
+              "goalBase": 220000,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-livada-3",
+          "version": 1,
+          "name": {
+            "bs": "Treći let",
+            "en": "Third flight"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalBase": 200000,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Zadrži rolne koje valjaju. Vjetar ne čeka!",
+                "en": "Hold the reels that are good. The wind won’t wait!"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sy-livada-4",
+          "version": 1,
+          "name": {
+            "bs": "Četvrti let",
+            "en": "Fourth flight"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalBase": 220000,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-livada-5",
+          "version": 1,
+          "name": {
+            "bs": "Peti let",
+            "en": "Fifth flight"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalBase": 200000,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-livada-6",
+          "version": 1,
+          "name": {
+            "bs": "Šesti let",
+            "en": "Sixth flight"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalBase": 220000,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 150,
+        "xp": 80,
+        "hints": 2
+      }
+    },
+    {
+      "id": "vjetrovito-brdo",
+      "name": {
+        "bs": "Vjetrovito brdo",
+        "en": "Windy Hill"
+      },
+      "starsToUnlock": 8,
+      "intro": [
+        {
+          "text": {
+            "bs": "Na brdu vjetar čupa rolne iz ruku. Ne možeš zadržati sve, a ponekad imaš i manje vrtnji!",
+            "en": "On the hill the wind tears the reels from your hands. You cannot hold them all, and sometimes you get fewer spins!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Najviši zmaj na festivalu! Vrpca je naša. Ja sam... ja sam ponosan zmaj od papira!",
+            "en": "The highest kite at the festival! The ribbon is ours. I am... I am a proud paper kite!"
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sy-brdo-1",
+          "version": 1,
+          "name": {
+            "bs": "Povjetarac",
+            "en": "Breeze"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ]
+            },
+            "hold": {
+              "maxHeldReels": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brdo-2",
+          "version": 1,
+          "name": {
+            "bs": "Udar vjetra",
+            "en": "Gust"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ]
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-brdo-3",
+          "version": 1,
+          "name": {
+            "bs": "Vrtlog",
+            "en": "Whirl"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ]
+            },
+            "hold": {
+              "maxHeldReels": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brdo-4",
+          "version": 1,
+          "name": {
+            "bs": "Bura",
+            "en": "Gale"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 220000
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brdo-5",
+          "version": 1,
+          "name": {
+            "bs": "Oluja zmajeva",
+            "en": "Kite Storm"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ]
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            },
+            "hold": {
+              "maxHeldReels": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brdo-6",
+          "version": 1,
+          "name": {
+            "bs": "Najviši let",
+            "en": "Highest Flight"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 240000
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 300,
+        "xp": 150,
+        "hints": 3
+      }
+    }
+  ]
+}

@@ -33,6 +33,21 @@ export const RewardRulesSchema = z.object({
     })
     .meta(m('Pobjeda u utrci', 'Race win')),
   campaignFirstStar: pair('Kampanja: prva zvjezdica na nivou (jednom)', 'Campaign: first star on a level (once)'),
+  /** PLAN A8.6: pomoć "pokaži potez" je potrošna; dobija se ovdje, kroz poglavlja kampanje i misije */
+  hintsStart: z
+    .number()
+    .int()
+    .min(0)
+    .max(100)
+    .default(5)
+    .meta(m('Pomoći na početku (novi igrač)', 'Starting hints (new player)', { unit: 'count', helpBs: 'Pomoć "pokaži potez" se troši; ovoliko dobija svaki novi nalog.', helpEn: 'The "show a move" hint is consumable; every new account gets this many.' })),
+  campaignThreeStarsHints: z
+    .number()
+    .int()
+    .min(0)
+    .max(100)
+    .default(1)
+    .meta(m('Kampanja: pomoći za prve 3★ na nivou (jednom)', 'Campaign: hints for first 3★ on a level (once)', { unit: 'count' })),
   offlineDailyCapCoins: z
     .number()
     .int()
@@ -65,6 +80,8 @@ export const DEFAULT_REWARD_RULES: RewardRules = {
   raceFinished: { coins: 20, xp: 10 },
   raceWin: { coinsByPlayers: [40, 60, 60, 80, 80], xp: 25 },
   campaignFirstStar: { coins: 50, xp: 20 },
+  hintsStart: 5,
+  campaignThreeStarsHints: 1,
   offlineDailyCapCoins: 300,
   xpPerLevel: 100,
 };

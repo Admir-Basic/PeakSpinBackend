@@ -9,6 +9,9 @@ export type RewardSource =
   | 'offline'
   | 'campaign'
   | 'campaign-star'
+  | 'campaign-chapter'
+  | 'campaign-3star'
+  | 'hint-spend'
   | 'race'
   | 'mission'
   | 'achievement'
@@ -19,6 +22,14 @@ export type RewardSource =
   | 'season-prize'
   | 'daily';
 
+/** Šta je dodijeljeno (0 ako je već dodijeljeno). */
+export interface Granted {
+  coins: number;
+  xp: number;
+  hints: number;
+  reasons: string[];
+}
+
 /** Ko još treba znati za XP (lige). */
 export interface XpListener {
   addPoints(playerId: string, xp: number): Promise<void>;
@@ -26,12 +37,16 @@ export interface XpListener {
 export interface RewardItem {
   coins: number;
   xp: number;
+  /** pomoći "pokaži potez" (PLAN A8.6) */
+  hints?: number;
   reason: string;
 }
 
 export interface Wallet {
   coins: number;
   xp: number;
+  /** pomoći "pokaži potez" (PLAN A8.6) */
+  hints: number;
   level: number;
   xpIntoLevel: number;
   xpForNext: number;
@@ -41,7 +56,7 @@ export interface Wallet {
 let current: RewardRules = DEFAULT_REWARD_RULES;
 export const currentRewardRules = () => current;
 
-export const walletOf = (p: { coins: number; xp: number }, rules: RewardRules = current): Wallet => ({ coins: p.coins, xp: p.xp, ...levelFromXp(p.xp, rules.xpPerLevel) });
+export const walletOf = (p: { coins: number; xp: number; hints?: number }, rules: RewardRules = current): Wallet => ({ coins: p.coins, xp: p.xp, hints: p.hints ?? 0, ...levelFromXp(p.xp, rules.xpPerLevel) });
 
 export class RewardRulesError extends Error {
   constructor(readonly issues: unknown) {
@@ -92,10 +107,11 @@ export class RewardService {
   }
 
   /** Vraća dodijeljeno (0 ako je već dodijeljeno) i novi novčanik. */
-  async grant(playerId: string, source: RewardSource, sourceId: string, items: RewardItem[]): Promise<{ granted: { coins: number; xp: number; reasons: string[] }; wallet: Wallet }> {
+  async grant(playerId: string, source: RewardSource, sourceId: string, items: RewardItem[]): Promise<{ granted: Granted; wallet: Wallet }> {
     let coins = items.reduce((n, i) => n + i.coins, 0);
     const xp = items.reduce((n, i) => n + i.xp, 0);
-    const reasons = items.filter((i) => i.coins || i.xp).map((i) => i.reason);
+    const hints = items.reduce((n, i) => n + (i.hints ?? 0), 0);
+    const reasons = items.filter((i) => i.coins || i.xp || i.hints).map((i) => i.reason);
     try {
       const player = await this.db.$transaction(async (tx) => {
         if (CAPPED.includes(source) && coins > 0) {
@@ -103,16 +119,36 @@ export class RewardService {
           const today = await tx.rewardLedger.aggregate({ where: { playerId, source: { in: CAPPED }, createdAt: { gte: dayStart } }, _sum: { coins: true } });
           coins = Math.max(0, Math.min(coins, this.rules.offlineDailyCapCoins - (today._sum.coins ?? 0)));
         }
-        await tx.rewardLedger.create({ data: { playerId, source, sourceId, coins, xp, reason: reasons.join(',') || 'none' } });
-        return tx.player.update({ where: { id: playerId }, data: { coins: { increment: coins }, xp: { increment: xp } } });
+        await tx.rewardLedger.create({ data: { playerId, source, sourceId, coins, xp, hints, reason: reasons.join(',') || 'none' } });
+        return tx.player.update({ where: { id: playerId }, data: { coins: { increment: coins }, xp: { increment: xp }, hints: { increment: hints } } });
       });
       if (xp > 0) await this.xpListener?.addPoints(playerId, xp).catch((e) => console.error('[league]', e));
-      return { granted: { coins, xp, reasons }, wallet: walletOf(player, this.rules) };
+      return { granted: { coins, xp, hints, reasons }, wallet: walletOf(player, this.rules) };
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
         const p = await this.db.player.findUniqueOrThrow({ where: { id: playerId } });
-        return { granted: { coins: 0, xp: 0, reasons: [] }, wallet: walletOf(p, this.rules) };
+        return { granted: { coins: 0, xp: 0, hints: 0, reasons: [] }, wallet: walletOf(p, this.rules) };
       }
+      throw e;
+    }
+  }
+
+  /**
+   * Potrošene pomoći u partiji (PLAN A8.6): telefon ih javi uz replay, server ih oduzme (nikad ispod 0).
+   * `sourceId` je otisak partije, pa ponovno slanje istog rezultata ne troši dvaput.
+   */
+  async spendHints(playerId: string, sourceId: string, used: number): Promise<Wallet | null> {
+    if (used <= 0) return null;
+    try {
+      const player = await this.db.$transaction(async (tx) => {
+        const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
+        const take = Math.min(used, p.hints);
+        await tx.rewardLedger.create({ data: { playerId, source: 'hint-spend', sourceId, coins: 0, xp: 0, hints: -take, reason: 'hints' } });
+        return tx.player.update({ where: { id: playerId }, data: { hints: { decrement: take } } });
+      });
+      return walletOf(player, this.rules);
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') return null;
       throw e;
     }
   }

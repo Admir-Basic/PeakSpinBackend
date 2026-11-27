@@ -19,7 +19,8 @@
     "convert:levels": "tsx --tsconfig tsconfig.json scripts/convert-prototype-levels.ts ../../testsolitarie/src/data packages/docs/examples/layouts",
     "shared:check": "node packages/sync.mjs",
     "shared:push": "node packages/sync.mjs push",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "gen:campaign": "tsx --tsconfig tsconfig.json packages/scripts/gen-campaign.ts"
   },
   "dependencies": {
     "@colyseus/core": "^0.18.29",

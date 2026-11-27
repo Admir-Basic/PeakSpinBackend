@@ -52,7 +52,7 @@ export async function createServer(
   const tokens = new TokenService(config.jwtSecret);
   const auth = new AuthService(db, tokens, deps.mailer ?? createMailer(config), deps.verifiers ?? { google: googleVerifier(config.googleClientIds), apple: appleVerifier(config.appleClientIds) });
   const results = new ResultStore(db);
-  const content = await ContentStore.load(db, config.layouts);
+  const content = await ContentStore.load(db, config.layouts, config.campaignSeed);
   const rewards = new RewardService(db);
   await rewards.load();
   const leagues = new LeagueService(db, rewards);
@@ -173,6 +173,16 @@ export async function createServer(
       const rs = content.resolve((g === 'spinyamb' || g === 'freecell' || g === 'kockice' || g === 'spider' ? g : 'peaks') as 'peaks', mode);
       return { id: rs.id, version: rs.version, name: rs.name };
     });
+
+    // kampanje (PLAN A8): nacrt → objava (jedna objavljena po igri)
+    admin.get('/campaigns', async () => content.listCampaigns().map(({ campaign, ...c }) => ({ ...c, name: campaign.name, chapters: campaign.chapters.length, levels: campaign.chapters.reduce((n, ch) => n + ch.levels.length, 0) })));
+    admin.get<{ Params: { id: string } }>('/campaigns/:id', async (req) => ({ current: content.getStoredCampaign(req.params.id), versions: content.campaignVersions(req.params.id).map(({ campaign: _c, ...v }) => v) }));
+    admin.put<{ Params: { id: string } }>('/campaigns/:id', async (req, reply) => {
+      const body = req.body as { id?: string } | null;
+      if (!body || body.id !== req.params.id) return reply.code(400).send({ error: 'BAD_REQUEST', message: 'id u putanji i tijelu se razlikuju' });
+      return content.saveCampaign(body);
+    });
+    admin.post<{ Params: { id: string } }>('/campaigns/:id/publish', async (req) => content.publishCampaign(req.params.id));
 
     admin.get('/layouts', async () => content.listLayouts());
     admin.get<{ Params: { id: string } }>('/layouts/:id', async (req) => content.getLayout(req.params.id));

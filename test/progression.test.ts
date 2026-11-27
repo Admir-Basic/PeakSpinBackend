@@ -55,6 +55,8 @@ test('misije: doprinos partije po metrici (prag, igra)', () => {
   assert.equal(contribution({ metric: 'score', param: 100, gameId: 'spinyamb' }, { gameId: 'peaks', score: 500 }), 0);
   assert.equal(contribution({ metric: 'spinGoals' }, { gameId: 'spinyamb', goalsReached: 3 }), 3);
   assert.equal(contribution({ metric: 'gamesPlayed' }, { gameId: 'peaks', countsAsGame: false, newStars: 1 }), 0);
+  assert.equal(contribution({ metric: 'campaignChapters' }, { gameId: 'freecell', countsAsGame: false, chaptersCompleted: 1 }), 1);
+  assert.equal(contribution({ metric: 'campaignPerfect', gameId: 'spider' }, { gameId: 'freecell', perfectLevels: 1 }), 0, 'misija samo za Spider');
   assert.equal(counterKey({ metric: 'peaksStreak', param: 8 }), 'peaksStreak:8:');
 });
 

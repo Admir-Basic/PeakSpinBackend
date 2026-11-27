@@ -24,6 +24,8 @@ model Player {
   /// virtualna valuta (nikad za novac) i iskustvo; mijenja ih samo server (RewardLedger)
   coins       Int      @default(0)
   xp          Int      @default(0)
+  /// PLAN A8.6: pomoć "pokaži potez" (potrošna; ledger kao coinsi)
+  hints       Int      @default(0)
   /// liga: 0 Bronza … 4 Dijamant (mijenja se na kraju sedmice)
   leagueTier  Int      @default(0)
 
@@ -163,12 +165,29 @@ model Layout {
 
 // ─────────────────────────── kampanja ───────────────────────────
 
+/// Kampanja igre (PLAN A8): jedan zapis po verziji; objavljena verzija se ne mijenja (kao RuleSet).
+model Campaign {
+  id          String
+  version     Int
+  game        String
+  status      String
+  data        Json
+  updatedAt   DateTime  @default(now())
+  publishedAt DateTime?
+
+  @@id([id, version])
+  @@index([game, status])
+}
+
 /// Najbolji rezultat igrača na nivou kampanje. Server ga dobije kao replay i sam ga ponovo odigra.
+/// Kolone `layoutId` / `layoutVersion` su od prije (PLAN A8): sada id i verzija nivoa kampanje.
 model CampaignProgress {
   playerId      String   @db.Uuid
   player        Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
-  layoutId      String
-  layoutVersion Int
+  /// igra kampanje: peaks | mahjong | freecell | spider | kockice | spinyamb
+  game          String   @default("peaks")
+  levelId       String   @map("layoutId")
+  levelVersion  Int      @map("layoutVersion")
   bestScore     Int
   stars         Int
   cleared       Boolean
@@ -181,7 +200,7 @@ model CampaignProgress {
   attempts      Int      @default(1)
   updatedAt     DateTime @default(now())
 
-  @@id([playerId, layoutId])
+  @@id([playerId, game, levelId])
 }
 
 // ─────────────────────────── prijatelji i grupe (samo registrovani) ───────────────────────────
@@ -252,6 +271,8 @@ model RewardLedger {
   sourceId  String
   coins     Int
   xp        Int
+  /// pomoći: + dobijene, − potrošene (PLAN A8.6)
+  hints     Int      @default(0)
   reason    String
   createdAt DateTime @default(now())
 

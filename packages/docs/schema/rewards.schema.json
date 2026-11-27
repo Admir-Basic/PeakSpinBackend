@@ -383,6 +383,34 @@
         "en": "Campaign: first star on a level (once)"
       }
     },
+    "hintsStart": {
+      "default": 5,
+      "title": "Starting hints (new player)",
+      "label": {
+        "bs": "Pomoći na početku (novi igrač)",
+        "en": "Starting hints (new player)"
+      },
+      "help": {
+        "bs": "Pomoć \"pokaži potez\" se troši; ovoliko dobija svaki novi nalog.",
+        "en": "The \"show a move\" hint is consumable; every new account gets this many."
+      },
+      "unit": "count",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "campaignThreeStarsHints": {
+      "default": 1,
+      "title": "Campaign: hints for first 3★ on a level (once)",
+      "label": {
+        "bs": "Kampanja: pomoći za prve 3★ na nivou (jednom)",
+        "en": "Campaign: hints for first 3★ on a level (once)"
+      },
+      "unit": "count",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
     "offlineDailyCapCoins": {
       "type": "integer",
       "minimum": 0,

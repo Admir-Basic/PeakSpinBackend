@@ -3,7 +3,7 @@ import { SpinYambEngine, type SpinYambAction } from '@peakspin/engine-spinyamb';
 import { FreeCellEngine, type FreeCellAction } from '@peakspin/engine-freecell';
 import { KockiceEngine, type KockiceAction } from '@peakspin/engine-kockice';
 import { SpiderEngine, type SpiderAction } from '@peakspin/engine-spider';
-import { timingReport } from '@peakspin/net';
+import { hashJson, timingReport } from '@peakspin/net';
 import { WireActionSchema } from '@peakspin/protocol';
 import { generateSeed } from '@peakspin/rng';
 import {
@@ -31,8 +31,8 @@ import type { Db } from './db';
 import type { GameFacts, Completed, ProgressService } from './progress';
 import { walletOf, type RewardService } from './rewards';
 
-/** Stream rolni u solo Spin Yambu (isto kao SpinYambSession u aplikaciji). */
-export const SOLO_STREAM = 'solo';
+import { SOLO_STREAM } from './replay';
+export { SOLO_STREAM };
 
 export const SoloResultSchema = z.object({
   /** iz POST /solo/start; bez tokena (igrano bez interneta): nagrade do dnevnog limita, bez rang liste */
@@ -44,6 +44,8 @@ export const SoloResultSchema = z.object({
   layoutId: z.string().max(80).optional(),
   layoutVersion: z.number().int().min(1).optional(),
   actions: z.array(WireActionSchema).min(1).max(3000),
+  /** potrošene pomoći "pokaži potez" (PLAN A8.6); server ih oduzme iz novčanika */
+  hintsUsed: z.number().int().min(0).max(20).optional(),
 });
 export type SoloResultInput = z.infer<typeof SoloResultSchema>;
 
@@ -215,7 +217,9 @@ export class SoloService {
     // misije i achievementi (samo za partiju koja je prvi put nagrađena, da isti replay ne broji dvaput)
     let completed: Completed[] = [];
     if (this.progress && (granted.coins > 0 || granted.xp > 0)) completed = await this.progress.record(playerId, r);
-    const after = completed.length ? walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } })) : wallet;
+    // pomoć je potrošna (PLAN A8.6); partija sa pomoći nikad nema kartu, pa ne ide na rang listu
+    const spent = input.hintsUsed ? await this.rewards.spendHints(playerId, `solo:${input.gameId}:${input.seed}:${hashJson(input.actions)}`, input.hintsUsed) : null;
+    const after = completed.length ? walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } })) : (spent ?? wallet);
     return { score: r.score, granted, wallet: after, leaderboard, completed };
   }
 }

@@ -3,3 +3,4 @@ export * from './spinyamb';
 export * from './freecell';
 export * from './kockice';
 export * from './spider';
+export * from './campaign';

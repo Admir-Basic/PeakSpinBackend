@@ -1,51 +1,88 @@
-import { PeaksEngine, type PeaksAction, type PeaksResult } from '@peakspin/engine-peaks';
-import { timingReport } from '@peakspin/net';
+import { hashJson, timingReport } from '@peakspin/net';
 import { WireActionSchema } from '@peakspin/protocol';
-import { PEAKS_DEFAULT_RULES, PeaksRulesSchema, type PeaksLayout, type PeaksRules } from '@peakspin/rules-schema';
+import {
+  CampaignGameSchema,
+  campaignEngine,
+  campaignFacts,
+  campaignStars,
+  chapterComplete,
+  findCampaignLevel,
+  mergeRules,
+  FreeCellRulesSchema,
+  KockiceRulesSchema,
+  PeaksRulesSchema,
+  SpiderRulesSchema,
+  SpinYambRulesSchema,
+  type CampaignGame,
+  type CampaignLevelProgress,
+  type GameId,
+  type PeaksLayout,
+} from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { TokenService } from './auth/tokens';
-import { ContentError, type ContentStore } from './content';
+import { builtinRules, ContentError, type ContentStore } from './content';
 import type { Db } from './db';
-import type { Completed, ProgressService } from './progress';
-import { walletOf, type RewardService } from './rewards';
+import type { Completed, GameFacts, ProgressService } from './progress';
+import { ReplayError, replayGame, type AnyResult } from './replay';
+import { walletOf, type Granted, type RewardService, type Wallet } from './rewards';
 
-export const CampaignResultSchema = z.object({
-  layoutId: z.string().min(1).max(80),
-  layoutVersion: z.number().int().min(1),
-  /** RuleSet sa kojim je igrano ('builtin' = ugrađena pravila u aplikaciji) */
-  ruleSetId: z.string().min(1).max(80),
-  rulesVersion: z.number().int().min(0),
-  seed: z.string().min(1).max(64),
-  actions: z.array(WireActionSchema).min(1).max(3000),
-});
+/**
+ * Rezultat nivoa kampanje (PLAN A8). Stara aplikacija šalje samo `layoutId` i `layoutVersion`
+ * (Peaks i Mahjong): igra se onda zna po rasporedu, a nivo ima isti id kao raspored.
+ */
+export const CampaignResultSchema = z
+  .object({
+    game: CampaignGameSchema.optional(),
+    levelId: z.string().min(1).max(80).optional(),
+    levelVersion: z.number().int().min(1).optional(),
+    /** Peaks i Mahjong: verzija rasporeda sa kojim je igrano */
+    layoutId: z.string().min(1).max(80).optional(),
+    layoutVersion: z.number().int().min(1).optional(),
+    /** RuleSet kampanje te igre sa kojim je igrano ('builtin' = ugrađena pravila u aplikaciji) */
+    ruleSetId: z.string().min(1).max(80),
+    rulesVersion: z.number().int().min(0),
+    seed: z.string().min(1).max(64),
+    actions: z.array(WireActionSchema).min(1).max(3000),
+    /** potrošene pomoći "pokaži potez" (PLAN A8.6); server ih oduzme iz novčanika */
+    hintsUsed: z.number().int().min(0).max(20).optional(),
+  })
+  .refine((b) => b.levelId || b.layoutId, { message: 'levelId ili layoutId' });
 export type CampaignResultInput = z.infer<typeof CampaignResultSchema>;
-
-/** Nivo je pređen: bar 1★ (ako nivo ima pragove), inače očišćen sto. Isto pravilo kao u aplikaciji. */
-export const levelPassed = (r: Pick<PeaksResult, 'stars' | 'cleared'>) => (r.stars === null ? r.cleared : r.stars >= 1);
 
 export class CampaignError extends Error {
   constructor(
-    readonly code: 'NOT_CAMPAIGN' | 'LAYOUT_CHANGED' | 'UNKNOWN_RULES' | 'INVALID_REPLAY' | 'NOT_FINISHED',
+    readonly code: 'NOT_CAMPAIGN' | 'LAYOUT_CHANGED' | 'WRONG_SEED' | 'UNKNOWN_RULES' | 'INVALID_REPLAY' | 'NOT_FINISHED',
     message: string = code,
   ) {
     super(message);
   }
 }
 
-export interface CampaignRow {
+/** Red napretka kako ga vidi aplikacija. `layoutId`/`layoutVersion` su za staru aplikaciju (= nivo). */
+export interface CampaignRow extends CampaignLevelProgress {
+  game: CampaignGame;
   layoutId: string;
   layoutVersion: number;
-  bestScore: number;
-  stars: number;
   cleared: boolean;
   attempts: number;
   updatedAt: string;
 }
 
+const RULES_SCHEMA = { peaks: PeaksRulesSchema, freecell: FreeCellRulesSchema, kockice: KockiceRulesSchema, spider: SpiderRulesSchema, spinyamb: SpinYambRulesSchema } as const;
+
+/** Činjenice za misije (kao u solo partiji). */
+function missionFacts(engine: GameId, r: AnyResult): GameFacts {
+  const x = r as unknown as Record<string, number | boolean | undefined>;
+  if (engine === 'peaks') return { gameId: 'peaks', score: x.score as number, cleared: !!x.cleared, maxStreak: x.maxStreak as number };
+  if (engine === 'spinyamb') return { gameId: 'spinyamb', score: x.totalScore as number, goalsReached: x.goalsReached as number };
+  if (engine === 'kockice') return { gameId: 'kockice', score: x.score as number, targetReached: !!x.targetReached };
+  return { gameId: engine, score: x.score as number, solved: !!x.solved };
+}
+
 /**
- * Kampanja: server čuva najbolji rezultat po nivou. Telefon šalje replay (seed + akcije),
- * server ga odigra sa tačnom verzijom pravila i nivoa i sam izračuna bodove i zvjezdice.
+ * Kampanja: server čuva najbolji rezultat po nivou. Telefon šalje replay (seed + akcije), server ga odigra
+ * sa tačnom verzijom pravila i nivoa (pravila kampanje + izmjena nivoa) i sam izračuna zvjezdice.
  */
 export class CampaignService {
   constructor(
@@ -55,12 +92,25 @@ export class CampaignService {
     private readonly missions?: ProgressService,
   ) {}
 
-  private rulesFor(id: string, version: number): PeaksRules {
-    if (id === 'builtin') return PEAKS_DEFAULT_RULES; // igrano bez interneta prije prvog preuzimanja
+  /** Igra i id nivoa iz zahtjeva (stara aplikacija: po rasporedu). */
+  private target(input: CampaignResultInput): { game: CampaignGame; levelId: string } {
+    const levelId = (input.levelId ?? input.layoutId)!;
+    if (input.game) return { game: input.game, levelId };
+    let layout: PeaksLayout;
+    try {
+      layout = this.content.getLayout(input.layoutId ?? levelId);
+    } catch {
+      throw new CampaignError('NOT_CAMPAIGN', `Nivo ${levelId} ne postoji`);
+    }
+    return { game: layout.variant === 'mahjong' ? 'mahjong' : 'peaks', levelId };
+  }
+
+  private baseRules(engine: GameId, id: string, version: number): unknown {
+    if (id === 'builtin') return builtinRules(engine, 'campaign'); // igrano bez interneta prije prvog preuzimanja
     try {
       const rs = this.content.getRuleSet(id, version);
-      if (rs.game !== 'peaks') throw new CampaignError('UNKNOWN_RULES');
-      return PeaksRulesSchema.parse(rs.rules);
+      if (rs.game !== engine) throw new CampaignError('UNKNOWN_RULES');
+      return rs.rules;
     } catch (e) {
       if (e instanceof CampaignError) throw e;
       if (e instanceof ContentError) throw new CampaignError('UNKNOWN_RULES', `Nema pravila ${id} v${version}`);
@@ -68,110 +118,128 @@ export class CampaignService {
     }
   }
 
-  private layoutFor(id: string, version: number): PeaksLayout {
-    let layout: PeaksLayout;
+  /** Ponovo odigra partiju; vraća nivo, rezultat i zvjezdice koje je izračunao server. */
+  replay(input: CampaignResultInput) {
+    const { game, levelId } = this.target(input);
+    const campaign = this.content.campaign(game);
+    const found = campaign && findCampaignLevel(campaign, levelId);
+    if (!campaign || !found) throw new CampaignError('NOT_CAMPAIGN', `${levelId} nije nivo kampanje (${game})`);
+    const { level, chapter } = found;
+    // nivo je u međuvremenu izmijenjen: stari replay bi dao drugu partiju
+    const levelVersion = input.levelVersion ?? input.layoutVersion;
+    if (levelVersion !== undefined && levelVersion !== level.version) throw new CampaignError('LAYOUT_CHANGED', `Nivo ${levelId} je sada v${level.version}`);
+    if (level.seed && input.seed !== level.seed) throw new CampaignError('WRONG_SEED', `Nivo ${levelId} ima svoje dijeljenje`);
+    const engine = campaignEngine(game);
+    const merged = RULES_SCHEMA[engine].safeParse(mergeRules(this.baseRules(engine, input.ruleSetId, input.rulesVersion), level.rules));
+    if (!merged.success) throw new CampaignError('UNKNOWN_RULES', `Pravila nivoa ${levelId} nisu ispravna`);
+    let layout: PeaksLayout | undefined;
+    if (level.layoutId) {
+      try {
+        layout = this.content.getLayout(level.layoutId);
+      } catch {
+        throw new CampaignError('NOT_CAMPAIGN', `Raspored ${level.layoutId} ne postoji`);
+      }
+      if (input.layoutVersion !== undefined && input.layoutVersion !== layout.version) throw new CampaignError('LAYOUT_CHANGED', `Raspored ${layout.id} je sada v${layout.version}`);
+    }
+    let result: AnyResult;
     try {
-      layout = this.content.getLayout(id);
-    } catch {
-      throw new CampaignError('NOT_CAMPAIGN', `Nivo ${id} ne postoji`);
+      result = replayGame(engine, merged.data, input.seed, input.actions, layout);
+    } catch (e) {
+      if (e instanceof ReplayError) throw new CampaignError(e.code, e.message);
+      throw e;
     }
-    if (!layout.pools.includes('campaign')) throw new CampaignError('NOT_CAMPAIGN', `${id} nije nivo kampanje`);
-    // nivo je u međuvremenu izmijenjen: stari replay bi dao drugi sto
-    if (layout.version !== version) throw new CampaignError('LAYOUT_CHANGED', `Nivo ${id} je sada v${layout.version}`);
-    return layout;
-  }
-
-  /** Ponovo odigra partiju; vraća rezultat koji je izračunao server. */
-  replay(input: CampaignResultInput): { result: PeaksResult; suspicious: boolean } {
-    const layout = this.layoutFor(input.layoutId, input.layoutVersion);
-    const rules = this.rulesFor(input.ruleSetId, input.rulesVersion);
-    let state = PeaksEngine.createGame({ rules, seed: input.seed, setup: { layout } });
-    let lastAt = 0;
-    for (const [i, a] of input.actions.entries()) {
-      if (a.at < lastAt) throw new CampaignError('INVALID_REPLAY', `akcija #${i}: vrijeme ide unazad`);
-      lastAt = a.at;
-      const r = PeaksEngine.applyAction(state, a as PeaksAction);
-      if (!r.ok) throw new CampaignError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
-      state = r.state;
-    }
-    const result = PeaksEngine.getResult(state);
-    if (!result) throw new CampaignError('NOT_FINISHED', 'Partija nije završena');
-    return { result, suspicious: timingReport(input.actions).suspicious };
+    const facts = campaignFacts(game, result);
+    const stars = campaignStars(level, facts);
+    const score = 'totalScore' in result ? result.totalScore : result.score;
+    return { game, engine, campaign, chapter, level, result, stars, score, suspicious: timingReport(input.actions).suspicious };
   }
 
   async submit(playerId: string, input: CampaignResultInput) {
-    const { result, suspicious } = this.replay(input);
-    const key = { playerId_layoutId: { playerId, layoutId: input.layoutId } };
+    const { game, engine, campaign, chapter, level, result, stars, score, suspicious } = this.replay(input);
+    const cleared = engine === 'peaks' ? (result as { cleared: boolean }).cleared : stars >= 1;
+    const key = { playerId_game_levelId: { playerId, game, levelId: level.id } };
     const prev = await this.db.campaignProgress.findUnique({ where: key });
-    const better = !prev || result.score > prev.bestScore || (prev.layoutVersion !== input.layoutVersion && result.score >= 0);
+    const sameVersion = !!prev && prev.levelVersion === level.version;
+    const better = !prev || !sameVersion || stars > prev.stars || (stars === prev.stars && score > prev.bestScore);
+    const best = { levelVersion: level.version, bestScore: score, stars, cleared, ruleSetId: input.ruleSetId, rulesVersion: input.rulesVersion, seed: input.seed, replay: { actions: input.actions } as object, suspicious };
     const row = better
-      ? await this.db.campaignProgress.upsert({
-          where: key,
-          create: {
-            playerId,
-            layoutId: input.layoutId,
-            layoutVersion: input.layoutVersion,
-            bestScore: result.score,
-            stars: result.stars ?? 0,
-            cleared: result.cleared,
-            ruleSetId: input.ruleSetId,
-            rulesVersion: input.rulesVersion,
-            seed: input.seed,
-            replay: { actions: input.actions } as object,
-            suspicious,
-          },
-          update: {
-            layoutVersion: input.layoutVersion,
-            bestScore: result.score,
-            stars: result.stars ?? 0,
-            cleared: result.cleared,
-            ruleSetId: input.ruleSetId,
-            rulesVersion: input.rulesVersion,
-            seed: input.seed,
-            replay: { actions: input.actions } as object,
-            suspicious,
-            attempts: { increment: 1 },
-            updatedAt: new Date(),
-          },
-        })
+      ? await this.db.campaignProgress.upsert({ where: key, create: { playerId, game, levelId: level.id, ...best }, update: { ...best, attempts: { increment: 1 }, updatedAt: new Date() } })
       : await this.db.campaignProgress.update({ where: key, data: { attempts: { increment: 1 } } });
-    // nagrade: partija (seed telefona → dnevni limit) + prva zvjezdica na nivou (jednom zauvijek)
-    let reward = null;
+
+    // nagrade: partija (seed → dnevni limit; fiksno dijeljenje daje jednom), prva zvjezdica (jednom zauvijek), poglavlje (jednom)
+    const legacy = game === 'peaks' || game === 'mahjong'; // isti sourceId kao prije A8, da se nagrada ne dobije ponovo
+    const ref = legacy ? level.id : `${game}:${level.id}`;
+    let granted: Granted | undefined;
+    let wallet: Wallet | undefined;
+    let chapterDone: string | null = null;
     if (this.rewards) {
-      reward = await this.rewards.grant(playerId, 'campaign', `${input.layoutId}:${input.seed}`, this.rewards.gameItems('peaks', { cleared: result.cleared }));
-      if ((result.stars ?? 0) >= 1) {
-        const first = await this.rewards.grant(playerId, 'campaign-star', input.layoutId, [{ ...this.rewards.rules.campaignFirstStar, reason: 'firstStar' }]);
-        reward = { granted: { coins: reward.granted.coins + first.granted.coins, xp: reward.granted.xp + first.granted.xp, reasons: [...reward.granted.reasons, ...first.granted.reasons] }, wallet: first.wallet };
+      const facts = missionFacts(engine, result);
+      const add = (g: { granted: Granted; wallet: Wallet }) => {
+        granted = granted ? { coins: granted.coins + g.granted.coins, xp: granted.xp + g.granted.xp, hints: granted.hints + g.granted.hints, reasons: [...granted.reasons, ...g.granted.reasons] } : g.granted;
+        wallet = g.wallet;
+      };
+      add(await this.rewards.grant(playerId, 'campaign', `${ref}:${input.seed}`, this.rewards.gameItems(engine, facts)));
+      if (stars >= 1) add(await this.rewards.grant(playerId, 'campaign-star', ref, [{ ...this.rewards.rules.campaignFirstStar, reason: 'firstStar' }]));
+      // prve 3★ na nivou: pomoć (PLAN A8.6), jednom zauvijek
+      if (stars === 3 && this.rewards.rules.campaignThreeStarsHints > 0) add(await this.rewards.grant(playerId, 'campaign-3star', ref, [{ coins: 0, xp: 0, hints: this.rewards.rules.campaignThreeStarsHints, reason: 'threeStars' }]));
+      if (stars >= 1) {
+        const rows = await this.db.campaignProgress.findMany({ where: { playerId, game, levelId: { in: chapter.levels.map((l) => l.id) } } });
+        const map = Object.fromEntries(rows.map((r) => [r.levelId, { levelId: r.levelId, levelVersion: r.levelVersion, stars: r.stars, bestScore: r.bestScore }]));
+        if (chapterComplete(chapter, map)) {
+          const r = chapter.reward;
+          const g = await this.rewards.grant(playerId, 'campaign-chapter', `${campaign.id}:${chapter.id}`, [{ coins: r.coins, xp: r.xp, hints: r.hints, reason: 'chapter' }]);
+          if (g.granted.reasons.includes('chapter')) chapterDone = chapter.id;
+          add(g);
+        }
       }
     }
+    // potrošene pomoći: otisak partije (fiksni seed se ponavlja, replay ne)
+    if (this.rewards && input.hintsUsed) wallet = (await this.rewards.spendHints(playerId, `campaign:${ref}:${hashJson(input.actions)}`, input.hintsUsed)) ?? wallet;
     // misije: partija (ako je prvi put nagrađena) + nove zvjezdice na nivou
     let completed: Completed[] = [];
-    const newStars = better ? Math.max(0, (result.stars ?? 0) - (prev && prev.layoutVersion === input.layoutVersion ? prev.stars : 0)) : 0;
-    const fresh = !!reward && (reward.granted.coins > 0 || reward.granted.xp > 0);
-    if (this.missions && (fresh || newStars > 0)) {
-      completed = await this.missions.record(playerId, { gameId: 'peaks', score: result.score, cleared: result.cleared, maxStreak: result.maxStreak, newStars, countsAsGame: fresh });
-    }
-    const wallet = completed.length ? walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } })) : reward?.wallet;
-    return { progress: toRow(row), score: result.score, stars: result.stars, cleared: result.cleared, passed: levelPassed(result), improved: better, granted: reward?.granted, wallet, completed };
+    const newStars = better ? Math.max(0, stars - (prev && sameVersion ? prev.stars : 0)) : 0;
+    const fresh = !!granted && granted.reasons.includes('finished');
+    // misije kampanje: završeno poglavlje i prve 3★ na nivou (obje nagrade se daju samo jednom, pa i ovo broji jednom)
+    const chaptersCompleted = chapterDone ? 1 : 0;
+    const perfectLevels = granted?.reasons.includes('threeStars') ? 1 : 0;
+    if (this.missions && (fresh || newStars > 0 || chaptersCompleted || perfectLevels))
+      completed = await this.missions.record(playerId, { ...missionFacts(engine, result), newStars, chaptersCompleted, perfectLevels, countsAsGame: fresh });
+    if (completed.length) wallet = walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } }));
+    return { game, levelId: level.id, progress: toRow(row), score, stars, cleared, passed: stars >= 1, improved: better, granted, wallet, completed, chapterCompleted: chapterDone };
   }
 
-  async progress(playerId: string): Promise<CampaignRow[]> {
-    const rows = await this.db.campaignProgress.findMany({ where: { playerId } });
+  /** Napredak igrača; bez `game` samo Peaks i Mahjong (stara aplikacija), `all` = sve igre. */
+  async progress(playerId: string, game?: CampaignGame | 'all'): Promise<CampaignRow[]> {
+    const where = !game ? { playerId, game: { in: ['peaks', 'mahjong'] } } : game === 'all' ? { playerId } : { playerId, game };
+    const rows = await this.db.campaignProgress.findMany({ where });
     return rows.map(toRow);
   }
 }
 
-function toRow(r: { layoutId: string; layoutVersion: number; bestScore: number; stars: number; cleared: boolean; attempts: number; updatedAt: Date }): CampaignRow {
-  return { layoutId: r.layoutId, layoutVersion: r.layoutVersion, bestScore: r.bestScore, stars: r.stars, cleared: r.cleared, attempts: r.attempts, updatedAt: r.updatedAt.toISOString() };
+function toRow(r: { game: string; levelId: string; levelVersion: number; bestScore: number; stars: number; cleared: boolean; attempts: number; updatedAt: Date }): CampaignRow {
+  return {
+    game: r.game as CampaignGame,
+    levelId: r.levelId,
+    levelVersion: r.levelVersion,
+    layoutId: r.levelId,
+    layoutVersion: r.levelVersion,
+    bestScore: r.bestScore,
+    stars: r.stars,
+    cleared: r.cleared,
+    attempts: r.attempts,
+    updatedAt: r.updatedAt.toISOString(),
+  };
 }
 
 export async function campaignRoutes(app: FastifyInstance, campaign: CampaignService, tokens: TokenService) {
   const playerOf = async (h: string | undefined) => (await tokens.verifyAccess(h?.startsWith('Bearer ') ? h.slice(7) : null))?.sub ?? null;
 
-  app.get('/campaign/progress', async (req, reply) => {
+  app.get<{ Querystring: { game?: string } }>('/campaign/progress', async (req, reply) => {
     const id = await playerOf(req.headers.authorization);
     if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
-    return campaign.progress(id);
+    const g = req.query.game;
+    if (g !== undefined && g !== 'all' && !CampaignGameSchema.safeParse(g).success) return reply.code(400).send({ error: 'BAD_REQUEST' });
+    return campaign.progress(id, g as CampaignGame | 'all' | undefined);
   });
 
   app.post('/campaign/results', async (req, reply) => {

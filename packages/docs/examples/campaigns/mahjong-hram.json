@@ -1,0 +1,867 @@
+{
+  "id": "mahjong-hram",
+  "game": "mahjong",
+  "version": 1,
+  "name": {
+    "bs": "Hram na brdu",
+    "en": "Temple on the Hill"
+  },
+  "guide": {
+    "id": "majstor-zad",
+    "name": {
+      "bs": "Majstor Žad",
+      "en": "Master Jade"
+    }
+  },
+  "chapters": [
+    {
+      "id": "vrata-hrama",
+      "name": {
+        "bs": "Vrata hrama",
+        "en": "Temple Gates"
+      },
+      "starsToUnlock": 0,
+      "intro": [
+        {
+          "text": {
+            "bs": "Dobro došao. Ja sam Majstor Žad, čuvar ovog hrama.",
+            "en": "Welcome. I am Master Jade, keeper of this temple."
+          }
+        },
+        {
+          "text": {
+            "bs": "Sjećanja hrama su zaključana u pločicama. Svaki par oslobodi jedno. Polako se daleko stiže.",
+            "en": "The temple’s memories are sealed in the tiles. Every pair frees one. Slowly, one goes far."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Vrata su otvorena. Iza njih je vrt koji niko nije vidio sto godina.",
+            "en": "The gates are open. Behind them is a garden no one has seen for a hundred years."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "mahjong-1",
+          "version": 1,
+          "name": {
+            "bs": "Toranj",
+            "en": "Tower"
+          },
+          "layoutId": "mahjong-1",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 149500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 162500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 206000
+            }
+          ]
+        },
+        {
+          "id": "mahjong-2",
+          "version": 1,
+          "name": {
+            "bs": "Dvorac",
+            "en": "Castle"
+          },
+          "layoutId": "mahjong-2",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 145500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 167000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200500
+            }
+          ]
+        },
+        {
+          "id": "c-mj-stepenik",
+          "version": 1,
+          "name": {
+            "bs": "Stepenik",
+            "en": "Steps"
+          },
+          "layoutId": "c-mj-stepenik",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 152000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 166000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 188000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-most",
+          "version": 1,
+          "name": {
+            "bs": "Most",
+            "en": "The Bridge"
+          },
+          "layoutId": "c-mj-most",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 155000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 171000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 195000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-pagoda",
+          "version": 1,
+          "name": {
+            "bs": "Pagoda",
+            "en": "Pagoda"
+          },
+          "layoutId": "c-mj-pagoda",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 167000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 204000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-kapija",
+          "version": 1,
+          "name": {
+            "bs": "Kapija",
+            "en": "The Gate"
+          },
+          "layoutId": "c-mj-kapija",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 162000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 174000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 189000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-fenjer",
+          "version": 1,
+          "name": {
+            "bs": "Fenjer",
+            "en": "Lantern"
+          },
+          "layoutId": "c-mj-fenjer",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 153000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 169000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 187000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-ribnjak",
+          "version": 1,
+          "name": {
+            "bs": "Ribnjak",
+            "en": "Koi Pond"
+          },
+          "layoutId": "c-mj-ribnjak",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 151000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 166000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 190000
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "xp": 100,
+        "hints": 3
+      }
+    },
+    {
+      "id": "vrt",
+      "name": {
+        "bs": "Vrt",
+        "en": "The Garden"
+      },
+      "starsToUnlock": 10,
+      "intro": [
+        {
+          "text": {
+            "bs": "Svaka pločica u vrtu čuva po jedan cvijet. Spoji ih, i vrt će procvjetati.",
+            "en": "Every tile in the garden keeps one flower. Match them, and the garden will bloom."
+          }
+        },
+        {
+          "text": {
+            "bs": "Strpljiv vrtlar bere najljepše plodove.",
+            "en": "A patient gardener picks the finest fruit."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Vrt miriše kao nekad. Sada ostaje samo zvonik.",
+            "en": "The garden smells as it once did. Only the bell tower remains."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "c-mj-oblak",
+          "version": 1,
+          "name": {
+            "bs": "Oblak",
+            "en": "Cloud"
+          },
+          "layoutId": "c-mj-oblak",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 156000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 191000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-bambus",
+          "version": 1,
+          "name": {
+            "bs": "Bambus",
+            "en": "Bamboo"
+          },
+          "layoutId": "c-mj-bambus",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 151000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 169000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 192000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-cajanka",
+          "version": 1,
+          "name": {
+            "bs": "Čajanka",
+            "en": "Tea House"
+          },
+          "layoutId": "c-mj-cajanka",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 149000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 168000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 195000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-sakura",
+          "version": 1,
+          "name": {
+            "bs": "Sakura",
+            "en": "Cherry Blossom"
+          },
+          "layoutId": "c-mj-sakura",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 146000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 167000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 201000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-labirint",
+          "version": 1,
+          "name": {
+            "bs": "Labirint",
+            "en": "Maze"
+          },
+          "layoutId": "c-mj-labirint",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 145000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 169000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 197000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-trscak",
+          "version": 1,
+          "name": {
+            "bs": "Trščak",
+            "en": "Reeds"
+          },
+          "layoutId": "c-mj-trscak",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 153000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 173000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 194000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-vrt-kamena",
+          "version": 1,
+          "name": {
+            "bs": "Vrt kamena",
+            "en": "Stone Garden"
+          },
+          "layoutId": "c-mj-vrt-kamena",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 149000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 165000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 189000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-zmaj",
+          "version": 1,
+          "name": {
+            "bs": "Zmaj",
+            "en": "Dragon"
+          },
+          "layoutId": "c-mj-zmaj",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 158000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 173000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Zmaj je stari čuvar. Ne žuri, on poštuje strpljive.",
+                "en": "The dragon is an old guardian. Do not rush; it respects the patient."
+              }
+            }
+          ]
+        },
+        {
+          "id": "c-mj-leptir",
+          "version": 1,
+          "name": {
+            "bs": "Leptir",
+            "en": "Butterfly"
+          },
+          "layoutId": "c-mj-leptir",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 154000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 171000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 193000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-lotos",
+          "version": 1,
+          "name": {
+            "bs": "Lotos",
+            "en": "Lotus"
+          },
+          "layoutId": "c-mj-lotos",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 156000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 174000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 197000
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 300,
+        "xp": 150,
+        "hints": 3
+      }
+    },
+    {
+      "id": "zvonik",
+      "name": {
+        "bs": "Zvonik",
+        "en": "Bell Tower"
+      },
+      "starsToUnlock": 24,
+      "intro": [
+        {
+          "text": {
+            "bs": "Zvonik je najviši dio hrama. Njegove pločice su naslagane visoko, kao godine.",
+            "en": "The bell tower is the highest part of the temple. Its tiles are stacked high, like years."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Čuješ li? Zvono zvoni. Hram se sjeća svega. I tebe će pamtiti.",
+            "en": "Do you hear it? The bell is ringing. The temple remembers everything. It will remember you too."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "c-mj-kula",
+          "version": 1,
+          "name": {
+            "bs": "Kula",
+            "en": "The Keep"
+          },
+          "layoutId": "c-mj-kula",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 147000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 169000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 202000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-tvrdjava",
+          "version": 1,
+          "name": {
+            "bs": "Tvrđava",
+            "en": "Fortress"
+          },
+          "layoutId": "c-mj-tvrdjava",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 144000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 168000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-planina",
+          "version": 1,
+          "name": {
+            "bs": "Sveta planina",
+            "en": "Holy Mountain"
+          },
+          "layoutId": "c-mj-planina",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 137000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 162000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 190000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-ljestve",
+          "version": 1,
+          "name": {
+            "bs": "Ljestve",
+            "en": "The Ladder"
+          },
+          "layoutId": "c-mj-ljestve",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 143000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 168000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 193000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-labud",
+          "version": 1,
+          "name": {
+            "bs": "Labud",
+            "en": "Swan"
+          },
+          "layoutId": "c-mj-labud",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 143000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 166000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 198000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-zvono",
+          "version": 1,
+          "name": {
+            "bs": "Zvono",
+            "en": "The Bell"
+          },
+          "layoutId": "c-mj-zvono",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 141000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 167000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 199000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-zmajevo-gnijezdo",
+          "version": 1,
+          "name": {
+            "bs": "Zmajevo gnijezdo",
+            "en": "Dragon's Nest"
+          },
+          "layoutId": "c-mj-zmajevo-gnijezdo",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 141000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 166000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 197000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-zvonik",
+          "version": 1,
+          "name": {
+            "bs": "Zvonik",
+            "en": "Bell Tower"
+          },
+          "layoutId": "c-mj-zvonik",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 143000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Kad posljednja pločica padne, zvono će zazvoniti nad cijelom dolinom.",
+                "en": "When the last tile falls, the bell will ring over the whole valley."
+              }
+            }
+          ]
+        },
+        {
+          "id": "c-mj-hram-neba",
+          "version": 1,
+          "name": {
+            "bs": "Hram neba",
+            "en": "Temple of Heaven"
+          },
+          "layoutId": "c-mj-hram-neba",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 143000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 164000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 190000
+            }
+          ]
+        },
+        {
+          "id": "c-mj-kupola",
+          "version": 1,
+          "name": {
+            "bs": "Kupola",
+            "en": "The Dome"
+          },
+          "layoutId": "c-mj-kupola",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 141000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 167000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200000
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 450,
+        "xp": 220,
+        "hints": 5
+      }
+    }
+  ]
+}
