@@ -11,7 +11,7 @@ import { currentRewardRules, walletOf, type Wallet } from './rewards';
  * `GET /ads/ssv` (server-side verification) sa potpisom; server provjeri potpis Googleovim javnim ključem,
  * dnevni limit i upiše nagradu u ledger. `transaction_id` je jedinstven, pa ponovljen poziv ne daje dvaput.
  *
- * Vrste (`custom_data`): `energy` (+1 ⚡), `hints` (+1 💡), `coins2x` (udvostruči coinse zadnje solo / kampanjske
+ * Vrste (`custom_data`): `energy` (+`ads.energyAmount` ⚡), `hints` (+1 💡), `coins2x` (udvostruči coinse zadnje solo / kampanjske
  * partije u 15 min; jednom po partiji).
  */
 export const AD_KINDS = ['energy', 'hints', 'coins2x'] as const;
@@ -107,7 +107,7 @@ export class AdService {
           if ((await this.usedToday(tx, playerId, kind)) >= this.limit(kind)) return false;
           const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
           if (kind === 'energy') {
-            const c = energyChange(p.energy, p.energyAt.getTime(), Date.now(), 1, econ());
+            const c = energyChange(p.energy, p.energyAt.getTime(), Date.now(), econ().ads.energyAmount, econ());
             await tx.rewardLedger.create({ data: { playerId, source: 'ad', sourceId: transactionId, coins: 0, xp: 0, hints: 0, energy: c.applied, reason: 'ad:energy' } });
             await tx.player.update({ where: { id: playerId }, data: { energy: c.energy, energyAt: new Date(c.at) } });
             return true;

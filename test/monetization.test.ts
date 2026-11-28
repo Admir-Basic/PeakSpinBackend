@@ -43,7 +43,7 @@ const ssv = (userId: string, kind: string, tx: string) => {
   return `/ads/ssv?${msg}&signature=${sig}&key_id=${KEY_ID}`;
 };
 
-test('reklame: SSV sa ispravnim potpisom daje +1 ⚡ jednom po transakciji; lažan potpis 400', async () => {
+test('reklame: SSV sa ispravnim potpisom daje ⚡ (ads.energyAmount) jednom po transakciji; lažan potpis 400', async () => {
   const g = await guest();
   await server.db.player.update({ where: { id: g.id }, data: { energy: 1, energyAt: new Date() } });
   const ok = await call('GET', ssv(g.id, 'energy', 'tx-1'));
@@ -52,7 +52,7 @@ test('reklame: SSV sa ispravnim potpisom daje +1 ⚡ jednom po transakciji; laž
   const again = await call('GET', ssv(g.id, 'energy', 'tx-1'));
   assert.equal(again.body.granted, false, 'AdMob ponovi poziv: ništa novo');
   const me = (await call('GET', '/me', undefined, g.token)).body;
-  assert.equal(me.wallet.energy, 2);
+  assert.equal(me.wallet.energy, 1 + E.ads.energyAmount);
 
   const forged = ssv(g.id, 'energy', 'tx-2').replace('custom_data=energy', 'custom_data=hints');
   assert.equal((await call('GET', forged)).status, 400, 'izmijenjen query = pogrešan potpis');
@@ -100,7 +100,7 @@ test('IAP: webhook upiše proizvod iz kataloga jednom; Bez reklama i povrat novc
   assert.equal((await hook('INITIAL_PURCHASE', 'peakspin_starter', 'gp-4')).body.done, 'ignored', 'drugi put ne');
   me = (await call('GET', '/me', undefined, g.token)).body;
   assert.equal(me.wallet.noAds, true);
-  assert.equal(me.wallet.energy, E.energyMax + 20);
+  assert.equal(me.wallet.energy, E.energyMax + E.store.starter.energy);
   // povrat 5 💡 ne dira Bez reklama iz početnog paketa
   assert.equal((await hook('CANCELLATION', 'peakspin_hints_5', 'gp-1')).body.done, 'refunded');
   me = (await call('GET', '/me', undefined, g.token)).body;

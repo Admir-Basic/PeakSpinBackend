@@ -19,7 +19,7 @@ const shopItem = (bs: string, en: string) =>
   z
     .object({
       coins: count(0, 100_000, `${bs}: cijena (coinsi)`, `${en}: price (coins)`),
-      energy: count(0, 99, `${bs}: daje ⚡`, `${en}: gives ⚡`),
+      energy: count(0, 500, `${bs}: daje ⚡`, `${en}: gives ⚡`),
       hints: count(0, 99, `${bs}: daje 💡`, `${en}: gives 💡`),
       /** dopuni energiju do maksimuma (umjesto `energy`) */
       refill: z.boolean().meta(m(`${bs}: dopuna ⚡ do maksimuma`, `${en}: refill ⚡ to max`)),
@@ -54,17 +54,18 @@ export type StoreProductKey = (typeof STORE_PRODUCT_KEYS)[number];
 const product = (productId: string, p: Partial<StoreProduct>): StoreProduct => ({ productId, energy: 0, hints: 0, noAds: false, unlimitedMinutes: 0, oncePerAccount: false, ...p });
 /** id-jevi proizvoda moraju biti isti u Play Console / App Store Connect i RevenueCatu */
 export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
-  energy10: product('peakspin_energy_10', { energy: 10 }),
-  energy30: product('peakspin_energy_30', { energy: 30 }),
+  // energija je ×5 (2026-11-28): manji paket 50 ⚡, veći 150 ⚡ (ključevi energy10 / energy30 ostaju)
+  energy10: product('peakspin_energy_50', { energy: 50 }),
+  energy30: product('peakspin_energy_150', { energy: 150 }),
   hints5: product('peakspin_hints_5', { hints: 5 }),
   hints15: product('peakspin_hints_15', { hints: 15 }),
   hints40: product('peakspin_hints_40', { hints: 40 }),
   noAds: product('peakspin_no_ads', { noAds: true, oncePerAccount: true }),
-  starter: product('peakspin_starter', { noAds: true, hints: 20, energy: 20, oncePerAccount: true }),
+  starter: product('peakspin_starter', { noAds: true, hints: 20, energy: 100, oncePerAccount: true }),
   unlimited1h: product('peakspin_unlimited_1h', { unlimitedMinutes: 60 }),
 };
 
-export const DEFAULT_ADS = { enabled: true, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
+export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
 
 /** Stavke prodavnice za coinse (id je stabilan: aplikacija i server ga koriste). */
 export const SHOP_COIN_ITEM_IDS = ['energy1', 'energyRefill', 'hints3', 'unlimited1h'] as const;
@@ -72,24 +73,24 @@ export type ShopCoinItemId = (typeof SHOP_COIN_ITEM_IDS)[number];
 
 export const EconomyRulesSchema = z
   .object({
-    energyMax: count(1, 50, 'Energija: maksimum', 'Energy: maximum', ['Do ovoliko se ⚡ puni sama; novi igrač počinje pun.', 'Energy refills by itself up to this; new players start full.']),
+    energyMax: count(1, 250, 'Energija: maksimum', 'Energy: maximum', ['Do ovoliko se ⚡ puni sama; novi igrač počinje pun.', 'Energy refills by itself up to this; new players start full.']),
     energyRegenMinutes: count(1, 24 * 60, 'Energija: minuta za 1 ⚡', 'Energy: minutes per 1 ⚡'),
     energyHardCap: count(1, 999, 'Energija: najviše ukupno (poklon, kupovina)', 'Energy: absolute cap (gifts, purchases)', [
       'Kupljena ili poklonjena ⚡ smije preći maksimum do ove granice, ali se iznad maksimuma ne puni sama.',
       'Bought or gifted ⚡ may exceed the maximum up to this cap, but does not refill above the maximum.',
     ]),
-    campaignCost: count(0, 10, 'Kampanja: ⚡ po pokušaju', 'Campaign: ⚡ per attempt', [
+    campaignCost: count(0, 50, 'Kampanja: ⚡ po pokušaju', 'Campaign: ⚡ per attempt', [
       'Skine se na početku nivoa i vrati se kad je nivo pređen (troši se samo neuspjeh).',
       'Taken when a level starts and returned when it is passed (only failure costs).',
     ]),
-    onlineCost: count(0, 10, 'Online javni meč: ⚡ po meču', 'Online public match: ⚡ per match', [
+    onlineCost: count(0, 50, 'Online javni meč: ⚡ po meču', 'Online public match: ⚡ per match', [
       'Skine se kad meč počne; privatne sobe, LAN i turniri su besplatni.',
       'Taken when the match starts; private rooms, LAN and tournaments are free.',
     ]),
     onlineWinnerRefund: z.boolean().meta(m('Online: pobjednik dobije ⚡ nazad', 'Online: winner gets ⚡ back')),
     shop: z
       .object({
-        energy1: shopItem('Prodavnica +1 ⚡', 'Shop +1 ⚡'),
+        energy1: shopItem('Prodavnica paket ⚡', 'Shop ⚡ pack'),
         energyRefill: shopItem('Prodavnica dopuna ⚡', 'Shop energy refill'),
         hints3: shopItem('Prodavnica paket 💡', 'Shop hint pack'),
         unlimited1h: shopItem('Prodavnica neograničena ⚡', 'Shop unlimited ⚡').default({ coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60 }),
@@ -99,7 +100,9 @@ export const EconomyRulesSchema = z
     ads: z
       .object({
         enabled: z.boolean().meta(m('Reklame uključene', 'Ads enabled', { helpBs: 'Isključeno: nema ni nagrađenih reklama ni međureklama.', helpEn: 'Off: no rewarded ads and no interstitials.' })),
-        energyPerDay: count(0, 50, 'Reklama za +1 ⚡: puta dnevno', 'Ad for +1 ⚡: times per day'),
+        /** dodano poslije (energija ×5): default za stara snimljena pravila */
+        energyAmount: count(1, 50, 'Reklama za ⚡: koliko ⚡ daje', 'Ad for ⚡: how much ⚡ it gives').default(5),
+        energyPerDay: count(0, 50, 'Reklama za ⚡: puta dnevno', 'Ad for ⚡: times per day'),
         hintsPerDay: count(0, 50, 'Reklama za +1 💡: puta dnevno', 'Ad for +1 💡: times per day'),
         coinsDoublePerDay: count(0, 50, 'Reklama "udvostruči coinse": puta dnevno', 'Ad "double coins": times per day', [
           'Na ekranu rezultata solo partije ili nivoa kampanje; udvostruči coinse te partije (zadnjih 15 min).',
@@ -114,8 +117,8 @@ export const EconomyRulesSchema = z
     /** PLAN A9.4: proizvodi u storu (RevenueCat); šta svaki daje, server upiše kad kupovina stigne (webhook) */
     store: z
       .object({
-        energy10: storeProduct('Store 10 ⚡', 'Store 10 ⚡'),
-        energy30: storeProduct('Store 30 ⚡', 'Store 30 ⚡'),
+        energy10: storeProduct('Store manji paket ⚡', 'Store small ⚡ pack'),
+        energy30: storeProduct('Store veći paket ⚡', 'Store large ⚡ pack'),
         hints5: storeProduct('Store 5 💡', 'Store 5 💡'),
         hints15: storeProduct('Store 15 💡', 'Store 15 💡'),
         hints40: storeProduct('Store 40 💡', 'Store 40 💡'),
@@ -129,15 +132,19 @@ export const EconomyRulesSchema = z
   .meta(m('Energija i prodavnica', 'Energy and shop'));
 export type EconomyRules = z.infer<typeof EconomyRulesSchema>;
 
+/**
+ * Energija je ×5 (2026-11-28): ista igra, finije jedinice (25 max, 5 po pokušaju, +1 na 5 min = pokušaj za 25 min).
+ * Snimljena pravila i energiju igrača preračunala je migracija `energy_x5` u backendu.
+ */
 export const DEFAULT_ECONOMY_RULES: EconomyRules = {
-  energyMax: 5,
-  energyRegenMinutes: 30,
-  energyHardCap: 99,
-  campaignCost: 1,
-  onlineCost: 1,
+  energyMax: 25,
+  energyRegenMinutes: 5,
+  energyHardCap: 495,
+  campaignCost: 5,
+  onlineCost: 5,
   onlineWinnerRefund: true,
   shop: {
-    energy1: { coins: 80, energy: 1, hints: 0, refill: false, unlimitedMinutes: 0 },
+    energy1: { coins: 80, energy: 5, hints: 0, refill: false, unlimitedMinutes: 0 },
     energyRefill: { coins: 300, energy: 0, hints: 0, refill: true, unlimitedMinutes: 0 },
     hints3: { coins: 250, energy: 0, hints: 3, refill: false, unlimitedMinutes: 0 },
     unlimited1h: { coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60 },

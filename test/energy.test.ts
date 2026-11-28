@@ -40,7 +40,7 @@ test('energija: novi igrač je pun, kampanja skida ⚡ na početku, bez energije
   assert.deepEqual(content.economy, E, '/content šalje ekonomiju');
 
   let last: any;
-  for (let i = 0; i < E.energyMax; i++) {
+  for (let i = 0; i < E.energyMax / E.campaignCost; i++) {
     last = await call('POST', '/energy/spend', { kind: 'campaign', game: 'peaks', levelId: 'proto-1' }, g.accessToken);
     assert.equal(last.status, 200);
     assert.ok(last.body.ticket);
@@ -60,7 +60,7 @@ test('energija: povrat za pređen nivo samo sa kartom tog nivoa i samo jednom', 
   const g = await guest();
   const energy = new EnergyService(server.db);
   const s = await call('POST', '/energy/spend', { kind: 'campaign', game: 'freecell', levelId: 'fc-1' }, g.accessToken);
-  assert.equal(s.body.wallet.energy, E.energyMax - 1);
+  assert.equal(s.body.wallet.energy, E.energyMax - E.campaignCost);
   assert.equal(await energy.refundCampaign(g.player.id, s.body.ticket, 'freecell', 'fc-2'), false, 'karta drugog nivoa');
   assert.equal(await energy.refundCampaign(g.player.id, s.body.ticket, 'freecell', 'fc-1'), true);
   assert.equal(await energy.refundCampaign(g.player.id, s.body.ticket, 'freecell', 'fc-1'), false, 'drugi put ništa');
@@ -68,7 +68,7 @@ test('energija: povrat za pređen nivo samo sa kartom tog nivoa i samo jednom', 
   // offline pokušaj sa istim id-om skida samo jednom
   await call('POST', '/energy/spend', { kind: 'offline', game: 'spider', levelId: 'sp-1', attemptId: 'same-attempt' }, g.accessToken);
   const twice = await call('POST', '/energy/spend', { kind: 'offline', game: 'spider', levelId: 'sp-1', attemptId: 'same-attempt' }, g.accessToken);
-  assert.equal(twice.body.wallet.energy, E.energyMax - 1);
+  assert.equal(twice.body.wallet.energy, E.energyMax - E.campaignCost);
 });
 
 test('energija: javni meč skida na startu, pobjednik dobije nazad', async () => {
@@ -77,7 +77,7 @@ test('energija: javni meč skida na startu, pobjednik dobije nazad', async () =>
   assert.equal(await energy.canPlayOnline(g.player.id), true);
   await energy.spendOnline(g.player.id, 'on-TEST-1');
   await energy.spendOnline(g.player.id, 'on-TEST-1');
-  assert.equal(await energy.current(g.player.id), E.energyMax - 1, 'isti meč skida jednom');
+  assert.equal(await energy.current(g.player.id), E.energyMax - E.onlineCost, 'isti meč skida jednom');
   await energy.refundOnline(g.player.id, 'on-TEST-1');
   await energy.refundOnline(g.player.id, 'on-TEST-1');
   assert.equal(await energy.current(g.player.id), E.energyMax);
@@ -104,7 +104,7 @@ test('prodavnica za coinse: cijena, dvostruki zahtjev, dopuna do maksimuma', asy
   assert.equal(again.body.wallet.coins, 1000 - E.shop.hints3.coins);
 
   const one = await call('POST', '/shop/buy', { item: 'energy1', requestId: 'req-energy-1' }, g.accessToken);
-  assert.equal(one.body.wallet.energy, 2);
+  assert.equal(one.body.wallet.energy, 1 + E.shop.energy1.energy);
   const fill = await call('POST', '/shop/buy', { item: 'energyRefill', requestId: 'req-fill-1' }, g.accessToken);
   assert.equal(fill.body.wallet.energy, E.energyMax);
   assert.equal(fill.body.wallet.energyNextInMs, null);
@@ -113,7 +113,7 @@ test('prodavnica za coinse: cijena, dvostruki zahtjev, dopuna do maksimuma', asy
   assert.equal(full.body.error, 'ENERGY_FULL');
   // +1 ⚡ smije preći maksimum
   const over = await call('POST', '/shop/buy', { item: 'energy1', requestId: 'req-energy-2' }, g.accessToken);
-  assert.equal(over.body.wallet.energy, E.energyMax + 1);
+  assert.equal(over.body.wallet.energy, E.energyMax + E.shop.energy1.energy);
   const bad = await call('POST', '/shop/buy', { item: 'gems', requestId: 'req-bad-item' }, g.accessToken);
   assert.equal(bad.status, 400);
 });

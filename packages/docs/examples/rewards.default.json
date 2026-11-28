@@ -66,16 +66,16 @@
   "offlineDailyCapCoins": 300,
   "xpPerLevel": 100,
   "economy": {
-    "energyMax": 5,
-    "energyRegenMinutes": 30,
-    "energyHardCap": 99,
-    "campaignCost": 1,
-    "onlineCost": 1,
+    "energyMax": 25,
+    "energyRegenMinutes": 5,
+    "energyHardCap": 495,
+    "campaignCost": 5,
+    "onlineCost": 5,
     "onlineWinnerRefund": true,
     "shop": {
       "energy1": {
         "coins": 80,
-        "energy": 1,
+        "energy": 5,
         "hints": 0,
         "refill": false,
         "unlimitedMinutes": 0
@@ -104,6 +104,7 @@
     },
     "ads": {
       "enabled": true,
+      "energyAmount": 5,
       "energyPerDay": 5,
       "hintsPerDay": 3,
       "coinsDoublePerDay": 3,
@@ -113,16 +114,16 @@
     },
     "store": {
       "energy10": {
-        "productId": "peakspin_energy_10",
-        "energy": 10,
+        "productId": "peakspin_energy_50",
+        "energy": 50,
         "hints": 0,
         "noAds": false,
         "unlimitedMinutes": 0,
         "oncePerAccount": false
       },
       "energy30": {
-        "productId": "peakspin_energy_30",
-        "energy": 30,
+        "productId": "peakspin_energy_150",
+        "energy": 150,
         "hints": 0,
         "noAds": false,
         "unlimitedMinutes": 0,
@@ -162,7 +163,7 @@
       },
       "starter": {
         "productId": "peakspin_starter",
-        "energy": 20,
+        "energy": 100,
         "hints": 20,
         "noAds": true,
         "unlimitedMinutes": 0,

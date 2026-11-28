@@ -10,26 +10,37 @@ test('ekonomija: default prolazi šemu; stara pravila nagrada dobiju default eko
   assert.deepEqual(RewardRulesSchema.parse(old).economy, E);
 });
 
+/** mehanika punjenja na staroj skali (5 max, 1 na 30 min, granica 99); brojevi u testu su lakši za čitanje */
+const O = { ...E, energyMax: 5, energyRegenMinutes: 30, energyHardCap: 99 };
+
+test('energija ×5: 25 max, +1 na 5 min, 5 po pokušaju (pokušaj za 25 min); paketi i reklama ×5', () => {
+  assert.deepEqual([E.energyMax, E.energyRegenMinutes, E.campaignCost, E.onlineCost, E.energyHardCap], [25, 5, 5, 5, 495]);
+  assert.equal(E.campaignCost * E.energyRegenMinutes, 25, 'pokušaj se vrati za 25 min');
+  assert.deepEqual([E.shop.energy1.energy, E.store.energy10.energy, E.store.energy30.energy, E.store.starter.energy, E.ads.energyAmount], [5, 50, 150, 100, 5]);
+  assert.equal(energyNow(0, 0, 25 * MIN, E).energy, 5);
+  assert.equal(energyNow(0, 0, 999 * MIN, E).energy, 25);
+});
+
 test('energija se puni 1 na 30 min do maksimuma, iznad maksimuma ne', () => {
-  assert.deepEqual(energyNow(5, 0, 999 * MIN, E), { energy: 5, at: 999 * MIN, nextInMs: null });
-  assert.deepEqual(energyNow(2, 0, 29 * MIN, E), { energy: 2, at: 0, nextInMs: MIN });
-  assert.deepEqual(energyNow(2, 0, 61 * MIN, E), { energy: 4, at: 60 * MIN, nextInMs: 29 * MIN });
-  assert.equal(energyNow(2, 0, 500 * MIN, E).energy, 5);
-  assert.equal(energyNow(12, 0, 500 * MIN, E).energy, 12);
+  assert.deepEqual(energyNow(5, 0, 999 * MIN, O), { energy: 5, at: 999 * MIN, nextInMs: null });
+  assert.deepEqual(energyNow(2, 0, 29 * MIN, O), { energy: 2, at: 0, nextInMs: MIN });
+  assert.deepEqual(energyNow(2, 0, 61 * MIN, O), { energy: 4, at: 60 * MIN, nextInMs: 29 * MIN });
+  assert.equal(energyNow(2, 0, 500 * MIN, O).energy, 5);
+  assert.equal(energyNow(12, 0, 500 * MIN, O).energy, 12);
   // sat pomjeren unazad: ništa ne dobija
-  assert.deepEqual(energyNow(2, 100 * MIN, 50 * MIN, E), { energy: 2, at: 50 * MIN, nextInMs: 30 * MIN });
+  assert.deepEqual(energyNow(2, 100 * MIN, 50 * MIN, O), { energy: 2, at: 50 * MIN, nextInMs: 30 * MIN });
 });
 
 test('trošak iz punog stanja pokreće punjenje od sada; ne ide ispod 0 ni preko granice', () => {
-  const a = energyChange(5, 0, 100 * MIN, -1, E);
+  const a = energyChange(5, 0, 100 * MIN, -1, O);
   assert.deepEqual([a.energy, a.at, a.applied, a.state.nextInMs], [4, 100 * MIN, -1, 30 * MIN]);
   // trošak usred punjenja čuva započeto punjenje
-  const b = energyChange(3, 0, 10 * MIN, -1, E);
+  const b = energyChange(3, 0, 10 * MIN, -1, O);
   assert.deepEqual([b.energy, b.at, b.state.nextInMs], [2, 0, 20 * MIN]);
-  assert.equal(energyChange(0, 0, 0, -1, E).applied, 0);
-  assert.equal(energyChange(98, 0, 0, 5, E).energy, 99);
+  assert.equal(energyChange(0, 0, 0, -1, O).applied, 0);
+  assert.equal(energyChange(98, 0, 0, 5, O).energy, 99);
   // povrat do maksimuma: puna, nema odbrojavanja
-  assert.equal(energyChange(4, 0, 10 * MIN, 1, E).state.nextInMs, null);
+  assert.equal(energyChange(4, 0, 10 * MIN, 1, O).state.nextInMs, null);
 });
 
 test('katalog storea i međureklame (PLAN A9.3, A9.4)', async () => {
@@ -48,6 +59,7 @@ test('katalog storea i međureklame (PLAN A9.3, A9.4)', async () => {
   const { ads: _a, store: _s, ...old } = E;
   const parsed = EconomyRulesSchema.parse({ ...old, shop: { energy1: { coins: 1, energy: 1, hints: 0, refill: false }, energyRefill: E.shop.energyRefill, hints3: E.shop.hints3 } });
   assert.equal(parsed.ads.energyPerDay, 5);
+  assert.equal(parsed.ads.energyAmount, 5, 'stara snimljena pravila: reklama daje 5 ⚡');
   assert.equal(parsed.store.starter.oncePerAccount, true);
   assert.equal(parsed.shop.unlimited1h.unlimitedMinutes, 60);
   assert.equal(parsed.shop.energy1.unlimitedMinutes, 0);
