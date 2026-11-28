@@ -29,7 +29,7 @@ export class IapService {
    * Upiši kupovinu. `granted = false`: nepoznat proizvod, već upisana transakcija ili "jednom po nalogu" već kupljeno
    * (tada se samo osigura noAds). Nepoznat igrač: null.
    */
-  async grant(playerId: string, productId: string, transactionId: string): Promise<{ granted: boolean; wallet: Wallet } | null> {
+  async grant(playerId: string, productId: string, transactionId: string, paid: Paid = {}): Promise<{ granted: boolean; wallet: Wallet } | null> {
     const player = await this.db.player.findUnique({ where: { id: playerId }, select: { id: true } });
     if (!player) return null;
     const found = storeProductById(econ(), productId);
@@ -38,6 +38,11 @@ export class IapService {
       return { granted: false, wallet: await this.wallet(playerId) };
     }
     const { key, product } = found;
+    // novac (statistika u dashboardu): upiše se i kad proizvod "jednom po nalogu" ne da ništa novo
+    await this.db.purchase.createMany({
+      data: [{ transactionId, playerId, productId, productKey: key, store: paid.store ?? (transactionId.startsWith('dev:') ? 'test' : 'unknown'), sandbox: paid.sandbox ?? transactionId.startsWith('dev:'), priceUsd: paid.priceUsd ?? null, price: paid.price ?? null, currency: paid.currency ?? null }],
+      skipDuplicates: true,
+    });
     let granted = false;
     try {
       granted = await this.db.$transaction(async (tx) => {
@@ -94,6 +99,7 @@ export class IapService {
         const keys = new Set(rows.filter((r) => !refunded.has(r.sourceId)).map((r) => r.reason.replace(/^iap:/, '')));
         const noAds = STORE_PRODUCT_KEYS.some((k) => keys.has(k) && econ().store[k].noAds);
         await tx.player.update({ where: { id: playerId }, data: { hints: { decrement: hints }, energy: c.energy, energyAt: new Date(c.at), noAds } });
+        await tx.purchase.updateMany({ where: { transactionId, refundedAt: null }, data: { refundedAt: new Date() } });
       });
       return true;
     } catch (e) {
@@ -110,7 +116,16 @@ export class IapService {
     const playerId = [event.app_user_id, event.original_app_user_id, ...(event.aliases ?? [])].find((x): x is string => !!x && z.uuid().safeParse(x).success);
     const tx = event.transaction_id ?? event.original_transaction_id;
     if (!playerId || !tx) return 'ignored';
-    if ((event.type === 'INITIAL_PURCHASE' || event.type === 'NON_RENEWING_PURCHASE') && event.product_id) return (await this.grant(playerId, event.product_id, tx))?.granted ? 'granted' : 'ignored';
+    if ((event.type === 'INITIAL_PURCHASE' || event.type === 'NON_RENEWING_PURCHASE') && event.product_id) {
+      const paid: Paid = {
+        store: event.store,
+        sandbox: event.environment === 'SANDBOX',
+        priceUsd: typeof event.price === 'number' ? event.price : undefined,
+        price: typeof event.price_in_purchased_currency === 'number' ? event.price_in_purchased_currency : undefined,
+        currency: event.currency,
+      };
+      return (await this.grant(playerId, event.product_id, tx, paid))?.granted ? 'granted' : 'ignored';
+    }
     if (event.type === 'CANCELLATION' || event.type === 'REFUND') return (await this.refund(playerId, tx)) ? 'refunded' : 'ignored';
     return 'ignored';
   }
@@ -123,12 +138,12 @@ export class IapService {
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) throw new Error(`RevenueCat ${res.status}`);
-    const body = (await res.json()) as { subscriber?: { non_subscriptions?: Record<string, { id?: string; store_transaction_id?: string }[]> } };
+    const body = (await res.json()) as { subscriber?: { non_subscriptions?: Record<string, { id?: string; store_transaction_id?: string; store?: string; is_sandbox?: boolean }[]> } };
     let granted = 0;
     for (const [productId, list] of Object.entries(body.subscriber?.non_subscriptions ?? {}))
       for (const t of list) {
         const id = t.store_transaction_id ?? t.id;
-        if (id && (await this.grant(playerId, productId, id))?.granted) granted++;
+        if (id && (await this.grant(playerId, productId, id, { store: t.store?.toUpperCase(), sandbox: t.is_sandbox }))?.granted) granted++;
       }
     return { granted, wallet: await this.wallet(playerId), configured: true };
   }
@@ -142,6 +157,21 @@ export interface RcEvent {
   product_id?: string;
   transaction_id?: string;
   original_transaction_id?: string;
+  /** cijena u USD (RevenueCat preračuna) i u valuti kupca */
+  price?: number;
+  price_in_purchased_currency?: number;
+  currency?: string;
+  store?: string;
+  environment?: string;
+}
+
+/** Plaćeno (iz webhooka); "Vrati kupovine" cijenu ne zna. */
+export interface Paid {
+  store?: string;
+  sandbox?: boolean;
+  priceUsd?: number;
+  price?: number;
+  currency?: string;
 }
 
 export async function iapRoutes(app: FastifyInstance, iap: IapService, tokens: TokenService, opts: { webhookAuth?: string; devRewards: boolean }) {

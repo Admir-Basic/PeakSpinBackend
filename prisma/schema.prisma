@@ -35,6 +35,9 @@ model Player {
   noAds       Boolean  @default(false)
   /// liga: 0 Bronza … 4 Dijamant (mijenja se na kraju sedmice)
   leagueTier  Int      @default(0)
+  /// zadnja platforma i verzija aplikacije (POST /hello); null = stara aplikacija
+  platform    String?
+  appVersion  String?
 
   identities    Identity[]
   refreshTokens RefreshToken[]
@@ -51,6 +54,10 @@ model Player {
   leagues       LeagueMember[]
   tournaments   TournamentEntry[]
   daily         DailyAttempt[]
+  days          PlayerDay[]
+  plays         GamePlay[]
+  purchases     Purchase[]
+  shopEvents    ShopEvent[]
 }
 
 /// Način prijave vezan za igrača: email, google, apple. (provider, subject) je jedinstven.
@@ -417,4 +424,110 @@ model DailyAttempt {
 
   @@id([playerId, board, day])
   @@index([board, day, score])
+}
+
+// ─────────────────────────── statistika (dashboard) ───────────────────────────
+
+/// Aktivnost igrača po danu (UTC): ulasci u aplikaciju (start ili povratak u prvi plan) i vrijeme prvog i zadnjeg
+/// javljanja. Iz ovoga dashboard računa aktivne igrače (dan / sedmica / mjesec), koliko često ko ulazi i platforme.
+model PlayerDay {
+  playerId String   @db.Uuid
+  player   Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  /// YYYY-MM-DD (UTC)
+  day      String
+  /// android | ios (zadnja tog dana)
+  platform String?
+  opens    Int      @default(0)
+  /// prikazane međureklame tog dana (javlja aplikacija; nagrađene su u RewardLedger, izvor ad)
+  interstitials Int @default(0)
+  firstAt  DateTime @default(now())
+  lastAt   DateTime @default(now())
+
+  @@id([playerId, day])
+  @@index([day])
+}
+
+/// Jedna odigrana partija (server ju je odigrao iz replaya). `game` je rang lista / način (peaks, peaks-golf,
+/// peaks-pyramid, peaks-mahjong, spinyamb, freecell, kockice, spider), `mode` solo | offline | campaign | daily | race | tournament.
+/// `ref` je otisak partije, pa ponovo poslan rezultat ne broji dvaput.
+model GamePlay {
+  id       String   @id @default(uuid()) @db.Uuid
+  playerId String   @db.Uuid
+  player   Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  game     String
+  mode     String
+  /// pređeno / riješeno / cilj / pobjeda u utrci; null = igra bez pobjede (Spin Yamb solo)
+  won      Boolean?
+  score    Int
+  ref      String
+  at       DateTime @default(now())
+
+  @@unique([playerId, ref])
+  @@index([at])
+  @@index([playerId, at])
+}
+
+/// Posjete web stranice po danu i stranici (bez kolačića; IP se ne čuva). `visitors` = jedinstveni posjetioci tog dana.
+model WebDay {
+  day      String
+  path     String
+  views    Int    @default(0)
+  visitors Int    @default(0)
+
+  @@id([day, path])
+}
+
+/// Odakle posjetioci dolaze (domena referera, "direct" = bez referera) po danu.
+model WebReferrer {
+  day   String
+  host  String
+  views Int    @default(0)
+
+  @@id([day, host])
+}
+
+/// Otisak posjetioca za brojanje jedinstvenih: sha256(tajna + dan + IP + user agent). Iz njega se IP ne može
+/// vratiti, a tajna se mijenja svaki dan, pa se isti posjetilac ne može pratiti kroz dane. Briše se poslije 2 dana.
+model WebVisitor {
+  day   String
+  hash  String
+  /// stranice koje je već vidio danas (jedinstveni po stranici)
+  paths String[]
+
+  @@id([day, hash])
+}
+
+/// Kupovina u storu (PLAN A9.4) sa cijenom iz RevenueCat webhooka. Šta je kupovina dala je u RewardLedger (izvor iap);
+/// ovdje je novac: `priceUsd` (RevenueCat preračuna u USD, bruto, prije provizije stora) i iznos u valuti kupca.
+model Purchase {
+  transactionId String    @id
+  playerId      String    @db.Uuid
+  player        Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  productId     String
+  /// ključ u katalogu (energy10, noAds, ...)
+  productKey    String
+  /// PLAY_STORE | APP_STORE | test (dev kupovina bez stora)
+  store         String
+  sandbox       Boolean   @default(false)
+  priceUsd      Float?
+  price         Float?
+  currency      String?
+  at            DateTime  @default(now())
+  refundedAt    DateTime?
+
+  @@index([at])
+  @@index([playerId, at])
+}
+
+/// Prodavnica: otvaranja (`open:<odakle>`) i pritisci dugmadi (`tap:<stavka>`, npr. tap:coins:energy1, tap:store:noAds,
+/// tap:ad:hints) po igraču i danu. Uz kupovine (RewardLedger shop/iap/ad) daje šta ljude najviše zanima.
+model ShopEvent {
+  playerId String @db.Uuid
+  player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  day      String
+  key      String
+  n        Int    @default(0)
+
+  @@id([playerId, day, key])
+  @@index([day])
 }

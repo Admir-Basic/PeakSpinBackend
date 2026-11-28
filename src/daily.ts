@@ -5,6 +5,7 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { displayName, type TokenService } from './auth/tokens';
 import type { ContentStore } from './content';
+import { wonOf, type ActivityService } from './activity';
 import type { Db } from './db';
 import type { Completed, ProgressService } from './progress';
 import { walletOf, type RewardService } from './rewards';
@@ -42,6 +43,8 @@ export class DailyError extends Error {
 }
 
 export class DailyService {
+  /** statistika za dashboard (postavlja app.ts) */
+  activity?: ActivityService;
   constructor(
     private readonly db: Db,
     private readonly content: ContentStore,
@@ -132,6 +135,7 @@ export class DailyService {
     if (r.board !== board) throw new SoloError('INVALID_REPLAY', 'drugi način igre');
 
     await this.db.dailyAttempt.update({ where: { playerId_board_day: { playerId, board, day: t.day } }, data: { score: r.score, finishedAt: new Date() } });
+    await this.activity?.played(playerId, { game: board, mode: 'daily', won: wonOf(r), score: r.score, ref: `daily:${board}:${t.day}` });
     const { board: _b, ...facts } = r;
     const { granted, wallet } = await this.rewards.grant(playerId, 'daily', `${board}:${t.day}`, [...this.rewards.gameItems(gameId, facts), ...this.rewards.dailyItems()]);
     let completed: Completed[] = [];

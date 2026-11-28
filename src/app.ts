@@ -15,6 +15,7 @@ import { EnergyService, energyRoutes } from './energy';
 import { AdService, adRoutes, admobKeys, type KeyProvider } from './ads';
 import { IapService, iapRoutes } from './iap';
 import { economyAdminRoutes } from './economy-admin';
+import { ActivityService, activityAdminRoutes, activityRoutes } from './activity';
 import { SocialService, socialRoutes } from './social';
 import { LeaderboardService, RewardRulesError, RewardService, leaderboardRoutes } from './rewards';
 import { SoloService, soloRoutes } from './solo';
@@ -64,7 +65,9 @@ export async function createServer(
   const progress = new ProgressService(db, rewards);
   await progress.load();
   const energy = new EnergyService(db);
-  setRaceRoomDeps({ config, results, content, tokens, rewards, progress, energy });
+  // statistika za dashboard: aktivnost igrača, partije, posjete web stranice
+  const activity = new ActivityService(db, `web:${config.jwtSecret}`);
+  setRaceRoomDeps({ config, results, content, tokens, rewards, progress, energy, activity });
 
   const game = new Server({ transport: new WebSocketTransport(), presence: new LocalPresence(), driver: new LocalDriver(), greet: false, gracefullyShutdown: false });
   game.define(ONLINE_ROOM, RaceRoom).filterBy(['gameId', 'mode', 'variant']);
@@ -85,6 +88,8 @@ export async function createServer(
 
   await authRoutes(http, auth, tokens);
   const campaign = new CampaignService(db, content, rewards, progress, energy);
+  campaign.activity = activity;
+  await activityRoutes(http, activity, tokens);
   await campaignRoutes(http, campaign, tokens);
   await energyRoutes(http, energy, tokens);
   // PLAN A9.3 / A9.4: nagrađene reklame (AdMob SSV) i kupovine u storu (RevenueCat)
@@ -95,12 +100,15 @@ export async function createServer(
   const social = new SocialService(db);
   await socialRoutes(http, social, tokens);
   const solo = new SoloService(db, content, tokens, rewards, progress);
+  solo.activity = activity;
   await soloRoutes(http, solo, tokens);
   const daily = new DailyService(db, content, tokens, solo, rewards, `daily:${config.jwtSecret}`, progress);
+  daily.activity = activity;
   await dailyRoutes(http, daily, tokens);
   await progressRoutes(http, progress, tokens);
   await leagueRoutes(http, leagues, tokens);
   const tournaments = new TournamentService(db, content, solo, rewards, progress);
+  tournaments.activity = activity;
   await tournamentRoutes(http, tournaments, tokens);
   const boards = new LeaderboardService(db);
   await leaderboardRoutes(http, boards, tokens);
@@ -245,6 +253,11 @@ export async function createServer(
     await contactAdminRoutes(admin, contact);
     // ekonomija (PLAN A9 faza 4): igrači, istorija, poklon, statistika
     await economyAdminRoutes(admin, db, ads);
+    // statistika (pregled, igrači): aktivnost, partije, web, reklame i kupovine
+    await activityAdminRoutes(admin, activity, content, async () => {
+      const rooms = await matchMaker.query({ name: ONLINE_ROOM });
+      return { rooms: rooms.length, players: rooms.reduce((n, r) => n + r.clients, 0) };
+    });
     // pravila nagrada (forma iz packages/docs/schema/rewards.schema.json)
     admin.get('/rewards', async () => rewards.load());
     admin.put('/rewards', async (req, reply) => {

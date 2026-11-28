@@ -23,6 +23,7 @@ import { z } from 'zod';
 import type { TokenService } from './auth/tokens';
 import { builtinRules, ContentError, type ContentStore } from './content';
 import type { Db } from './db';
+import { playGame, type ActivityService } from './activity';
 import type { EnergyService } from './energy';
 import type { Completed, GameFacts, ProgressService } from './progress';
 import { ReplayError, replayGame, type AnyResult } from './replay';
@@ -88,6 +89,8 @@ function missionFacts(engine: GameId, r: AnyResult): GameFacts {
  * sa tačnom verzijom pravila i nivoa (pravila kampanje + izmjena nivoa) i sam izračuna zvjezdice.
  */
 export class CampaignService {
+  /** statistika za dashboard (postavlja app.ts) */
+  activity?: ActivityService;
   constructor(
     private readonly db: Db,
     private readonly content: ContentStore,
@@ -161,6 +164,7 @@ export class CampaignService {
   async submit(playerId: string, input: CampaignResultInput) {
     const { game, engine, campaign, chapter, level, result, stars, score, suspicious } = this.replay(input);
     const cleared = engine === 'peaks' ? (result as { cleared: boolean }).cleared : stars >= 1;
+    await this.activity?.played(playerId, { game: playGame(game), mode: 'campaign', won: stars >= 1, score, ref: `campaign:${game}:${level.id}:${input.seed}:${hashJson(input.actions)}` });
     const key = { playerId_game_levelId: { playerId, game, levelId: level.id } };
     const prev = await this.db.campaignProgress.findUnique({ where: key });
     const sameVersion = !!prev && prev.levelVersion === level.version;

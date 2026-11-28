@@ -5,6 +5,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { displayName, type TokenService } from './auth/tokens';
 import { builtinRules, type ContentStore } from './content';
+import { wonOf, type ActivityService } from './activity';
 import type { Db } from './db';
 import type { ProgressService } from './progress';
 import type { RewardService } from './rewards';
@@ -47,6 +48,8 @@ export class TournamentError extends Error {
 }
 
 export class TournamentService {
+  /** statistika za dashboard (postavlja app.ts) */
+  activity?: ActivityService;
   constructor(
     private readonly db: Db,
     private readonly content: ContentStore,
@@ -158,6 +161,7 @@ export class TournamentService {
       throw e;
     }
     await this.db.tournamentEntry.update({ where: { tournamentId_playerId_attempt: { tournamentId: id, playerId: me, attempt } }, data: { score: facts.score } });
+    await this.activity?.played(me, { game: facts.board, mode: 'tournament', won: wonOf(facts), score: facts.score, ref: `tournament:${id}:${attempt}` });
     const { granted, wallet } = await this.rewards.grant(me, 'tournament', `${id}:${attempt}`, this.rewards.gameItems(facts.gameId, facts));
     const completed = await this.progress.record(me, facts);
     return { score: facts.score, granted, wallet, completed };

@@ -6,6 +6,7 @@ import { generateSeed } from '@peakspin/rng';
 import type { ServerConfig } from './config';
 import type { ContentStore } from './content';
 import type { ResultStore } from './results';
+import { playGame, type ActivityService } from './activity';
 import type { EnergyService } from './energy';
 import type { ProgressService } from './progress';
 import type { RewardService } from './rewards';
@@ -38,6 +39,8 @@ export interface RaceRoomDeps {
   progress: ProgressService;
   /** PLAN A9.1: javni meč (quick) košta ⚡; bez njega (testovi) je besplatan */
   energy?: EnergyService;
+  /** statistika za dashboard */
+  activity?: ActivityService;
 }
 
 /** Deps se postavljaju jednom pri pokretanju servera (Colyseus sam pravi instance soba). */
@@ -131,6 +134,8 @@ export class RaceRoom extends Room {
               if (!r.valid || !this.accounts.has(r.playerId)) continue;
               const score = ranking.find((x) => x.playerId === r.playerId)?.score;
               await deps!.progress.record(r.playerId, { gameId: h.match.gameId, score, raceWin: r.place === 1 && rows.length > 1 });
+              const layoutVariant = (h.match.setup as { layout?: { variant?: string } }).layout?.variant;
+              await deps!.activity?.played(r.playerId, { game: playGame(h.match.gameId, layoutVariant), mode: 'race', won: r.place === 1 && rows.length > 1, score: score ?? 0, ref: `race:${h.matchId}` });
             }
           })
           .catch((e) => console.error('[race] rezultat nije sačuvan', e));

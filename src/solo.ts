@@ -31,6 +31,7 @@ import type { Db } from './db';
 import type { GameFacts, Completed, ProgressService } from './progress';
 import { walletOf, type RewardService } from './rewards';
 
+import { wonOf, type ActivityService } from './activity';
 import { SOLO_STREAM } from './replay';
 export { SOLO_STREAM };
 
@@ -64,6 +65,8 @@ export class SoloError extends Error {
  * Seed i nivo bira server, pa se ne može birati "dobar" raspored karata.
  */
 export class SoloService {
+  /** statistika za dashboard (postavlja app.ts) */
+  activity?: ActivityService;
   constructor(
     private readonly db: Db,
     private readonly content: ContentStore,
@@ -205,6 +208,7 @@ export class SoloService {
     const { board, ...r } = this.replay(input);
     const suspicious = timingReport(input.actions).suspicious;
     const { granted, wallet } = await this.rewards.grant(playerId, ranked ? 'solo' : 'offline', `${input.gameId}:${input.seed}`, this.rewards.gameItems(input.gameId, r));
+    await this.activity?.played(playerId, { game: board, mode: ranked ? 'solo' : 'offline', won: wonOf(r), score: r.score, ref: `solo:${input.gameId}:${input.seed}:${hashJson(input.actions)}` });
     let leaderboard = false;
     if (ranked && !suspicious) {
       try {
