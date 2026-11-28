@@ -1,4 +1,4 @@
-import { BoardIdSchema, DEFAULT_REWARD_RULES, RewardRulesSchema, levelFromXp, type BoardId, type RewardRules } from '@peakspin/rules-schema';
+import { BoardIdSchema, DEFAULT_REWARD_RULES, RewardRulesSchema, energyNow, levelFromXp, type BoardId, type RewardRules } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { displayName, type TokenService } from './auth/tokens';
@@ -47,6 +47,16 @@ export interface Wallet {
   xp: number;
   /** pomoći "pokaži potez" (PLAN A8.6) */
   hints: number;
+  /** energija sada (PLAN A9.1) i od kada teče punjenje (ms, server); telefon dalje računa sam (`energyNow`) */
+  energy: number;
+  energyAt: number;
+  /** ms do sljedeće ⚡ (null kad je puna) */
+  energyNextInMs: number | null;
+  /** neograničena energija do (ms, sat servera) i ms do kraja; null = nema (PLAN A9) */
+  energyUnlimitedUntil: number | null;
+  energyUnlimitedMs: number | null;
+  /** kupljeno "Bez reklama" (PLAN A9.4) */
+  noAds: boolean;
   level: number;
   xpIntoLevel: number;
   xpForNext: number;
@@ -56,7 +66,26 @@ export interface Wallet {
 let current: RewardRules = DEFAULT_REWARD_RULES;
 export const currentRewardRules = () => current;
 
-export const walletOf = (p: { coins: number; xp: number; hints?: number }, rules: RewardRules = current): Wallet => ({ coins: p.coins, xp: p.xp, hints: p.hints ?? 0, ...levelFromXp(p.xp, rules.xpPerLevel) });
+export const walletOf = (
+  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean },
+  rules: RewardRules = current,
+): Wallet => {
+  const now = Date.now();
+  const e = energyNow(p.energy ?? rules.economy.energyMax, p.energyAt?.getTime() ?? now, now, rules.economy);
+  const until = p.energyUnlimitedUntil && p.energyUnlimitedUntil.getTime() > now ? p.energyUnlimitedUntil.getTime() : null;
+  return {
+    coins: p.coins,
+    xp: p.xp,
+    hints: p.hints ?? 0,
+    energy: e.energy,
+    energyAt: e.at,
+    energyNextInMs: e.nextInMs,
+    energyUnlimitedUntil: until,
+    energyUnlimitedMs: until ? until - now : null,
+    noAds: p.noAds ?? false,
+    ...levelFromXp(p.xp, rules.xpPerLevel),
+  };
+};
 
 export class RewardRulesError extends Error {
   constructor(readonly issues: unknown) {

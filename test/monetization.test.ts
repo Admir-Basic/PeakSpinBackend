@@ -1,0 +1,155 @@
+import { test, after, before } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateKeyPairSync, sign, type KeyObject } from 'node:crypto';
+import { DEFAULT_ECONOMY_RULES as E } from '@peakspin/rules-schema';
+import { createServer } from '../src/app';
+import { testDatabase } from './db';
+
+const HTTP = 'http://127.0.0.1:25922';
+let server: Awaited<ReturnType<typeof createServer>>;
+// lažni AdMob ključ: server ga dobije umjesto Googleovih javnih ključeva
+const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
+const KEY_ID = '3335741209';
+
+before(async () => {
+  const { db } = await testDatabase('monetization');
+  server = await createServer(
+    { gamePort: 25921, httpPort: 25922, host: '127.0.0.1', adminToken: 'test-token', devRewards: true, revenueCatWebhookAuth: 'test-webhook' },
+    { db, admobKeys: async () => new Map<string, KeyObject>([[KEY_ID, publicKey]]) },
+  );
+  await server.listen();
+});
+after(async () => {
+  await server.close();
+  await server.db.$disconnect();
+});
+
+const call = async (method: string, path: string, body?: unknown, token?: string, headers: Record<string, string> = {}) => {
+  const res = await fetch(`${HTTP}${path}`, {
+    method,
+    headers: { ...(body !== undefined ? { 'content-type': 'application/json' } : {}), ...(token ? { authorization: `Bearer ${token}` } : {}), ...headers },
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+  return { status: res.status, body: (await res.json()) as any };
+};
+const guest = async () => {
+  const g = (await call('POST', '/auth/guest', {})).body;
+  const me = (await call('GET', '/me', undefined, g.accessToken)).body;
+  return { token: g.accessToken as string, id: (me.player?.id ?? me.id) as string, wallet: me.wallet };
+};
+const ssv = (userId: string, kind: string, tx: string) => {
+  const msg = `ad_network=5450213213286189855&ad_unit=1234567890&custom_data=${kind}&reward_amount=1&reward_item=Reward&timestamp=1700000000000&transaction_id=${tx}&user_id=${userId}`;
+  const sig = sign('sha256', Buffer.from(msg), { key: privateKey, dsaEncoding: 'der' }).toString('base64url');
+  return `/ads/ssv?${msg}&signature=${sig}&key_id=${KEY_ID}`;
+};
+
+test('reklame: SSV sa ispravnim potpisom daje +1 ⚡ jednom po transakciji; lažan potpis 400', async () => {
+  const g = await guest();
+  await server.db.player.update({ where: { id: g.id }, data: { energy: 1, energyAt: new Date() } });
+  const ok = await call('GET', ssv(g.id, 'energy', 'tx-1'));
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.granted, true);
+  const again = await call('GET', ssv(g.id, 'energy', 'tx-1'));
+  assert.equal(again.body.granted, false, 'AdMob ponovi poziv: ništa novo');
+  const me = (await call('GET', '/me', undefined, g.token)).body;
+  assert.equal(me.wallet.energy, 2);
+
+  const forged = ssv(g.id, 'energy', 'tx-2').replace('custom_data=energy', 'custom_data=hints');
+  assert.equal((await call('GET', forged)).status, 400, 'izmijenjen query = pogrešan potpis');
+  assert.equal((await call('GET', '/ads/ssv?user_id=x&signature=abc&key_id=1')).status, 400);
+  const st = (await call('GET', '/ads/status', undefined, g.token)).body;
+  assert.equal(st.remaining.energy, E.ads.energyPerDay - 1);
+});
+
+test('reklame: dnevni limit pomoći i udvostručeni coinsi zadnje partije (jednom po partiji)', async () => {
+  const g = await guest();
+  for (let i = 0; i < E.ads.hintsPerDay; i++) assert.equal((await call('POST', '/ads/dev-reward', { kind: 'hints' }, g.token)).body.granted, true);
+  const over = await call('POST', '/ads/dev-reward', { kind: 'hints' }, g.token);
+  assert.equal(over.body.granted, false, 'limit');
+  assert.equal(over.body.wallet.hints, g.wallet.hints + E.ads.hintsPerDay);
+
+  assert.equal((await call('POST', '/ads/dev-reward', { kind: 'coins2x' }, g.token)).body.granted, false, 'nema partije za udvostručiti');
+  await server.db.rewardLedger.create({ data: { playerId: g.id, source: 'solo', sourceId: 'seed-x', coins: 50, xp: 10, reason: 'finished' } });
+  await server.db.player.update({ where: { id: g.id }, data: { coins: 50 } });
+  const d = await call('POST', '/ads/dev-reward', { kind: 'coins2x' }, g.token);
+  assert.equal(d.body.granted, true);
+  assert.equal(d.body.wallet.coins, 100);
+  assert.equal((await call('POST', '/ads/dev-reward', { kind: 'coins2x' }, g.token)).body.granted, false, 'ista partija samo jednom');
+});
+
+test('IAP: webhook upiše proizvod iz kataloga jednom; Bez reklama i povrat novca', async () => {
+  const g = await guest();
+  const hook = (type: string, product: string, tx: string, auth = 'test-webhook') => call('POST', '/iap/webhook', { api_version: '1.0', event: { type, app_user_id: g.id, product_id: product, transaction_id: tx } }, undefined, { authorization: auth });
+  assert.equal((await hook('INITIAL_PURCHASE', 'peakspin_hints_5', 'gp-1', 'pogresno')).status, 401);
+  assert.equal((await hook('NON_RENEWING_PURCHASE', 'peakspin_hints_5', 'gp-1')).body.done, 'granted');
+  assert.equal((await hook('NON_RENEWING_PURCHASE', 'peakspin_hints_5', 'gp-1')).body.done, 'ignored', 'ista transakcija');
+  assert.equal((await hook('INITIAL_PURCHASE', 'nepoznat', 'gp-x')).body.done, 'ignored');
+  let me = (await call('GET', '/me', undefined, g.token)).body;
+  assert.equal(me.wallet.hints, g.wallet.hints + 5);
+  assert.equal(me.wallet.noAds, false);
+
+  assert.equal((await hook('INITIAL_PURCHASE', 'peakspin_no_ads', 'gp-2')).body.done, 'granted');
+  me = (await call('GET', '/me', undefined, g.token)).body;
+  assert.equal(me.wallet.noAds, true);
+  assert.equal((await hook('CANCELLATION', 'peakspin_no_ads', 'gp-2')).body.done, 'refunded');
+  me = (await call('GET', '/me', undefined, g.token)).body;
+  assert.equal(me.wallet.noAds, false, 'povrat ukine Bez reklama');
+
+  // početni paket: jednom po nalogu, daje i Bez reklama
+  assert.equal((await hook('INITIAL_PURCHASE', 'peakspin_starter', 'gp-3')).body.done, 'granted');
+  assert.equal((await hook('INITIAL_PURCHASE', 'peakspin_starter', 'gp-4')).body.done, 'ignored', 'drugi put ne');
+  me = (await call('GET', '/me', undefined, g.token)).body;
+  assert.equal(me.wallet.noAds, true);
+  assert.equal(me.wallet.energy, E.energyMax + 20);
+  // povrat 5 💡 ne dira Bez reklama iz početnog paketa
+  assert.equal((await hook('CANCELLATION', 'peakspin_hints_5', 'gp-1')).body.done, 'refunded');
+  me = (await call('GET', '/me', undefined, g.token)).body;
+  assert.equal(me.wallet.noAds, true);
+  assert.equal(me.wallet.hints, g.wallet.hints + 20);
+});
+
+test('neograničena energija: kampanja i online ne troše dok traje', async () => {
+  const g = await guest();
+  const r = await call('POST', '/iap/dev-purchase', { productId: 'peakspin_unlimited_1h' }, g.token);
+  assert.equal(r.body.granted, true);
+  assert.ok(r.body.wallet.energyUnlimitedMs > 59 * 60_000);
+  const s = await call('POST', '/energy/spend', { kind: 'campaign', game: 'peaks', levelId: 'proto-1' }, g.token);
+  assert.equal(s.body.ticket, null);
+  assert.equal(s.body.wallet.energy, E.energyMax, 'ništa skinuto');
+  // za coinse: dodaje se na preostalo
+  await server.db.player.update({ where: { id: g.id }, data: { coins: 5000 } });
+  const b = await call('POST', '/shop/buy', { item: 'unlimited1h', requestId: 'req-unlimited-1' }, g.token);
+  assert.ok(b.body.wallet.energyUnlimitedMs > 119 * 60_000);
+});
+
+test('admin: pretraga igrača, istorija, poklon i statistika ekonomije', async () => {
+  const g = await guest();
+  const admin = { 'x-admin-token': 'test-token' };
+  const me = (await call('GET', '/me', undefined, g.token)).body;
+  const found = await call('GET', `/admin/players?q=guest${me.player?.guestNumber ?? me.guestNumber}`, undefined, undefined, admin);
+  assert.equal(found.status, 200);
+  assert.equal(found.body[0].id, g.id);
+  assert.equal((await call('GET', '/admin/players?q=x')).status, 401, 'bez admin tokena');
+
+  const gift = await call('POST', `/admin/players/${g.id}/gift`, { coins: 500, hints: 2, energy: 3, reason: 'podrška: izgubljen napredak' }, undefined, admin);
+  assert.equal(gift.body.wallet.coins, 500);
+  assert.equal(gift.body.wallet.energy, E.energyMax + 3);
+  const eco = await call('GET', `/admin/players/${g.id}/economy`, undefined, undefined, admin);
+  assert.equal(eco.body.ledger[0].source, 'admin-gift');
+  assert.equal(eco.body.ads.remaining.energy, E.ads.energyPerDay);
+
+  const stats = await call('GET', '/admin/economy/stats?days=7', undefined, undefined, admin);
+  assert.ok(stats.body.rows.some((r: any) => r.source === 'iap' && r.count > 0), 'kupovine iz prethodnih testova');
+  assert.ok(stats.body.rows.some((r: any) => r.source === 'admin-gift' && r.reason === 'admin'));
+  assert.ok(stats.body.payingPlayers >= 1);
+});
+
+test('IAP status: kupljeno jednom po nalogu i test kupovina u razvoju', async () => {
+  const g = await guest();
+  let st = (await call('GET', '/iap/status', undefined, g.token)).body;
+  assert.deepEqual(st, { owned: [], devPurchases: true });
+  await call('POST', '/iap/dev-purchase', { productId: 'peakspin_starter' }, g.token);
+  await call('POST', '/iap/dev-purchase', { productId: 'peakspin_hints_5' }, g.token);
+  st = (await call('GET', '/iap/status', undefined, g.token)).body;
+  assert.deepEqual(st.owned, ['starter']);
+});

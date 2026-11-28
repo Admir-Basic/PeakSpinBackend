@@ -1,0 +1,188 @@
+import { STORE_PRODUCT_KEYS, energyChange, storeProductById } from '@peakspin/rules-schema';
+import type { FastifyInstance } from 'fastify';
+import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
+import type { TokenService } from './auth/tokens';
+import { Prisma, type Db } from './db';
+import { extendUnlimited } from './energy';
+import { currentRewardRules, walletOf, type Wallet } from './rewards';
+
+/**
+ * Kupovine u storu (PLAN A9.4) preko RevenueCata. Aplikacija kupuje preko RevenueCat SDK-a sa `appUserID` = id igrača,
+ * a kupljeno upisuje samo server: webhook (`POST /iap/webhook`) ili "vrati kupovine" (`POST /iap/refresh`, čita
+ * RevenueCat REST API). Šta proizvod daje piše u katalogu (`economy.store`, dashboard). Ledger: izvor `iap`,
+ * `sourceId` = id transakcije u storu (ista kupovina se nikad ne upiše dvaput), povrat novca `iap-refund`.
+ */
+const econ = () => currentRewardRules().economy;
+
+export class IapService {
+  constructor(
+    private readonly db: Db,
+    private readonly secretKey?: string,
+  ) {}
+
+  private async wallet(playerId: string): Promise<Wallet> {
+    return walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } }));
+  }
+
+  /**
+   * Upiši kupovinu. `granted = false`: nepoznat proizvod, već upisana transakcija ili "jednom po nalogu" već kupljeno
+   * (tada se samo osigura noAds). Nepoznat igrač: null.
+   */
+  async grant(playerId: string, productId: string, transactionId: string): Promise<{ granted: boolean; wallet: Wallet } | null> {
+    const player = await this.db.player.findUnique({ where: { id: playerId }, select: { id: true } });
+    if (!player) return null;
+    const found = storeProductById(econ(), productId);
+    if (!found) {
+      console.warn('[iap] nepoznat proizvod', productId);
+      return { granted: false, wallet: await this.wallet(playerId) };
+    }
+    const { key, product } = found;
+    let granted = false;
+    try {
+      granted = await this.db.$transaction(async (tx) => {
+        if (product.oncePerAccount) {
+          const before = await tx.rewardLedger.findFirst({ where: { playerId, source: 'iap', reason: `iap:${key}` } });
+          if (before) {
+            if (product.noAds) await tx.player.update({ where: { id: playerId }, data: { noAds: true } });
+            return false;
+          }
+        }
+        const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
+        const now = Date.now();
+        const c = energyChange(p.energy, p.energyAt.getTime(), now, product.energy, econ());
+        await tx.rewardLedger.create({ data: { playerId, source: 'iap', sourceId: transactionId, coins: 0, xp: 0, hints: product.hints, energy: c.applied, reason: `iap:${key}` } });
+        await tx.player.update({
+          where: { id: playerId },
+          data: {
+            hints: { increment: product.hints },
+            energy: c.energy,
+            energyAt: new Date(c.at),
+            ...(product.noAds ? { noAds: true } : {}),
+            ...(product.unlimitedMinutes ? { energyUnlimitedUntil: extendUnlimited(p.energyUnlimitedUntil, now, product.unlimitedMinutes) } : {}),
+          },
+        });
+        return true;
+      });
+    } catch (e) {
+      if (!(e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002')) throw e;
+    }
+    return { granted, wallet: await this.wallet(playerId) };
+  }
+
+  /** Kupljeni proizvodi "jednom po nalogu" (bez vraćenih), da ih prodavnica ne nudi ponovo. */
+  async owned(playerId: string): Promise<string[]> {
+    const refunded = new Set((await this.db.rewardLedger.findMany({ where: { playerId, source: 'iap-refund' }, select: { sourceId: true } })).map((r) => r.sourceId));
+    const rows = await this.db.rewardLedger.findMany({ where: { playerId, source: 'iap' }, select: { sourceId: true, reason: true } });
+    const keys = new Set(rows.filter((r) => !refunded.has(r.sourceId)).map((r) => r.reason.replace(/^iap:/, '')));
+    return STORE_PRODUCT_KEYS.filter((k) => keys.has(k) && econ().store[k].oncePerAccount);
+  }
+
+  /** Povrat novca: skini ono što je kupovina dala (ne ispod 0) i ukini noAds ako ga više ništa ne daje. */
+  async refund(playerId: string, transactionId: string): Promise<boolean> {
+    const bought = await this.db.rewardLedger.findUnique({ where: { playerId_source_sourceId: { playerId, source: 'iap', sourceId: transactionId } } });
+    if (!bought) return false;
+    try {
+      await this.db.$transaction(async (tx) => {
+        const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
+        const c = energyChange(p.energy, p.energyAt.getTime(), Date.now(), -bought.energy, econ());
+        const hints = Math.min(p.hints, bought.hints);
+        await tx.rewardLedger.create({ data: { playerId, source: 'iap-refund', sourceId: transactionId, coins: 0, xp: 0, hints: -hints, energy: c.applied, reason: `refund:${bought.reason}` } });
+        // noAds ostaje samo ako ga daje neka druga, nevraćena kupovina
+        const refunded = new Set((await tx.rewardLedger.findMany({ where: { playerId, source: 'iap-refund' }, select: { sourceId: true } })).map((r) => r.sourceId));
+        const rows = await tx.rewardLedger.findMany({ where: { playerId, source: 'iap' }, select: { sourceId: true, reason: true } });
+        const keys = new Set(rows.filter((r) => !refunded.has(r.sourceId)).map((r) => r.reason.replace(/^iap:/, '')));
+        const noAds = STORE_PRODUCT_KEYS.some((k) => keys.has(k) && econ().store[k].noAds);
+        await tx.player.update({ where: { id: playerId }, data: { hints: { decrement: hints }, energy: c.energy, energyAt: new Date(c.at), noAds } });
+      });
+      return true;
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') return false;
+      throw e;
+    }
+  }
+
+  /**
+   * RevenueCat webhook događaj. Kupovina: INITIAL_PURCHASE / NON_RENEWING_PURCHASE; povrat: CANCELLATION / REFUND.
+   * `app_user_id` (ili alias) je id igrača. Vraća šta je urađeno (za log i test).
+   */
+  async webhook(event: RcEvent): Promise<'granted' | 'refunded' | 'ignored'> {
+    const playerId = [event.app_user_id, event.original_app_user_id, ...(event.aliases ?? [])].find((x): x is string => !!x && z.uuid().safeParse(x).success);
+    const tx = event.transaction_id ?? event.original_transaction_id;
+    if (!playerId || !tx) return 'ignored';
+    if ((event.type === 'INITIAL_PURCHASE' || event.type === 'NON_RENEWING_PURCHASE') && event.product_id) return (await this.grant(playerId, event.product_id, tx))?.granted ? 'granted' : 'ignored';
+    if (event.type === 'CANCELLATION' || event.type === 'REFUND') return (await this.refund(playerId, tx)) ? 'refunded' : 'ignored';
+    return 'ignored';
+  }
+
+  /** "Vrati kupovine": pročitaj kupovine igrača iz RevenueCata i upiši one koje server još nema (propušten webhook). */
+  async refresh(playerId: string): Promise<{ granted: number; wallet: Wallet; configured: boolean }> {
+    if (!this.secretKey) return { granted: 0, wallet: await this.wallet(playerId), configured: false };
+    const res = await fetch(`https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(playerId)}`, {
+      headers: { authorization: `Bearer ${this.secretKey}` },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) throw new Error(`RevenueCat ${res.status}`);
+    const body = (await res.json()) as { subscriber?: { non_subscriptions?: Record<string, { id?: string; store_transaction_id?: string }[]> } };
+    let granted = 0;
+    for (const [productId, list] of Object.entries(body.subscriber?.non_subscriptions ?? {}))
+      for (const t of list) {
+        const id = t.store_transaction_id ?? t.id;
+        if (id && (await this.grant(playerId, productId, id))?.granted) granted++;
+      }
+    return { granted, wallet: await this.wallet(playerId), configured: true };
+  }
+}
+
+export interface RcEvent {
+  type: string;
+  app_user_id?: string;
+  original_app_user_id?: string;
+  aliases?: string[];
+  product_id?: string;
+  transaction_id?: string;
+  original_transaction_id?: string;
+}
+
+export async function iapRoutes(app: FastifyInstance, iap: IapService, tokens: TokenService, opts: { webhookAuth?: string; devRewards: boolean }) {
+  const playerOf = async (h: string | undefined) => (await tokens.verifyAccess(h?.startsWith('Bearer ') ? h.slice(7) : null))?.sub ?? null;
+
+  // RevenueCat šalje Authorization zaglavlje koje je podešeno u RevenueCatu (REVENUECAT_WEBHOOK_AUTH)
+  app.post('/iap/webhook', async (req, reply) => {
+    if (!opts.webhookAuth) return reply.code(404).send({ error: 'NOT_CONFIGURED' });
+    if (req.headers.authorization !== opts.webhookAuth) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    const ev = (req.body as { event?: RcEvent } | null)?.event;
+    if (!ev?.type) return reply.code(400).send({ error: 'BAD_REQUEST' });
+    const done = await iap.webhook(ev);
+    console.log(`[iap] ${ev.type} ${ev.product_id ?? ''} → ${done}`);
+    return { ok: true, done };
+  });
+
+  app.get('/iap/status', async (req, reply) => {
+    const id = await playerOf(req.headers.authorization);
+    if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    return { owned: await iap.owned(id), devPurchases: opts.devRewards };
+  });
+
+  app.post('/iap/refresh', async (req, reply) => {
+    const id = await playerOf(req.headers.authorization);
+    if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    try {
+      return await iap.refresh(id);
+    } catch (e) {
+      console.error('[iap] refresh', e);
+      return reply.code(502).send({ error: 'STORE_UNAVAILABLE' });
+    }
+  });
+
+  // razvoj: kupovina bez stora (proizvod iz kataloga), da se tok može probati prije podešavanja RevenueCata
+  if (opts.devRewards) {
+    app.post('/iap/dev-purchase', async (req, reply) => {
+      const id = await playerOf(req.headers.authorization);
+      if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+      const b = z.object({ productId: z.string().min(1).max(100) }).safeParse(req.body);
+      if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST' });
+      return (await iap.grant(id, b.data.productId, `dev:${randomUUID()}`)) ?? reply.code(404).send({ error: 'NOT_FOUND' });
+    });
+  }
+}

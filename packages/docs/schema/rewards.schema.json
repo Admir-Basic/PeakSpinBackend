@@ -436,6 +436,1327 @@
         "en": "XP for the first level (each next +50 %)"
       },
       "unit": "count"
+    },
+    "economy": {
+      "default": {
+        "energyMax": 5,
+        "energyRegenMinutes": 30,
+        "energyHardCap": 99,
+        "campaignCost": 1,
+        "onlineCost": 1,
+        "onlineWinnerRefund": true,
+        "shop": {
+          "energy1": {
+            "coins": 80,
+            "energy": 1,
+            "hints": 0,
+            "refill": false,
+            "unlimitedMinutes": 0
+          },
+          "energyRefill": {
+            "coins": 300,
+            "energy": 0,
+            "hints": 0,
+            "refill": true,
+            "unlimitedMinutes": 0
+          },
+          "hints3": {
+            "coins": 250,
+            "energy": 0,
+            "hints": 3,
+            "refill": false,
+            "unlimitedMinutes": 0
+          },
+          "unlimited1h": {
+            "coins": 600,
+            "energy": 0,
+            "hints": 0,
+            "refill": false,
+            "unlimitedMinutes": 60
+          }
+        },
+        "ads": {
+          "enabled": true,
+          "energyPerDay": 5,
+          "hintsPerDay": 3,
+          "coinsDoublePerDay": 3,
+          "interstitialEveryGames": 3,
+          "interstitialMinSeconds": 180,
+          "interstitialGraceGames": 5
+        },
+        "store": {
+          "energy10": {
+            "productId": "peakspin_energy_10",
+            "energy": 10,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "oncePerAccount": false
+          },
+          "energy30": {
+            "productId": "peakspin_energy_30",
+            "energy": 30,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "oncePerAccount": false
+          },
+          "hints5": {
+            "productId": "peakspin_hints_5",
+            "energy": 0,
+            "hints": 5,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "oncePerAccount": false
+          },
+          "hints15": {
+            "productId": "peakspin_hints_15",
+            "energy": 0,
+            "hints": 15,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "oncePerAccount": false
+          },
+          "hints40": {
+            "productId": "peakspin_hints_40",
+            "energy": 0,
+            "hints": 40,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "oncePerAccount": false
+          },
+          "noAds": {
+            "productId": "peakspin_no_ads",
+            "energy": 0,
+            "hints": 0,
+            "noAds": true,
+            "unlimitedMinutes": 0,
+            "oncePerAccount": true
+          },
+          "starter": {
+            "productId": "peakspin_starter",
+            "energy": 20,
+            "hints": 20,
+            "noAds": true,
+            "unlimitedMinutes": 0,
+            "oncePerAccount": true
+          },
+          "unlimited1h": {
+            "productId": "peakspin_unlimited_1h",
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 60,
+            "oncePerAccount": false
+          }
+        }
+      },
+      "type": "object",
+      "properties": {
+        "energyMax": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "title": "Energy: maximum",
+          "label": {
+            "bs": "Energija: maksimum",
+            "en": "Energy: maximum"
+          },
+          "help": {
+            "bs": "Do ovoliko se ⚡ puni sama; novi igrač počinje pun.",
+            "en": "Energy refills by itself up to this; new players start full."
+          },
+          "unit": "count"
+        },
+        "energyRegenMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440,
+          "title": "Energy: minutes per 1 ⚡",
+          "label": {
+            "bs": "Energija: minuta za 1 ⚡",
+            "en": "Energy: minutes per 1 ⚡"
+          },
+          "unit": "count"
+        },
+        "energyHardCap": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999,
+          "title": "Energy: absolute cap (gifts, purchases)",
+          "label": {
+            "bs": "Energija: najviše ukupno (poklon, kupovina)",
+            "en": "Energy: absolute cap (gifts, purchases)"
+          },
+          "help": {
+            "bs": "Kupljena ili poklonjena ⚡ smije preći maksimum do ove granice, ali se iznad maksimuma ne puni sama.",
+            "en": "Bought or gifted ⚡ may exceed the maximum up to this cap, but does not refill above the maximum."
+          },
+          "unit": "count"
+        },
+        "campaignCost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "title": "Campaign: ⚡ per attempt",
+          "label": {
+            "bs": "Kampanja: ⚡ po pokušaju",
+            "en": "Campaign: ⚡ per attempt"
+          },
+          "help": {
+            "bs": "Skine se na početku nivoa i vrati se kad je nivo pređen (troši se samo neuspjeh).",
+            "en": "Taken when a level starts and returned when it is passed (only failure costs)."
+          },
+          "unit": "count"
+        },
+        "onlineCost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "title": "Online public match: ⚡ per match",
+          "label": {
+            "bs": "Online javni meč: ⚡ po meču",
+            "en": "Online public match: ⚡ per match"
+          },
+          "help": {
+            "bs": "Skine se kad meč počne; privatne sobe, LAN i turniri su besplatni.",
+            "en": "Taken when the match starts; private rooms, LAN and tournaments are free."
+          },
+          "unit": "count"
+        },
+        "onlineWinnerRefund": {
+          "type": "boolean",
+          "title": "Online: winner gets ⚡ back",
+          "label": {
+            "bs": "Online: pobjednik dobije ⚡ nazad",
+            "en": "Online: winner gets ⚡ back"
+          }
+        },
+        "shop": {
+          "type": "object",
+          "properties": {
+            "energy1": {
+              "type": "object",
+              "properties": {
+                "coins": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "title": "Shop +1 ⚡: price (coins)",
+                  "label": {
+                    "bs": "Prodavnica +1 ⚡: cijena (coinsi)",
+                    "en": "Shop +1 ⚡: price (coins)"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99,
+                  "title": "Shop +1 ⚡: gives ⚡",
+                  "label": {
+                    "bs": "Prodavnica +1 ⚡: daje ⚡",
+                    "en": "Shop +1 ⚡: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99,
+                  "title": "Shop +1 ⚡: gives 💡",
+                  "label": {
+                    "bs": "Prodavnica +1 ⚡: daje 💡",
+                    "en": "Shop +1 ⚡: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "refill": {
+                  "type": "boolean",
+                  "title": "Shop +1 ⚡: refill ⚡ to max",
+                  "label": {
+                    "bs": "Prodavnica +1 ⚡: dopuna ⚡ do maksimuma",
+                    "en": "Shop +1 ⚡: refill ⚡ to max"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1440,
+                  "title": "Shop +1 ⚡: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Prodavnica +1 ⚡: neograničena ⚡ (minuta)",
+                    "en": "Shop +1 ⚡: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                }
+              },
+              "required": [
+                "coins",
+                "energy",
+                "hints",
+                "refill"
+              ],
+              "title": "Shop +1 ⚡",
+              "label": {
+                "bs": "Prodavnica +1 ⚡",
+                "en": "Shop +1 ⚡"
+              }
+            },
+            "energyRefill": {
+              "type": "object",
+              "properties": {
+                "coins": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "title": "Shop energy refill: price (coins)",
+                  "label": {
+                    "bs": "Prodavnica dopuna ⚡: cijena (coinsi)",
+                    "en": "Shop energy refill: price (coins)"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99,
+                  "title": "Shop energy refill: gives ⚡",
+                  "label": {
+                    "bs": "Prodavnica dopuna ⚡: daje ⚡",
+                    "en": "Shop energy refill: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99,
+                  "title": "Shop energy refill: gives 💡",
+                  "label": {
+                    "bs": "Prodavnica dopuna ⚡: daje 💡",
+                    "en": "Shop energy refill: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "refill": {
+                  "type": "boolean",
+                  "title": "Shop energy refill: refill ⚡ to max",
+                  "label": {
+                    "bs": "Prodavnica dopuna ⚡: dopuna ⚡ do maksimuma",
+                    "en": "Shop energy refill: refill ⚡ to max"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1440,
+                  "title": "Shop energy refill: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Prodavnica dopuna ⚡: neograničena ⚡ (minuta)",
+                    "en": "Shop energy refill: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                }
+              },
+              "required": [
+                "coins",
+                "energy",
+                "hints",
+                "refill"
+              ],
+              "title": "Shop energy refill",
+              "label": {
+                "bs": "Prodavnica dopuna ⚡",
+                "en": "Shop energy refill"
+              }
+            },
+            "hints3": {
+              "type": "object",
+              "properties": {
+                "coins": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "title": "Shop hint pack: price (coins)",
+                  "label": {
+                    "bs": "Prodavnica paket 💡: cijena (coinsi)",
+                    "en": "Shop hint pack: price (coins)"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99,
+                  "title": "Shop hint pack: gives ⚡",
+                  "label": {
+                    "bs": "Prodavnica paket 💡: daje ⚡",
+                    "en": "Shop hint pack: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99,
+                  "title": "Shop hint pack: gives 💡",
+                  "label": {
+                    "bs": "Prodavnica paket 💡: daje 💡",
+                    "en": "Shop hint pack: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "refill": {
+                  "type": "boolean",
+                  "title": "Shop hint pack: refill ⚡ to max",
+                  "label": {
+                    "bs": "Prodavnica paket 💡: dopuna ⚡ do maksimuma",
+                    "en": "Shop hint pack: refill ⚡ to max"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1440,
+                  "title": "Shop hint pack: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Prodavnica paket 💡: neograničena ⚡ (minuta)",
+                    "en": "Shop hint pack: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                }
+              },
+              "required": [
+                "coins",
+                "energy",
+                "hints",
+                "refill"
+              ],
+              "title": "Shop hint pack",
+              "label": {
+                "bs": "Prodavnica paket 💡",
+                "en": "Shop hint pack"
+              }
+            },
+            "unlimited1h": {
+              "default": {
+                "coins": 600,
+                "energy": 0,
+                "hints": 0,
+                "refill": false,
+                "unlimitedMinutes": 60
+              },
+              "type": "object",
+              "properties": {
+                "coins": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "title": "Shop unlimited ⚡: price (coins)",
+                  "label": {
+                    "bs": "Prodavnica neograničena ⚡: cijena (coinsi)",
+                    "en": "Shop unlimited ⚡: price (coins)"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99,
+                  "title": "Shop unlimited ⚡: gives ⚡",
+                  "label": {
+                    "bs": "Prodavnica neograničena ⚡: daje ⚡",
+                    "en": "Shop unlimited ⚡: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99,
+                  "title": "Shop unlimited ⚡: gives 💡",
+                  "label": {
+                    "bs": "Prodavnica neograničena ⚡: daje 💡",
+                    "en": "Shop unlimited ⚡: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "refill": {
+                  "type": "boolean",
+                  "title": "Shop unlimited ⚡: refill ⚡ to max",
+                  "label": {
+                    "bs": "Prodavnica neograničena ⚡: dopuna ⚡ do maksimuma",
+                    "en": "Shop unlimited ⚡: refill ⚡ to max"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1440,
+                  "title": "Shop unlimited ⚡: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Prodavnica neograničena ⚡: neograničena ⚡ (minuta)",
+                    "en": "Shop unlimited ⚡: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                }
+              },
+              "required": [
+                "coins",
+                "energy",
+                "hints",
+                "refill"
+              ],
+              "title": "Shop unlimited ⚡",
+              "label": {
+                "bs": "Prodavnica neograničena ⚡",
+                "en": "Shop unlimited ⚡"
+              }
+            }
+          },
+          "required": [
+            "energy1",
+            "energyRefill",
+            "hints3"
+          ],
+          "title": "Coin shop",
+          "label": {
+            "bs": "Prodavnica za coinse",
+            "en": "Coin shop"
+          }
+        },
+        "ads": {
+          "default": {
+            "enabled": true,
+            "energyPerDay": 5,
+            "hintsPerDay": 3,
+            "coinsDoublePerDay": 3,
+            "interstitialEveryGames": 3,
+            "interstitialMinSeconds": 180,
+            "interstitialGraceGames": 5
+          },
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "title": "Ads enabled",
+              "label": {
+                "bs": "Reklame uključene",
+                "en": "Ads enabled"
+              },
+              "help": {
+                "bs": "Isključeno: nema ni nagrađenih reklama ni međureklama.",
+                "en": "Off: no rewarded ads and no interstitials."
+              }
+            },
+            "energyPerDay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50,
+              "title": "Ad for +1 ⚡: times per day",
+              "label": {
+                "bs": "Reklama za +1 ⚡: puta dnevno",
+                "en": "Ad for +1 ⚡: times per day"
+              },
+              "unit": "count"
+            },
+            "hintsPerDay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50,
+              "title": "Ad for +1 💡: times per day",
+              "label": {
+                "bs": "Reklama za +1 💡: puta dnevno",
+                "en": "Ad for +1 💡: times per day"
+              },
+              "unit": "count"
+            },
+            "coinsDoublePerDay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50,
+              "title": "Ad \"double coins\": times per day",
+              "label": {
+                "bs": "Reklama \"udvostruči coinse\": puta dnevno",
+                "en": "Ad \"double coins\": times per day"
+              },
+              "help": {
+                "bs": "Na ekranu rezultata solo partije ili nivoa kampanje; udvostruči coinse te partije (zadnjih 15 min).",
+                "en": "On the result screen of a solo game or campaign level; doubles the coins of that game (last 15 min)."
+              },
+              "unit": "count"
+            },
+            "interstitialEveryGames": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "title": "Interstitial: at most one per this many finished games",
+              "label": {
+                "bs": "Međureklama: najviše jedna na ovoliko završenih partija",
+                "en": "Interstitial: at most one per this many finished games"
+              },
+              "unit": "count"
+            },
+            "interstitialMinSeconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3600,
+              "title": "Interstitial: minimum seconds between two",
+              "label": {
+                "bs": "Međureklama: najmanje sekundi između dvije",
+                "en": "Interstitial: minimum seconds between two"
+              },
+              "unit": "count"
+            },
+            "interstitialGraceGames": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "title": "Interstitial: not in the first games of a new player",
+              "label": {
+                "bs": "Međureklama: ne u prvih ovoliko partija novog igrača",
+                "en": "Interstitial: not in the first games of a new player"
+              },
+              "unit": "count"
+            }
+          },
+          "required": [
+            "enabled",
+            "energyPerDay",
+            "hintsPerDay",
+            "coinsDoublePerDay",
+            "interstitialEveryGames",
+            "interstitialMinSeconds",
+            "interstitialGraceGames"
+          ],
+          "title": "Ads",
+          "label": {
+            "bs": "Reklame",
+            "en": "Ads"
+          }
+        },
+        "store": {
+          "default": {
+            "energy10": {
+              "productId": "peakspin_energy_10",
+              "energy": 10,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "oncePerAccount": false
+            },
+            "energy30": {
+              "productId": "peakspin_energy_30",
+              "energy": 30,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "oncePerAccount": false
+            },
+            "hints5": {
+              "productId": "peakspin_hints_5",
+              "energy": 0,
+              "hints": 5,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "oncePerAccount": false
+            },
+            "hints15": {
+              "productId": "peakspin_hints_15",
+              "energy": 0,
+              "hints": 15,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "oncePerAccount": false
+            },
+            "hints40": {
+              "productId": "peakspin_hints_40",
+              "energy": 0,
+              "hints": 40,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "oncePerAccount": false
+            },
+            "noAds": {
+              "productId": "peakspin_no_ads",
+              "energy": 0,
+              "hints": 0,
+              "noAds": true,
+              "unlimitedMinutes": 0,
+              "oncePerAccount": true
+            },
+            "starter": {
+              "productId": "peakspin_starter",
+              "energy": 20,
+              "hints": 20,
+              "noAds": true,
+              "unlimitedMinutes": 0,
+              "oncePerAccount": true
+            },
+            "unlimited1h": {
+              "productId": "peakspin_unlimited_1h",
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 60,
+              "oncePerAccount": false
+            }
+          },
+          "type": "object",
+          "properties": {
+            "energy10": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store 10 ⚡: store product id",
+                  "label": {
+                    "bs": "Store 10 ⚡: id proizvoda u storu",
+                    "en": "Store 10 ⚡: store product id"
+                  }
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store 10 ⚡: gives ⚡",
+                  "label": {
+                    "bs": "Store 10 ⚡: daje ⚡",
+                    "en": "Store 10 ⚡: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store 10 ⚡: gives 💡",
+                  "label": {
+                    "bs": "Store 10 ⚡: daje 💡",
+                    "en": "Store 10 ⚡: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store 10 ⚡: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store 10 ⚡: ukida međureklame (trajno)",
+                    "en": "Store 10 ⚡: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10080,
+                  "title": "Store 10 ⚡: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store 10 ⚡: neograničena ⚡ (minuta)",
+                    "en": "Store 10 ⚡: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store 10 ⚡: once per account",
+                  "label": {
+                    "bs": "Store 10 ⚡: samo jednom po nalogu",
+                    "en": "Store 10 ⚡: once per account"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store 10 ⚡",
+              "label": {
+                "bs": "Store 10 ⚡",
+                "en": "Store 10 ⚡"
+              }
+            },
+            "energy30": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store 30 ⚡: store product id",
+                  "label": {
+                    "bs": "Store 30 ⚡: id proizvoda u storu",
+                    "en": "Store 30 ⚡: store product id"
+                  }
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store 30 ⚡: gives ⚡",
+                  "label": {
+                    "bs": "Store 30 ⚡: daje ⚡",
+                    "en": "Store 30 ⚡: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store 30 ⚡: gives 💡",
+                  "label": {
+                    "bs": "Store 30 ⚡: daje 💡",
+                    "en": "Store 30 ⚡: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store 30 ⚡: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store 30 ⚡: ukida međureklame (trajno)",
+                    "en": "Store 30 ⚡: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10080,
+                  "title": "Store 30 ⚡: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store 30 ⚡: neograničena ⚡ (minuta)",
+                    "en": "Store 30 ⚡: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store 30 ⚡: once per account",
+                  "label": {
+                    "bs": "Store 30 ⚡: samo jednom po nalogu",
+                    "en": "Store 30 ⚡: once per account"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store 30 ⚡",
+              "label": {
+                "bs": "Store 30 ⚡",
+                "en": "Store 30 ⚡"
+              }
+            },
+            "hints5": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store 5 💡: store product id",
+                  "label": {
+                    "bs": "Store 5 💡: id proizvoda u storu",
+                    "en": "Store 5 💡: store product id"
+                  }
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store 5 💡: gives ⚡",
+                  "label": {
+                    "bs": "Store 5 💡: daje ⚡",
+                    "en": "Store 5 💡: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store 5 💡: gives 💡",
+                  "label": {
+                    "bs": "Store 5 💡: daje 💡",
+                    "en": "Store 5 💡: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store 5 💡: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store 5 💡: ukida međureklame (trajno)",
+                    "en": "Store 5 💡: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10080,
+                  "title": "Store 5 💡: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store 5 💡: neograničena ⚡ (minuta)",
+                    "en": "Store 5 💡: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store 5 💡: once per account",
+                  "label": {
+                    "bs": "Store 5 💡: samo jednom po nalogu",
+                    "en": "Store 5 💡: once per account"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store 5 💡",
+              "label": {
+                "bs": "Store 5 💡",
+                "en": "Store 5 💡"
+              }
+            },
+            "hints15": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store 15 💡: store product id",
+                  "label": {
+                    "bs": "Store 15 💡: id proizvoda u storu",
+                    "en": "Store 15 💡: store product id"
+                  }
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store 15 💡: gives ⚡",
+                  "label": {
+                    "bs": "Store 15 💡: daje ⚡",
+                    "en": "Store 15 💡: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store 15 💡: gives 💡",
+                  "label": {
+                    "bs": "Store 15 💡: daje 💡",
+                    "en": "Store 15 💡: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store 15 💡: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store 15 💡: ukida međureklame (trajno)",
+                    "en": "Store 15 💡: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10080,
+                  "title": "Store 15 💡: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store 15 💡: neograničena ⚡ (minuta)",
+                    "en": "Store 15 💡: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store 15 💡: once per account",
+                  "label": {
+                    "bs": "Store 15 💡: samo jednom po nalogu",
+                    "en": "Store 15 💡: once per account"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store 15 💡",
+              "label": {
+                "bs": "Store 15 💡",
+                "en": "Store 15 💡"
+              }
+            },
+            "hints40": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store 40 💡: store product id",
+                  "label": {
+                    "bs": "Store 40 💡: id proizvoda u storu",
+                    "en": "Store 40 💡: store product id"
+                  }
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store 40 💡: gives ⚡",
+                  "label": {
+                    "bs": "Store 40 💡: daje ⚡",
+                    "en": "Store 40 💡: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store 40 💡: gives 💡",
+                  "label": {
+                    "bs": "Store 40 💡: daje 💡",
+                    "en": "Store 40 💡: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store 40 💡: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store 40 💡: ukida međureklame (trajno)",
+                    "en": "Store 40 💡: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10080,
+                  "title": "Store 40 💡: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store 40 💡: neograničena ⚡ (minuta)",
+                    "en": "Store 40 💡: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store 40 💡: once per account",
+                  "label": {
+                    "bs": "Store 40 💡: samo jednom po nalogu",
+                    "en": "Store 40 💡: once per account"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store 40 💡",
+              "label": {
+                "bs": "Store 40 💡",
+                "en": "Store 40 💡"
+              }
+            },
+            "noAds": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store No ads: store product id",
+                  "label": {
+                    "bs": "Store Bez reklama: id proizvoda u storu",
+                    "en": "Store No ads: store product id"
+                  }
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store No ads: gives ⚡",
+                  "label": {
+                    "bs": "Store Bez reklama: daje ⚡",
+                    "en": "Store No ads: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store No ads: gives 💡",
+                  "label": {
+                    "bs": "Store Bez reklama: daje 💡",
+                    "en": "Store No ads: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store No ads: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store Bez reklama: ukida međureklame (trajno)",
+                    "en": "Store No ads: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10080,
+                  "title": "Store No ads: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store Bez reklama: neograničena ⚡ (minuta)",
+                    "en": "Store No ads: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store No ads: once per account",
+                  "label": {
+                    "bs": "Store Bez reklama: samo jednom po nalogu",
+                    "en": "Store No ads: once per account"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store No ads",
+              "label": {
+                "bs": "Store Bez reklama",
+                "en": "Store No ads"
+              }
+            },
+            "starter": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store starter pack: store product id",
+                  "label": {
+                    "bs": "Store početni paket: id proizvoda u storu",
+                    "en": "Store starter pack: store product id"
+                  }
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store starter pack: gives ⚡",
+                  "label": {
+                    "bs": "Store početni paket: daje ⚡",
+                    "en": "Store starter pack: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store starter pack: gives 💡",
+                  "label": {
+                    "bs": "Store početni paket: daje 💡",
+                    "en": "Store starter pack: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store starter pack: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store početni paket: ukida međureklame (trajno)",
+                    "en": "Store starter pack: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10080,
+                  "title": "Store starter pack: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store početni paket: neograničena ⚡ (minuta)",
+                    "en": "Store starter pack: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store starter pack: once per account",
+                  "label": {
+                    "bs": "Store početni paket: samo jednom po nalogu",
+                    "en": "Store starter pack: once per account"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store starter pack",
+              "label": {
+                "bs": "Store početni paket",
+                "en": "Store starter pack"
+              }
+            },
+            "unlimited1h": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store unlimited ⚡: store product id",
+                  "label": {
+                    "bs": "Store neograničena ⚡: id proizvoda u storu",
+                    "en": "Store unlimited ⚡: store product id"
+                  }
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store unlimited ⚡: gives ⚡",
+                  "label": {
+                    "bs": "Store neograničena ⚡: daje ⚡",
+                    "en": "Store unlimited ⚡: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store unlimited ⚡: gives 💡",
+                  "label": {
+                    "bs": "Store neograničena ⚡: daje 💡",
+                    "en": "Store unlimited ⚡: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store unlimited ⚡: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store neograničena ⚡: ukida međureklame (trajno)",
+                    "en": "Store unlimited ⚡: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10080,
+                  "title": "Store unlimited ⚡: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store neograničena ⚡: neograničena ⚡ (minuta)",
+                    "en": "Store unlimited ⚡: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store unlimited ⚡: once per account",
+                  "label": {
+                    "bs": "Store neograničena ⚡: samo jednom po nalogu",
+                    "en": "Store unlimited ⚡: once per account"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store unlimited ⚡",
+              "label": {
+                "bs": "Store neograničena ⚡",
+                "en": "Store unlimited ⚡"
+              }
+            }
+          },
+          "required": [
+            "energy10",
+            "energy30",
+            "hints5",
+            "hints15",
+            "hints40",
+            "noAds",
+            "starter",
+            "unlimited1h"
+          ],
+          "title": "Store products",
+          "label": {
+            "bs": "Proizvodi u storu",
+            "en": "Store products"
+          }
+        }
+      },
+      "required": [
+        "energyMax",
+        "energyRegenMinutes",
+        "energyHardCap",
+        "campaignCost",
+        "onlineCost",
+        "onlineWinnerRefund",
+        "shop"
+      ],
+      "title": "Energy and shop",
+      "label": {
+        "bs": "Energija i prodavnica",
+        "en": "Energy and shop"
+      }
     }
   },
   "required": [

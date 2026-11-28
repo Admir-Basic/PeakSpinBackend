@@ -11,6 +11,10 @@ import { createMailer } from './auth/mailer';
 import { AuthService, type Mailer } from './auth/service';
 import { TokenService } from './auth/tokens';
 import { CampaignService, campaignRoutes } from './campaign';
+import { EnergyService, energyRoutes } from './energy';
+import { AdService, adRoutes, admobKeys, type KeyProvider } from './ads';
+import { IapService, iapRoutes } from './iap';
+import { economyAdminRoutes } from './economy-admin';
 import { SocialService, socialRoutes } from './social';
 import { LeaderboardService, RewardRulesError, RewardService, leaderboardRoutes } from './rewards';
 import { SoloService, soloRoutes } from './solo';
@@ -45,7 +49,7 @@ const LanUploadSchema = z.object({
  */
 export async function createServer(
   over: Partial<ServerConfig> = {},
-  deps: { db?: Db; mailer?: Mailer; contactNotifier?: ContactNotifier; verifiers?: { google: IdTokenVerifier; apple: IdTokenVerifier } } = {},
+  deps: { db?: Db; mailer?: Mailer; contactNotifier?: ContactNotifier; verifiers?: { google: IdTokenVerifier; apple: IdTokenVerifier }; admobKeys?: KeyProvider } = {},
 ) {
   const config = defaultConfig(over);
   const db = deps.db ?? createPrisma(config.databaseUrl);
@@ -59,7 +63,8 @@ export async function createServer(
   rewards.onXp(leagues);
   const progress = new ProgressService(db, rewards);
   await progress.load();
-  setRaceRoomDeps({ config, results, content, tokens, rewards, progress });
+  const energy = new EnergyService(db);
+  setRaceRoomDeps({ config, results, content, tokens, rewards, progress, energy });
 
   const game = new Server({ transport: new WebSocketTransport(), presence: new LocalPresence(), driver: new LocalDriver(), greet: false, gracefullyShutdown: false });
   game.define(ONLINE_ROOM, RaceRoom).filterBy(['gameId', 'mode', 'variant']);
@@ -79,8 +84,14 @@ export async function createServer(
   }));
 
   await authRoutes(http, auth, tokens);
-  const campaign = new CampaignService(db, content, rewards, progress);
+  const campaign = new CampaignService(db, content, rewards, progress, energy);
   await campaignRoutes(http, campaign, tokens);
+  await energyRoutes(http, energy, tokens);
+  // PLAN A9.3 / A9.4: nagrađene reklame (AdMob SSV) i kupovine u storu (RevenueCat)
+  const ads = new AdService(db);
+  await adRoutes(http, ads, tokens, { keys: deps.admobKeys ?? admobKeys(config.admobKeysUrl), devRewards: config.devRewards });
+  const iap = new IapService(db, config.revenueCatSecretKey);
+  await iapRoutes(http, iap, tokens, { webhookAuth: config.revenueCatWebhookAuth, devRewards: config.devRewards });
   const social = new SocialService(db);
   await socialRoutes(http, social, tokens);
   const solo = new SoloService(db, content, tokens, rewards, progress);
@@ -232,6 +243,8 @@ export async function createServer(
     });
     // poruke sa kontakt forme web stranice
     await contactAdminRoutes(admin, contact);
+    // ekonomija (PLAN A9 faza 4): igrači, istorija, poklon, statistika
+    await economyAdminRoutes(admin, db, ads);
     // pravila nagrada (forma iz packages/docs/schema/rewards.schema.json)
     admin.get('/rewards', async () => rewards.load());
     admin.put('/rewards', async (req, reply) => {

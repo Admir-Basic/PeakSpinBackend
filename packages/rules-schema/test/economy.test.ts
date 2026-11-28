@@ -1,0 +1,54 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DEFAULT_ECONOMY_RULES as E, DEFAULT_REWARD_RULES, EconomyRulesSchema, RewardRulesSchema, energyChange, energyNow } from '../src/index';
+
+const MIN = 60_000;
+
+test('ekonomija: default prolazi šemu; stara pravila nagrada dobiju default ekonomije', () => {
+  assert.equal(EconomyRulesSchema.safeParse(E).success, true);
+  const { economy: _, ...old } = DEFAULT_REWARD_RULES;
+  assert.deepEqual(RewardRulesSchema.parse(old).economy, E);
+});
+
+test('energija se puni 1 na 30 min do maksimuma, iznad maksimuma ne', () => {
+  assert.deepEqual(energyNow(5, 0, 999 * MIN, E), { energy: 5, at: 999 * MIN, nextInMs: null });
+  assert.deepEqual(energyNow(2, 0, 29 * MIN, E), { energy: 2, at: 0, nextInMs: MIN });
+  assert.deepEqual(energyNow(2, 0, 61 * MIN, E), { energy: 4, at: 60 * MIN, nextInMs: 29 * MIN });
+  assert.equal(energyNow(2, 0, 500 * MIN, E).energy, 5);
+  assert.equal(energyNow(12, 0, 500 * MIN, E).energy, 12);
+  // sat pomjeren unazad: ništa ne dobija
+  assert.deepEqual(energyNow(2, 100 * MIN, 50 * MIN, E), { energy: 2, at: 50 * MIN, nextInMs: 30 * MIN });
+});
+
+test('trošak iz punog stanja pokreće punjenje od sada; ne ide ispod 0 ni preko granice', () => {
+  const a = energyChange(5, 0, 100 * MIN, -1, E);
+  assert.deepEqual([a.energy, a.at, a.applied, a.state.nextInMs], [4, 100 * MIN, -1, 30 * MIN]);
+  // trošak usred punjenja čuva započeto punjenje
+  const b = energyChange(3, 0, 10 * MIN, -1, E);
+  assert.deepEqual([b.energy, b.at, b.state.nextInMs], [2, 0, 20 * MIN]);
+  assert.equal(energyChange(0, 0, 0, -1, E).applied, 0);
+  assert.equal(energyChange(98, 0, 0, 5, E).energy, 99);
+  // povrat do maksimuma: puna, nema odbrojavanja
+  assert.equal(energyChange(4, 0, 10 * MIN, 1, E).state.nextInMs, null);
+});
+
+test('katalog storea i međureklame (PLAN A9.3, A9.4)', async () => {
+  const { interstitialDue, storeProductById, DEFAULT_ADS } = await import('../src/index');
+  assert.deepEqual(storeProductById(E, 'peakspin_no_ads')?.key, 'noAds');
+  assert.equal(storeProductById(E, 'nepoznat'), null);
+  const s = { totalGames: 10, gamesSinceLast: 3, msSinceLast: 200_000, noAds: false };
+  assert.equal(interstitialDue(s, DEFAULT_ADS), true);
+  assert.equal(interstitialDue({ ...s, noAds: true }, DEFAULT_ADS), false, 'Bez reklama');
+  assert.equal(interstitialDue({ ...s, totalGames: 5 }, DEFAULT_ADS), false, 'prvih 5 partija');
+  assert.equal(interstitialDue({ ...s, gamesSinceLast: 2 }, DEFAULT_ADS), false, 'svaka 3.');
+  assert.equal(interstitialDue({ ...s, msSinceLast: 60_000 }, DEFAULT_ADS), false, 'najmanje 3 min');
+  assert.equal(interstitialDue({ ...s, msSinceLast: null }, DEFAULT_ADS), true);
+  assert.equal(interstitialDue(s, { ...DEFAULT_ADS, enabled: false }), false);
+  // stara snimljena ekonomija (bez reklama i storea) dobije defaulte
+  const { ads: _a, store: _s, ...old } = E;
+  const parsed = EconomyRulesSchema.parse({ ...old, shop: { energy1: { coins: 1, energy: 1, hints: 0, refill: false }, energyRefill: E.shop.energyRefill, hints3: E.shop.hints3 } });
+  assert.equal(parsed.ads.energyPerDay, 5);
+  assert.equal(parsed.store.starter.oncePerAccount, true);
+  assert.equal(parsed.shop.unlimited1h.unlimitedMinutes, 60);
+  assert.equal(parsed.shop.energy1.unlimitedMinutes, 0);
+});

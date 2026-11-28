@@ -1,0 +1,5 @@
+-- PLAN A9: energija ⚡ (postojeći igrači počinju puni: 5)
+ALTER TABLE "Player" ADD COLUMN "energy" INTEGER NOT NULL DEFAULT 5,
+ADD COLUMN "energyAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+ALTER TABLE "RewardLedger" ADD COLUMN "energy" INTEGER NOT NULL DEFAULT 0;

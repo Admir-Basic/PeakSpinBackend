@@ -6,6 +6,7 @@ import { generateSeed } from '@peakspin/rng';
 import type { ServerConfig } from './config';
 import type { ContentStore } from './content';
 import type { ResultStore } from './results';
+import type { EnergyService } from './energy';
 import type { ProgressService } from './progress';
 import type { RewardService } from './rewards';
 
@@ -35,6 +36,8 @@ export interface RaceRoomDeps {
   tokens: TokenService;
   rewards: RewardService;
   progress: ProgressService;
+  /** PLAN A9.1: javni meč (quick) košta ⚡; bez njega (testovi) je besplatan */
+  energy?: EnergyService;
 }
 
 /** Deps se postavljaju jednom pri pokretanju servera (Colyseus sam pravi instance soba). */
@@ -106,7 +109,10 @@ export class RaceRoom extends Room {
       match,
       clock: systemClock,
       onChange: (room) => {
-        if (room.status !== 'lobby') void this.lock();
+        if (room.status !== 'lobby') {
+          void this.lock();
+          this.chargeEnergy(room.players.map((p) => p.playerId));
+        }
         if (this.mode === 'quick') this.scheduleQuickStart();
       },
       onEnd: (ranking, replays) => {
@@ -118,6 +124,9 @@ export class RaceRoom extends Room {
             const valid = new Map(rec.verdicts.map((v) => [v.playerId, v.valid]));
             const rows = ranking.map((r) => ({ playerId: r.playerId, place: r.place, valid: valid.get(r.playerId) === true }));
             await deps!.rewards.grantRace(rec.matchId, rows, this.accounts);
+            // javni meč: pobjednik dobije ⚡ nazad (PLAN A9.1)
+            if (this.mode === 'quick' && rows.length > 1)
+              for (const r of rows) if (r.place === 1 && r.valid) await deps!.energy?.refundOnline(r.playerId, h.matchId).catch((e) => console.error('[energy]', e));
             for (const r of rows) {
               if (!r.valid || !this.accounts.has(r.playerId)) continue;
               const score = ranking.find((x) => x.playerId === r.playerId)?.score;
@@ -149,6 +158,8 @@ export class RaceRoom extends Room {
   async onAuth(_client: Client, options: Partial<RaceRoomOptions>): Promise<ClientAuth> {
     const claims = await deps!.tokens.verifyAccess(options?.accessToken);
     if (!claims) throw new Error('UNAUTHORIZED');
+    // javni meč traži energiju (privatne sobe sa kodom su besplatne); skida se tek kad meč počne
+    if (this.mode === 'quick' && deps!.energy && !(await deps!.energy.canPlayOnline(claims.sub))) throw new Error('NO_ENERGY');
     return { playerId: claims.sub, name: claims.nick ?? `guest${claims.gn}` };
   }
 
@@ -192,6 +203,15 @@ export class RaceRoom extends Room {
   onDispose() {
     this.quickTimer?.clear();
     this.host.close();
+  }
+
+  /** Javni meč je počeo: svakom igraču jednom skini ⚡ (koliko ima; ulaz je provjeren u onAuth). */
+  private charged = false;
+  private chargeEnergy(playerIds: string[]) {
+    if (this.charged || this.mode !== 'quick' || !deps!.energy) return;
+    this.charged = true;
+    const matchId = this.host.matchId;
+    for (const id of new Set(playerIds)) void deps!.energy.spendOnline(id, matchId).catch((e) => console.error('[energy]', e));
   }
 
   /** Brzi meč: kreni kad je soba puna, ili `quickStartMs` poslije što ih je dovoljno. */

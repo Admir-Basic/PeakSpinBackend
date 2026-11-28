@@ -8,6 +8,7 @@ export * from './kockice';
 export * from './spider';
 export * from './defaults';
 export * from './resolve';
+export * from './economy';
 export * from './rewards';
 export * from './missions';
 export * from './seasons';

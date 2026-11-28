@@ -52,6 +52,17 @@ export interface ServerConfig {
   mailFrom?: string;
   /** kamo ide email o novoj poruci sa kontakt forme (prazno = samo dashboard + konzola) */
   contactEmail?: string;
+  /**
+   * PLAN A9.3: nagrađena reklama bez AdMob SSV-a (`POST /ads/dev-reward`, `POST /iap/dev-purchase`). Samo za razvoj:
+   * test reklame nemaju SSV prema našem serveru. U produkciji je uvijek isključeno.
+   */
+  devRewards: boolean;
+  /** javni ključevi za provjeru potpisa AdMob SSV-a */
+  admobKeysUrl: string;
+  /** RevenueCat webhook: vrijednost Authorization zaglavlja (podesi se u RevenueCatu); prazno = webhook isključen */
+  revenueCatWebhookAuth?: string;
+  /** RevenueCat tajni API ključ (`POST /iap/refresh` čita kupovine igrača); prazno = isključeno */
+  revenueCatSecretKey?: string;
 }
 
 const list = (v: string | undefined) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -106,6 +117,10 @@ export function defaultConfig(over: Partial<ServerConfig> = {}): ServerConfig {
     smtpUrl: process.env.SMTP_URL || undefined,
     mailFrom: process.env.MAIL_FROM || undefined,
     contactEmail: process.env.CONTACT_EMAIL || undefined,
+    devRewards: process.env.NODE_ENV !== 'production' && process.env.DEV_REWARDS !== '0',
+    admobKeysUrl: process.env.ADMOB_KEYS_URL ?? 'https://www.gstatic.com/admob/reward/verifier-keys.json',
+    revenueCatWebhookAuth: process.env.REVENUECAT_WEBHOOK_AUTH || undefined,
+    revenueCatSecretKey: process.env.REVENUECAT_SECRET_KEY || undefined,
     ...over,
   };
 }

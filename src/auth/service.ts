@@ -77,7 +77,7 @@ export class AuthService {
   ) {}
 
   async createGuest(deviceName?: string): Promise<Session> {
-    const p = await this.db.player.create({ data: { hints: currentRewardRules().hintsStart } });
+    const p = await this.db.player.create({ data: { hints: currentRewardRules().hintsStart, energy: currentRewardRules().economy.energyMax } });
     return this.issue(p.id, deviceName);
   }
 
@@ -177,7 +177,7 @@ export class AuthService {
     }
     let playerId = currentPlayerId;
     if (playerId && !(await this.db.player.findUnique({ where: { id: playerId } }))) playerId = null;
-    if (!playerId) playerId = (await this.db.player.create({ data: { hints: currentRewardRules().hintsStart } })).id;
+    if (!playerId) playerId = (await this.db.player.create({ data: { hints: currentRewardRules().hintsStart, energy: currentRewardRules().economy.energyMax } })).id;
     await this.db.identity.create({ data: { playerId, provider, subject, email } });
     return this.issue(playerId, deviceName);
   }

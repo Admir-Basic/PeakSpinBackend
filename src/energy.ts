@@ -1,0 +1,187 @@
+import { SHOP_COIN_ITEM_IDS, energyChange, type ShopCoinItemId } from '@peakspin/rules-schema';
+import type { FastifyInstance } from 'fastify';
+import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
+import type { TokenService } from './auth/tokens';
+import { Prisma, type Db } from './db';
+import { currentRewardRules, walletOf, type Wallet } from './rewards';
+
+/**
+ * Energija ⚡ i prodavnica za coinse (PLAN A9.1, A9.2). Server je jedini koji mijenja energiju; svaka promjena ide
+ * u `RewardLedger` (kolona `energy`), a `(playerId, source, sourceId)` je jedinstven, pa se ništa ne skida ni vraća dvaput.
+ *
+ * Izvori: `energy-spend` (kampanja, sourceId = karta), `energy-offline` (kampanja bez interneta, sourceId = id pokušaja
+ * sa telefona), `energy-online` (javni meč, sourceId = id meča), `energy-refund` (povrat), `shop` (kupovina za coinse).
+ */
+export class EnergyError extends Error {
+  constructor(
+    readonly code: 'NO_ENERGY' | 'NOT_ENOUGH_COINS' | 'ENERGY_FULL' | 'UNKNOWN_ITEM',
+    message = code,
+  ) {
+    super(message);
+  }
+}
+
+type Tx = Prisma.TransactionClient;
+
+/** Neograničena energija: novih `minutes` se dodaje na preostalo (ili od sada). */
+export const extendUnlimited = (until: Date | null, now: number, minutes: number) => new Date(Math.max(until?.getTime() ?? 0, now) + minutes * 60_000);
+const econ = () => currentRewardRules().economy;
+
+export class EnergyService {
+  constructor(private readonly db: Db) {}
+
+  /** Neograničena energija traje (kupljeno): troškovi se ne skidaju. */
+  private async unlimited(playerId: string): Promise<boolean> {
+    const p = await this.db.player.findUnique({ where: { id: playerId }, select: { energyUnlimitedUntil: true } });
+    return !!p?.energyUnlimitedUntil && p.energyUnlimitedUntil.getTime() > Date.now();
+  }
+
+  /** Energija sada (sa punjenjem); null kad igrač ne postoji. */
+  async current(playerId: string): Promise<number | null> {
+    const p = await this.db.player.findUnique({ where: { id: playerId }, select: { energy: true, energyAt: true } });
+    if (!p) return null;
+    return energyChange(p.energy, p.energyAt.getTime(), Date.now(), 0, econ()).energy;
+  }
+
+  /**
+   * Promjena energije u transakciji sa upisom u ledger. `require` = koliko mora imati prije troška (inače NO_ENERGY).
+   * Vraća null kad je ista stvar (source, sourceId) već upisana.
+   */
+  private async change(tx: Tx, playerId: string, source: string, sourceId: string, delta: number, reason: string, require = 0) {
+    const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
+    const now = Date.now();
+    const c = energyChange(p.energy, p.energyAt.getTime(), now, delta, econ());
+    if (require > 0 && c.energy - c.applied < require) throw new EnergyError('NO_ENERGY');
+    await tx.rewardLedger.create({ data: { playerId, source, sourceId, coins: 0, xp: 0, hints: 0, energy: c.applied, reason } });
+    return tx.player.update({ where: { id: playerId }, data: { energy: c.energy, energyAt: new Date(c.at) } });
+  }
+
+  private async run<T>(fn: (tx: Tx) => Promise<T>): Promise<T | null> {
+    try {
+      return await this.db.$transaction(fn);
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') return null;
+      throw e;
+    }
+  }
+
+  private async wallet(playerId: string): Promise<Wallet> {
+    return walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } }));
+  }
+
+  /**
+   * Početak nivoa kampanje: skine `campaignCost` i vrati kartu. Pređen nivo sa tom kartom vrati energiju (`refundCampaign`).
+   * Bez dovoljno energije: NO_ENERGY.
+   */
+  async spendCampaign(playerId: string, game: string, levelId: string): Promise<{ ticket: string | null; wallet: Wallet }> {
+    const cost = econ().campaignCost;
+    if (cost <= 0 || (await this.unlimited(playerId))) return { ticket: null, wallet: await this.wallet(playerId) };
+    const ticket = randomUUID();
+    await this.run((tx) => this.change(tx, playerId, 'energy-spend', ticket, -cost, `campaign:${game}:${levelId}`, cost));
+    return { ticket, wallet: await this.wallet(playerId) };
+  }
+
+  /**
+   * Pokušaj odigran bez interneta (telefon ga javi kasnije): skine energiju koliko ima (nikad ispod 0).
+   * `attemptId` je id pokušaja sa telefona, pa ponovno slanje ne skida dvaput. Pređeni pokušaji se ne šalju.
+   */
+  async spendOffline(playerId: string, attemptId: string, game: string, levelId: string): Promise<Wallet> {
+    const cost = econ().campaignCost;
+    if (cost > 0 && !(await this.unlimited(playerId))) await this.run((tx) => this.change(tx, playerId, 'energy-offline', attemptId, -cost, `campaign:${game}:${levelId}`));
+    return this.wallet(playerId);
+  }
+
+  /** Pređen nivo: vrati energiju skinutu tom kartom (karta mora biti za taj nivo i tog igrača; jednom). */
+  async refundCampaign(playerId: string, ticket: string, game: string, levelId: string): Promise<boolean> {
+    const spent = await this.db.rewardLedger.findUnique({ where: { playerId_source_sourceId: { playerId, source: 'energy-spend', sourceId: ticket } } });
+    if (!spent || spent.reason !== `campaign:${game}:${levelId}` || spent.energy >= 0) return false;
+    const r = await this.run((tx) => this.change(tx, playerId, 'energy-refund', `campaign:${ticket}`, -spent.energy, 'campaignPassed'));
+    return r !== null;
+  }
+
+  /** Javni online meč je počeo: skine `onlineCost` (koliko ima; ulaz je već provjeren u sobi). */
+  async spendOnline(playerId: string, matchId: string) {
+    const cost = econ().onlineCost;
+    if (cost > 0 && !(await this.unlimited(playerId))) await this.run((tx) => this.change(tx, playerId, 'energy-online', matchId, -cost, 'onlineMatch'));
+  }
+
+  /** Pobjednik javnog meča dobije nazad ono što je meč skinuo. */
+  async refundOnline(playerId: string, matchId: string) {
+    if (!econ().onlineWinnerRefund) return;
+    const spent = await this.db.rewardLedger.findUnique({ where: { playerId_source_sourceId: { playerId, source: 'energy-online', sourceId: matchId } } });
+    if (!spent || spent.energy >= 0) return;
+    await this.run((tx) => this.change(tx, playerId, 'energy-refund', `online:${matchId}`, -spent.energy, 'onlineWin'));
+  }
+
+  /** Ima li igrač dovoljno energije za javni meč. */
+  async canPlayOnline(playerId: string): Promise<boolean> {
+    const cost = econ().onlineCost;
+    if (cost <= 0 || (await this.unlimited(playerId))) return true;
+    return ((await this.current(playerId)) ?? 0) >= cost;
+  }
+
+  /**
+   * Kupovina za coinse (PLAN A9.2). `requestId` dolazi sa telefona (dvostruki dodir ili ponovno slanje = jedna kupovina).
+   * Dopuna (`refill`) dopuni do maksimuma i ne prodaje se kad je energija već puna.
+   */
+  async buy(playerId: string, item: ShopCoinItemId, requestId: string): Promise<{ bought: boolean; wallet: Wallet }> {
+    const E = econ();
+    const it = E.shop[item];
+    if (!it) throw new EnergyError('UNKNOWN_ITEM');
+    const r = await this.run(async (tx) => {
+      const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
+      if (p.coins < it.coins) throw new EnergyError('NOT_ENOUGH_COINS');
+      const now = Date.now();
+      const cur = energyChange(p.energy, p.energyAt.getTime(), now, 0, E).energy;
+      const add = it.refill ? Math.max(0, E.energyMax - cur) : it.energy;
+      if (it.refill && add === 0 && it.hints === 0 && !it.unlimitedMinutes) throw new EnergyError('ENERGY_FULL');
+      const c = energyChange(p.energy, p.energyAt.getTime(), now, add, E);
+      await tx.rewardLedger.create({ data: { playerId, source: 'shop', sourceId: requestId, coins: -it.coins, xp: 0, hints: it.hints, energy: c.applied, reason: `shop:${item}` } });
+      return tx.player.update({
+        where: { id: playerId },
+        data: { coins: { decrement: it.coins }, hints: { increment: it.hints }, energy: c.energy, energyAt: new Date(c.at), ...(it.unlimitedMinutes ? { energyUnlimitedUntil: extendUnlimited(p.energyUnlimitedUntil, now, it.unlimitedMinutes) } : {}) },
+      });
+    });
+    return { bought: r !== null, wallet: await this.wallet(playerId) };
+  }
+}
+
+export async function energyRoutes(app: FastifyInstance, energy: EnergyService, tokens: TokenService) {
+  const playerOf = async (h: string | undefined) => (await tokens.verifyAccess(h?.startsWith('Bearer ') ? h.slice(7) : null))?.sub ?? null;
+  const fail = (reply: { code: (n: number) => { send: (b: unknown) => unknown } }, e: unknown) => {
+    if (e instanceof EnergyError) return reply.code(e.code === 'UNKNOWN_ITEM' ? 400 : 409).send({ error: e.code, message: e.message });
+    throw e;
+  };
+
+  const Spend = z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('campaign'), game: z.string().min(1).max(20), levelId: z.string().min(1).max(80) }),
+    /** pokušaj odigran bez interneta (nije pređen); id pokušaja sa telefona */
+    z.object({ kind: z.literal('offline'), game: z.string().min(1).max(20), levelId: z.string().min(1).max(80), attemptId: z.string().min(8).max(64) }),
+  ]);
+  app.post('/energy/spend', async (req, reply) => {
+    const id = await playerOf(req.headers.authorization);
+    if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    const b = Spend.safeParse(req.body);
+    if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST', issues: b.error.issues });
+    try {
+      if (b.data.kind === 'campaign') return await energy.spendCampaign(id, b.data.game, b.data.levelId);
+      return { ticket: null, wallet: await energy.spendOffline(id, b.data.attemptId, b.data.game, b.data.levelId) };
+    } catch (e) {
+      return fail(reply, e);
+    }
+  });
+
+  const Buy = z.object({ item: z.enum(SHOP_COIN_ITEM_IDS), requestId: z.string().min(8).max(64) });
+  app.post('/shop/buy', async (req, reply) => {
+    const id = await playerOf(req.headers.authorization);
+    if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    const b = Buy.safeParse(req.body);
+    if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST', issues: b.error.issues });
+    try {
+      return await energy.buy(id, b.data.item, b.data.requestId);
+    } catch (e) {
+      return fail(reply, e);
+    }
+  });
+}

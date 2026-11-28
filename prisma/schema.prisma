@@ -26,6 +26,13 @@ model Player {
   xp          Int      @default(0)
   /// PLAN A8.6: pomoć "pokaži potez" (potrošna; ledger kao coinsi)
   hints       Int      @default(0)
+  /// PLAN A9: energija ⚡ (snimljena vrijednost u trenutku energyAt; punjenje se računa iz vremena, energyNow)
+  energy      Int      @default(5)
+  energyAt    DateTime @default(now())
+  /// neograničena energija do (PLAN A9, kupljeno); null = nema
+  energyUnlimitedUntil DateTime?
+  /// kupljeno "Bez reklama" (PLAN A9.4): nema međureklama
+  noAds       Boolean  @default(false)
   /// liga: 0 Bronza … 4 Dijamant (mijenja se na kraju sedmice)
   leagueTier  Int      @default(0)
 
@@ -273,6 +280,8 @@ model RewardLedger {
   xp        Int
   /// pomoći: + dobijene, − potrošene (PLAN A8.6)
   hints     Int      @default(0)
+  /// energija: + povrat, kupovina; − potrošeno (PLAN A9)
+  energy    Int      @default(0)
   reason    String
   createdAt DateTime @default(now())
 

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DEFAULT_ECONOMY_RULES, EconomyRulesSchema } from './economy';
 import { m } from './meta';
 
 /**
@@ -66,6 +67,8 @@ export const RewardRulesSchema = z.object({
     .min(10)
     .max(100_000)
     .meta(m('XP za prvi nivo (svaki sljedeći +50 %)', 'XP for the first level (each next +50 %)', { unit: 'count' })),
+  /** PLAN A9: energija i prodavnica za coinse (dodano poslije: default za stara snimljena pravila) */
+  economy: EconomyRulesSchema.default(DEFAULT_ECONOMY_RULES),
 });
 export type RewardRules = z.infer<typeof RewardRulesSchema>;
 
@@ -84,6 +87,7 @@ export const DEFAULT_REWARD_RULES: RewardRules = {
   campaignThreeStarsHints: 1,
   offlineDailyCapCoins: 300,
   xpPerLevel: 100,
+  economy: DEFAULT_ECONOMY_RULES,
 };
 
 /** Nivo iz ukupnog XP-a: nivo n traži xpPerLevel × 1.5^(n-1) XP-a (zaokruženo). */

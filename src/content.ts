@@ -2,6 +2,7 @@ import type { Db } from './db';
 import { hashJson } from '@peakspin/net';
 import {
   CampaignSchema,
+  type EconomyRules,
   STARTER_CAMPAIGNS,
   campaignEngine,
   campaignFromLayouts,
@@ -38,6 +39,7 @@ import {
   type SpinYambRules,
 } from '@peakspin/rules-schema';
 import { z } from 'zod';
+import { currentRewardRules } from './rewards';
 
 /** Pravila bilo koje igre. */
 export type GameRules = PeaksRules | SpinYambRules | FreeCellRules | KockiceRules | SpiderRules;
@@ -70,6 +72,8 @@ export interface ClientContent {
   rules: Record<GameId, { quick: ClientRules; race: ClientRules; campaign: ClientRules }>;
   layouts: PeaksLayout[];
   campaigns: Campaign[];
+  /** PLAN A9: energija i prodavnica za coinse (iz pravila nagrada) */
+  economy: EconomyRules;
 }
 
 /** Kampanja kako je čuva server (jedan zapis po verziji; objavljena se ne mijenja, kao RuleSet). */
@@ -461,6 +465,7 @@ export class ContentStore {
       rules: { peaks: modes('peaks'), spinyamb: modes('spinyamb'), freecell: modes('freecell'), kockice: modes('kockice'), spider: modes('spider') },
       layouts: this.listLayouts().filter((l) => l.pools.includes('quick') || l.pools.includes('campaign')),
       campaigns: games.map((g) => this.campaign(g)).filter((c): c is Campaign => !!c),
+      economy: currentRewardRules().economy,
     };
     return { etag: `"${hashJson(body)}"`, body };
   }

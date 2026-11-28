@@ -23,6 +23,7 @@ import { z } from 'zod';
 import type { TokenService } from './auth/tokens';
 import { builtinRules, ContentError, type ContentStore } from './content';
 import type { Db } from './db';
+import type { EnergyService } from './energy';
 import type { Completed, GameFacts, ProgressService } from './progress';
 import { ReplayError, replayGame, type AnyResult } from './replay';
 import { walletOf, type Granted, type RewardService, type Wallet } from './rewards';
@@ -46,6 +47,8 @@ export const CampaignResultSchema = z
     actions: z.array(WireActionSchema).min(1).max(3000),
     /** potrošene pomoći "pokaži potez" (PLAN A8.6); server ih oduzme iz novčanika */
     hintsUsed: z.number().int().min(0).max(20).optional(),
+    /** karte energije pređenih pokušaja tog nivoa (PLAN A9.1): uz pređen nivo server vrati ⚡ za svaku (jednom) */
+    energyTickets: z.array(z.string().min(8).max(64)).max(20).optional(),
   })
   .refine((b) => b.levelId || b.layoutId, { message: 'levelId ili layoutId' });
 export type CampaignResultInput = z.infer<typeof CampaignResultSchema>;
@@ -90,6 +93,7 @@ export class CampaignService {
     private readonly content: ContentStore,
     private readonly rewards?: RewardService,
     private readonly missions?: ProgressService,
+    private readonly energy?: EnergyService,
   ) {}
 
   /** Igra i id nivoa iz zahtjeva (stara aplikacija: po rasporedu). */
@@ -195,6 +199,12 @@ export class CampaignService {
     }
     // potrošene pomoći: otisak partije (fiksni seed se ponavlja, replay ne)
     if (this.rewards && input.hintsUsed) wallet = (await this.rewards.spendHints(playerId, `campaign:${ref}:${hashJson(input.actions)}`, input.hintsUsed)) ?? wallet;
+    // energija (PLAN A9.1): pređen nivo vrati ⚡ skinutu na početku (karta je za taj nivo, jednom)
+    let energyRefunded = false;
+    if (this.energy && input.energyTickets?.length && stars >= 1) {
+      for (const t of new Set(input.energyTickets)) if (await this.energy.refundCampaign(playerId, t, game, level.id)) energyRefunded = true;
+      if (energyRefunded) wallet = walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } }));
+    }
     // misije: partija (ako je prvi put nagrađena) + nove zvjezdice na nivou
     let completed: Completed[] = [];
     const newStars = better ? Math.max(0, stars - (prev && sameVersion ? prev.stars : 0)) : 0;
@@ -205,7 +215,7 @@ export class CampaignService {
     if (this.missions && (fresh || newStars > 0 || chaptersCompleted || perfectLevels))
       completed = await this.missions.record(playerId, { ...missionFacts(engine, result), newStars, chaptersCompleted, perfectLevels, countsAsGame: fresh });
     if (completed.length) wallet = walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } }));
-    return { game, levelId: level.id, progress: toRow(row), score, stars, cleared, passed: stars >= 1, improved: better, granted, wallet, completed, chapterCompleted: chapterDone };
+    return { game, levelId: level.id, progress: toRow(row), score, stars, cleared, passed: stars >= 1, improved: better, granted, wallet, completed, chapterCompleted: chapterDone, energyRefunded };
   }
 
   /** Napredak igrača; bez `game` samo Peaks i Mahjong (stara aplikacija), `all` = sve igre. */
