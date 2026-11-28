@@ -22,8 +22,22 @@ export type PeaksVariant = z.infer<typeof PeaksVariantSchema>;
 /**
  * Rang lista (i sezona) po načinu: bodovi različitih načina nisu uporedivi.
  * TriPeaks zadržava staro ime 'peaks', pa stari rezultati ostaju na istoj listi.
+ * Spider i FreeCell imaju listu po težini brze igre (`difficultyBoard`): srednja zadržava staro ime ('spider', 'freecell').
  */
-export const BOARD_IDS = ['peaks', 'peaks-golf', 'peaks-pyramid', 'peaks-mahjong', 'spinyamb', 'freecell', 'kockice', 'spider'] as const;
+export const BOARD_IDS = [
+  'peaks',
+  'peaks-golf',
+  'peaks-pyramid',
+  'peaks-mahjong',
+  'spinyamb',
+  'freecell',
+  'freecell-easy',
+  'freecell-hard',
+  'kockice',
+  'spider',
+  'spider-easy',
+  'spider-hard',
+] as const;
 export const BoardIdSchema = z.enum(BOARD_IDS);
 export type BoardId = z.infer<typeof BoardIdSchema>;
 export const peaksBoard = (variant: PeaksVariant): BoardId => (variant === 'tripeaks' ? 'peaks' : `peaks-${variant}`);

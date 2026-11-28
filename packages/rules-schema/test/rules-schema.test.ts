@@ -15,6 +15,16 @@ import {
   compileLayout,
   standardTiles,
   type ResolvableRuleSet,
+  BoardIdSchema,
+  DIFFICULTIES,
+  DIFFICULTY_GAMES,
+  difficultyBoard,
+  withSpiderDifficulty,
+  withFreeCellDifficulty,
+  SPIDER_DEFAULT_RULES,
+  FREECELL_DEFAULT_RULES,
+  SpiderRulesSchema,
+  FreeCellRulesSchema,
 } from '@peakspin/rules-schema';
 
 test('default pravila prolaze šeme', () => {
@@ -119,4 +129,17 @@ test('sezone: kalendarski mjesec u UTC, id, nagrada po mjestu', async () => {
   assert.equal(seasonPrize(DEFAULT_SEASON_RULES.prizes, 2)!.coins, 600);
   assert.equal(seasonPrize(DEFAULT_SEASON_RULES.prizes, 50)!.coins, 100);
   assert.equal(seasonPrize(DEFAULT_SEASON_RULES.prizes, 51), null);
+});
+
+test('težina brze igre: Spider boje, FreeCell ćelije, rang lista po težini', () => {
+  assert.equal(difficultyBoard('spider', 'medium'), 'spider');
+  assert.equal(difficultyBoard('spider', 'easy'), 'spider-easy');
+  assert.equal(difficultyBoard('freecell', 'hard'), 'freecell-hard');
+  for (const b of DIFFICULTIES.flatMap((d) => DIFFICULTY_GAMES.map((g) => difficultyBoard(g, d)))) assert.ok(BoardIdSchema.safeParse(b).success, b);
+  assert.deepEqual(DIFFICULTIES.map((d) => withSpiderDifficulty(SPIDER_DEFAULT_RULES, d).deal.suits), [1, 2, 4]);
+  assert.deepEqual(DIFFICULTIES.map((d) => withFreeCellDifficulty(FREECELL_DEFAULT_RULES, d).deal.cells), [5, 4, 3]);
+  // pravila ostaju ispravna po šemi, a original se ne mijenja
+  assert.ok(SpiderRulesSchema.safeParse(withSpiderDifficulty(SPIDER_DEFAULT_RULES, 'hard')).success);
+  assert.ok(FreeCellRulesSchema.safeParse(withFreeCellDifficulty(FREECELL_DEFAULT_RULES, 'easy')).success);
+  assert.equal(SPIDER_DEFAULT_RULES.deal.suits, 2);
 });

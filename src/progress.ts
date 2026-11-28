@@ -12,6 +12,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { displayName, type TokenService } from './auth/tokens';
 import type { Db } from './db';
+import type { Difficulty } from '@peakspin/rules-schema';
 import type { RewardService } from './rewards';
 
 /** Šta se desilo u jednoj provjerenoj partiji (iz replaya ili rezultata utrke). */
@@ -23,6 +24,8 @@ export interface GameFacts {
   solved?: boolean;
   /** Kockice: dostignut cilj */
   targetReached?: boolean;
+  /** Spider i FreeCell brza igra: izabrana težina (nagrada po težini); bez nje = srednja */
+  difficulty?: Difficulty;
   maxStreak?: number;
   goalsReached?: number;
   yambs?: number;

@@ -15,6 +15,14 @@
     "coins": 30,
     "xp": 10
   },
+  "freecellSolvedEasy": {
+    "coins": 12,
+    "xp": 4
+  },
+  "freecellSolvedHard": {
+    "coins": 60,
+    "xp": 20
+  },
   "kockiceTarget": {
     "coins": 30,
     "xp": 10
@@ -22,6 +30,14 @@
   "spiderSolved": {
     "coins": 40,
     "xp": 15
+  },
+  "spiderSolvedEasy": {
+    "coins": 15,
+    "xp": 6
+  },
+  "spiderSolvedHard": {
+    "coins": 100,
+    "xp": 35
   },
   "dailyPlayed": {
     "coins": 40,

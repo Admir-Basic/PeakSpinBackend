@@ -13,6 +13,10 @@ import {
   FreeCellRulesSchema,
   KockiceRulesSchema,
   SpiderRulesSchema,
+  DifficultySchema,
+  difficultyBoard,
+  withFreeCellDifficulty,
+  withSpiderDifficulty,
   type FreeCellRules,
   type KockiceRules,
   type SpiderRules,
@@ -47,6 +51,8 @@ export const SoloResultSchema = z.object({
   actions: z.array(WireActionSchema).min(1).max(3000),
   /** potrošene pomoći "pokaži potez" (PLAN A8.6); server ih oduzme iz novčanika */
   hintsUsed: z.number().int().min(0).max(20).optional(),
+  /** Spider i FreeCell brza igra: izabrana težina; svaka ima svoju rang listu. Bez polja = pravila kakva jesu (srednja lista). */
+  difficulty: DifficultySchema.optional(),
 });
 export type SoloResultInput = z.infer<typeof SoloResultSchema>;
 
@@ -139,7 +145,10 @@ export class SoloService {
       return { gameId: 'peaks', board: peaksBoard(layout.variant ?? 'tripeaks'), score: res.score, cleared: res.cleared, maxStreak: res.maxStreak };
     }
     if (input.gameId === 'freecell') {
-      let s = FreeCellEngine.createGame({ rules: this.rules('freecell', input.ruleSetId, input.rulesVersion, mode), seed: input.seed, setup: {} });
+      // težinu bira igrač samo u brzoj igri; izazov dana, turnir i kampanja igraju pravila kakva jesu
+      const difficulty = mode === 'quick' ? input.difficulty : undefined;
+      const base = this.rules('freecell', input.ruleSetId, input.rulesVersion, mode);
+      let s = FreeCellEngine.createGame({ rules: difficulty ? withFreeCellDifficulty(base, difficulty) : base, seed: input.seed, setup: {} });
       let last = 0;
       for (const [i, a] of input.actions.entries()) {
         check(i, a.at, last);
@@ -150,7 +159,7 @@ export class SoloService {
       }
       const res = FreeCellEngine.getResult(s);
       if (!res) throw new SoloError('NOT_FINISHED');
-      return { gameId: 'freecell', board: 'freecell', score: res.score, solved: res.solved };
+      return { gameId: 'freecell', board: difficulty ? difficultyBoard('freecell', difficulty) : 'freecell', score: res.score, solved: res.solved, difficulty };
     }
     if (input.gameId === 'kockice') {
       let s = KockiceEngine.createGame({ rules: this.rules('kockice', input.ruleSetId, input.rulesVersion, mode), seed: input.seed, setup: {} });
@@ -167,7 +176,10 @@ export class SoloService {
       return { gameId: 'kockice', board: 'kockice', score: res.score, targetReached: res.targetReached };
     }
     if (input.gameId === 'spider') {
-      let s = SpiderEngine.createGame({ rules: this.rules('spider', input.ruleSetId, input.rulesVersion, mode), seed: input.seed, setup: {} });
+      // težinu bira igrač samo u brzoj igri; izazov dana, turnir i kampanja igraju pravila kakva jesu
+      const base = this.rules('spider', input.ruleSetId, input.rulesVersion, mode);
+      const difficulty = mode === 'quick' ? input.difficulty : undefined;
+      let s = SpiderEngine.createGame({ rules: difficulty ? withSpiderDifficulty(base, difficulty) : base, seed: input.seed, setup: {} });
       let last = 0;
       for (const [i, a] of input.actions.entries()) {
         check(i, a.at, last);
@@ -178,7 +190,7 @@ export class SoloService {
       }
       const res = SpiderEngine.getResult(s);
       if (!res) throw new SoloError('NOT_FINISHED');
-      return { gameId: 'spider', board: 'spider', score: res.score, solved: res.solved };
+      return { gameId: 'spider', board: difficulty ? difficultyBoard('spider', difficulty) : 'spider', score: res.score, solved: res.solved, difficulty };
     }
     const rules = this.rules('spinyamb', input.ruleSetId, input.rulesVersion, mode);
     let s = SpinYambEngine.createGame({ rules, seed: input.seed, setup: { streamKey: SOLO_STREAM } });

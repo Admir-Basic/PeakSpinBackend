@@ -17,7 +17,9 @@ import { SoloError, type SoloService } from './solo';
  * replay na serveru, dnevna rang lista i nagrada `dailyPlayed` uz obične nagrade partije.
  * Seed nastaje iz tajne servera, pa se izazov sutrašnjeg dana ne može izračunati unaprijed.
  */
-export const DAILY_BOARDS: readonly BoardId[] = BOARD_IDS;
+/** Spider i FreeCell imaju izazov dana samo na srednjoj težini (pravila brze igre); lako i teško su samo rang liste brze igre. */
+export const DAILY_BOARDS: readonly BoardId[] = BOARD_IDS.filter((b) => !b.endsWith('-easy') && !b.endsWith('-hard'));
+const DailyBoardSchema = BoardIdSchema.refine((b) => DAILY_BOARDS.includes(b));
 
 /** Igra i način (Peaks) iza rang liste. */
 export function boardGame(board: BoardId): { gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider'; variant?: PeaksVariant } {
@@ -178,7 +180,7 @@ export async function dailyRoutes(app: FastifyInstance, daily: DailyService, tok
   app.post('/daily/start', async (req, reply) => {
     const id = await playerOf(req.headers.authorization);
     if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
-    const b = z.object({ board: BoardIdSchema }).safeParse(req.body);
+    const b = z.object({ board: DailyBoardSchema }).safeParse(req.body);
     if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST' });
     try {
       return await daily.start(id, b.data.board);
@@ -200,7 +202,7 @@ export async function dailyRoutes(app: FastifyInstance, daily: DailyService, tok
   });
 
   app.get('/daily/leaderboard', async (req, reply) => {
-    const q = z.object({ board: BoardIdSchema, day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }).safeParse(req.query);
+    const q = z.object({ board: DailyBoardSchema, day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }).safeParse(req.query);
     if (!q.success) return reply.code(400).send({ error: 'BAD_REQUEST' });
     return daily.leaderboard(q.data.board, q.data.day ?? dayKey(), await playerOf(req.headers.authorization));
   });

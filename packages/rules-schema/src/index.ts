@@ -6,6 +6,7 @@ export * from './spinyamb';
 export * from './freecell';
 export * from './kockice';
 export * from './spider';
+export * from './difficulty';
 export * from './defaults';
 export * from './resolve';
 export * from './economy';

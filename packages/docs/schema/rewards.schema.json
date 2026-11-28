@@ -150,6 +150,86 @@
         "en": "FreeCell: game solved"
       }
     },
+    "freecellSolvedEasy": {
+      "default": {
+        "coins": 12,
+        "xp": 4
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "FreeCell easy (5 cells): game solved: coins",
+          "label": {
+            "bs": "FreeCell lako (5 ćelija): riješena partija: coinsi",
+            "en": "FreeCell easy (5 cells): game solved: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "FreeCell easy (5 cells): game solved: XP",
+          "label": {
+            "bs": "FreeCell lako (5 ćelija): riješena partija: XP",
+            "en": "FreeCell easy (5 cells): game solved: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "FreeCell easy (5 cells): game solved",
+      "label": {
+        "bs": "FreeCell lako (5 ćelija): riješena partija",
+        "en": "FreeCell easy (5 cells): game solved"
+      }
+    },
+    "freecellSolvedHard": {
+      "default": {
+        "coins": 60,
+        "xp": 20
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "FreeCell hard (3 cells): game solved: coins",
+          "label": {
+            "bs": "FreeCell teško (3 ćelije): riješena partija: coinsi",
+            "en": "FreeCell hard (3 cells): game solved: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "FreeCell hard (3 cells): game solved: XP",
+          "label": {
+            "bs": "FreeCell teško (3 ćelije): riješena partija: XP",
+            "en": "FreeCell hard (3 cells): game solved: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "FreeCell hard (3 cells): game solved",
+      "label": {
+        "bs": "FreeCell teško (3 ćelije): riješena partija",
+        "en": "FreeCell hard (3 cells): game solved"
+      }
+    },
     "kockiceTarget": {
       "default": {
         "coins": 30,
@@ -228,6 +308,86 @@
       "label": {
         "bs": "Spider: riješena partija",
         "en": "Spider: game solved"
+      }
+    },
+    "spiderSolvedEasy": {
+      "default": {
+        "coins": 15,
+        "xp": 6
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Spider easy (1 suit): game solved: coins",
+          "label": {
+            "bs": "Spider lako (1 boja): riješena partija: coinsi",
+            "en": "Spider easy (1 suit): game solved: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Spider easy (1 suit): game solved: XP",
+          "label": {
+            "bs": "Spider lako (1 boja): riješena partija: XP",
+            "en": "Spider easy (1 suit): game solved: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Spider easy (1 suit): game solved",
+      "label": {
+        "bs": "Spider lako (1 boja): riješena partija",
+        "en": "Spider easy (1 suit): game solved"
+      }
+    },
+    "spiderSolvedHard": {
+      "default": {
+        "coins": 100,
+        "xp": 35
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Spider hard (4 suits): game solved: coins",
+          "label": {
+            "bs": "Spider teško (4 boje): riješena partija: coinsi",
+            "en": "Spider hard (4 suits): game solved: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Spider hard (4 suits): game solved: XP",
+          "label": {
+            "bs": "Spider teško (4 boje): riješena partija: XP",
+            "en": "Spider hard (4 suits): game solved: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Spider hard (4 suits): game solved",
+      "label": {
+        "bs": "Spider teško (4 boje): riješena partija",
+        "en": "Spider hard (4 suits): game solved"
       }
     },
     "dailyPlayed": {
