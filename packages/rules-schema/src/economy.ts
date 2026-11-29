@@ -4,7 +4,7 @@ import { m } from './meta';
 /**
  * Ekonomija (PLAN A9): energija ⚡ i prodavnica za coinse. Dio pravila nagrada (`RewardRules.economy`),
  * pa se mijenja u dashboardu (Nagrade) i stiže u aplikaciju kroz `/content` (`economy`).
- * Virtualna valuta (coinsi, 💡, ⚡) se nikad ne mijenja u novac.
+ * Virtualna valuta (coinsi, 💡, ⚡) se nikad ne mijenja u novac (nema isplate). Coinsi se mogu kupiti u storu (paketi coinsa).
  */
 const count = (min: number, max: number, bs: string, en: string, help?: [string, string]) =>
   z
@@ -39,19 +39,23 @@ const storeProduct = (bs: string, en: string) =>
         .min(1)
         .max(100)
         .meta(m(`${bs}: id proizvoda u storu`, `${en}: store product id`)),
+      /** dodano poslije (paketi coinsa): default 0 */
+      coins: count(0, 1_000_000, `${bs}: daje 🪙`, `${en}: gives 🪙`).default(0),
       energy: count(0, 999, `${bs}: daje ⚡`, `${en}: gives ⚡`),
       hints: count(0, 999, `${bs}: daje 💡`, `${en}: gives 💡`),
       noAds: z.boolean().meta(m(`${bs}: ukida međureklame (trajno)`, `${en}: removes interstitials (forever)`)),
-      unlimitedMinutes: count(0, 7 * 24 * 60, `${bs}: neograničena ⚡ (minuta)`, `${en}: unlimited ⚡ (minutes)`),
+      unlimitedMinutes: count(0, 366 * 24 * 60, `${bs}: neograničena ⚡ (minuta)`, `${en}: unlimited ⚡ (minutes)`),
+      /** neograničena energija zauvijek (umjesto minuta); dodano poslije: default false */
+      unlimitedForever: z.boolean().meta(m(`${bs}: neograničena ⚡ zauvijek`, `${en}: unlimited ⚡ forever`)).default(false),
       oncePerAccount: z.boolean().meta(m(`${bs}: samo jednom po nalogu`, `${en}: once per account`)),
     })
     .meta(m(bs, en));
 export const StoreProductSchema = storeProduct('Proizvod', 'Product');
 export type StoreProduct = z.infer<typeof StoreProductSchema>;
-export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h'] as const;
+export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h', 'unlimited1d', 'unlimited30d', 'unlimitedForever', 'coinsSmall', 'coinsMedium', 'coinsLarge'] as const;
 export type StoreProductKey = (typeof STORE_PRODUCT_KEYS)[number];
 
-const product = (productId: string, p: Partial<StoreProduct>): StoreProduct => ({ productId, energy: 0, hints: 0, noAds: false, unlimitedMinutes: 0, oncePerAccount: false, ...p });
+const product = (productId: string, p: Partial<StoreProduct>): StoreProduct => ({ productId, coins: 0, energy: 0, hints: 0, noAds: false, unlimitedMinutes: 0, unlimitedForever: false, oncePerAccount: false, ...p });
 /** id-jevi proizvoda moraju biti isti u Play Console / App Store Connect i RevenueCatu */
 export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   // energija je ×5 (2026-11-28): manji paket 50 ⚡, veći 150 ⚡ (ključevi energy10 / energy30 ostaju)
@@ -62,8 +66,20 @@ export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   hints40: product('peakspin_hints_40', { hints: 40 }),
   noAds: product('peakspin_no_ads', { noAds: true, oncePerAccount: true }),
   starter: product('peakspin_starter', { noAds: true, hints: 20, energy: 100, oncePerAccount: true }),
+  // neograničena energija: 1 sat, 1 dan, 30 dana, zauvijek (jednom po nalogu)
   unlimited1h: product('peakspin_unlimited_1h', { unlimitedMinutes: 60 }),
+  unlimited1d: product('peakspin_unlimited_1d', { unlimitedMinutes: 24 * 60 }),
+  unlimited30d: product('peakspin_unlimited_30d', { unlimitedMinutes: 30 * 24 * 60 }),
+  unlimitedForever: product('peakspin_unlimited_forever', { unlimitedForever: true, oncePerAccount: true }),
+  // paketi coinsa (coinsi se kupuju, ali se nikad ne mijenjaju nazad u novac)
+  coinsSmall: product('peakspin_coins_1000', { coins: 1000 }),
+  coinsMedium: product('peakspin_coins_3000', { coins: 3000 }),
+  coinsLarge: product('peakspin_coins_10000', { coins: 10000 }),
 };
+
+/** "Zauvijek" se upiše kao datum daleko u budućnosti; sve preko 10 godina telefon prikazuje kao zauvijek. */
+export const UNLIMITED_FOREVER_UNTIL = Date.UTC(9999, 11, 31);
+export const isUnlimitedForever = (msLeft: number | null) => msLeft !== null && msLeft > 10 * 365 * 24 * 3600_000;
 
 export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
 
@@ -124,7 +140,14 @@ export const EconomyRulesSchema = z
         hints40: storeProduct('Store 40 💡', 'Store 40 💡'),
         noAds: storeProduct('Store Bez reklama', 'Store No ads'),
         starter: storeProduct('Store početni paket', 'Store starter pack'),
-        unlimited1h: storeProduct('Store neograničena ⚡', 'Store unlimited ⚡'),
+        unlimited1h: storeProduct('Store neograničena ⚡ 1 sat', 'Store unlimited ⚡ 1 hour'),
+        /** dodano poslije: default za stara snimljena pravila */
+        unlimited1d: storeProduct('Store neograničena ⚡ 1 dan', 'Store unlimited ⚡ 1 day').default(DEFAULT_STORE_PRODUCTS.unlimited1d),
+        unlimited30d: storeProduct('Store neograničena ⚡ 30 dana', 'Store unlimited ⚡ 30 days').default(DEFAULT_STORE_PRODUCTS.unlimited30d),
+        unlimitedForever: storeProduct('Store neograničena ⚡ zauvijek', 'Store unlimited ⚡ forever').default(DEFAULT_STORE_PRODUCTS.unlimitedForever),
+        coinsSmall: storeProduct('Store mali paket 🪙', 'Store small 🪙 pack').default(DEFAULT_STORE_PRODUCTS.coinsSmall),
+        coinsMedium: storeProduct('Store srednji paket 🪙', 'Store medium 🪙 pack').default(DEFAULT_STORE_PRODUCTS.coinsMedium),
+        coinsLarge: storeProduct('Store veliki paket 🪙', 'Store large 🪙 pack').default(DEFAULT_STORE_PRODUCTS.coinsLarge),
       })
       .meta(m('Proizvodi u storu', 'Store products'))
       .default(DEFAULT_STORE_PRODUCTS),

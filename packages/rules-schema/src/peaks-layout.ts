@@ -23,6 +23,7 @@ export type PeaksVariant = z.infer<typeof PeaksVariantSchema>;
  * Rang lista (i sezona) po načinu: bodovi različitih načina nisu uporedivi.
  * TriPeaks zadržava staro ime 'peaks', pa stari rezultati ostaju na istoj listi.
  * Spider i FreeCell imaju listu po težini brze igre (`difficultyBoard`): srednja zadržava staro ime ('spider', 'freecell').
+ * Spin Yamb ima listu po načinu (`spinYambBoard`): Sprint zadržava staro ime 'spinyamb', Klasik je 'spinyamb-classic'.
  */
 export const BOARD_IDS = [
   'peaks',
@@ -30,6 +31,7 @@ export const BOARD_IDS = [
   'peaks-pyramid',
   'peaks-mahjong',
   'spinyamb',
+  'spinyamb-classic',
   'freecell',
   'freecell-easy',
   'freecell-hard',

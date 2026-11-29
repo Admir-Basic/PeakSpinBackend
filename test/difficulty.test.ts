@@ -1,7 +1,7 @@
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { playFreeCell, playSpider } from '@peakspin/bots';
-import { DEFAULT_REWARD_RULES as R, FREECELL_DEFAULT_RULES, SPIDER_DEFAULT_RULES, withFreeCellDifficulty, withSpiderDifficulty, type Difficulty } from '@peakspin/rules-schema';
+import { playFreeCell, playSpider, playSpinYamb } from '@peakspin/bots';
+import { DEFAULT_REWARD_RULES as R, FREECELL_DEFAULT_RULES, SPIDER_DEFAULT_RULES, SPINYAMB_DEFAULT_RULES, withFreeCellDifficulty, withSpiderDifficulty, withSpinYambMode, type Difficulty, type SpinYambPlayMode } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { testDatabase } from './db';
 
@@ -68,4 +68,21 @@ test('težina: svaka na svoju rang listu, nagrada po težini, lažna težina odb
   assert.equal((await call('GET', '/daily/leaderboard?board=freecell-hard')).status, 400);
   const daily = JSON.stringify((await call('GET', '/daily', undefined, g)).body);
   assert.ok(!daily.includes('-easy') && !daily.includes('-hard'));
+});
+
+test('Spin Yamb način: Sprint i Klasik na svoje liste, bez polja = Sprint, izazov dana samo Sprint', async () => {
+  const g = (await call('POST', '/auth/guest', {})).body.accessToken as string;
+  const play = async (mode?: SpinYambPlayMode) => {
+    const st = (await call('POST', '/solo/start', { gameId: 'spinyamb' }, g)).body;
+    const run = playSpinYamb(withSpinYambMode(SPINYAMB_DEFAULT_RULES, mode ?? 'sprint'), st.seed, { streamKey: 'solo' });
+    return call('POST', '/solo/results', { token: st.token, gameId: 'spinyamb', ruleSetId: 'builtin', rulesVersion: 0, seed: st.seed, actions: run.actions, ...(mode ? { playMode: mode } : {}) }, g);
+  };
+  // bot igra brže od čovjeka (vremena poteza su "sumnjiva"), pa se rang lista provjerava kroz zapis partije (ista lista)
+  assert.equal((await play('classic')).status, 200);
+  assert.equal((await play('sprint')).status, 200);
+  assert.equal((await play()).status, 200);
+  const games = (await server.db.gamePlay.findMany({ where: { game: { startsWith: 'spinyamb' } } })).map((e) => e.game);
+  assert.deepEqual(games.filter((b) => b === 'spinyamb-classic').length, 1);
+  assert.equal(games.filter((b) => b === 'spinyamb').length, 2, 'Sprint i stara aplikacija');
+  assert.equal((await call('POST', '/daily/start', { board: 'spinyamb-classic' }, g)).status, 400);
 });

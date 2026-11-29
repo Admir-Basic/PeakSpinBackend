@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { FreeCellRules } from './freecell';
 import type { BoardId } from './peaks-layout';
 import type { SpiderRules } from './spider';
+import type { SpinYambRules } from './spinyamb';
 
 /**
  * Težina brze igre (Spider i FreeCell): igrač je bira prije partije, svaka ima svoju rang listu i sezonu.
@@ -24,3 +25,16 @@ export const FREECELL_DIFFICULTY_CELLS: Record<Difficulty, number> = { easy: 5, 
 
 export const withSpiderDifficulty = (rules: SpiderRules, d: Difficulty): SpiderRules => ({ ...rules, deal: { ...rules.deal, suits: SPIDER_DIFFICULTY_SUITS[d] } });
 export const withFreeCellDifficulty = (rules: FreeCellRules, d: Difficulty): FreeCellRules => ({ ...rules, deal: { ...rules.deal, cells: FREECELL_DIFFICULTY_CELLS[d] } });
+
+/**
+ * Način Spin Yamba u brzoj igri (igrač bira, pamti se):
+ * - `sprint`: runda se završi čim se dostigne cilj, preostale sekunde daju bonus (brzina);
+ * - `classic`: igra se do kraja vremena (ili dok ima kombinacija), cilj je minimum za uspješnu rundu (zbir).
+ * Mijenja samo `rounds.goalEndsRound`. Izazov dana, utrka, turnir i kampanja igraju pravila kakva jesu.
+ */
+export const SPINYAMB_PLAY_MODES = ['sprint', 'classic'] as const;
+export const SpinYambPlayModeSchema = z.enum(SPINYAMB_PLAY_MODES);
+export type SpinYambPlayMode = z.infer<typeof SpinYambPlayModeSchema>;
+export const withSpinYambMode = (rules: SpinYambRules, mode: SpinYambPlayMode): SpinYambRules => ({ ...rules, rounds: { ...rules.rounds, goalEndsRound: mode === 'sprint' } });
+/** Rang lista po načinu: Sprint zadržava staro ime, pa stari rezultati ostaju na njoj. */
+export const spinYambBoard = (mode: SpinYambPlayMode): BoardId => (mode === 'classic' ? 'spinyamb-classic' : 'spinyamb');

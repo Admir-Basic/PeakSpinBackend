@@ -21,6 +21,8 @@ import {
   difficultyBoard,
   withSpiderDifficulty,
   withFreeCellDifficulty,
+  withSpinYambMode,
+  spinYambBoard,
   SPIDER_DEFAULT_RULES,
   FREECELL_DEFAULT_RULES,
   SpiderRulesSchema,
@@ -142,4 +144,13 @@ test('težina brze igre: Spider boje, FreeCell ćelije, rang lista po težini', 
   assert.ok(SpiderRulesSchema.safeParse(withSpiderDifficulty(SPIDER_DEFAULT_RULES, 'hard')).success);
   assert.ok(FreeCellRulesSchema.safeParse(withFreeCellDifficulty(FREECELL_DEFAULT_RULES, 'easy')).success);
   assert.equal(SPIDER_DEFAULT_RULES.deal.suits, 2);
+});
+
+test('Spin Yamb način: Sprint završava rundu na cilju, Klasik ide do kraja vremena; lista po načinu', () => {
+  assert.equal(withSpinYambMode(SPINYAMB_DEFAULT_RULES, 'sprint').rounds.goalEndsRound, true);
+  assert.equal(withSpinYambMode(SPINYAMB_DEFAULT_RULES, 'classic').rounds.goalEndsRound, false);
+  assert.ok(SpinYambRulesSchema.safeParse(withSpinYambMode(SPINYAMB_DEFAULT_RULES, 'classic')).success);
+  assert.equal(spinYambBoard('sprint'), 'spinyamb');
+  assert.equal(spinYambBoard('classic'), 'spinyamb-classic');
+  assert.ok(BoardIdSchema.safeParse('spinyamb-classic').success);
 });

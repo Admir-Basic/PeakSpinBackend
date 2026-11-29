@@ -115,66 +115,142 @@
     "store": {
       "energy10": {
         "productId": "peakspin_energy_50",
+        "coins": 0,
         "energy": 50,
         "hints": 0,
         "noAds": false,
         "unlimitedMinutes": 0,
+        "unlimitedForever": false,
         "oncePerAccount": false
       },
       "energy30": {
         "productId": "peakspin_energy_150",
+        "coins": 0,
         "energy": 150,
         "hints": 0,
         "noAds": false,
         "unlimitedMinutes": 0,
+        "unlimitedForever": false,
         "oncePerAccount": false
       },
       "hints5": {
         "productId": "peakspin_hints_5",
+        "coins": 0,
         "energy": 0,
         "hints": 5,
         "noAds": false,
         "unlimitedMinutes": 0,
+        "unlimitedForever": false,
         "oncePerAccount": false
       },
       "hints15": {
         "productId": "peakspin_hints_15",
+        "coins": 0,
         "energy": 0,
         "hints": 15,
         "noAds": false,
         "unlimitedMinutes": 0,
+        "unlimitedForever": false,
         "oncePerAccount": false
       },
       "hints40": {
         "productId": "peakspin_hints_40",
+        "coins": 0,
         "energy": 0,
         "hints": 40,
         "noAds": false,
         "unlimitedMinutes": 0,
+        "unlimitedForever": false,
         "oncePerAccount": false
       },
       "noAds": {
         "productId": "peakspin_no_ads",
+        "coins": 0,
         "energy": 0,
         "hints": 0,
         "noAds": true,
         "unlimitedMinutes": 0,
+        "unlimitedForever": false,
         "oncePerAccount": true
       },
       "starter": {
         "productId": "peakspin_starter",
+        "coins": 0,
         "energy": 100,
         "hints": 20,
         "noAds": true,
         "unlimitedMinutes": 0,
+        "unlimitedForever": false,
         "oncePerAccount": true
       },
       "unlimited1h": {
         "productId": "peakspin_unlimited_1h",
+        "coins": 0,
         "energy": 0,
         "hints": 0,
         "noAds": false,
         "unlimitedMinutes": 60,
+        "unlimitedForever": false,
+        "oncePerAccount": false
+      },
+      "unlimited1d": {
+        "productId": "peakspin_unlimited_1d",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 1440,
+        "unlimitedForever": false,
+        "oncePerAccount": false
+      },
+      "unlimited30d": {
+        "productId": "peakspin_unlimited_30d",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 43200,
+        "unlimitedForever": false,
+        "oncePerAccount": false
+      },
+      "unlimitedForever": {
+        "productId": "peakspin_unlimited_forever",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": true,
+        "oncePerAccount": true
+      },
+      "coinsSmall": {
+        "productId": "peakspin_coins_1000",
+        "coins": 1000,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": false
+      },
+      "coinsMedium": {
+        "productId": "peakspin_coins_3000",
+        "coins": 3000,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": false
+      },
+      "coinsLarge": {
+        "productId": "peakspin_coins_10000",
+        "coins": 10000,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
         "oncePerAccount": false
       }
     }

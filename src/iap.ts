@@ -1,4 +1,4 @@
-import { STORE_PRODUCT_KEYS, energyChange, storeProductById } from '@peakspin/rules-schema';
+import { STORE_PRODUCT_KEYS, UNLIMITED_FOREVER_UNTIL, energyChange, storeProductById, type StoreProductKey } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -56,15 +56,20 @@ export class IapService {
         const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
         const now = Date.now();
         const c = energyChange(p.energy, p.energyAt.getTime(), now, product.energy, econ());
-        await tx.rewardLedger.create({ data: { playerId, source: 'iap', sourceId: transactionId, coins: 0, xp: 0, hints: product.hints, energy: c.applied, reason: `iap:${key}` } });
+        await tx.rewardLedger.create({ data: { playerId, source: 'iap', sourceId: transactionId, coins: product.coins, xp: 0, hints: product.hints, energy: c.applied, reason: `iap:${key}` } });
         await tx.player.update({
           where: { id: playerId },
           data: {
+            coins: { increment: product.coins },
             hints: { increment: product.hints },
             energy: c.energy,
             energyAt: new Date(c.at),
             ...(product.noAds ? { noAds: true } : {}),
-            ...(product.unlimitedMinutes ? { energyUnlimitedUntil: extendUnlimited(p.energyUnlimitedUntil, now, product.unlimitedMinutes) } : {}),
+            ...(product.unlimitedForever
+              ? { energyUnlimitedUntil: new Date(UNLIMITED_FOREVER_UNTIL) }
+              : product.unlimitedMinutes
+                ? { energyUnlimitedUntil: extendUnlimited(p.energyUnlimitedUntil, now, product.unlimitedMinutes) }
+                : {}),
           },
         });
         return true;
@@ -92,13 +97,21 @@ export class IapService {
         const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
         const c = energyChange(p.energy, p.energyAt.getTime(), Date.now(), -bought.energy, econ());
         const hints = Math.min(p.hints, bought.hints);
-        await tx.rewardLedger.create({ data: { playerId, source: 'iap-refund', sourceId: transactionId, coins: 0, xp: 0, hints: -hints, energy: c.applied, reason: `refund:${bought.reason}` } });
+        // vraćen novac za coinse: skini ih (ne ispod 0; potrošeno se ne vraća)
+        const coins = Math.min(p.coins, Math.max(0, bought.coins));
+        await tx.rewardLedger.create({ data: { playerId, source: 'iap-refund', sourceId: transactionId, coins: -coins, xp: 0, hints: -hints, energy: c.applied, reason: `refund:${bought.reason}` } });
         // noAds ostaje samo ako ga daje neka druga, nevraćena kupovina
         const refunded = new Set((await tx.rewardLedger.findMany({ where: { playerId, source: 'iap-refund' }, select: { sourceId: true } })).map((r) => r.sourceId));
         const rows = await tx.rewardLedger.findMany({ where: { playerId, source: 'iap' }, select: { sourceId: true, reason: true } });
         const keys = new Set(rows.filter((r) => !refunded.has(r.sourceId)).map((r) => r.reason.replace(/^iap:/, '')));
         const noAds = STORE_PRODUCT_KEYS.some((k) => keys.has(k) && econ().store[k].noAds);
-        await tx.player.update({ where: { id: playerId }, data: { hints: { decrement: hints }, energy: c.energy, energyAt: new Date(c.at), noAds } });
+        // neograničena energija: vraćeni "zauvijek" se ukida (osim ako ga daje druga kupovina), vraćeni sati se oduzmu
+        const product = econ().store[bought.reason.replace(/^iap:/, '') as StoreProductKey];
+        const now = Date.now();
+        let until = p.energyUnlimitedUntil;
+        if (product?.unlimitedForever && !STORE_PRODUCT_KEYS.some((k) => keys.has(k) && econ().store[k].unlimitedForever)) until = null;
+        else if (product?.unlimitedMinutes && until && until.getTime() < UNLIMITED_FOREVER_UNTIL) until = until.getTime() - product.unlimitedMinutes * 60_000 > now ? new Date(until.getTime() - product.unlimitedMinutes * 60_000) : null;
+        await tx.player.update({ where: { id: playerId }, data: { coins: { decrement: coins }, hints: { decrement: hints }, energy: c.energy, energyAt: new Date(c.at), noAds, energyUnlimitedUntil: until } });
         await tx.purchase.updateMany({ where: { transactionId, refundedAt: null }, data: { refundedAt: new Date() } });
       });
       return true;

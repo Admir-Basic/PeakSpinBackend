@@ -17,8 +17,8 @@ import { SoloError, type SoloService } from './solo';
  * replay na serveru, dnevna rang lista i nagrada `dailyPlayed` uz obične nagrade partije.
  * Seed nastaje iz tajne servera, pa se izazov sutrašnjeg dana ne može izračunati unaprijed.
  */
-/** Spider i FreeCell imaju izazov dana samo na srednjoj težini (pravila brze igre); lako i teško su samo rang liste brze igre. */
-export const DAILY_BOARDS: readonly BoardId[] = BOARD_IDS.filter((b) => !b.endsWith('-easy') && !b.endsWith('-hard'));
+/** Izazov dana samo na osnovnoj listi: Spider i FreeCell srednje, Spin Yamb Sprint (liste po težini i Klasik su samo za brzu igru). */
+export const DAILY_BOARDS: readonly BoardId[] = BOARD_IDS.filter((b) => !b.endsWith('-easy') && !b.endsWith('-hard') && b !== 'spinyamb-classic');
 const DailyBoardSchema = BoardIdSchema.refine((b) => DAILY_BOARDS.includes(b));
 
 /** Igra i način (Peaks) iza rang liste. */

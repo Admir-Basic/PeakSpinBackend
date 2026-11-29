@@ -14,6 +14,9 @@ import {
   KockiceRulesSchema,
   SpiderRulesSchema,
   DifficultySchema,
+  SpinYambPlayModeSchema,
+  spinYambBoard,
+  withSpinYambMode,
   difficultyBoard,
   withFreeCellDifficulty,
   withSpiderDifficulty,
@@ -53,6 +56,8 @@ export const SoloResultSchema = z.object({
   hintsUsed: z.number().int().min(0).max(20).optional(),
   /** Spider i FreeCell brza igra: izabrana težina; svaka ima svoju rang listu. Bez polja = pravila kakva jesu (srednja lista). */
   difficulty: DifficultySchema.optional(),
+  /** Spin Yamb brza igra: Sprint (cilj završava rundu) ili Klasik (do kraja vremena); svaki ima svoju rang listu */
+  playMode: SpinYambPlayModeSchema.optional(),
 });
 export type SoloResultInput = z.infer<typeof SoloResultSchema>;
 
@@ -192,7 +197,10 @@ export class SoloService {
       if (!res) throw new SoloError('NOT_FINISHED');
       return { gameId: 'spider', board: difficulty ? difficultyBoard('spider', difficulty) : 'spider', score: res.score, solved: res.solved, difficulty };
     }
-    const rules = this.rules('spinyamb', input.ruleSetId, input.rulesVersion, mode);
+    // način bira igrač samo u brzoj igri; izazov dana, turnir i ostalo igraju pravila kakva jesu
+    const playMode = mode === 'quick' ? input.playMode : undefined;
+    const base = this.rules('spinyamb', input.ruleSetId, input.rulesVersion, mode);
+    const rules = playMode ? withSpinYambMode(base, playMode) : base;
     let s = SpinYambEngine.createGame({ rules, seed: input.seed, setup: { streamKey: SOLO_STREAM } });
     let last = 0;
     for (const [i, a] of input.actions.entries()) {
@@ -207,7 +215,7 @@ export class SoloService {
     // Jamb = sve rolne iste (ofAKind sa count = broj rolni, bez zadanog simbola)
     const yambIds = new Set(rules.combinations.filter((c) => c.type === 'ofAKind' && c.count === rules.reels.count && !c.symbolId).map((c) => c.id));
     const picks = res.rounds.flatMap((r) => r.picks).filter((p) => yambIds.has(p.comboId));
-    return { gameId: 'spinyamb', board: 'spinyamb', score: res.totalScore, goalsReached: res.goalsReached, yambs: picks.length, yambFirstRoll: picks.filter((p) => p.roll === 1).length };
+    return { gameId: 'spinyamb', board: playMode ? spinYambBoard(playMode) : 'spinyamb', score: res.totalScore, goalsReached: res.goalsReached, yambs: picks.length, yambFirstRoll: picks.filter((p) => p.roll === 1).length };
   }
 
   async submit(playerId: string, input: SoloResultInput) {

@@ -1,7 +1,7 @@
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign, type KeyObject } from 'node:crypto';
-import { DEFAULT_ECONOMY_RULES as E } from '@peakspin/rules-schema';
+import { DEFAULT_ECONOMY_RULES as E, isUnlimitedForever } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { testDatabase } from './db';
 
@@ -152,4 +152,42 @@ test('IAP status: kupljeno jednom po nalogu i test kupovina u razvoju', async ()
   await call('POST', '/iap/dev-purchase', { productId: 'peakspin_hints_5' }, g.token);
   st = (await call('GET', '/iap/status', undefined, g.token)).body;
   assert.deepEqual(st.owned, ['starter']);
+});
+
+test('neograničena energija: 1 dan, 30 dana i zauvijek; povrat novca je ukine', async () => {
+  const g = await guest();
+  const hook = (type: string, product: string, tx: string) =>
+    call('POST', '/iap/webhook', { api_version: '1.0', event: { type, app_user_id: g.id, product_id: product, transaction_id: tx } }, undefined, { authorization: 'test-webhook' });
+  const left = async () => (await call('GET', '/me', undefined, g.token)).body.wallet.energyUnlimitedMs as number | null;
+  const DAY = 24 * 3600_000;
+  assert.equal((await hook('NON_RENEWING_PURCHASE', E.store.unlimited1d.productId, 'u-1d')).body.done, 'granted');
+  assert.ok((await left())! > DAY - 60_000);
+  await hook('NON_RENEWING_PURCHASE', E.store.unlimited30d.productId, 'u-30d');
+  assert.ok((await left())! > 31 * DAY - 60_000, '30 dana se dodaju na preostali dan');
+  // povrat 30 dana skine 30 dana, dan ostaje
+  await hook('REFUND', E.store.unlimited30d.productId, 'u-30d');
+  const afterRefund = (await left())!;
+  assert.ok(afterRefund > DAY - 120_000 && afterRefund <= DAY, String(afterRefund));
+  // zauvijek
+  await hook('NON_RENEWING_PURCHASE', E.store.unlimitedForever.productId, 'u-forever');
+  assert.ok(isUnlimitedForever(await left()));
+  const s = await call('POST', '/energy/spend', { kind: 'campaign', game: 'peaks', levelId: 'proto-1' }, g.token);
+  assert.equal(s.body.ticket, null, 'ništa se ne skida');
+  assert.ok((await call('GET', '/iap/status', undefined, g.token)).body.owned.includes('unlimitedForever'), 'jednom po nalogu');
+  await hook('REFUND', E.store.unlimitedForever.productId, 'u-forever');
+  assert.equal(await left(), null, 'vraćen novac: zauvijek ukinuto');
+});
+
+test('paketi coinsa: kupovina doda coinse, povrat skine (ne ispod 0)', async () => {
+  const g = await guest();
+  const hook = (type: string, product: string, tx: string) =>
+    call('POST', '/iap/webhook', { api_version: '1.0', event: { type, app_user_id: g.id, product_id: product, transaction_id: tx } }, undefined, { authorization: 'test-webhook' });
+  const coins = async () => (await call('GET', '/me', undefined, g.token)).body.wallet.coins as number;
+  const before = await coins();
+  assert.equal((await hook('NON_RENEWING_PURCHASE', E.store.coinsMedium.productId, 'c-1')).body.done, 'granted');
+  assert.equal(await coins(), before + E.store.coinsMedium.coins);
+  assert.equal((await hook('NON_RENEWING_PURCHASE', E.store.coinsMedium.productId, 'c-1')).body.done, 'ignored', 'ista transakcija jednom');
+  await server.db.player.update({ where: { id: g.id }, data: { coins: 500 } }); // dio je potrošen
+  await hook('REFUND', E.store.coinsMedium.productId, 'c-1');
+  assert.equal(await coins(), 0, 'povrat skine koliko ima');
 });
