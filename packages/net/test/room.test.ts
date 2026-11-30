@@ -286,3 +286,81 @@ test('RoomHost Spin Yamb: povratak usred pauze dobija tabelu poretka i nastavlja
   run(clock, [host, back], () => (back.state as SpinYambState).round === 2 && (back.state as SpinYambState).rollsThisTurn > 0);
   assert.equal((back.state as SpinYambState).round, 2);
 });
+
+test('RoomHost: izlazak iz meča se vidi ostalima (left), prekid veze nije izlazak, markLeft za istekao rok', () => {
+  const clock = new ManualClock();
+  const room = new RoomHost({ code: 'K7QX', matchId: 'm-left', seed: 'lan-seed-1', rulesVersion: 1, match: { gameId: 'peaks', rules: PEAKS_DEFAULT_RULES, setup: { layout } }, clock });
+  const a = new FakeClient(room, clock, 'a');
+  const b = new FakeClient(room, clock, 'b');
+  const c = new FakeClient(room, clock, 'c');
+  a.connect();
+  b.connect();
+  c.connect();
+  assert.equal(room.start(), null);
+  clock.advance(4000);
+  const player = (id: string) => room.info.players.find((p) => p.playerId === id)!;
+  const lastRoom = (cl: FakeClient) => [...cl.inbox].reverse().find((m) => m.t === 'room') as Extract<HostMessage, { t: 'room' }>;
+
+  // b izađe (Nazad): ostali dobiju room sa left
+  b.handle!.receive({ t: 'leave' });
+  assert.equal(player('b').left, true);
+  assert.equal(lastRoom(a).room.players.find((p) => p.playerId === 'b')!.left, true);
+
+  // c izgubi vezu: samo connected = false, nije izašao
+  c.disconnect();
+  assert.equal(player('c').connected, false);
+  assert.equal(player('c').left, undefined);
+  // online: rok za povratak istekao
+  room.markLeft('c');
+  assert.equal(player('c').left, true);
+  // povratak briše oznaku
+  const c2 = new FakeClient(room, clock, 'c');
+  c2.connect();
+  assert.ok(!player('c').left);
+  // a je i dalje spojen i nije izašao
+  assert.equal(player('a').left, undefined);
+  room.markLeft('a');
+  assert.equal(player('a').left, undefined, 'spojen igrač nije izašao');
+});
+
+test('RoomHost glas (LAN): stanje svima, signal samo između uključenih; bez opcije voice se ignoriše', () => {
+  const clock = new ManualClock();
+  const mk = (voice: boolean) =>
+    new RoomHost({ code: 'K7QX', matchId: 'm-voice', seed: 's', rulesVersion: 1, match: { gameId: 'peaks', rules: PEAKS_DEFAULT_RULES, setup: { layout } }, hostPlayerId: 'a', clock, ...(voice ? { voice: { iceServers: [{ urls: 'stun:x' }] } } : {}) });
+  const room = mk(true);
+  const [a, b, c] = ['a', 'b', 'c'].map((id) => new FakeClient(room, clock, id));
+  a!.connect();
+  b!.connect();
+  c!.connect();
+  type VoiceMsg = Extract<HostMessage, { t: 'voice' }>['m'];
+  const voice = (cl: FakeClient) => cl.inbox.filter((m) => m.t === 'voice').map((m) => (m as Extract<HostMessage, { t: 'voice' }>).m as VoiceMsg);
+  const state = (cl: FakeClient) => [...voice(cl)].reverse().find((m) => m.t === 'state') as Extract<VoiceMsg, { t: 'state' }>;
+  const signals = (cl: FakeClient) => voice(cl).filter((m) => m.t === 'signal') as Extract<VoiceMsg, { t: 'signal' }>[];
+
+  // na LAN-u svi u sobi smiju pričati
+  assert.deepEqual(state(a!).peers.map((p) => p.playerId).sort(), ['b', 'c']);
+  assert.deepEqual(state(a!).iceServers, [{ urls: 'stun:x' }]);
+
+  a!.handle!.receive({ t: 'voice', m: { t: 'voice', on: true } });
+  assert.equal(state(b!).peers.find((p) => p.playerId === 'a')!.on, true);
+  // b još nije uključio: signal ne ide
+  a!.handle!.receive({ t: 'voice', m: { t: 'signal', to: 'b', signal: { kind: 'offer', sdp: 'v=0' } } });
+  assert.equal(signals(b!).length, 0);
+  b!.handle!.receive({ t: 'voice', m: { t: 'voice', on: true } });
+  a!.handle!.receive({ t: 'voice', m: { t: 'signal', to: 'b', signal: { kind: 'offer', sdp: 'v=0' } } });
+  a!.handle!.receive({ t: 'voice', m: { t: 'signal', to: 'c', signal: { kind: 'offer', sdp: 'v=0' } } });
+  assert.deepEqual(signals(b!).map((s) => s.from), ['a']);
+  assert.equal(signals(c!).length, 0, 'c nije uključio glas');
+  b!.handle!.receive({ t: 'voice', m: { t: 'muted', muted: true } });
+  assert.equal(state(a!).peers.find((p) => p.playerId === 'b')!.muted, true);
+  // b izađe iz sobe: više nije u glasu
+  b!.disconnect();
+  assert.deepEqual(state(a!).peers.map((p) => p.playerId), ['c']);
+
+  // online soba (bez opcije voice): poruke glasa se ignorišu
+  const plain = mk(false);
+  const x = new FakeClient(plain, clock, 'a');
+  x.connect();
+  x.handle!.receive({ t: 'voice', m: { t: 'voice', on: true } });
+  assert.equal(x.inbox.filter((m) => m.t === 'voice').length, 0);
+});

@@ -118,7 +118,10 @@ export class LanClientTransport implements Transport {
   }
 
   private write(msg: ClientMessage) {
-    this.socket?.write(encodeLine(msg));
+    // zatvorena veza (host otišao): poruka se preskače, ponovno spajanje radi 'close'
+    try {
+      this.socket?.write(encodeLine(msg));
+    } catch {}
   }
 
   send(msg: ClientMessage) {

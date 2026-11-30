@@ -40,3 +40,14 @@ test('LAN poziv: QR link i ručni unos', () => {
   assert.equal(parseLanInvite('peakspin://lan?h=1.2.3.4&p=99999&c=ABCD'), null);
   assert.equal(parseLanInvite('samo tekst'), null);
 });
+
+test('glas: poruke za spajanje se provjeravaju, offer šalje manji playerId', async () => {
+  const { VoiceClientMessageSchema, VoiceHostMessageSchema, voiceOfferer } = await import('../src/index');
+  assert.ok(VoiceClientMessageSchema.safeParse({ t: 'signal', to: 'p2', signal: { kind: 'offer', sdp: 'v=0' } }).success);
+  assert.ok(VoiceClientMessageSchema.safeParse({ t: 'signal', to: 'p2', signal: { kind: 'ice', candidate: 'c', sdpMid: '0', sdpMLineIndex: 0 } }).success);
+  assert.ok(!VoiceClientMessageSchema.safeParse({ t: 'signal', to: 'p2', signal: { kind: 'offer', sdp: 'x'.repeat(30_000) } }).success, 'predugačak SDP');
+  assert.ok(!VoiceClientMessageSchema.safeParse({ t: 'signal', to: '', signal: { kind: 'answer', sdp: 'v=0' } }).success);
+  assert.ok(VoiceHostMessageSchema.safeParse({ t: 'state', iceServers: [{ urls: 'stun:stun.l.google.com:19302' }], peers: [{ playerId: 'b', on: true, muted: false }], me: { on: false, muted: false } }).success);
+  assert.equal(voiceOfferer('b', 'a'), 'a');
+  assert.equal(voiceOfferer('a', 'b'), 'a');
+});

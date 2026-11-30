@@ -1,8 +1,9 @@
 import { FreeCellRulesSchema, KockiceRulesSchema, PeaksLayoutSchema, PeaksRulesSchema, SpiderRulesSchema, SpinYambRulesSchema } from '@peakspin/rules-schema';
 import { z } from 'zod';
+import { VoiceClientMessageSchema, VoiceHostMessageSchema } from './voice';
 
 /** Povećati kad se promijeni oblik poruka (host odbija stariju verziju). */
-export const PROTOCOL_VERSION = 7; // 2: Golf i Piramida (layout.variant, nove Peaks akcije), 3: Mahjong (shuffle), 4: FreeCell, 5: prepreke u rasporedu (A1.11) i nova pravila (A5.8: eliminacija, FreeCell buildBy/emptyColumn, Mahjong pairTimeBonusSec), 6: Kockice, 7: Spider
+export const PROTOCOL_VERSION = 8; // 8: glas na LAN-u (poruka voice), 2: Golf i Piramida (layout.variant, nove Peaks akcije), 3: Mahjong (shuffle), 4: FreeCell, 5: prepreke u rasporedu (A1.11) i nova pravila (A5.8: eliminacija, FreeCell buildBy/emptyColumn, Mahjong pairTimeBonusSec), 6: Kockice, 7: Spider
 
 /**
  * Poruke između igrača i autoriteta meča (LAN host na telefonu ili online server).
@@ -34,6 +35,8 @@ export const ClientMessageSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('action'), action: WireActionSchema }),
   z.object({ t: z.literal('ping'), id: z.number().int(), sentAt: z.number() }),
   z.object({ t: z.literal('leave') }),
+  /** LAN: glas (WebRTC spajanje preko domaćina); online ide posebnim kanalom VOICE_MESSAGE, pa server ovo ignoriše */
+  z.object({ t: z.literal('voice'), m: VoiceClientMessageSchema }),
 ]);
 export type ClientMessage = z.infer<typeof ClientMessageSchema>;
 
@@ -47,6 +50,8 @@ export const PlayerInfoSchema = z.object({
   isHost: z.boolean(),
   ready: z.boolean(),
   connected: z.boolean(),
+  /** izašao iz meča (dugme Nazad, ili online istekao rok za povratak); bez polja = nije. Prekid veze bez izlaska je samo `connected: false`. */
+  left: z.boolean().optional(),
 });
 export type PlayerInfo = z.infer<typeof PlayerInfoSchema>;
 
@@ -142,6 +147,8 @@ export const HostMessageSchema = z.discriminatedUnion('t', [
   /** start nije prošao (nije vlasnik, premalo igrača); veza ostaje */
   z.object({ t: z.literal('startFailed'), reason: z.string() }),
   z.object({ t: z.literal('error'), code: HostErrorCodeSchema, message: z.string() }),
+  /** LAN: glas (stanje i signal od domaćina) */
+  z.object({ t: z.literal('voice'), m: VoiceHostMessageSchema }),
 ]);
 export type HostMessage = z.infer<typeof HostMessageSchema>;
 

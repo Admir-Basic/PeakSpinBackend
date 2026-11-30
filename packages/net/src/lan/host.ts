@@ -57,10 +57,19 @@ export class LanHostServer {
       }, liveness);
     };
 
+    // react-native-tcp-socket baci "Socket is closed" kad je druga strana već zatvorila vezu,
+    // a 'close' još nije stigao (gost izađe dok host šalje stanje sobe): tada samo zatvori vezu
+    const write = (line: string) => {
+      if (!open) return;
+      try {
+        socket.write(line);
+      } catch {
+        close();
+      }
+    };
+
     const handle = this.room.attach({
-      send: (msg) => {
-        if (open) socket.write(encodeLine(msg));
-      },
+      send: (msg) => write(encodeLine(msg)),
       close: () => {
         // pusti da poruka (npr. error) ode prije zatvaranja
         if (open) this.clock.setTimeout(close, 50);
@@ -78,7 +87,7 @@ export class LanHostServer {
       for (const line of lines) {
         const parsed = parseClientMessage(line);
         if (!parsed.ok) {
-          socket.write(encodeLine({ t: 'error', code: 'BAD_MESSAGE', message: 'Neispravna poruka' }));
+          write(encodeLine({ t: 'error', code: 'BAD_MESSAGE', message: 'Neispravna poruka' }));
           continue;
         }
         handle.receive(parsed.msg);

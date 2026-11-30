@@ -1,7 +1,7 @@
 import { Room, type Client } from '@colyseus/core';
 import type { TokenService } from './auth/tokens';
 import { ONLINE_MESSAGE, RoomHost, randomRoomCode, systemClock, type PeerHandle } from '@peakspin/net';
-import { ClientMessageSchema, type ClientMessage, type MatchSetup } from '@peakspin/protocol';
+import { ClientMessageSchema, VOICE_MESSAGE, VoiceClientMessageSchema, type ClientMessage, type MatchSetup, type VoiceHostMessage } from '@peakspin/protocol';
 import { generateSeed } from '@peakspin/rng';
 import type { ServerConfig } from './config';
 import type { ContentStore } from './content';
@@ -10,6 +10,7 @@ import { playGame, type ActivityService } from './activity';
 import type { EnergyService } from './energy';
 import type { ProgressService } from './progress';
 import type { RewardService } from './rewards';
+import { pairKey, type VoiceService } from './voice';
 
 export interface RaceRoomOptions {
   gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider';
@@ -41,6 +42,8 @@ export interface RaceRoomDeps {
   energy?: EnergyService;
   /** statistika za dashboard */
   activity?: ActivityService;
+  /** glas (samo igrači iz iste grupe); bez njega soba nema glasa */
+  voice?: VoiceService;
 }
 
 /** Deps se postavljaju jednom pri pokretanju servera (Colyseus sam pravi instance soba). */
@@ -61,6 +64,9 @@ export class RaceRoom extends Room {
   private quickTimer: { clear(): void } | null = null;
   /** igrači sa nalogom u ovoj sobi (svi online igrači su prijavljeni, bar kao gost) */
   private accounts = new Set<string>();
+  /** glas: parovi igrača iz iste grupe (`pairKey`), i ko je uključio glas / utišao mikrofon */
+  private voicePairs = new Set<string>();
+  private voiceOn = new Map<string, { muted: boolean }>();
 
   onCreate(options: RaceRoomOptions) {
     if (!deps) throw new Error('RaceRoom: deps nisu postavljeni');
@@ -157,6 +163,8 @@ export class RaceRoom extends Room {
       }
       handle.receive(msg);
     });
+
+    this.onMessage(VOICE_MESSAGE, (client: Client, payload: unknown) => this.onVoice(client, payload));
   }
 
   /** Ulaz samo sa ispravnim access tokenom (gost je dovoljan za utrku). */
@@ -171,6 +179,7 @@ export class RaceRoom extends Room {
   onJoin(client: Client) {
     this.accounts.add((client.auth as ClientAuth).playerId);
     this.attach(client);
+    void this.refreshVoice();
   }
 
   private attach(client: Client) {
@@ -196,6 +205,7 @@ export class RaceRoom extends Room {
 
   onReconnect(client: Client) {
     this.attach(client);
+    this.sendVoiceState(client);
     const join = this.joins.get(client.sessionId);
     if (join) this.handles.get(client.sessionId)!.receive(join);
   }
@@ -203,11 +213,70 @@ export class RaceRoom extends Room {
   onLeave(client: Client) {
     this.detach(client);
     this.joins.delete(client.sessionId);
+    const id = (client.auth as ClientAuth | undefined)?.playerId;
+    if (id && !this.clients.some((c) => (c.auth as ClientAuth).playerId === id)) {
+      // nije se vratio u roku (ili je izašao): ostali vide da je izašao
+      this.host.markLeft(id);
+      this.voiceOn.delete(id);
+      this.sendVoiceState();
+    }
   }
 
   onDispose() {
     this.quickTimer?.clear();
     this.host.close();
+  }
+
+  // ─────────────────────────── glas ───────────────────────────
+
+  /** Igrač ušao: ponovo izračunaj ko je sa kim u grupi (jedan upit) i javi svima. */
+  private async refreshVoice() {
+    if (!deps!.voice) return;
+    const ids = this.clients.map((c) => (c.auth as ClientAuth).playerId);
+    this.voicePairs = await deps!.voice.pairs(ids).catch((e) => (console.error('[voice]', e), this.voicePairs));
+    this.sendVoiceState();
+  }
+
+  private voiceAllowed(a: string, b: string) {
+    return a !== b && this.voicePairs.has(pairKey(a, b));
+  }
+
+  /** Svakom (ili jednom) igraču: s kim smije pričati i ko je uključio glas. */
+  private sendVoiceState(only?: Client) {
+    if (!deps!.voice) return;
+    const ids = [...new Set(this.clients.map((c) => (c.auth as ClientAuth).playerId))];
+    for (const c of only ? [only] : this.clients) {
+      const me = (c.auth as ClientAuth).playerId;
+      const peers = ids.filter((id) => this.voiceAllowed(me, id)).map((id) => ({ playerId: id, on: this.voiceOn.has(id), muted: this.voiceOn.get(id)?.muted ?? false }));
+      const mine = this.voiceOn.get(me);
+      const msg: VoiceHostMessage = { t: 'state', iceServers: peers.length ? deps!.voice.iceServers(me, Date.now()) : [], peers, me: { on: !!mine, muted: mine?.muted ?? false } };
+      c.send(VOICE_MESSAGE, msg);
+    }
+  }
+
+  /** Poruke glasa: uključi / utišaj, i offer / answer / ICE samo između igrača iz iste grupe koji su oba uključila glas. */
+  private onVoice(client: Client, payload: unknown) {
+    if (!deps!.voice) return;
+    const r = VoiceClientMessageSchema.safeParse(payload);
+    if (!r.success) return;
+    const me = (client.auth as ClientAuth).playerId;
+    const msg = r.data;
+    const canTalk = this.clients.some((c) => this.voiceAllowed(me, (c.auth as ClientAuth).playerId));
+    if (msg.t === 'voice') {
+      if (msg.on && canTalk) this.voiceOn.set(me, { muted: this.voiceOn.get(me)?.muted ?? false });
+      else this.voiceOn.delete(me);
+      return this.sendVoiceState();
+    }
+    if (msg.t === 'muted') {
+      const v = this.voiceOn.get(me);
+      if (!v) return;
+      v.muted = msg.muted;
+      return this.sendVoiceState();
+    }
+    // signal: oba uključena i iz iste grupe; inače se tiho odbaci
+    if (!this.voiceOn.has(me) || !this.voiceOn.has(msg.to) || !this.voiceAllowed(me, msg.to)) return;
+    const out: VoiceHostMessage = { t: 'signal', from: me, signal: msg.signal };
+    for (const c of this.clients) if ((c.auth as ClientAuth).playerId === msg.to) c.send(VOICE_MESSAGE, out);
   }
 
   /** Javni meč je počeo: svakom igraču jednom skini ⚡ (koliko ima; ulaz je provjeren u onAuth). */

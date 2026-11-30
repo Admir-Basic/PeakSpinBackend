@@ -19,6 +19,7 @@ import {
   type ClientMessage,
   type HostErrorCode,
   type HostMessage,
+  type IceServer,
   type MatchSetup,
   type PlayerInfo,
   type Progress,
@@ -51,6 +52,8 @@ interface Slot {
   state: GameState | null;
   /** sve akcije primijenjene na stanje ovog igrača (bez start), za povratak u meč */
   log: WireAction[];
+  /** izašao iz meča (ostali dobiju obavijest) */
+  left?: boolean;
 }
 
 interface Peer {
@@ -75,6 +78,11 @@ export interface RoomHostOptions {
   aheadToleranceMs?: number;
   /** javlja UI-ju hosta promjene sobe */
   onChange?: (room: RoomInfo) => void;
+  /**
+   * Glas na LAN-u: domaćin prenosi WebRTC spajanje (offer / answer / ICE) između svih u sobi.
+   * Online soba ga nema (server ima svoj kanal sa provjerom grupe), pa se poruke `voice` tamo ignorišu.
+   */
+  voice?: { iceServers: IceServer[] };
   /** kraj meča: poredak i replay svakog igrača (server ih verifikuje i čuva) */
   onEnd?: (ranking: RankingRow[], replays: MatchReplay[]) => void;
 }
@@ -120,6 +128,8 @@ export class RoomHost {
   private lastStandings: HostMessage | null = null;
   // Peaks firstClear
   private raceEnded = false;
+  /** glas (LAN): ko je uključio glas i da li je utišan */
+  private readonly voiceOn = new Map<string, { muted: boolean }>();
 
   constructor(o: RoomHostOptions) {
     this.o = o;
@@ -154,7 +164,7 @@ export class RoomHost {
       minPlayers: r.minPlayers,
       maxPlayers: r.maxPlayers,
       players: [...this.slots.values()].map(
-        (s): PlayerInfo => ({ playerId: s.playerId, name: s.name, isHost: s.isHost, ready: s.ready, connected: s.peer !== null }),
+        (s): PlayerInfo => ({ playerId: s.playerId, name: s.name, isHost: s.isHost, ready: s.ready, connected: s.peer !== null, ...(s.left ? { left: true } : {}) }),
       ),
     };
   }
@@ -177,6 +187,7 @@ export class RoomHost {
     }
     if (msg.t === 'action') return this.onAction(slot, msg.action);
     if (msg.t === 'leave') return this.leave(slot);
+    if (msg.t === 'voice') return this.onVoice(slot, msg.m);
   }
 
   private fail(peer: Peer, code: HostErrorCode, message: string) {
@@ -205,6 +216,7 @@ export class RoomHost {
     }
     slot.peer = peer;
     peer.slot = slot;
+    slot.left = false;
 
     peer.link.send({ t: 'welcome', playerId: slot.playerId, room: this.info });
     if (this._status !== 'lobby' && slot.state) {
@@ -221,6 +233,7 @@ export class RoomHost {
     const slot = peer.slot;
     if (!slot || slot.peer !== peer) return;
     slot.peer = null;
+    this.voiceOn.delete(slot.playerId);
     // u lobiju se igrač briše; u meču ostaje (može se vratiti), a host ga tiče na isteku roka
     if (this._status === 'lobby') this.removeFromLobby(slot);
     this.broadcastRoom();
@@ -236,7 +249,20 @@ export class RoomHost {
     }
   }
 
+  /**
+   * Online: igrač se nije vratio u roku (`reconnectGraceSec`), pa je za ostale izašao.
+   * Stanje mu ostaje kakvo jeste (bez predaje); host ga i dalje vodi do kraja meča.
+   */
+  markLeft(playerId: string) {
+    const slot = this.slots.get(playerId);
+    if (!slot || slot.peer || slot.left || this._status === 'lobby') return;
+    slot.left = true;
+    this.broadcastRoom();
+  }
+
   private leave(slot: Slot) {
+    this.voiceOn.delete(slot.playerId);
+    if (this._status !== 'lobby') slot.left = true;
     if (this._status === 'playing' && slot.state) this.applyFor(slot, { type: 'forfeit', at: this.clampAt(slot, this.elapsed()) });
     const peer = slot.peer;
     if (peer) {
@@ -669,7 +695,42 @@ export class RoomHost {
   private broadcastRoom() {
     const room = this.info;
     this.broadcast({ t: 'room', room });
+    this.sendVoiceState();
     this.o.onChange?.(room);
+  }
+
+  // ─────────────────────────── glas (LAN) ───────────────────────────
+
+  /** Svakom spojenom igraču: ostali u sobi (na LAN-u svi smiju pričati), ko je uključio glas, ICE serveri. */
+  private sendVoiceState() {
+    const v = this.o.voice;
+    if (!v) return;
+    const online = [...this.slots.values()].filter((s) => s.peer);
+    for (const s of online) {
+      const peers = online.filter((o) => o !== s).map((o) => ({ playerId: o.playerId, on: this.voiceOn.has(o.playerId), muted: this.voiceOn.get(o.playerId)?.muted ?? false }));
+      const mine = this.voiceOn.get(s.playerId);
+      s.peer!.link.send({ t: 'voice', m: { t: 'state', iceServers: peers.length ? v.iceServers : [], peers, me: { on: !!mine, muted: mine?.muted ?? false } } });
+    }
+  }
+
+  private onVoice(slot: Slot, m: Extract<ClientMessage, { t: 'voice' }>['m']) {
+    if (!this.o.voice) return;
+    const me = slot.playerId;
+    if (m.t === 'voice') {
+      if (m.on) this.voiceOn.set(me, { muted: this.voiceOn.get(me)?.muted ?? false });
+      else this.voiceOn.delete(me);
+      return this.sendVoiceState();
+    }
+    if (m.t === 'muted') {
+      const cur = this.voiceOn.get(me);
+      if (!cur) return;
+      cur.muted = m.muted;
+      return this.sendVoiceState();
+    }
+    // signal ide samo između dva igrača koji su oba uključila glas
+    const to = this.slots.get(m.to);
+    if (!to?.peer || to === slot || !this.voiceOn.has(me) || !this.voiceOn.has(m.to)) return;
+    to.peer.link.send({ t: 'voice', m: { t: 'signal', from: me, signal: m.signal } });
   }
 
   private timer(fn: () => void, ms: number) {

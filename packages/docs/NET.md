@@ -99,3 +99,16 @@ pnpm lan:bot online quick spinyamb   # bot traži brzi meč
 - `@colyseus/sdk` u RN-u ima dvije zamke:
   - Metro mapira Node `ws` na prazan modul, jer RN ima globalni `WebSocket` (`metro.config.js`).
   - Klijentu se adresa daje kao objekat (`parseServerUrl`), ne kao string, jer RN-ov `URL` nema `hostname`/`port`.
+
+## Izlazak igrača i "ostao si sam" (2026-11-30)
+- `PlayerInfo.left` (opciono): igrač je izašao iz meča (`leave`, dugme Nazad) ili online nije se vratio u roku (`RoomHost.markLeft`, zove ga `RaceRoom.onLeave`). Prekid veze bez izlaska je samo `connected: false`; povratak u meč briše oznaku. Polje je opciono, pa PROTOCOL_VERSION ostaje isti.
+- Aplikacija (`src/components/RoomPresence.tsx`): obavijest "X je izašao iz igre" / "X je izgubio vezu" / "X se vratio", kartica "Ostao si sam" (igraj dalje / izađi) kad nijedan drugi igrač nije spojen, kartica "Domaćin je izašao" na LAN-u (`HOST_LEFT`), i dugme 👥 sa listom svih igrača (bodovi, stanje, glas).
+- LAN host: `socket.write` na vezu koju je gost već zatvorio baca "Socket is closed" (react-native-tcp-socket); host tada samo zatvori tu vezu, gost preskoči poruku.
+
+## Glas (2026-11-30)
+- Online: samo između igrača iz iste grupe (`backend/src/voice.ts`: `VoiceService.pairs`; gost nema grupe).
+- LAN (protokol v8): svi u sobi. Domaćin prenosi spajanje kroz LAN vezu: klijent šalje `{ t: 'voice', m: VoiceClientMessage }`, domaćin šalje `{ t: 'voice', m: VoiceHostMessage }` (`RoomHost` sa opcijom `voice: { iceServers }`; online soba je nema, pa server poruku `voice` na kanalu meča ignoriše i provjera grupe se ne može zaobići).
+- Poseban kanal Colyseus sobe `VOICE_MESSAGE` (`protocol/src/voice.ts`), poruke meča se ne mijenjaju. Klijent: `voice { on }`, `muted { muted }`, `signal { to, signal }`; server: `state { iceServers, peers, me }` (peers = igrači iz moje grupe u sobi) i `signal { from }`. Server prenosi signal samo kad su oba uključila glas i dijele grupu.
+- WebRTC telefon ↔ telefon (`react-native-webrtc`, `app/src/net/voice.ts`): par ima jednu vezu, offer šalje manji playerId (`voiceOfferer`), ICE prije remote opisa čeka u redu, jedan novi pokušaj kad veza padne. Zvuk ide na zvučnik (`PeakSound.voiceAudio`: MODE_IN_COMMUNICATION + zvučnik ili slušalice). Ništa se ne snima.
+- ICE: STUN (default Googleov), TURN iz okruženja (`VOICE_TURN_URLS`, `VOICE_TURN_SECRET`: coturn use-auth-secret, lozinka = HMAC-SHA1 nad `istek:playerId`).
+- UI: panel "Glas sa grupom" u sobi prije meča, dugme 🎙 u partiji (dodir = uključi / utišaj, dug pritisak = isključi), u listi igrača 🔊/🔈 utišava jednog igrača kod sebe.

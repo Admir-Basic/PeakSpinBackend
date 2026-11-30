@@ -29,6 +29,7 @@ import { createPrisma, type Db } from './db';
 import { ContactService, contactAdminRoutes, contactRoutes, createContactNotifier, type ContactNotifier } from './contact';
 import { ContentError, ContentStore, RuleSetInputSchema } from './content';
 import { RaceRoom, setRaceRoomDeps } from './RaceRoom';
+import { VoiceService } from './voice';
 import { ResultStore, flatVerdict } from './results';
 
 /** LAN rezultat koji telefon pošalje kad dobije internet (domaćin je bio autoritet, seed nije sa servera). */
@@ -67,7 +68,9 @@ export async function createServer(
   const energy = new EnergyService(db);
   // statistika za dashboard: aktivnost igrača, partije, posjete web stranice
   const activity = new ActivityService(db, `web:${config.jwtSecret}`);
-  setRaceRoomDeps({ config, results, content, tokens, rewards, progress, energy, activity });
+  // glas u online sobi: server samo spaja igrače iz iste grupe (zvuk ide telefon ↔ telefon)
+  const voice = new VoiceService(db, config.voice);
+  setRaceRoomDeps({ config, results, content, tokens, rewards, progress, energy, activity, voice });
 
   const game = new Server({ transport: new WebSocketTransport(), presence: new LocalPresence(), driver: new LocalDriver(), greet: false, gracefullyShutdown: false });
   game.define(ONLINE_ROOM, RaceRoom).filterBy(['gameId', 'mode', 'variant']);

@@ -63,6 +63,8 @@ export interface ServerConfig {
   revenueCatWebhookAuth?: string;
   /** RevenueCat tajni API ključ (`POST /iap/refresh` čita kupovine igrača); prazno = isključeno */
   revenueCatSecretKey?: string;
+  /** glas u online sobi (samo ljudi iz iste grupe): STUN i TURN (coturn use-auth-secret) */
+  voice: { stunUrls: string[]; turnUrls: string[]; turnSecret?: string; turnTtlSec: number };
 }
 
 const list = (v: string | undefined) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -121,6 +123,12 @@ export function defaultConfig(over: Partial<ServerConfig> = {}): ServerConfig {
     admobKeysUrl: process.env.ADMOB_KEYS_URL ?? 'https://www.gstatic.com/admob/reward/verifier-keys.json',
     revenueCatWebhookAuth: process.env.REVENUECAT_WEBHOOK_AUTH || undefined,
     revenueCatSecretKey: process.env.REVENUECAT_SECRET_KEY || undefined,
+    voice: {
+      stunUrls: process.env.VOICE_STUN_URLS !== undefined ? list(process.env.VOICE_STUN_URLS) : ['stun:stun.l.google.com:19302'],
+      turnUrls: list(process.env.VOICE_TURN_URLS),
+      turnSecret: process.env.VOICE_TURN_SECRET || undefined,
+      turnTtlSec: Number(process.env.VOICE_TURN_TTL_SEC ?? 6 * 3600),
+    },
     ...over,
   };
 }

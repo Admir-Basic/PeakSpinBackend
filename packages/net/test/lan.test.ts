@@ -91,3 +91,42 @@ test('LAN: pogrešan kod sobe zatvara vezu bez ponovnog spajanja', async () => {
   room.close();
   await server.close();
 });
+
+test('LAN host: pisanje na vezu koju je gost već zatvorio ne ruši host (react-native-tcp-socket baci "Socket is closed")', () => {
+  const room = new RoomHost({
+    code: 'K7QX',
+    matchId: 'm-closed',
+    seed: 'closed-seed',
+    rulesVersion: 1,
+    match: { gameId: 'spinyamb', rules: SPINYAMB_DEFAULT_RULES, setup: { streamKey: 'shared' } },
+    hostPlayerId: 'host',
+    clock: systemClock,
+  });
+  const handlers: Record<string, (x?: unknown) => void> = {};
+  let destroyed = 0;
+  const socket = {
+    write: () => {
+      throw new Error('Socket is closed.');
+    },
+    destroy: () => destroyed++,
+    setEncoding: () => {},
+    on: (ev: string, cb: (x?: unknown) => void) => (handlers[ev] = cb),
+  };
+  let onConnection: ((s: typeof socket) => void) | null = null;
+  const fakeTcp = {
+    createServer: (cb: (s: typeof socket) => void) => {
+      onConnection = cb;
+      return { listen: (_o: unknown, done?: () => void) => done?.(), close: (done?: () => void) => done?.(), on: () => {}, address: () => ({ port: 1 }) };
+    },
+    createConnection: () => socket,
+  } as unknown as TcpModuleLike;
+  const server = new LanHostServer(room, fakeTcp, systemClock, { livenessMs: 60_000 });
+  void server.listen();
+  onConnection!(socket);
+  // join → host odgovori welcome → write baci; host zatvori vezu umjesto da greška ode dalje
+  assert.doesNotThrow(() => handlers.data!(JSON.stringify({ t: 'join', protocolVersion: PROTOCOL_VERSION, playerId: 'g', name: 'Gost', code: 'K7QX' }) + '\n'));
+  assert.equal(destroyed, 1);
+  assert.doesNotThrow(() => handlers.data!('nije json\n'));
+  void server.close();
+  room.close();
+});

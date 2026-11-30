@@ -57,6 +57,8 @@ Docker compose ima `name: peakspin`, pa volumen baze ostaje isti kao prije premj
 - Registracija veže identitet za trenutnog gosta (napredak ostaje); identitet drugog naloga = ulaz u taj nalog (`switchedAccount`).
 - `DELETE /me` briše igrača (kaskadno sve), grupa dobija novog vlasnika (najstariji admin, pa član) ili se briše, brišu se i email kodovi.
 - Online soba traži `accessToken` (onAuth); `playerId` i ime uzima iz tokena.
+- Glas (`src/voice.ts`, 2026-11-30): RaceRoom prenosi poruke glasa (kanal `VOICE_MESSAGE`) samo između igrača iz iste grupe (`VoiceService.pairs`, upit pri svakom ulasku) koji su oba uključila glas; `state` svakom igraču (peers iz grupe, ICE serveri). Okruženje: `VOICE_STUN_URLS` (default Googleov STUN), `VOICE_TURN_URLS` + `VOICE_TURN_SECRET` (coturn use-auth-secret), `VOICE_TURN_TTL_SEC`. Test: `test/voice.test.ts`.
+- Igrač koji se nije vratio u roku (ili je izašao): `RaceRoom.onLeave` zove `RoomHost.markLeft`, pa ostali dobiju `PlayerInfo.left`.
 - U produkciji (`NODE_ENV=production`) server ne kreće bez `DATABASE_URL` i sa dev ili kratkim (< 24) `JWT_SECRET`/`ADMIN_TOKEN`.
 
 ## Sadržaj (pravila i nivoi)
