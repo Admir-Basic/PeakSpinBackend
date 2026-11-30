@@ -78,28 +78,40 @@
         "energy": 5,
         "hints": 0,
         "refill": false,
-        "unlimitedMinutes": 0
+        "unlimitedMinutes": 0,
+        "nameChanges": 0
       },
       "energyRefill": {
         "coins": 300,
         "energy": 0,
         "hints": 0,
         "refill": true,
-        "unlimitedMinutes": 0
+        "unlimitedMinutes": 0,
+        "nameChanges": 0
       },
       "hints3": {
         "coins": 250,
         "energy": 0,
         "hints": 3,
         "refill": false,
-        "unlimitedMinutes": 0
+        "unlimitedMinutes": 0,
+        "nameChanges": 0
       },
       "unlimited1h": {
         "coins": 600,
         "energy": 0,
         "hints": 0,
         "refill": false,
-        "unlimitedMinutes": 60
+        "unlimitedMinutes": 60,
+        "nameChanges": 0
+      },
+      "nameChange": {
+        "coins": 1500,
+        "energy": 0,
+        "hints": 0,
+        "refill": false,
+        "unlimitedMinutes": 0,
+        "nameChanges": 1
       }
     },
     "ads": {

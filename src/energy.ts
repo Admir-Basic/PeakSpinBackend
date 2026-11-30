@@ -135,12 +135,12 @@ export class EnergyService {
       const now = Date.now();
       const cur = energyChange(p.energy, p.energyAt.getTime(), now, 0, E).energy;
       const add = it.refill ? Math.max(0, E.energyMax - cur) : it.energy;
-      if (it.refill && add === 0 && it.hints === 0 && !it.unlimitedMinutes) throw new EnergyError('ENERGY_FULL');
+      if (it.refill && add === 0 && it.hints === 0 && !it.unlimitedMinutes && !it.nameChanges) throw new EnergyError('ENERGY_FULL');
       const c = energyChange(p.energy, p.energyAt.getTime(), now, add, E);
       await tx.rewardLedger.create({ data: { playerId, source: 'shop', sourceId: requestId, coins: -it.coins, xp: 0, hints: it.hints, energy: c.applied, reason: `shop:${item}` } });
       return tx.player.update({
         where: { id: playerId },
-        data: { coins: { decrement: it.coins }, hints: { increment: it.hints }, energy: c.energy, energyAt: new Date(c.at), ...(it.unlimitedMinutes ? { energyUnlimitedUntil: extendUnlimited(p.energyUnlimitedUntil, now, it.unlimitedMinutes) } : {}) },
+        data: { coins: { decrement: it.coins }, hints: { increment: it.hints }, ...(it.nameChanges ? { nameChanges: { increment: it.nameChanges } } : {}), energy: c.energy, energyAt: new Date(c.at), ...(it.unlimitedMinutes ? { energyUnlimitedUntil: extendUnlimited(p.energyUnlimitedUntil, now, it.unlimitedMinutes) } : {}) },
       });
     });
     return { bought: r !== null, wallet: await this.wallet(playerId) };

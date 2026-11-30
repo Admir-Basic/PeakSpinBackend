@@ -29,6 +29,8 @@ export interface RaceRoomOptions {
 interface ClientAuth {
   playerId: string;
   name: string;
+  /** medalja pored imena (izabrana ili najbolja) */
+  medal?: { id: string; icon: string; tier: 'bronze' | 'silver' | 'gold' | 'platinum' };
 }
 
 export interface RaceRoomDeps {
@@ -158,7 +160,7 @@ export class RaceRoom extends Room {
       // identitet dolazi iz tokena (onAuth), ne iz poruke: klijent ne može glumiti drugog igrača
       if (msg.t === 'join') {
         const who = client.auth as ClientAuth;
-        msg = { ...msg, playerId: who.playerId, name: who.name };
+        msg = { ...msg, playerId: who.playerId, name: who.name, medal: who.medal };
         this.joins.set(client.sessionId, msg);
       }
       handle.receive(msg);
@@ -173,7 +175,8 @@ export class RaceRoom extends Room {
     if (!claims) throw new Error('UNAUTHORIZED');
     // javni meč traži energiju (privatne sobe sa kodom su besplatne); skida se tek kad meč počne
     if (this.mode === 'quick' && deps!.energy && !(await deps!.energy.canPlayOnline(claims.sub))) throw new Error('NO_ENERGY');
-    return { playerId: claims.sub, name: claims.nick ?? `guest${claims.gn}` };
+    const medal = (await deps!.progress.badge(claims.sub).catch(() => null)) ?? undefined;
+    return { playerId: claims.sub, name: claims.nick ?? `guest${claims.gn}`, medal };
   }
 
   onJoin(client: Client) {

@@ -14,6 +14,7 @@ const STATUS: Record<AuthError['code'], number> = {
   PROVIDER_DISABLED: 501,
   NOT_REGISTERED: 403,
   NICKNAME_TAKEN: 409,
+  NO_NAME_CHANGE: 409,
   BAD_NICKNAME: 400,
   NOT_FOUND: 404,
 };

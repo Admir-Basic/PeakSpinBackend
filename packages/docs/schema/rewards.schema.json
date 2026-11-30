@@ -611,28 +611,40 @@
             "energy": 5,
             "hints": 0,
             "refill": false,
-            "unlimitedMinutes": 0
+            "unlimitedMinutes": 0,
+            "nameChanges": 0
           },
           "energyRefill": {
             "coins": 300,
             "energy": 0,
             "hints": 0,
             "refill": true,
-            "unlimitedMinutes": 0
+            "unlimitedMinutes": 0,
+            "nameChanges": 0
           },
           "hints3": {
             "coins": 250,
             "energy": 0,
             "hints": 3,
             "refill": false,
-            "unlimitedMinutes": 0
+            "unlimitedMinutes": 0,
+            "nameChanges": 0
           },
           "unlimited1h": {
             "coins": 600,
             "energy": 0,
             "hints": 0,
             "refill": false,
-            "unlimitedMinutes": 60
+            "unlimitedMinutes": 60,
+            "nameChanges": 0
+          },
+          "nameChange": {
+            "coins": 1500,
+            "energy": 0,
+            "hints": 0,
+            "refill": false,
+            "unlimitedMinutes": 0,
+            "nameChanges": 1
           }
         },
         "ads": {
@@ -927,6 +939,18 @@
                     "en": "Shop ⚡ pack: unlimited ⚡ (minutes)"
                   },
                   "unit": "count"
+                },
+                "nameChanges": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10,
+                  "title": "Shop ⚡ pack: name changes",
+                  "label": {
+                    "bs": "Prodavnica paket ⚡: promjena imena",
+                    "en": "Shop ⚡ pack: name changes"
+                  },
+                  "unit": "count"
                 }
               },
               "required": [
@@ -994,6 +1018,18 @@
                   "label": {
                     "bs": "Prodavnica dopuna ⚡: neograničena ⚡ (minuta)",
                     "en": "Shop energy refill: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "nameChanges": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10,
+                  "title": "Shop energy refill: name changes",
+                  "label": {
+                    "bs": "Prodavnica dopuna ⚡: promjena imena",
+                    "en": "Shop energy refill: name changes"
                   },
                   "unit": "count"
                 }
@@ -1065,6 +1101,18 @@
                     "en": "Shop hint pack: unlimited ⚡ (minutes)"
                   },
                   "unit": "count"
+                },
+                "nameChanges": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10,
+                  "title": "Shop hint pack: name changes",
+                  "label": {
+                    "bs": "Prodavnica paket 💡: promjena imena",
+                    "en": "Shop hint pack: name changes"
+                  },
+                  "unit": "count"
                 }
               },
               "required": [
@@ -1085,7 +1133,8 @@
                 "energy": 0,
                 "hints": 0,
                 "refill": false,
-                "unlimitedMinutes": 60
+                "unlimitedMinutes": 60,
+                "nameChanges": 0
               },
               "type": "object",
               "properties": {
@@ -1141,6 +1190,18 @@
                     "en": "Shop unlimited ⚡: unlimited ⚡ (minutes)"
                   },
                   "unit": "count"
+                },
+                "nameChanges": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10,
+                  "title": "Shop unlimited ⚡: name changes",
+                  "label": {
+                    "bs": "Prodavnica neograničena ⚡: promjena imena",
+                    "en": "Shop unlimited ⚡: name changes"
+                  },
+                  "unit": "count"
                 }
               },
               "required": [
@@ -1153,6 +1214,95 @@
               "label": {
                 "bs": "Prodavnica neograničena ⚡",
                 "en": "Shop unlimited ⚡"
+              }
+            },
+            "nameChange": {
+              "default": {
+                "coins": 1500,
+                "energy": 0,
+                "hints": 0,
+                "refill": false,
+                "unlimitedMinutes": 0,
+                "nameChanges": 1
+              },
+              "type": "object",
+              "properties": {
+                "coins": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000,
+                  "title": "Shop name change: price (coins)",
+                  "label": {
+                    "bs": "Prodavnica promjena imena: cijena (coinsi)",
+                    "en": "Shop name change: price (coins)"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 500,
+                  "title": "Shop name change: gives ⚡",
+                  "label": {
+                    "bs": "Prodavnica promjena imena: daje ⚡",
+                    "en": "Shop name change: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99,
+                  "title": "Shop name change: gives 💡",
+                  "label": {
+                    "bs": "Prodavnica promjena imena: daje 💡",
+                    "en": "Shop name change: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "refill": {
+                  "type": "boolean",
+                  "title": "Shop name change: refill ⚡ to max",
+                  "label": {
+                    "bs": "Prodavnica promjena imena: dopuna ⚡ do maksimuma",
+                    "en": "Shop name change: refill ⚡ to max"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1440,
+                  "title": "Shop name change: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Prodavnica promjena imena: neograničena ⚡ (minuta)",
+                    "en": "Shop name change: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "nameChanges": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10,
+                  "title": "Shop name change: name changes",
+                  "label": {
+                    "bs": "Prodavnica promjena imena: promjena imena",
+                    "en": "Shop name change: name changes"
+                  },
+                  "unit": "count"
+                }
+              },
+              "required": [
+                "coins",
+                "energy",
+                "hints",
+                "refill"
+              ],
+              "title": "Shop name change",
+              "label": {
+                "bs": "Prodavnica promjena imena",
+                "en": "Shop name change"
               }
             }
           },

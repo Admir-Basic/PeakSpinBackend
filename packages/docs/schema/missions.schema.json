@@ -318,6 +318,32 @@
               "bs": "Uključeno",
               "en": "Enabled"
             }
+          },
+          "tier": {
+            "default": "bronze",
+            "title": "Medal tier",
+            "label": {
+              "bs": "Težina medalje",
+              "en": "Medal tier"
+            },
+            "type": "string",
+            "enum": [
+              "bronze",
+              "silver",
+              "gold",
+              "platinum"
+            ]
+          },
+          "icon": {
+            "default": "🏅",
+            "title": "Medal icon (emoji)",
+            "label": {
+              "bs": "Ikona medalje (emoji)",
+              "en": "Medal icon (emoji)"
+            },
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8
           }
         },
         "required": [

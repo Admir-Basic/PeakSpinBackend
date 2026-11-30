@@ -25,6 +25,8 @@ const shopItem = (bs: string, en: string) =>
       refill: z.boolean().meta(m(`${bs}: dopuna ⚡ do maksimuma`, `${en}: refill ⚡ to max`)),
       /** neograničena energija toliko minuta (PLAN A9.6 faza 5); dodano poslije: default 0 */
       unlimitedMinutes: count(0, 24 * 60, `${bs}: neograničena ⚡ (minuta)`, `${en}: unlimited ⚡ (minutes)`).default(0),
+      /** promjene nadimka (2026-11-30); dodano poslije: default 0 */
+      nameChanges: count(0, 10, `${bs}: promjena imena`, `${en}: name changes`).default(0),
     })
     .meta(m(bs, en));
 export const ShopCoinItemSchema = shopItem('Stavka prodavnice', 'Shop item');
@@ -84,7 +86,7 @@ export const isUnlimitedForever = (msLeft: number | null) => msLeft !== null && 
 export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
 
 /** Stavke prodavnice za coinse (id je stabilan: aplikacija i server ga koriste). */
-export const SHOP_COIN_ITEM_IDS = ['energy1', 'energyRefill', 'hints3', 'unlimited1h'] as const;
+export const SHOP_COIN_ITEM_IDS = ['energy1', 'energyRefill', 'hints3', 'unlimited1h', 'nameChange'] as const;
 export type ShopCoinItemId = (typeof SHOP_COIN_ITEM_IDS)[number];
 
 export const EconomyRulesSchema = z
@@ -109,7 +111,8 @@ export const EconomyRulesSchema = z
         energy1: shopItem('Prodavnica paket ⚡', 'Shop ⚡ pack'),
         energyRefill: shopItem('Prodavnica dopuna ⚡', 'Shop energy refill'),
         hints3: shopItem('Prodavnica paket 💡', 'Shop hint pack'),
-        unlimited1h: shopItem('Prodavnica neograničena ⚡', 'Shop unlimited ⚡').default({ coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60 }),
+        unlimited1h: shopItem('Prodavnica neograničena ⚡', 'Shop unlimited ⚡').default({ coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60, nameChanges: 0 }),
+        nameChange: shopItem('Prodavnica promjena imena', 'Shop name change').default({ coins: 1500, energy: 0, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 1 }),
       })
       .meta(m('Prodavnica za coinse', 'Coin shop')),
     /** PLAN A9.3: reklame (AdMob); nagradu za nagrađenu reklamu upisuje server (SSV) */
@@ -167,10 +170,11 @@ export const DEFAULT_ECONOMY_RULES: EconomyRules = {
   onlineCost: 5,
   onlineWinnerRefund: true,
   shop: {
-    energy1: { coins: 80, energy: 5, hints: 0, refill: false, unlimitedMinutes: 0 },
-    energyRefill: { coins: 300, energy: 0, hints: 0, refill: true, unlimitedMinutes: 0 },
-    hints3: { coins: 250, energy: 0, hints: 3, refill: false, unlimitedMinutes: 0 },
-    unlimited1h: { coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60 },
+    energy1: { coins: 80, energy: 5, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 0 },
+    energyRefill: { coins: 300, energy: 0, hints: 0, refill: true, unlimitedMinutes: 0, nameChanges: 0 },
+    hints3: { coins: 250, energy: 0, hints: 3, refill: false, unlimitedMinutes: 0, nameChanges: 0 },
+    unlimited1h: { coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60, nameChanges: 0 },
+    nameChange: { coins: 1500, energy: 0, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 1 },
   },
   ads: DEFAULT_ADS,
   store: DEFAULT_STORE_PRODUCTS,

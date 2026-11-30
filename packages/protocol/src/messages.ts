@@ -1,4 +1,4 @@
-import { FreeCellRulesSchema, KockiceRulesSchema, PeaksLayoutSchema, PeaksRulesSchema, SpiderRulesSchema, SpinYambRulesSchema } from '@peakspin/rules-schema';
+import { MedalTierSchema, FreeCellRulesSchema, KockiceRulesSchema, PeaksLayoutSchema, PeaksRulesSchema, SpiderRulesSchema, SpinYambRulesSchema } from '@peakspin/rules-schema';
 import { z } from 'zod';
 import { VoiceClientMessageSchema, VoiceHostMessageSchema } from './voice';
 
@@ -21,6 +21,10 @@ const Id = z.string().min(1).max(64);
 const Name = z.string().trim().min(1).max(24);
 const RoomCode = z.string().regex(/^[A-Z0-9]{4,8}$/);
 
+/** medalja pored imena u sobi (izabrana ili najbolja); online je postavlja server, na LAN-u je javlja telefon */
+export const MedalBadgeSchema = z.object({ id: z.string().min(1).max(40), icon: z.string().min(1).max(8), tier: MedalTierSchema });
+export type MedalBadge = z.infer<typeof MedalBadgeSchema>;
+
 /** Akcija iz enginea (`type` + `at` + polja); detalje provjerava engine na hostu. */
 export const WireActionSchema = z.looseObject({ type: z.string().min(1).max(32), at: z.number().int().min(0) });
 export type WireAction = z.infer<typeof WireActionSchema>;
@@ -28,7 +32,7 @@ export type WireAction = z.infer<typeof WireActionSchema>;
 // ─────────────────────────── klijent → host ───────────────────────────
 
 export const ClientMessageSchema = z.discriminatedUnion('t', [
-  z.object({ t: z.literal('join'), protocolVersion: z.number().int(), playerId: Id, name: Name, code: RoomCode }),
+  z.object({ t: z.literal('join'), protocolVersion: z.number().int(), playerId: Id, name: Name, code: RoomCode, medal: MedalBadgeSchema.optional() }),
   z.object({ t: z.literal('ready'), ready: z.boolean() }),
   /** vlasnik sobe pokreće meč (online; na LAN-u domaćin zove RoomHost.start direktno) */
   z.object({ t: z.literal('start') }),
@@ -52,6 +56,8 @@ export const PlayerInfoSchema = z.object({
   connected: z.boolean(),
   /** izašao iz meča (dugme Nazad, ili online istekao rok za povratak); bez polja = nije. Prekid veze bez izlaska je samo `connected: false`. */
   left: z.boolean().optional(),
+  /** medalja pored imena (opciono) */
+  medal: MedalBadgeSchema.optional(),
 });
 export type PlayerInfo = z.infer<typeof PlayerInfoSchema>;
 

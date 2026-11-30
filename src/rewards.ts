@@ -57,6 +57,8 @@ export interface Wallet {
   energyUnlimitedMs: number | null;
   /** kupljeno "Bez reklama" (PLAN A9.4) */
   noAds: boolean;
+  /** promjene nadimka koje igrač ima (prva besplatna) */
+  nameChanges: number;
   level: number;
   xpIntoLevel: number;
   xpForNext: number;
@@ -67,7 +69,7 @@ let current: RewardRules = DEFAULT_REWARD_RULES;
 export const currentRewardRules = () => current;
 
 export const walletOf = (
-  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean },
+  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean; nameChanges?: number },
   rules: RewardRules = current,
 ): Wallet => {
   const now = Date.now();
@@ -83,6 +85,7 @@ export const walletOf = (
     energyUnlimitedUntil: until,
     energyUnlimitedMs: until ? until - now : null,
     noAds: p.noAds ?? false,
+    nameChanges: p.nameChanges ?? 1,
     ...levelFromXp(p.xp, rules.xpPerLevel),
   };
 };

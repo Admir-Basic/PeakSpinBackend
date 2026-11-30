@@ -29,6 +29,7 @@ export class AuthError extends Error {
       | 'NOT_REGISTERED'
       | 'NICKNAME_TAKEN'
       | 'BAD_NICKNAME'
+      | 'NO_NAME_CHANGE'
       | 'NOT_FOUND'
       | 'MAIL_FAILED',
     message: string = code,
@@ -190,11 +191,21 @@ export class AuthService {
     const p = await this.db.player.findUnique({ where: { id: playerId }, include: { identities: true } });
     if (!p) throw new AuthError('NOT_FOUND');
     if (p.identities.length === 0) throw new AuthError('NOT_REGISTERED', 'Nadimak traži registraciju');
+    // isti nadimak: ništa se ne troši
+    if (p.nickname === nickname) return toDto(p);
+    // svaka promjena troši jednu (prva je besplatna, dalje "Promjena imena" u prodavnici)
+    if (p.nameChanges < 1) throw new AuthError('NO_NAME_CHANGE', 'Za novu promjenu imena kupi "Promjena imena" u prodavnici');
     try {
-      const u = await this.db.player.update({ where: { id: playerId }, data: { nickname, nicknameKey: nickname.toLowerCase() }, include: { identities: true } });
+      const u = await this.db.player.update({
+        where: { id: playerId, nameChanges: { gte: 1 } },
+        data: { nickname, nicknameKey: nickname.toLowerCase(), nameChanges: { decrement: 1 } },
+        include: { identities: true },
+      });
       return toDto(u);
     } catch (e) {
       if ((e as { code?: string }).code === 'P2002') throw new AuthError('NICKNAME_TAKEN', 'Nadimak je zauzet');
+      // istovremena promjena je potrošila zadnju
+      if ((e as { code?: string }).code === 'P2025') throw new AuthError('NO_NAME_CHANGE', 'Za novu promjenu imena kupi "Promjena imena" u prodavnici');
       throw e;
     }
   }

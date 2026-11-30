@@ -20,6 +20,7 @@ import {
   type HostErrorCode,
   type HostMessage,
   type IceServer,
+  type MedalBadge,
   type MatchSetup,
   type PlayerInfo,
   type Progress,
@@ -54,6 +55,7 @@ interface Slot {
   log: WireAction[];
   /** izašao iz meča (ostali dobiju obavijest) */
   left?: boolean;
+  medal?: MedalBadge;
 }
 
 interface Peer {
@@ -164,7 +166,7 @@ export class RoomHost {
       minPlayers: r.minPlayers,
       maxPlayers: r.maxPlayers,
       players: [...this.slots.values()].map(
-        (s): PlayerInfo => ({ playerId: s.playerId, name: s.name, isHost: s.isHost, ready: s.ready, connected: s.peer !== null, ...(s.left ? { left: true } : {}) }),
+        (s): PlayerInfo => ({ playerId: s.playerId, name: s.name, isHost: s.isHost, ready: s.ready, connected: s.peer !== null, ...(s.left ? { left: true } : {}), ...(s.medal ? { medal: s.medal } : {}) }),
       ),
     };
   }
@@ -217,6 +219,7 @@ export class RoomHost {
     slot.peer = peer;
     peer.slot = slot;
     slot.left = false;
+    slot.medal = msg.medal;
 
     peer.link.send({ t: 'welcome', playerId: slot.playerId, room: this.info });
     if (this._status !== 'lobby' && slot.state) {

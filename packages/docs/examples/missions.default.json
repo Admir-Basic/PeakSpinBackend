@@ -123,78 +123,57 @@
         "xp": 50,
         "hints": 2
       },
-      "enabled": true
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🎮"
     },
     {
-      "id": "a-games100",
+      "id": "a-clear5",
       "name": {
-        "bs": "Veteran: 100 partija",
-        "en": "Veteran: 100 games"
-      },
-      "metric": "gamesPlayed",
-      "target": 100,
-      "reward": {
-        "coins": 500,
-        "xp": 200
-      },
-      "enabled": true
-    },
-    {
-      "id": "a-clear25",
-      "name": {
-        "bs": "Čistač: 25 očišćenih stolova",
-        "en": "Sweeper: 25 cleared tables"
+        "bs": "Prvi stolovi: 5 očišćenih",
+        "en": "First tables: 5 cleared"
       },
       "metric": "peaksCleared",
-      "target": 25,
+      "target": 5,
       "reward": {
-        "coins": 300,
-        "xp": 120
+        "coins": 80,
+        "xp": 40
       },
-      "enabled": true
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🧹"
     },
     {
-      "id": "a-yamb1st",
+      "id": "a-goals10",
       "name": {
-        "bs": "Jamb u prvoj vrtnji",
-        "en": "Yamb on the first roll"
+        "bs": "Nišandžija: 10 ciljeva runde",
+        "en": "Marksman: 10 round goals"
       },
-      "metric": "spinYambFirstRoll",
-      "target": 1,
-      "reward": {
-        "coins": 250,
-        "xp": 100
-      },
-      "enabled": true
-    },
-    {
-      "id": "a-race10",
-      "name": {
-        "bs": "Šampion: 10 pobjeda u utrci",
-        "en": "Champion: 10 race wins"
-      },
-      "metric": "raceWins",
+      "metric": "spinGoals",
       "target": 10,
       "reward": {
-        "coins": 400,
-        "xp": 150
+        "coins": 80,
+        "xp": 40
       },
-      "enabled": true
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🎯"
     },
     {
-      "id": "a-stars9",
+      "id": "a-race1",
       "name": {
-        "bs": "Zvjezdani: 9 zvjezdica u kampanji",
-        "en": "Starry: 9 campaign stars"
+        "bs": "Prva pobjeda u utrci",
+        "en": "First race win"
       },
-      "metric": "campaignStars",
-      "target": 9,
+      "metric": "raceWins",
+      "target": 1,
       "reward": {
-        "coins": 300,
-        "xp": 100,
-        "hints": 3
+        "coins": 100,
+        "xp": 50
       },
-      "enabled": true
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🏁"
     },
     {
       "id": "a-chapter1",
@@ -209,7 +188,123 @@
         "xp": 50,
         "hints": 2
       },
-      "enabled": true
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "📖"
+    },
+    {
+      "id": "a-stars9",
+      "name": {
+        "bs": "Zvjezdani: 9 zvjezdica u kampanji",
+        "en": "Starry: 9 campaign stars"
+      },
+      "metric": "campaignStars",
+      "target": 9,
+      "reward": {
+        "coins": 300,
+        "xp": 100,
+        "hints": 3
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "⭐"
+    },
+    {
+      "id": "a-games100",
+      "name": {
+        "bs": "Veteran: 100 partija",
+        "en": "Veteran: 100 games"
+      },
+      "metric": "gamesPlayed",
+      "target": 100,
+      "reward": {
+        "coins": 500,
+        "xp": 200
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🎖️"
+    },
+    {
+      "id": "a-clear25",
+      "name": {
+        "bs": "Čistač: 25 očišćenih stolova",
+        "en": "Sweeper: 25 cleared tables"
+      },
+      "metric": "peaksCleared",
+      "target": 25,
+      "reward": {
+        "coins": 300,
+        "xp": 120
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🧽"
+    },
+    {
+      "id": "a-streak12",
+      "name": {
+        "bs": "Vatreni niz: 12+ karata",
+        "en": "Hot streak: 12+ cards"
+      },
+      "metric": "peaksStreak",
+      "param": 12,
+      "target": 1,
+      "reward": {
+        "coins": 300,
+        "xp": 120
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🔥"
+    },
+    {
+      "id": "a-yamb5",
+      "name": {
+        "bs": "Krotitelj zmaja: 5 Jambova",
+        "en": "Dragon tamer: 5 Yambs"
+      },
+      "metric": "spinYamb",
+      "target": 5,
+      "reward": {
+        "coins": 300,
+        "xp": 120
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🐉"
+    },
+    {
+      "id": "a-race10",
+      "name": {
+        "bs": "Šampion: 10 pobjeda u utrci",
+        "en": "Champion: 10 race wins"
+      },
+      "metric": "raceWins",
+      "target": 10,
+      "reward": {
+        "coins": 400,
+        "xp": 150
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🏆"
+    },
+    {
+      "id": "a-yamb1st",
+      "name": {
+        "bs": "Jamb u prvoj vrtnji",
+        "en": "Yamb on the first roll"
+      },
+      "metric": "spinYambFirstRoll",
+      "target": 1,
+      "reward": {
+        "coins": 250,
+        "xp": 100
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "✨"
     },
     {
       "id": "a-chapters5",
@@ -224,7 +319,9 @@
         "xp": 150,
         "hints": 3
       },
-      "enabled": true
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🗺️"
     },
     {
       "id": "a-perfect10",
@@ -239,7 +336,92 @@
         "xp": 120,
         "hints": 2
       },
-      "enabled": true
+      "enabled": true,
+      "tier": "gold",
+      "icon": "💎"
+    },
+    {
+      "id": "a-games500",
+      "name": {
+        "bs": "Planinar: 500 partija",
+        "en": "Mountaineer: 500 games"
+      },
+      "metric": "gamesPlayed",
+      "target": 500,
+      "reward": {
+        "coins": 1500,
+        "xp": 500,
+        "hints": 5
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "⛰️"
+    },
+    {
+      "id": "a-race50",
+      "name": {
+        "bs": "Neuhvatljivi: 50 pobjeda u utrci",
+        "en": "Untouchable: 50 race wins"
+      },
+      "metric": "raceWins",
+      "target": 50,
+      "reward": {
+        "coins": 1500,
+        "xp": 500
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🥇"
+    },
+    {
+      "id": "a-games1000",
+      "name": {
+        "bs": "Legenda: 1.000 partija",
+        "en": "Legend: 1,000 games"
+      },
+      "metric": "gamesPlayed",
+      "target": 1000,
+      "reward": {
+        "coins": 3000,
+        "xp": 1000,
+        "hints": 10
+      },
+      "enabled": true,
+      "tier": "platinum",
+      "icon": "👑"
+    },
+    {
+      "id": "a-perfect50",
+      "name": {
+        "bs": "Majstor: 50 nivoa sa 3★",
+        "en": "Master: 50 levels with 3★"
+      },
+      "metric": "campaignPerfect",
+      "target": 50,
+      "reward": {
+        "coins": 3000,
+        "xp": 1000,
+        "hints": 10
+      },
+      "enabled": true,
+      "tier": "platinum",
+      "icon": "💠"
+    },
+    {
+      "id": "a-race100",
+      "name": {
+        "bs": "Kralj utrke: 100 pobjeda",
+        "en": "Race king: 100 wins"
+      },
+      "metric": "raceWins",
+      "target": 100,
+      "reward": {
+        "coins": 3000,
+        "xp": 1000
+      },
+      "enabled": true,
+      "tier": "platinum",
+      "icon": "🌟"
     }
   ],
   "groupChallenge": {

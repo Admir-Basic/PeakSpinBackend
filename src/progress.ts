@@ -3,6 +3,7 @@ import {
   MissionRulesSchema,
   periodKey,
   type Achievement,
+  medalTierRank,
   type GroupChallenge,
   type Metric,
   type Mission,
@@ -144,8 +145,13 @@ export class ProgressService {
       const r = await this.rewards.grant(playerId, 'mission', `${m.id}:${pk}`, [{ ...m.reward, reason: `mission:${m.id}` }]);
       if (r.granted.coins || r.granted.xp) done.push({ kind: 'mission', id: m.id, name: m.name, coins: r.granted.coins, xp: r.granted.xp });
     }
-    for (const a of this.rules.achievements.filter((x) => x.enabled)) {
-      if (!crossed('all', a, a.target)) continue;
+    // medalje: dodijeli čim je brojač na cilju (i medalja dodana poslije, kad je brojač već bio iznad), jednom zauvijek
+    const reached = this.rules.achievements.filter((x) => x.enabled && (values.get(`all|${counterKey(x)}`) ?? 0) >= x.target);
+    const owned = reached.length
+      ? new Set((await this.db.rewardLedger.findMany({ where: { playerId, source: 'achievement', sourceId: { in: reached.map((x) => x.id) } }, select: { sourceId: true } })).map((r) => r.sourceId))
+      : new Set<string>();
+    for (const a of reached) {
+      if (owned.has(a.id)) continue;
       const r = await this.rewards.grant(playerId, 'achievement', a.id, [{ ...a.reward, reason: `achievement:${a.id}` }]);
       if (r.granted.coins || r.granted.xp) done.push({ kind: 'achievement', id: a.id, name: a.name, coins: r.granted.coins, xp: r.granted.xp });
     }
@@ -181,6 +187,61 @@ export class ProgressService {
       weekly: { endsAt: end('weekly'), items: missions.filter((m) => m.period === 'weekly').map((m) => view(m, periods.weekly)) },
       achievements: achievements.map((a) => view(a, 'all')),
     };
+  }
+
+  // ─────────────────────────── medalje ───────────────────────────
+
+  /**
+   * Sve medalje (uključena dostignuća) sa napretkom i datumom osvajanja, i izabrana medalja.
+   * Dostignuto a nedodijeljeno (medalja dodana poslije, brojač već iznad cilja) se dodijeli sad.
+   */
+  async medals(playerId: string) {
+    const list = this.rules.achievements.filter((a) => a.enabled);
+    const c = await this.counters(playerId, list.map((a) => ({ periodKey: 'all', key: counterKey(a) })));
+    const rows = await this.db.rewardLedger.findMany({ where: { playerId, source: 'achievement' }, select: { sourceId: true, createdAt: true } });
+    const earned = new Map(rows.map((r) => [r.sourceId, r.createdAt]));
+    for (const a of list) {
+      if (earned.has(a.id) || (c.get(`all|${counterKey(a)}`) ?? 0) < a.target) continue;
+      await this.rewards.grant(playerId, 'achievement', a.id, [{ ...a.reward, reason: `achievement:${a.id}` }]);
+      earned.set(a.id, new Date());
+    }
+    const p = await this.db.player.findUnique({ where: { id: playerId }, select: { featuredMedal: true } });
+    const medals = list.map((a) => ({
+      id: a.id,
+      name: a.name,
+      tier: a.tier,
+      icon: a.icon,
+      metric: a.metric,
+      param: a.param ?? null,
+      gameId: a.gameId ?? null,
+      target: a.target,
+      progress: Math.min(c.get(`all|${counterKey(a)}`) ?? 0, a.target),
+      earnedAt: earned.get(a.id)?.toISOString() ?? null,
+      reward: a.reward,
+    }));
+    return { featured: pickFeatured(medals, p?.featuredMedal ?? null)?.id ?? null, chosen: p?.featuredMedal ?? null, medals };
+  }
+
+  /** Medalja pored imena (izabrana, inače najbolja); null = nema nijednu. */
+  async badge(playerId: string): Promise<{ id: string; icon: string; tier: Achievement['tier'] } | null> {
+    const list = this.rules.achievements.filter((a) => a.enabled);
+    if (list.length === 0) return null;
+    const rows = await this.db.rewardLedger.findMany({ where: { playerId, source: 'achievement', sourceId: { in: list.map((a) => a.id) } }, select: { sourceId: true, createdAt: true } });
+    if (rows.length === 0) return null;
+    const at = new Map(rows.map((r) => [r.sourceId, r.createdAt.toISOString()]));
+    const p = await this.db.player.findUnique({ where: { id: playerId }, select: { featuredMedal: true } });
+    const m = pickFeatured(list.map((a) => ({ ...a, earnedAt: at.get(a.id) ?? null })), p?.featuredMedal ?? null);
+    return m ? { id: m.id, icon: m.icon, tier: m.tier } : null;
+  }
+
+  /** Igrač bira medalju za prikaz (mora je imati); null = najbolja. */
+  async setFeatured(playerId: string, id: string | null) {
+    if (id !== null) {
+      const has = await this.db.rewardLedger.findUnique({ where: { playerId_source_sourceId: { playerId, source: 'achievement', sourceId: id } } });
+      if (!has || !this.rules.achievements.some((a) => a.id === id && a.enabled)) throw new Error('NOT_EARNED');
+    }
+    await this.db.player.update({ where: { id: playerId }, data: { featuredMedal: id } });
+    return this.medals(playerId);
   }
 
   // ─────────────────────────── grupni izazov sedmice ───────────────────────────
@@ -232,6 +293,23 @@ export async function progressRoutes(app: FastifyInstance, progress: ProgressSer
     const c = await me(req, reply);
     if (c) return progress.overview(c.sub);
   });
+  // medalje (dostignuća): lista sa napretkom i izbor medalje za prikaz
+  app.get('/medals', async (req, reply) => {
+    const c = await me(req, reply);
+    if (c) return progress.medals(c.sub);
+  });
+  app.post('/medals/featured', async (req, reply) => {
+    const c = await me(req, reply);
+    if (!c) return;
+    const b = z.object({ id: z.string().min(1).max(40).nullable() }).safeParse(req.body);
+    if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST' });
+    try {
+      return await progress.setFeatured(c.sub, b.data.id);
+    } catch (e) {
+      if ((e as Error).message === 'NOT_EARNED') return reply.code(409).send({ error: 'NOT_EARNED' });
+      throw e;
+    }
+  });
   const Gid = z.object({ id: z.uuid() });
   const fail = (reply: FastifyReply, e: unknown) => {
     const m = (e as Error).message;
@@ -251,4 +329,12 @@ export async function progressRoutes(app: FastifyInstance, progress: ProgressSer
     if (!Gid.safeParse(req.params).success) return reply.code(400).send({ error: 'BAD_REQUEST' });
     return progress.claimGroupChallenge(req.params.id, c.sub).catch((e) => fail(reply, e));
   });
+}
+
+/** Izabrana medalja ako je osvojena, inače najteža osvojena (pa najnovija). */
+export function pickFeatured<T extends { id: string; tier: Achievement['tier']; earnedAt: string | null }>(list: T[], chosen: string | null): T | null {
+  const earned = list.filter((m) => m.earnedAt);
+  const pick = chosen ? earned.find((m) => m.id === chosen) : undefined;
+  if (pick) return pick;
+  return earned.sort((a, b) => medalTierRank(b.tier) - medalTierRank(a.tier) || (b.earnedAt ?? '').localeCompare(a.earnedAt ?? ''))[0] ?? null;
 }
