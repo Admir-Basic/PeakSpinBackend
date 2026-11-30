@@ -17,6 +17,8 @@ export const METRICS = [
   'campaignStars', //    nove zvjezdice u kampanji
   'campaignChapters', // završena poglavlja kampanje (PLAN A8)
   'campaignPerfect', //  nivoi kampanje sa 3★ (prvi put)
+  'solved', //           FreeCell / Spider: riješena partija (sa gameId samo ta igra)
+  'kockiceTarget', //    Kockice: dostignut cilj
 ] as const;
 export const MetricSchema = z.enum(METRICS);
 export type Metric = z.infer<typeof MetricSchema>;
@@ -81,7 +83,7 @@ export type GroupChallenge = z.infer<typeof GroupChallengeSchema>;
 
 export const MissionRulesSchema = z.object({
   missions: z.array(MissionSchema).max(30).meta(m('Misije', 'Missions')),
-  achievements: z.array(AchievementSchema).max(100).meta(m('Dostignuća', 'Achievements')),
+  achievements: z.array(AchievementSchema).max(200).meta(m('Dostignuća', 'Achievements')),
   groupChallenge: GroupChallengeSchema.meta(m('Grupni izazov sedmice', 'Weekly group challenge')),
 });
 export type MissionRules = z.infer<typeof MissionRulesSchema>;
@@ -101,25 +103,44 @@ export const DEFAULT_MISSION_RULES: MissionRules = {
     // bronza: prvi koraci
     { id: 'a-games10', tier: 'bronze', icon: '🎮', name: t('Početnik: 10 partija', 'Rookie: 10 games'), metric: 'gamesPlayed', target: 10, reward: { coins: 100, xp: 50, hints: 2 }, enabled: true },
     { id: 'a-clear5', tier: 'bronze', icon: '🧹', name: t('Prvi stolovi: 5 očišćenih', 'First tables: 5 cleared'), metric: 'peaksCleared', target: 5, reward: { coins: 80, xp: 40 }, enabled: true },
+    { id: 'a-streak8', tier: 'bronze', icon: '🃏', name: t('Niz od 8+ karata', 'Streak of 8+ cards'), metric: 'peaksStreak', param: 8, target: 1, reward: { coins: 80, xp: 40 }, enabled: true },
     { id: 'a-goals10', tier: 'bronze', icon: '🎯', name: t('Nišandžija: 10 ciljeva runde', 'Marksman: 10 round goals'), metric: 'spinGoals', target: 10, reward: { coins: 80, xp: 40 }, enabled: true },
     { id: 'a-race1', tier: 'bronze', icon: '🏁', name: t('Prva pobjeda u utrci', 'First race win'), metric: 'raceWins', target: 1, reward: { coins: 100, xp: 50 }, enabled: true },
     { id: 'a-chapter1', tier: 'bronze', icon: '📖', name: t('Prvo poglavlje', 'First chapter'), metric: 'campaignChapters', target: 1, reward: { coins: 100, xp: 50, hints: 2 }, enabled: true },
     { id: 'a-stars9', tier: 'bronze', icon: '⭐', name: t('Zvjezdani: 9 zvjezdica u kampanji', 'Starry: 9 campaign stars'), metric: 'campaignStars', target: 9, reward: { coins: 300, xp: 100, hints: 3 }, enabled: true },
+    { id: 'a-perfect3', tier: 'bronze', icon: '💫', name: t('Bez greške: 3 nivoa sa 3★', 'Flawless: 3 levels with 3★'), metric: 'campaignPerfect', target: 3, reward: { coins: 120, xp: 60, hints: 1 }, enabled: true },
+    { id: 'a-fc1', tier: 'bronze', icon: '🗂️', name: t('Prvi FreeCell riješen', 'First FreeCell solved'), metric: 'solved', gameId: 'freecell', target: 1, reward: { coins: 100, xp: 50 }, enabled: true },
+    { id: 'a-sp1', tier: 'bronze', icon: '🕸️', name: t('Prvi Spider riješen', 'First Spider solved'), metric: 'solved', gameId: 'spider', target: 1, reward: { coins: 120, xp: 60 }, enabled: true },
+    { id: 'a-kk10', tier: 'bronze', icon: '🎲', name: t('Bacač: 10 ciljeva u Kockicama', 'Roller: 10 Kockice targets'), metric: 'kockiceTarget', target: 10, reward: { coins: 100, xp: 50 }, enabled: true },
     // srebro: redovan igrač
     { id: 'a-games100', tier: 'silver', icon: '🎖️', name: t('Veteran: 100 partija', 'Veteran: 100 games'), metric: 'gamesPlayed', target: 100, reward: { coins: 500, xp: 200 }, enabled: true },
     { id: 'a-clear25', tier: 'silver', icon: '🧽', name: t('Čistač: 25 očišćenih stolova', 'Sweeper: 25 cleared tables'), metric: 'peaksCleared', target: 25, reward: { coins: 300, xp: 120 }, enabled: true },
     { id: 'a-streak12', tier: 'silver', icon: '🔥', name: t('Vatreni niz: 12+ karata', 'Hot streak: 12+ cards'), metric: 'peaksStreak', param: 12, target: 1, reward: { coins: 300, xp: 120 }, enabled: true },
     { id: 'a-yamb5', tier: 'silver', icon: '🐉', name: t('Krotitelj zmaja: 5 Jambova', 'Dragon tamer: 5 Yambs'), metric: 'spinYamb', target: 5, reward: { coins: 300, xp: 120 }, enabled: true },
+    { id: 'a-goals100', tier: 'silver', icon: '🧭', name: t('Putokaz: 100 ciljeva runde', 'Signpost: 100 round goals'), metric: 'spinGoals', target: 100, reward: { coins: 400, xp: 150 }, enabled: true },
     { id: 'a-race10', tier: 'silver', icon: '🏆', name: t('Šampion: 10 pobjeda u utrci', 'Champion: 10 race wins'), metric: 'raceWins', target: 10, reward: { coins: 400, xp: 150 }, enabled: true },
+    { id: 'a-chapters3', tier: 'silver', icon: '📚', name: t('Čitač mapa: 3 poglavlja', 'Map reader: 3 chapters'), metric: 'campaignChapters', target: 3, reward: { coins: 250, xp: 100, hints: 2 }, enabled: true },
+    { id: 'a-stars40', tier: 'silver', icon: '🌠', name: t('Zvjezdana staza: 40 zvjezdica', 'Star trail: 40 stars'), metric: 'campaignStars', target: 40, reward: { coins: 400, xp: 150, hints: 3 }, enabled: true },
+    { id: 'a-fc25', tier: 'silver', icon: '🗃️', name: t('Mornar: 25 riješenih FreeCella', 'Sailor: 25 FreeCells solved'), metric: 'solved', gameId: 'freecell', target: 25, reward: { coins: 500, xp: 200 }, enabled: true },
+    { id: 'a-kk50', tier: 'silver', icon: '🎳', name: t('Majstor kocki: 50 ciljeva', 'Dice master: 50 targets'), metric: 'kockiceTarget', target: 50, reward: { coins: 400, xp: 150 }, enabled: true },
     // zlato: posvećen igrač
     { id: 'a-yamb1st', tier: 'gold', icon: '✨', name: t('Jamb u prvoj vrtnji', 'Yamb on the first roll'), metric: 'spinYambFirstRoll', target: 1, reward: { coins: 250, xp: 100 }, enabled: true },
     { id: 'a-chapters5', tier: 'gold', icon: '🗺️', name: t('Putnik: 5 poglavlja', 'Traveller: 5 chapters'), metric: 'campaignChapters', target: 5, reward: { coins: 400, xp: 150, hints: 3 }, enabled: true },
     { id: 'a-perfect10', tier: 'gold', icon: '💎', name: t('Savršenstvo: 10 nivoa sa 3★', 'Perfection: 10 levels with 3★'), metric: 'campaignPerfect', target: 10, reward: { coins: 300, xp: 120, hints: 2 }, enabled: true },
+    { id: 'a-stars120', tier: 'gold', icon: '🌌', name: t('Sazviježđe: 120 zvjezdica', 'Constellation: 120 stars'), metric: 'campaignStars', target: 120, reward: { coins: 1200, xp: 400, hints: 5 }, enabled: true },
+    { id: 'a-clear100', tier: 'gold', icon: '🏔️', name: t('Gorski vodič: 100 stolova', 'Mountain guide: 100 tables'), metric: 'peaksCleared', target: 100, reward: { coins: 1200, xp: 400 }, enabled: true },
+    { id: 'a-streak18', tier: 'gold', icon: '☄️', name: t('Kometa: niz od 18+ karata', 'Comet: 18+ card streak'), metric: 'peaksStreak', param: 18, target: 1, reward: { coins: 800, xp: 300 }, enabled: true },
+    { id: 'a-goals500', tier: 'gold', icon: '🎈', name: t('Balonom do neba: 500 ciljeva', 'Balloon to the sky: 500 goals'), metric: 'spinGoals', target: 500, reward: { coins: 1500, xp: 500 }, enabled: true },
+    { id: 'a-yamb25', tier: 'gold', icon: '🐲', name: t('Zmajski jahač: 25 Jambova', 'Dragon rider: 25 Yambs'), metric: 'spinYamb', target: 25, reward: { coins: 1200, xp: 400 }, enabled: true },
+    { id: 'a-sp25', tier: 'gold', icon: '🕷️', name: t('Paukova mreža: 25 Spidera', 'Spider\'s web: 25 Spiders'), metric: 'solved', gameId: 'spider', target: 25, reward: { coins: 1500, xp: 500 }, enabled: true },
     { id: 'a-games500', tier: 'gold', icon: '⛰️', name: t('Planinar: 500 partija', 'Mountaineer: 500 games'), metric: 'gamesPlayed', target: 500, reward: { coins: 1500, xp: 500, hints: 5 }, enabled: true },
     { id: 'a-race50', tier: 'gold', icon: '🥇', name: t('Neuhvatljivi: 50 pobjeda u utrci', 'Untouchable: 50 race wins'), metric: 'raceWins', target: 50, reward: { coins: 1500, xp: 500 }, enabled: true },
     // platina: legenda
     { id: 'a-games1000', tier: 'platinum', icon: '👑', name: t('Legenda: 1.000 partija', 'Legend: 1,000 games'), metric: 'gamesPlayed', target: 1000, reward: { coins: 3000, xp: 1000, hints: 10 }, enabled: true },
     { id: 'a-perfect50', tier: 'platinum', icon: '💠', name: t('Majstor: 50 nivoa sa 3★', 'Master: 50 levels with 3★'), metric: 'campaignPerfect', target: 50, reward: { coins: 3000, xp: 1000, hints: 10 }, enabled: true },
+    { id: 'a-stars300', tier: 'platinum', icon: '🌞', name: t('Sunce kampanje: 300 zvjezdica', 'Campaign sun: 300 stars'), metric: 'campaignStars', target: 300, reward: { coins: 3000, xp: 1000, hints: 10 }, enabled: true },
+    { id: 'a-chapters12', tier: 'platinum', icon: '🏛️', name: t('Istraživač: 12 poglavlja', 'Explorer: 12 chapters'), metric: 'campaignChapters', target: 12, reward: { coins: 2500, xp: 900, hints: 8 }, enabled: true },
+    { id: 'a-clear300', tier: 'platinum', icon: '🗻', name: t('Krov svijeta: 300 stolova', 'Roof of the world: 300 tables'), metric: 'peaksCleared', target: 300, reward: { coins: 3000, xp: 1000 }, enabled: true },
     { id: 'a-race100', tier: 'platinum', icon: '🌟', name: t('Kralj utrke: 100 pobjeda', 'Race king: 100 wins'), metric: 'raceWins', target: 100, reward: { coins: 3000, xp: 1000 }, enabled: true },
   ],
   groupChallenge: {

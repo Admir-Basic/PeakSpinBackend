@@ -1,7 +1,7 @@
 {
   "id": "mahjong-hram",
   "game": "mahjong",
-  "version": 1,
+  "version": 2,
   "name": {
     "bs": "Hram na brdu",
     "en": "Temple on the Hill"
@@ -269,52 +269,33 @@
       "intro": [
         {
           "text": {
-            "bs": "Svaka pločica u vrtu čuva po jedan cvijet. Spoji ih, i vrt će procvjetati.",
-            "en": "Every tile in the garden keeps one flower. Match them, and the garden will bloom."
+            "bs": "U vrtu su pločice naslagane u više slojeva, kao terase.",
+            "en": "In the garden the tiles are stacked in layers, like terraces."
+          },
+          "show": "tower"
+        },
+        {
+          "text": {
+            "bs": "Pločica je slobodna samo kad ništa ne leži na njoj i kad joj je lijeva ili desna strana prazna.",
+            "en": "A tile is free only when nothing lies on it and its left or right side is empty."
           }
         },
         {
           "text": {
-            "bs": "Strpljiv vrtlar bere najljepše plodove.",
-            "en": "A patient gardener picks the finest fruit."
+            "bs": "Pet vrtova, pa pet visokih kula. Gledaj odozgo prema dolje.",
+            "en": "Five gardens, then five tall towers. Look from the top down."
           }
         }
       ],
       "outro": [
         {
           "text": {
-            "bs": "Vrt miriše kao nekad. Sada ostaje samo zvonik.",
-            "en": "The garden smells as it once did. Only the bell tower remains."
+            "bs": "Vrt miriše kao nekad. Ali zima stiže u hram.",
+            "en": "The garden smells as it once did. But winter is coming to the temple."
           }
         }
       ],
       "levels": [
-        {
-          "id": "c-mj-oblak",
-          "version": 1,
-          "name": {
-            "bs": "Oblak",
-            "en": "Cloud"
-          },
-          "layoutId": "c-mj-oblak",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 156000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 170000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 191000
-            }
-          ]
-        },
         {
           "id": "c-mj-bambus",
           "version": 1,
@@ -364,110 +345,6 @@
               "metric": "score",
               "op": "gte",
               "value": 195000
-            }
-          ]
-        },
-        {
-          "id": "c-mj-sakura",
-          "version": 1,
-          "name": {
-            "bs": "Sakura",
-            "en": "Cherry Blossom"
-          },
-          "layoutId": "c-mj-sakura",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 146000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 167000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 201000
-            }
-          ]
-        },
-        {
-          "id": "c-mj-labirint",
-          "version": 1,
-          "name": {
-            "bs": "Labirint",
-            "en": "Maze"
-          },
-          "layoutId": "c-mj-labirint",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 145000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 169000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 197000
-            }
-          ]
-        },
-        {
-          "id": "c-mj-trscak",
-          "version": 1,
-          "name": {
-            "bs": "Trščak",
-            "en": "Reeds"
-          },
-          "layoutId": "c-mj-trscak",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 153000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 173000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 194000
-            }
-          ]
-        },
-        {
-          "id": "c-mj-vrt-kamena",
-          "version": 1,
-          "name": {
-            "bs": "Vrt kamena",
-            "en": "Stone Garden"
-          },
-          "layoutId": "c-mj-vrt-kamena",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 149000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 165000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 189000
             }
           ]
         },
@@ -556,38 +433,7 @@
               "value": 197000
             }
           ]
-        }
-      ],
-      "reward": {
-        "coins": 300,
-        "xp": 150,
-        "hints": 3
-      }
-    },
-    {
-      "id": "zvonik",
-      "name": {
-        "bs": "Zvonik",
-        "en": "Bell Tower"
-      },
-      "starsToUnlock": 24,
-      "intro": [
-        {
-          "text": {
-            "bs": "Zvonik je najviši dio hrama. Njegove pločice su naslagane visoko, kao godine.",
-            "en": "The bell tower is the highest part of the temple. Its tiles are stacked high, like years."
-          }
-        }
-      ],
-      "outro": [
-        {
-          "text": {
-            "bs": "Čuješ li? Zvono zvoni. Hram se sjeća svega. I tebe će pamtiti.",
-            "en": "Do you hear it? The bell is ringing. The temple remembers everything. It will remember you too."
-          }
-        }
-      ],
-      "levels": [
+        },
         {
           "id": "c-mj-kula",
           "version": 1,
@@ -611,6 +457,14 @@
               "metric": "score",
               "op": "gte",
               "value": 202000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Ove kule su visoke. Gornje pločice skidaj prve, one drže sve ispod.",
+                "en": "These towers are tall. Take the top tiles first, they hold everything below."
+              }
             }
           ]
         },
@@ -641,32 +495,6 @@
           ]
         },
         {
-          "id": "c-mj-planina",
-          "version": 1,
-          "name": {
-            "bs": "Sveta planina",
-            "en": "Holy Mountain"
-          },
-          "layoutId": "c-mj-planina",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 137000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 162000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 190000
-            }
-          ]
-        },
-        {
           "id": "c-mj-ljestve",
           "version": 1,
           "name": {
@@ -693,32 +521,6 @@
           ]
         },
         {
-          "id": "c-mj-labud",
-          "version": 1,
-          "name": {
-            "bs": "Labud",
-            "en": "Swan"
-          },
-          "layoutId": "c-mj-labud",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 143000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 166000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 198000
-            }
-          ]
-        },
-        {
           "id": "c-mj-zvono",
           "version": 1,
           "name": {
@@ -741,32 +543,6 @@
               "metric": "score",
               "op": "gte",
               "value": 199000
-            }
-          ]
-        },
-        {
-          "id": "c-mj-zmajevo-gnijezdo",
-          "version": 1,
-          "name": {
-            "bs": "Zmajevo gnijezdo",
-            "en": "Dragon's Nest"
-          },
-          "layoutId": "c-mj-zmajevo-gnijezdo",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 141000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 166000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 197000
             }
           ]
         },
@@ -803,25 +579,233 @@
               }
             }
           ]
+        }
+      ],
+      "reward": {
+        "coins": 250,
+        "xp": 120,
+        "hints": 3
+      }
+    },
+    {
+      "id": "inje",
+      "name": {
+        "bs": "Inje",
+        "en": "Hoarfrost"
+      },
+      "starsToUnlock": 24,
+      "intro": [
+        {
+          "text": {
+            "bs": "Inje je okovalo neke pločice. Zaleđenu pločicu ne možeš spojiti.",
+            "en": "Frost has bound some tiles. You cannot match a frozen tile."
+          },
+          "show": "ice"
         },
         {
-          "id": "c-mj-hram-neba",
+          "text": {
+            "bs": "Svaki par koji skineš otopi po jedan sloj leda na slobodnim pločicama.",
+            "en": "Every pair you remove melts one layer of ice on the free tiles."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo vrtovi pod injem, a onda i visoke kule.",
+            "en": "First frosty gardens, then the tall towers too."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Led se otopio. Proljeće se vraća u hram, korak po korak.",
+            "en": "The ice has melted. Spring returns to the temple, step by step."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "mj-led-1",
           "version": 1,
           "name": {
-            "bs": "Hram neba",
-            "en": "Temple of Heaven"
+            "bs": "Smrznuti oblak",
+            "en": "Frozen Cloud"
           },
-          "layoutId": "c-mj-hram-neba",
+          "layoutId": "mj-led-1",
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 143000
+              "value": 154000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 164000
+              "value": 168000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 187000
+            }
+          ]
+        },
+        {
+          "id": "mj-led-4",
+          "version": 1,
+          "name": {
+            "bs": "Smrznuti trščak",
+            "en": "Frozen Reeds"
+          },
+          "layoutId": "mj-led-4",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 149000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 168000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 192000
+            }
+          ]
+        },
+        {
+          "id": "mj-led-3",
+          "version": 1,
+          "name": {
+            "bs": "Inje na kamenu",
+            "en": "Frost on Stone"
+          },
+          "layoutId": "mj-led-3",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 146000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 168000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 201000
+            }
+          ]
+        },
+        {
+          "id": "mj-led-2",
+          "version": 1,
+          "name": {
+            "bs": "Ledeni labirint",
+            "en": "Ice Maze"
+          },
+          "layoutId": "mj-led-2",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 145000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 166000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 198000
+            }
+          ]
+        },
+        {
+          "id": "mj-led-5",
+          "version": 1,
+          "name": {
+            "bs": "Zimska sakura",
+            "en": "Winter Sakura"
+          },
+          "layoutId": "mj-led-5",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 153000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 171000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200000
+            }
+          ]
+        },
+        {
+          "id": "mj-led-6",
+          "version": 1,
+          "name": {
+            "bs": "Snježna planina",
+            "en": "Snowy Mountain"
+          },
+          "layoutId": "mj-led-6",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 144000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 165000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 192000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Prvo potraži parove koji otvaraju najviše pločica.",
+                "en": "Now all together. First look for pairs that free the most tiles."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mj-led-8",
+          "version": 1,
+          "name": {
+            "bs": "Labud na ledu",
+            "en": "Swan on Ice"
+          },
+          "layoutId": "mj-led-8",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 147000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 168000
             },
             {
               "metric": "score",
@@ -831,23 +815,75 @@
           ]
         },
         {
-          "id": "c-mj-kupola",
+          "id": "mj-led-9",
           "version": 1,
           "name": {
-            "bs": "Kupola",
-            "en": "The Dome"
+            "bs": "Smrznuto gnijezdo",
+            "en": "Frozen Nest"
           },
-          "layoutId": "c-mj-kupola",
+          "layoutId": "mj-led-9",
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 141000
+              "value": 144000
             },
             {
               "metric": "score",
               "op": "gte",
               "value": 167000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 191000
+            }
+          ]
+        },
+        {
+          "id": "mj-led-10",
+          "version": 1,
+          "name": {
+            "bs": "Ledeni hram",
+            "en": "Ice Temple"
+          },
+          "layoutId": "mj-led-10",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 138000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 165000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 199000
+            }
+          ]
+        },
+        {
+          "id": "mj-led-7",
+          "version": 1,
+          "name": {
+            "bs": "Ledena kupola",
+            "en": "Ice Dome"
+          },
+          "layoutId": "mj-led-7",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 139000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 159000
             },
             {
               "metric": "score",
@@ -858,9 +894,1724 @@
         }
       ],
       "reward": {
-        "coins": 450,
+        "coins": 280,
+        "xp": 140,
+        "hints": 3
+      }
+    },
+    {
+      "id": "zlatni-paviljon",
+      "name": {
+        "bs": "Zlatni paviljon",
+        "en": "Golden Pavilion"
+      },
+      "starsToUnlock": 37,
+      "intro": [
+        {
+          "text": {
+            "bs": "Zlatne pločice! Spoji ih kao i druge, a dobiješ dodatne bodove.",
+            "en": "Golden tiles! Match them like any other, and you get bonus points."
+          },
+          "show": "gold"
+        },
+        {
+          "text": {
+            "bs": "Strpljiv majstor ih ne juri, nego ih uzme kad ga ništa ne košta.",
+            "en": "A patient master does not chase them, he takes them when it costs nothing."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pet nivoa zlato, a onda zlato i led zajedno.",
+            "en": "Five levels of gold, then gold and ice together."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Paviljon sija. I tvoj rezultat, primijetio sam.",
+            "en": "The pavilion shines. So does your score, I noticed."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "mj-zlato-1",
+          "version": 1,
+          "name": {
+            "bs": "Zlatna kapija",
+            "en": "Golden Gate"
+          },
+          "layoutId": "mj-zlato-1",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 164000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 174000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 195000
+            }
+          ]
+        },
+        {
+          "id": "mj-zlato-4",
+          "version": 1,
+          "name": {
+            "bs": "Zlatni most",
+            "en": "Golden Bridge"
+          },
+          "layoutId": "mj-zlato-4",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 165000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 179000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 201000
+            }
+          ]
+        },
+        {
+          "id": "mj-zlato-2",
+          "version": 1,
+          "name": {
+            "bs": "Zlatni stepenik",
+            "en": "Golden Step"
+          },
+          "layoutId": "mj-zlato-2",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 159000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 175000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 195000
+            }
+          ]
+        },
+        {
+          "id": "mj-zlato-5",
+          "version": 1,
+          "name": {
+            "bs": "Zlatne ribice",
+            "en": "Goldfish Pond"
+          },
+          "layoutId": "mj-zlato-5",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 161000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 177000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 203000
+            }
+          ]
+        },
+        {
+          "id": "mj-zlato-3",
+          "version": 1,
+          "name": {
+            "bs": "Zlatni fenjer",
+            "en": "Golden Lantern"
+          },
+          "layoutId": "mj-zlato-3",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 163000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 177000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 201000
+            }
+          ]
+        },
+        {
+          "id": "mj-zlato-8",
+          "version": 1,
+          "name": {
+            "bs": "Zlato u bambusu",
+            "en": "Gold in the Bamboo"
+          },
+          "layoutId": "mj-zlato-8",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 158000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 173000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 195000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Prvo potraži parove koji otvaraju najviše pločica.",
+                "en": "Now all together. First look for pairs that free the most tiles."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mj-zlato-9",
+          "version": 1,
+          "name": {
+            "bs": "Zlatni čaj",
+            "en": "Golden Tea"
+          },
+          "layoutId": "mj-zlato-9",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 156000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 173000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 198000
+            }
+          ]
+        },
+        {
+          "id": "mj-zlato-7",
+          "version": 1,
+          "name": {
+            "bs": "Zlatni leptir",
+            "en": "Golden Butterfly"
+          },
+          "layoutId": "mj-zlato-7",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 164000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 183000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 203000
+            }
+          ]
+        },
+        {
+          "id": "mj-zlato-6",
+          "version": 1,
+          "name": {
+            "bs": "Zlatni lotos",
+            "en": "Golden Lotus"
+          },
+          "layoutId": "mj-zlato-6",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 157000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 174000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 198000
+            }
+          ]
+        },
+        {
+          "id": "mj-zlato-10",
+          "version": 1,
+          "name": {
+            "bs": "Zmajevo blago",
+            "en": "Dragon's Hoard"
+          },
+          "layoutId": "mj-zlato-10",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 162000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 177000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 202000
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 320,
+        "xp": 160,
+        "hints": 3
+      }
+    },
+    {
+      "id": "vodeni-sat",
+      "name": {
+        "bs": "Vodeni sat",
+        "en": "Water Clock"
+      },
+      "starsToUnlock": 51,
+      "intro": [
+        {
+          "text": {
+            "bs": "Hramski vodeni sat curi brže. Imaš manje vremena za svaki raspored.",
+            "en": "The temple water clock runs faster. You have less time for each layout."
+          },
+          "show": "clock"
+        },
+        {
+          "text": {
+            "bs": "Pločica sa satom daje deset sekundi više kad je spojiš. Ne zaboravi na nju.",
+            "en": "A tile with a clock gives ten extra seconds when you match it. Do not forget it."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo samo satovi, a onda satovi uz led i zlato na visokim kulama.",
+            "en": "First only clocks, then clocks with ice and gold on tall towers."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Stigao si na vrijeme. Voda u satu se smirila.",
+            "en": "You made it in time. The water in the clock has calmed."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "mj-sat-1",
+          "version": 1,
+          "name": {
+            "bs": "Oblak vremena",
+            "en": "Cloud of Time"
+          },
+          "layoutId": "mj-sat-1",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 135000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 151000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 174000
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-4",
+          "version": 1,
+          "name": {
+            "bs": "Vodeni sat",
+            "en": "Water Clock"
+          },
+          "layoutId": "mj-sat-4",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 133000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 153000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 177000
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-3",
+          "version": 1,
+          "name": {
+            "bs": "Sakura u podne",
+            "en": "Sakura at Noon"
+          },
+          "layoutId": "mj-sat-3",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 132000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 154000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 179000
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-2",
+          "version": 1,
+          "name": {
+            "bs": "Vremenski labirint",
+            "en": "Time Maze"
+          },
+          "layoutId": "mj-sat-2",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 131000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 151000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 180000
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-5",
+          "version": 1,
+          "name": {
+            "bs": "Kameni sat",
+            "en": "Stone Clock"
+          },
+          "layoutId": "mj-sat-5",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 137000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 159000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 181000
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-7",
+          "version": 1,
+          "name": {
+            "bs": "Sahat-kula",
+            "en": "Clock Keep"
+          },
+          "layoutId": "mj-sat-7",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 129000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 178000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Prvo potraži parove koji otvaraju najviše pločica.",
+                "en": "Now all together. First look for pairs that free the most tiles."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-9",
+          "version": 1,
+          "name": {
+            "bs": "Ljestve sati",
+            "en": "Ladder of Hours"
+          },
+          "layoutId": "mj-sat-9",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 135000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 156000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 186000
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-8",
+          "version": 1,
+          "name": {
+            "bs": "Tvrđava vremena",
+            "en": "Fortress of Time"
+          },
+          "layoutId": "mj-sat-8",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 124000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 145000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 171000
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-6",
+          "version": 1,
+          "name": {
+            "bs": "Zvono podneva",
+            "en": "Noon Bell"
+          },
+          "layoutId": "mj-sat-6",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 125000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 143000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 178000
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-10",
+          "version": 1,
+          "name": {
+            "bs": "Ponoćni zvonik",
+            "en": "Midnight Bell Tower"
+          },
+          "layoutId": "mj-sat-10",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 126000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 151000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 180000
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 350,
+        "xp": 180,
+        "hints": 4
+      }
+    },
+    {
+      "id": "tihi-hram",
+      "name": {
+        "bs": "Tihi hram",
+        "en": "Silent Temple"
+      },
+      "starsToUnlock": 64,
+      "intro": [
+        {
+          "text": {
+            "bs": "U tihom hramu se ne miješa često. Ponegdje imaš samo jedno miješanje, a ponegdje nijedno.",
+            "en": "In the silent temple you do not shuffle often. Sometimes you have one shuffle, sometimes none."
+          },
+          "show": "shuffle"
+        },
+        {
+          "text": {
+            "bs": "Zato prije svakog para pomisli koje pločice on otvara. Pogrešan par te može zaglaviti.",
+            "en": "So before each pair, think which tiles it frees. The wrong pair can get you stuck."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pet nivoa bez prepreka, samo pažnja. Onda tišina uz led, zlato i satove.",
+            "en": "Five levels without obstacles, just focus. Then silence with ice, gold and clocks."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Ni jednom nisi morao miješati? Pravi majstor.",
+            "en": "Not once did you need to shuffle? A true master."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "mj-tiho-1",
+          "version": 1,
+          "name": {
+            "bs": "Tiha pagoda",
+            "en": "Quiet Pagoda"
+          },
+          "layoutId": "mj-tiho-1",
+          "rules": {
+            "mahjong": {
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 152000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 175000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 201000
+            }
+          ]
+        },
+        {
+          "id": "mj-tiho-2",
+          "version": 1,
+          "name": {
+            "bs": "Mirni ribnjak",
+            "en": "Still Pond"
+          },
+          "layoutId": "mj-tiho-2",
+          "rules": {
+            "mahjong": {
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 152000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 165000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 191000
+            }
+          ]
+        },
+        {
+          "id": "mj-tiho-3",
+          "version": 1,
+          "name": {
+            "bs": "Most tišine",
+            "en": "Bridge of Silence"
+          },
+          "layoutId": "mj-tiho-3",
+          "rules": {
+            "mahjong": {
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 157000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 171000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 189000
+            }
+          ]
+        },
+        {
+          "id": "mj-tiho-4",
+          "version": 1,
+          "name": {
+            "bs": "Čajna ceremonija",
+            "en": "Tea Ceremony"
+          },
+          "layoutId": "mj-tiho-4",
+          "rules": {
+            "mahjong": {
+              "shuffles": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 134000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 160000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 184000
+            }
+          ]
+        },
+        {
+          "id": "mj-tiho-5",
+          "version": 1,
+          "name": {
+            "bs": "Leptirov let",
+            "en": "Butterfly's Flight"
+          },
+          "layoutId": "mj-tiho-5",
+          "rules": {
+            "mahjong": {
+              "shuffles": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 131000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 164000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 185000
+            }
+          ]
+        },
+        {
+          "id": "mj-tiho-8",
+          "version": 1,
+          "name": {
+            "bs": "Uspavani zmaj",
+            "en": "Sleeping Dragon"
+          },
+          "layoutId": "mj-tiho-8",
+          "rules": {
+            "mahjong": {
+              "shuffles": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 158000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 182000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 206000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Prvo potraži parove koji otvaraju najviše pločica.",
+                "en": "Now all together. First look for pairs that free the most tiles."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mj-tiho-6",
+          "version": 1,
+          "name": {
+            "bs": "Bambus u magli",
+            "en": "Bamboo in the Mist"
+          },
+          "layoutId": "mj-tiho-6",
+          "rules": {
+            "mahjong": {
+              "shuffles": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 139000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 164000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 193000
+            }
+          ]
+        },
+        {
+          "id": "mj-tiho-10",
+          "version": 1,
+          "name": {
+            "bs": "Labudova pjesma",
+            "en": "Swan Song"
+          },
+          "layoutId": "mj-tiho-10",
+          "rules": {
+            "mahjong": {
+              "shuffles": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 113000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 157000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 190000
+            }
+          ]
+        },
+        {
+          "id": "mj-tiho-7",
+          "version": 1,
+          "name": {
+            "bs": "Tiha planina",
+            "en": "Silent Mountain"
+          },
+          "layoutId": "mj-tiho-7",
+          "rules": {
+            "mahjong": {
+              "shuffles": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 88000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 136000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 174000
+            }
+          ]
+        },
+        {
+          "id": "mj-tiho-9",
+          "version": 1,
+          "name": {
+            "bs": "Kupola tišine",
+            "en": "Dome of Silence"
+          },
+          "layoutId": "mj-tiho-9",
+          "rules": {
+            "mahjong": {
+              "shuffles": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 92000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 145000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 182000
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 380,
+        "xp": 200,
+        "hints": 4
+      }
+    },
+    {
+      "id": "zmajeva-vatra",
+      "name": {
+        "bs": "Zmajeva vatra",
+        "en": "Dragon's Fire"
+      },
+      "starsToUnlock": 78,
+      "intro": [
+        {
+          "text": {
+            "bs": "Zmajeva iskra je pala na pločice. Broj kaže koliko poteza ima dok ne plane.",
+            "en": "The dragon’s spark fell on the tiles. The number says how many moves until it flares."
+          },
+          "show": "bomb"
+        },
+        {
+          "text": {
+            "bs": "Odbrojava samo dok je pločica slobodna. Spoji je prije nule, inače gubiš bodove.",
+            "en": "It counts down only while the tile is free. Match it before zero, or you lose points."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo samo iskre, a onda iskre uz sve što znaš.",
+            "en": "First only sparks, then sparks with everything you know."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Zmaj je zadovoljan. Rekao je da imaš mirne ruke.",
+            "en": "The dragon is pleased. He said you have steady hands."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "mj-vatra-2",
+          "version": 1,
+          "name": {
+            "bs": "Grmljavina",
+            "en": "Thunder"
+          },
+          "layoutId": "mj-vatra-2",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 154000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200000
+            }
+          ]
+        },
+        {
+          "id": "mj-vatra-3",
+          "version": 1,
+          "name": {
+            "bs": "Vatrena sakura",
+            "en": "Fire Sakura"
+          },
+          "layoutId": "mj-vatra-3",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 149000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 164000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 203000
+            }
+          ]
+        },
+        {
+          "id": "mj-vatra-4",
+          "version": 1,
+          "name": {
+            "bs": "Labirint fitilja",
+            "en": "Maze of Fuses"
+          },
+          "layoutId": "mj-vatra-4",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 141000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 162000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 186000
+            }
+          ]
+        },
+        {
+          "id": "mj-vatra-5",
+          "version": 1,
+          "name": {
+            "bs": "Zmajev dah",
+            "en": "Dragon's Breath"
+          },
+          "layoutId": "mj-vatra-5",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 151000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 172000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 193000
+            }
+          ]
+        },
+        {
+          "id": "mj-vatra-1",
+          "version": 1,
+          "name": {
+            "bs": "Iskra u lotosu",
+            "en": "Spark in the Lotus"
+          },
+          "layoutId": "mj-vatra-1",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 154000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 173000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 193000
+            }
+          ]
+        },
+        {
+          "id": "mj-vatra-9",
+          "version": 1,
+          "name": {
+            "bs": "Gorući toranj",
+            "en": "Burning Keep"
+          },
+          "layoutId": "mj-vatra-9",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 148000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 167000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 193000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Prvo potraži parove koji otvaraju najviše pločica.",
+                "en": "Now all together. First look for pairs that free the most tiles."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mj-vatra-7",
+          "version": 1,
+          "name": {
+            "bs": "Opsada tvrđave",
+            "en": "Fortress Siege"
+          },
+          "layoutId": "mj-vatra-7",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 148000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 169000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 203000
+            }
+          ]
+        },
+        {
+          "id": "mj-vatra-6",
+          "version": 1,
+          "name": {
+            "bs": "Zvono vatre",
+            "en": "Fire Bell"
+          },
+          "layoutId": "mj-vatra-6",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 142000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 158000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 186000
+            }
+          ]
+        },
+        {
+          "id": "mj-vatra-8",
+          "version": 1,
+          "name": {
+            "bs": "Zmajevo gnijezdo",
+            "en": "Dragon's Nest"
+          },
+          "layoutId": "mj-vatra-8",
+          "rules": {
+            "mahjong": {
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 139000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 173000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 201000
+            }
+          ]
+        },
+        {
+          "id": "mj-vatra-10",
+          "version": 1,
+          "name": {
+            "bs": "Kupola plamena",
+            "en": "Dome of Flame"
+          },
+          "layoutId": "mj-vatra-10",
+          "rules": {
+            "mahjong": {
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 145000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 162000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 188000
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 420,
         "xp": 220,
         "hints": 5
+      }
+    },
+    {
+      "id": "hram-neba",
+      "name": {
+        "bs": "Hram neba",
+        "en": "Temple of Heaven"
+      },
+      "starsToUnlock": 91,
+      "intro": [
+        {
+          "text": {
+            "bs": "Hram neba je vrh svega. Vremena je malo, a miješanje samo jedno.",
+            "en": "The Temple of Heaven is the top of everything. Time is short and there is only one shuffle."
+          }
+        },
+        {
+          "text": {
+            "bs": "Led, zlato, satovi i zmajeve iskre, svi zajedno. Pokaži šta si naučio.",
+            "en": "Ice, gold, clocks and dragon sparks, all together. Show what you have learned."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Čuješ li? Zvono zvoni. Hram se sjeća svega. I tebe će pamtiti.",
+            "en": "Do you hear it? The bell is ringing. The temple remembers everything. It will remember you too."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "mj-nebo-5",
+          "version": 1,
+          "name": {
+            "bs": "Nebeski trščak",
+            "en": "Heavenly Reeds"
+          },
+          "layoutId": "mj-nebo-5",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 120000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 135000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 156000
+            }
+          ]
+        },
+        {
+          "id": "mj-nebo-2",
+          "version": 1,
+          "name": {
+            "bs": "Iznad oblaka",
+            "en": "Above the Clouds"
+          },
+          "layoutId": "mj-nebo-2",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 122000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 138000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 165000
+            }
+          ]
+        },
+        {
+          "id": "mj-nebo-1",
+          "version": 1,
+          "name": {
+            "bs": "Nebeska pagoda",
+            "en": "Heavenly Pagoda"
+          },
+          "layoutId": "mj-nebo-1",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 117000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 134000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 159000
+            }
+          ]
+        },
+        {
+          "id": "mj-nebo-3",
+          "version": 1,
+          "name": {
+            "bs": "Kameni vrt neba",
+            "en": "Stone Garden of Heaven"
+          },
+          "layoutId": "mj-nebo-3",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 115000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 137000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 162000
+            }
+          ]
+        },
+        {
+          "id": "mj-nebo-7",
+          "version": 1,
+          "name": {
+            "bs": "Nebeski labud",
+            "en": "Heavenly Swan"
+          },
+          "layoutId": "mj-nebo-7",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 108000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 130000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 158000
+            }
+          ]
+        },
+        {
+          "id": "mj-nebo-4",
+          "version": 1,
+          "name": {
+            "bs": "Ljestve do neba",
+            "en": "Ladder to Heaven"
+          },
+          "layoutId": "mj-nebo-4",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 110000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 130000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 158000
+            }
+          ]
+        },
+        {
+          "id": "mj-nebo-6",
+          "version": 1,
+          "name": {
+            "bs": "Sveti vrh",
+            "en": "Holy Peak"
+          },
+          "layoutId": "mj-nebo-6",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 116000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 137000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 171000
+            }
+          ]
+        },
+        {
+          "id": "mj-nebo-9",
+          "version": 1,
+          "name": {
+            "bs": "Zmajev let",
+            "en": "Dragon's Flight"
+          },
+          "layoutId": "mj-nebo-9",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 112000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 133000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 161000
+            }
+          ]
+        },
+        {
+          "id": "mj-nebo-8",
+          "version": 1,
+          "name": {
+            "bs": "Zvonik neba",
+            "en": "Bell Tower of Heaven"
+          },
+          "layoutId": "mj-nebo-8",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 113000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 132000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 159000
+            }
+          ]
+        },
+        {
+          "id": "mj-nebo-10",
+          "version": 1,
+          "name": {
+            "bs": "Hram neba",
+            "en": "Temple of Heaven"
+          },
+          "layoutId": "mj-nebo-10",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 108000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 135000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 161000
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 600,
+        "xp": 300,
+        "hints": 6
       }
     }
   ]

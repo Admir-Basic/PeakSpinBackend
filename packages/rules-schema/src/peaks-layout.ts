@@ -72,6 +72,8 @@ export const PeaksTileDraftSchema = z.object({
 /** Prepreke (najviše jedna po pločici) i bonusi (najviše jedan). */
 export const TILE_OBSTACLES = ['lockedByKey', 'ice', 'bomb', 'suitLock'] as const;
 export const TILE_BONUSES = ['gold', 'clock'] as const;
+/** prepreke koje Mahjong pločica ne može imati */
+export const MAHJONG_FORBIDDEN = ['lockedByKey', 'suitLock'] as const;
 export type PeaksTileDraft = z.infer<typeof PeaksTileDraftSchema>;
 
 export const PeaksTileSchema = PeaksTileDraftSchema.extend({
@@ -210,8 +212,9 @@ export function validateMahjongLayout(tiles: readonly PeaksTileDraft[]): string[
   const errors: string[] = [];
   if (tiles.length % 2 !== 0) errors.push(`Mahjong treba paran broj pločica (sada ${tiles.length})`);
   if (tiles.length > MAHJONG_MAX_TILES) errors.push(`Mahjong ima najviše ${MAHJONG_MAX_TILES} pločica (sada ${tiles.length})`);
-  if (tiles.some((t) => t.kind !== 'card' || [...TILE_OBSTACLES, ...TILE_BONUSES].some((k) => t[k] !== undefined)))
-    errors.push('Mahjong nema ključeve, lance, džokere ni druge prepreke');
+  // 2026-11-30: led, bomba, zlatna i sat rade i na pločicama; ključ, lanac, lokot boje i džoker ne (par su dvije obične pločice)
+  if (tiles.some((t) => t.kind !== 'card' || MAHJONG_FORBIDDEN.some((k) => t[k] !== undefined)))
+    errors.push('Mahjong nema ključeve, lance, lokote boje ni džokere (led, bomba, zlatna i sat mogu)');
   for (let i = 0; i < tiles.length; i++)
     for (let j = i + 1; j < tiles.length; j++) {
       const a = tiles[i]!;

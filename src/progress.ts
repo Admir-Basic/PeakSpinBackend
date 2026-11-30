@@ -61,6 +61,8 @@ export function contribution(g: Goal, f: GameFacts): number {
     campaignStars: f.newStars ?? 0,
     campaignChapters: f.chaptersCompleted ?? 0,
     campaignPerfect: f.perfectLevels ?? 0,
+    solved: f.countsAsGame !== false && f.solved ? 1 : 0,
+    kockiceTarget: f.countsAsGame !== false && f.gameId === 'kockice' && f.targetReached ? 1 : 0,
   };
   return m[g.metric];
 }

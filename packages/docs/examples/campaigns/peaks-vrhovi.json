@@ -1,7 +1,7 @@
 {
   "id": "peaks-vrhovi",
   "game": "peaks",
-  "version": 1,
+  "version": 2,
   "name": {
     "bs": "Vrhovi koji spavaju",
     "en": "Sleeping Peaks"
@@ -32,6 +32,14 @@
           "text": {
             "bs": "Planine su zaspale pod snijegom. Svaki očišćen sto pali vatru na jednom vrhu.",
             "en": "The mountains fell asleep under the snow. Every cleared table lights a fire on one peak."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Vatre na prvim vrhovima gore! A tek smo počeli.",
+            "en": "Fires burn on the first peaks! And we have only just begun."
           }
         }
       ],
@@ -115,199 +123,6 @@
           ]
         },
         {
-          "id": "golf-1",
-          "version": 1,
-          "name": {
-            "bs": "Golf",
-            "en": "Golf"
-          },
-          "layoutId": "golf-1",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 41700
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 54900
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 85200
-            }
-          ]
-        },
-        {
-          "id": "pyramid-1",
-          "version": 1,
-          "name": {
-            "bs": "Piramida",
-            "en": "Pyramid"
-          },
-          "layoutId": "pyramid-1",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 32900
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 42300
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 71700
-            }
-          ]
-        },
-        {
-          "id": "obst-ice",
-          "version": 1,
-          "name": {
-            "bs": "Ledeni vrhovi",
-            "en": "Frozen peaks"
-          },
-          "layoutId": "obst-ice",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 58000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 82000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 120000
-            }
-          ]
-        },
-        {
-          "id": "obst-bombs",
-          "version": 1,
-          "name": {
-            "bs": "Barutana",
-            "en": "Powder keg"
-          },
-          "layoutId": "obst-bombs",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 73000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 99500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 127000
-            }
-          ]
-        },
-        {
-          "id": "obst-locks",
-          "version": 1,
-          "name": {
-            "bs": "Crveno i crno",
-            "en": "Red and black"
-          },
-          "layoutId": "obst-locks",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 52500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 66500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 85500
-            }
-          ]
-        },
-        {
-          "id": "obst-pyramid",
-          "version": 1,
-          "name": {
-            "bs": "Zamrznuta piramida",
-            "en": "Frozen pyramid"
-          },
-          "layoutId": "obst-pyramid",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 35000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 45000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 69000
-            }
-          ]
-        }
-      ],
-      "reward": {
-        "coins": 200,
-        "xp": 100,
-        "hints": 3
-      }
-    },
-    {
-      "id": "tri-vrha",
-      "name": {
-        "bs": "Tri vrha",
-        "en": "Three Peaks"
-      },
-      "starsToUnlock": 12,
-      "intro": [
-        {
-          "text": {
-            "bs": "Vidiš ona tri vrha? Kad su vatre na njima gorjele, cijela dolina je bila zelena.",
-            "en": "See those three peaks? When fires burned on them, the whole valley was green."
-          }
-        },
-        {
-          "text": {
-            "bs": "Karta za jedan veća ili manja. Lako za reći, a?",
-            "en": "One card higher or lower. Easy to say, eh?"
-          }
-        }
-      ],
-      "outro": [
-        {
-          "text": {
-            "bs": "Tri vatre gore! Osjećaš li? Vjetar je već topliji.",
-            "en": "Three fires burning! Feel that? The wind is already warmer."
-          }
-        }
-      ],
-      "levels": [
-        {
           "id": "c-tp-brezuljci",
           "version": 1,
           "name": {
@@ -330,32 +145,6 @@
               "metric": "score",
               "op": "gte",
               "value": 96000
-            }
-          ]
-        },
-        {
-          "id": "c-tp-lanac",
-          "version": 1,
-          "name": {
-            "bs": "Planinski lanac",
-            "en": "Mountain Chain"
-          },
-          "layoutId": "c-tp-lanac",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 69500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 97000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 127000
             }
           ]
         },
@@ -464,40 +253,6 @@
           ]
         },
         {
-          "id": "c-tp-gigant",
-          "version": 1,
-          "name": {
-            "bs": "Gigant",
-            "en": "The Giant"
-          },
-          "layoutId": "c-tp-gigant",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 19000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 29000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 49500
-            }
-          ],
-          "story": [
-            {
-              "text": {
-                "bs": "Gigant! Jedan vrh, ali visok kao tri. Penji se strpljivo.",
-                "en": "The Giant! One peak, but as tall as three. Climb patiently."
-              }
-            }
-          ]
-        },
-        {
           "id": "c-tp-blizanci",
           "version": 1,
           "name": {
@@ -520,32 +275,6 @@
               "metric": "score",
               "op": "gte",
               "value": 104500
-            }
-          ]
-        },
-        {
-          "id": "c-tp-greben",
-          "version": 1,
-          "name": {
-            "bs": "Greben",
-            "en": "The Ridge"
-          },
-          "layoutId": "c-tp-greben",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 71500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 103000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 134500
             }
           ]
         },
@@ -577,7 +306,943 @@
         }
       ],
       "reward": {
-        "coins": 250,
+        "coins": 150,
+        "xp": 80,
+        "hints": 2
+      }
+    },
+    {
+      "id": "kovacnica",
+      "name": {
+        "bs": "Kovačnica",
+        "en": "The Forge"
+      },
+      "starsToUnlock": 13,
+      "intro": [
+        {
+          "text": {
+            "bs": "Vidiš ove lance? Karta pod lancem je zaključana, ne možeš je uzeti.",
+            "en": "See these chains? A card under a chain is locked, you cannot take it."
+          },
+          "show": "key"
+        },
+        {
+          "text": {
+            "bs": "Negdje na stolu je ključ iste boje. Odigraj ga kao običnu kartu i lanci te boje padnu.",
+            "en": "Somewhere on the table is a key of the same colour. Play it like a normal card and the chains of that colour fall."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvih pet nivoa vježbamo samo ključeve. Poslije ih bude više, na većim stolovima.",
+            "en": "For the first five levels we practise only keys. Then there will be more of them, on bigger tables."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Kovač bi bio ponosan. Nijedan lanac te nije zaustavio.",
+            "en": "The smith would be proud. Not one chain stopped you."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "pk-kljuc-1",
+          "version": 1,
+          "name": {
+            "bs": "Prva brava",
+            "en": "First Lock"
+          },
+          "layoutId": "pk-kljuc-1",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 53000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 68000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 89000
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-3",
+          "version": 1,
+          "name": {
+            "bs": "Lanac u dolini",
+            "en": "Chain in the Valley"
+          },
+          "layoutId": "pk-kljuc-3",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 52500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 76500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 93000
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-2",
+          "version": 1,
+          "name": {
+            "bs": "Kovačev ključ",
+            "en": "Smith's Key"
+          },
+          "layoutId": "pk-kljuc-2",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 59500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 85500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 114500
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-4",
+          "version": 1,
+          "name": {
+            "bs": "Dva ključa",
+            "en": "Two Keys"
+          },
+          "layoutId": "pk-kljuc-4",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 62500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 82500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 114000
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-5",
+          "version": 1,
+          "name": {
+            "bs": "Blizanci pod ključem",
+            "en": "Twins Under Lock"
+          },
+          "layoutId": "pk-kljuc-5",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 44000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 65500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 92500
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-8",
+          "version": 1,
+          "name": {
+            "bs": "Gvozdeni lanac",
+            "en": "Iron Chain"
+          },
+          "layoutId": "pk-kljuc-8",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 59500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 81000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 104500
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad više ključeva i veći stolovi. Pazi koji lanac otvaraš prvi.",
+                "en": "Now more keys and bigger tables. Mind which chain you open first."
+              }
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-6",
+          "version": 1,
+          "name": {
+            "bs": "Kovani štit",
+            "en": "Forged Shield"
+          },
+          "layoutId": "pk-kljuc-6",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 45000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 65500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 93000
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-9",
+          "version": 1,
+          "name": {
+            "bs": "Okovani gigant",
+            "en": "Chained Giant"
+          },
+          "layoutId": "pk-kljuc-9",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 18500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 33000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 53000
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-10",
+          "version": 1,
+          "name": {
+            "bs": "Kruna od gvožđa",
+            "en": "Iron Crown"
+          },
+          "layoutId": "pk-kljuc-10",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 58000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 82000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 112000
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-7",
+          "version": 1,
+          "name": {
+            "bs": "Greben lanaca",
+            "en": "Ridge of Chains"
+          },
+          "layoutId": "pk-kljuc-7",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 66500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 93500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 123500
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "xp": 100,
+        "hints": 2
+      }
+    },
+    {
+      "id": "ledeno-jezero",
+      "name": {
+        "bs": "Ledeno jezero",
+        "en": "Frozen Lake"
+      },
+      "starsToUnlock": 27,
+      "intro": [
+        {
+          "text": {
+            "bs": "Brrr. Ova karta je zaleđena. Dok je pod ledom, ne možeš je odigrati.",
+            "en": "Brrr. This card is frozen. While it is under ice, you cannot play it."
+          },
+          "show": "ice"
+        },
+        {
+          "text": {
+            "bs": "Svaka karta koju uzmeš sa stola otopi po jedan sloj leda na svim zaleđenim kartama. Debeli led treba dvije.",
+            "en": "Every card you take from the table melts one layer of ice on all frozen cards. Thick ice needs two."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo samo led, a od šestog nivoa led i ključevi zajedno.",
+            "en": "First only ice, and from the sixth level ice and keys together."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Jezero se otopilo, a ribe su ti mahale. Mislim da su mahale.",
+            "en": "The lake has thawed, and the fish waved at you. I think they waved."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "pk-led-2",
+          "version": 1,
+          "name": {
+            "bs": "Smrznuti brežuljci",
+            "en": "Frozen Hills"
+          },
+          "layoutId": "pk-led-2",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 51000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 68500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 85000
+            }
+          ]
+        },
+        {
+          "id": "pk-led-3",
+          "version": 1,
+          "name": {
+            "bs": "Ledeni štit",
+            "en": "Ice Shield"
+          },
+          "layoutId": "pk-led-3",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 42000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 62500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 87000
+            }
+          ]
+        },
+        {
+          "id": "pk-led-1",
+          "version": 1,
+          "name": {
+            "bs": "Inje",
+            "en": "Hoarfrost"
+          },
+          "layoutId": "pk-led-1",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 55500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 76500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 104500
+            }
+          ]
+        },
+        {
+          "id": "pk-led-5",
+          "version": 1,
+          "name": {
+            "bs": "Četiri sante",
+            "en": "Four Floes"
+          },
+          "layoutId": "pk-led-5",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 57000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 85500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 106000
+            }
+          ]
+        },
+        {
+          "id": "pk-led-4",
+          "version": 1,
+          "name": {
+            "bs": "Ledeni blizanci",
+            "en": "Ice Twins"
+          },
+          "layoutId": "pk-led-4",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 48000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 66000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 89000
+            }
+          ]
+        },
+        {
+          "id": "pk-led-8",
+          "version": 1,
+          "name": {
+            "bs": "Okovano jezero",
+            "en": "Chained Lake"
+          },
+          "layoutId": "pk-led-8",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 58000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 76000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 96500
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što znaš, zajedno! Polako, gledaj cijeli sto prije prvog poteza.",
+                "en": "Now everything you know, together! Easy does it, look at the whole table before your first move."
+              }
+            }
+          ]
+        },
+        {
+          "id": "pk-led-6",
+          "version": 1,
+          "name": {
+            "bs": "Smrznuta brava",
+            "en": "Frozen Lock"
+          },
+          "layoutId": "pk-led-6",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 40000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 62000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 95500
+            }
+          ]
+        },
+        {
+          "id": "pk-led-7",
+          "version": 1,
+          "name": {
+            "bs": "Ledeni greben",
+            "en": "Icy Ridge"
+          },
+          "layoutId": "pk-led-7",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 68500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 99500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 139500
+            }
+          ]
+        },
+        {
+          "id": "pk-led-9",
+          "version": 1,
+          "name": {
+            "bs": "Kristalna kruna",
+            "en": "Crystal Crown"
+          },
+          "layoutId": "pk-led-9",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 67000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 86000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 110500
+            }
+          ]
+        },
+        {
+          "id": "pk-led-10",
+          "version": 1,
+          "name": {
+            "bs": "Ledeni gigant",
+            "en": "Ice Giant"
+          },
+          "layoutId": "pk-led-10",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 15500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 20000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 28500
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 220,
+        "xp": 110,
+        "hints": 3
+      }
+    },
+    {
+      "id": "zlatni-rudnik",
+      "name": {
+        "bs": "Zlatni rudnik",
+        "en": "Gold Mine"
+      },
+      "starsToUnlock": 40,
+      "intro": [
+        {
+          "text": {
+            "bs": "Zlatna karta! Igra se kao svaka druga, ali kad je odigraš, dobiješ dodatne bodove.",
+            "en": "A gold card! It plays like any other, but when you play it, you get bonus points."
+          },
+          "show": "gold"
+        },
+        {
+          "text": {
+            "bs": "Ne žuri na nju odmah. Ponekad je bolje sačuvati niz pa uzeti zlato na kraju.",
+            "en": "Do not rush for it. Sometimes it is better to keep your run going and take the gold at the end."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pet nivoa samo zlato, a onda zlato, led i ključevi.",
+            "en": "Five levels of just gold, then gold, ice and keys."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Džepovi puni zlata! Ja sam kompas, ne treba mi ništa. Ali hvala što pitaš.",
+            "en": "Pockets full of gold! I am a compass, I need nothing. But thanks for asking."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "pk-zlato-1",
+          "version": 1,
+          "name": {
+            "bs": "Prvi grumen",
+            "en": "First Nugget"
+          },
+          "layoutId": "pk-zlato-1",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 63500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 80000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100000
+            }
+          ]
+        },
+        {
+          "id": "pk-zlato-2",
+          "version": 1,
+          "name": {
+            "bs": "Zlatna dolina",
+            "en": "Golden Valley"
+          },
+          "layoutId": "pk-zlato-2",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 57000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 79000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 101000
+            }
+          ]
+        },
+        {
+          "id": "pk-zlato-4",
+          "version": 1,
+          "name": {
+            "bs": "Zlatni štit",
+            "en": "Golden Shield"
+          },
+          "layoutId": "pk-zlato-4",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 60000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 82500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 103000
+            }
+          ]
+        },
+        {
+          "id": "pk-zlato-3",
+          "version": 1,
+          "name": {
+            "bs": "Tri žile",
+            "en": "Three Veins"
+          },
+          "layoutId": "pk-zlato-3",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 68500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 93000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 124500
+            }
+          ]
+        },
+        {
+          "id": "pk-zlato-5",
+          "version": 1,
+          "name": {
+            "bs": "Četiri okna",
+            "en": "Four Shafts"
+          },
+          "layoutId": "pk-zlato-5",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 77000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 107500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 140000
+            }
+          ]
+        },
+        {
+          "id": "pk-zlato-8",
+          "version": 1,
+          "name": {
+            "bs": "Rudarski lanac",
+            "en": "Miner's Chain"
+          },
+          "layoutId": "pk-zlato-8",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 60000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 87500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 116500
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što znaš, zajedno! Polako, gledaj cijeli sto prije prvog poteza.",
+                "en": "Now everything you know, together! Easy does it, look at the whole table before your first move."
+              }
+            }
+          ]
+        },
+        {
+          "id": "pk-zlato-6",
+          "version": 1,
+          "name": {
+            "bs": "Smrznuto zlato",
+            "en": "Frozen Gold"
+          },
+          "layoutId": "pk-zlato-6",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 54500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 74000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 104000
+            }
+          ]
+        },
+        {
+          "id": "pk-zlato-7",
+          "version": 1,
+          "name": {
+            "bs": "Zaključani trezor",
+            "en": "Locked Vault"
+          },
+          "layoutId": "pk-zlato-7",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 79500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 112000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 144500
+            }
+          ]
+        },
+        {
+          "id": "pk-zlato-9",
+          "version": 1,
+          "name": {
+            "bs": "Zlatna kruna",
+            "en": "Golden Crown"
+          },
+          "layoutId": "pk-zlato-9",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 73500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 96000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 123500
+            }
+          ]
+        },
+        {
+          "id": "pk-zlato-10",
+          "version": 1,
+          "name": {
+            "bs": "Planina zlata",
+            "en": "Mountain of Gold"
+          },
+          "layoutId": "pk-zlato-10",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 20000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 26000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 34000
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 300,
         "xp": 120,
         "hints": 3
       }
@@ -588,18 +1253,25 @@
         "bs": "Zelena dolina",
         "en": "Green Valley"
       },
-      "starsToUnlock": 25,
+      "starsToUnlock": 54,
       "intro": [
         {
           "text": {
-            "bs": "Dolje u dolini pastiri igraju golf kartama. Kolone su ti livade.",
-            "en": "Down in the valley, shepherds play golf with cards. The columns are your meadows."
+            "bs": "Dolje u dolini igra se Golf. Karte su u kolonama i sve su licem gore.",
+            "en": "Down in the valley they play Golf. The cards are in columns and all face up."
+          },
+          "show": "golf"
+        },
+        {
+          "text": {
+            "bs": "Uzimaš samo donju kartu iz kolone, za jedan veću ili manju. Ovdje K i A se ne vežu.",
+            "en": "You take only the bottom card of a column, one higher or lower. Here K and A do not connect."
           }
         },
         {
           "text": {
-            "bs": "Ovdje nema drugog odlagališta, pa planiraj niz unaprijed.",
-            "en": "There is no second pile here, so plan your run ahead."
+            "bs": "Prvo čist Golf, a od šestog nivoa i prepreke koje već znaš.",
+            "en": "First pure Golf, then from the sixth level the obstacles you already know."
           }
         }
       ],
@@ -612,6 +1284,32 @@
         }
       ],
       "levels": [
+        {
+          "id": "golf-1",
+          "version": 1,
+          "name": {
+            "bs": "Golf",
+            "en": "Golf"
+          },
+          "layoutId": "golf-1",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 41700
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 54900
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 85200
+            }
+          ]
+        },
         {
           "id": "c-golf-livada",
           "version": 1,
@@ -691,118 +1389,6 @@
           ]
         },
         {
-          "id": "c-golf-klasik",
-          "version": 1,
-          "name": {
-            "bs": "Klasični teren",
-            "en": "Classic Course"
-          },
-          "layoutId": "c-golf-klasik",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 50000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 61000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 79000
-            }
-          ]
-        },
-        {
-          "id": "c-golf-sirok",
-          "version": 1,
-          "name": {
-            "bs": "Široko polje",
-            "en": "Wide Field"
-          },
-          "layoutId": "c-golf-sirok",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 65000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 82500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 102500
-            }
-          ]
-        },
-        {
-          "id": "c-golf-zubi",
-          "version": 1,
-          "name": {
-            "bs": "Zupci",
-            "en": "Teeth"
-          },
-          "layoutId": "c-golf-zubi",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 42500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 53500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 72000
-            }
-          ],
-          "story": [
-            {
-              "text": {
-                "bs": "Ove kolone su kao zubi starog vuka. Pazi na duge nizove.",
-                "en": "These columns are like an old wolf’s teeth. Watch out for long runs."
-              }
-            }
-          ]
-        },
-        {
-          "id": "c-golf-osam",
-          "version": 1,
-          "name": {
-            "bs": "Osam staza",
-            "en": "Eight Lanes"
-          },
-          "layoutId": "c-golf-osam",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 50500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 74500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 97000
-            }
-          ]
-        },
-        {
           "id": "c-golf-stepenice",
           "version": 1,
           "name": {
@@ -829,39 +1415,749 @@
           ]
         },
         {
-          "id": "c-golf-tornjevi",
+          "id": "pk-golf-8",
           "version": 1,
           "name": {
-            "bs": "Tornjevi",
-            "en": "Towers"
+            "bs": "Zlatno polje",
+            "en": "Golden Field"
           },
-          "layoutId": "c-golf-tornjevi",
+          "layoutId": "pk-golf-8",
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 42000
+              "value": 71000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 63000
+              "value": 89000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 79000
+              "value": 110000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "I u Golfu rade ključevi, led i zlato. Isto pravilo, druge livade.",
+                "en": "Keys, ice and gold work in Golf too. Same rules, different meadows."
+              }
             }
           ]
         },
         {
-          "id": "c-golf-visoki",
+          "id": "pk-golf-7",
           "version": 1,
           "name": {
-            "bs": "Visoka trava",
-            "en": "Tall Grass"
+            "bs": "Mrazni zupci",
+            "en": "Frosty Teeth"
           },
-          "layoutId": "c-golf-visoki",
+          "layoutId": "pk-golf-7",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 43500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 56500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 72500
+            }
+          ]
+        },
+        {
+          "id": "pk-golf-6",
+          "version": 1,
+          "name": {
+            "bs": "Pastirov ključ",
+            "en": "Shepherd's Key"
+          },
+          "layoutId": "pk-golf-6",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 61500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 79500
+            }
+          ]
+        },
+        {
+          "id": "pk-golf-10",
+          "version": 1,
+          "name": {
+            "bs": "Tornjevi doline",
+            "en": "Valley Towers"
+          },
+          "layoutId": "pk-golf-10",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 41500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 60000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 85500
+            }
+          ]
+        },
+        {
+          "id": "pk-golf-9",
+          "version": 1,
+          "name": {
+            "bs": "Smrznuta trava",
+            "en": "Frozen Grass"
+          },
+          "layoutId": "pk-golf-9",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 33500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 57000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 83000
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 300,
+        "xp": 140,
+        "hints": 3
+      }
+    },
+    {
+      "id": "sahat-kula",
+      "name": {
+        "bs": "Sahat-kula",
+        "en": "Clock Tower"
+      },
+      "starsToUnlock": 67,
+      "intro": [
+        {
+          "text": {
+            "bs": "Karta sa satom! Kad je odigraš, dobiješ nekoliko sekundi više na satu.",
+            "en": "A card with a clock! When you play it, you get a few extra seconds on the timer."
+          },
+          "show": "clock"
+        },
+        {
+          "text": {
+            "bs": "Kad vrijeme curi, potraži sat na stolu. Kazaljke volimo, naravno.",
+            "en": "When time runs low, look for a clock on the table. We love hands, of course."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pet nivoa samo satovi, pa satovi uz led, ključeve i zlato.",
+            "en": "Five levels of just clocks, then clocks with ice, keys and gold."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Sahat-kula opet otkucava. Tik-tak, kao moje srce. Ako ga imam.",
+            "en": "The clock tower ticks again. Tick-tock, like my heart. If I have one."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "pk-sat-3",
+          "version": 1,
+          "name": {
+            "bs": "Sunčani sat",
+            "en": "Sundial"
+          },
+          "layoutId": "pk-sat-3",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 68500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 92500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 117500
+            }
+          ]
+        },
+        {
+          "id": "pk-sat-1",
+          "version": 1,
+          "name": {
+            "bs": "Tik-tak",
+            "en": "Tick-Tock"
+          },
+          "layoutId": "pk-sat-1",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 69000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 95000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 121000
+            }
+          ]
+        },
+        {
+          "id": "pk-sat-5",
+          "version": 1,
+          "name": {
+            "bs": "Četiri kazaljke",
+            "en": "Four Hands"
+          },
+          "layoutId": "pk-sat-5",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 77000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 115500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 152000
+            }
+          ]
+        },
+        {
+          "id": "pk-sat-2",
+          "version": 1,
+          "name": {
+            "bs": "Livada sati",
+            "en": "Meadow of Hours"
+          },
+          "layoutId": "pk-sat-2",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 43000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 64000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 86500
+            }
+          ]
+        },
+        {
+          "id": "pk-sat-4",
+          "version": 1,
+          "name": {
+            "bs": "Pješčani sat",
+            "en": "Hourglass"
+          },
+          "layoutId": "pk-sat-4",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 42500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 56000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 83500
+            }
+          ]
+        },
+        {
+          "id": "obst-ice",
+          "version": 1,
+          "name": {
+            "bs": "Ledeni vrhovi",
+            "en": "Frozen peaks"
+          },
+          "layoutId": "obst-ice",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 58000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 82000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 120000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što znaš, zajedno! Polako, gledaj cijeli sto prije prvog poteza.",
+                "en": "Now everything you know, together! Easy does it, look at the whole table before your first move."
+              }
+            }
+          ]
+        },
+        {
+          "id": "pk-sat-7",
+          "version": 1,
+          "name": {
+            "bs": "Smrznuto vrijeme",
+            "en": "Frozen Time"
+          },
+          "layoutId": "pk-sat-7",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 47500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 65500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 90000
+            }
+          ]
+        },
+        {
+          "id": "pk-sat-9",
+          "version": 1,
+          "name": {
+            "bs": "Ponoć na grebenu",
+            "en": "Midnight on the Ridge"
+          },
+          "layoutId": "pk-sat-9",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 82500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 108000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 139500
+            }
+          ]
+        },
+        {
+          "id": "pk-sat-8",
+          "version": 1,
+          "name": {
+            "bs": "Osam sati",
+            "en": "Eight Hours"
+          },
+          "layoutId": "pk-sat-8",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 55000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 72000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 97000
+            }
+          ]
+        },
+        {
+          "id": "pk-sat-10",
+          "version": 1,
+          "name": {
+            "bs": "Sahat-kula",
+            "en": "Clock Tower"
+          },
+          "layoutId": "pk-sat-10",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 44000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 59500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 80500
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 320,
+        "xp": 150,
+        "hints": 3
+      }
+    },
+    {
+      "id": "kraljevska-riznica",
+      "name": {
+        "bs": "Kraljevska riznica",
+        "en": "Royal Treasury"
+      },
+      "starsToUnlock": 81,
+      "intro": [
+        {
+          "text": {
+            "bs": "Lokot u boji! Karta pod njim se otvori tek kad sa stola odigraš toliko karata te boje.",
+            "en": "A coloured padlock! The card under it opens only once you play that many cards of its colour from the table."
+          },
+          "show": "lock"
+        },
+        {
+          "text": {
+            "bs": "Crveni lokot traži srca i karo, crni traži pik i tref. Broj na lokotu kaže koliko još.",
+            "en": "A red padlock wants hearts and diamonds, a black one wants spades and clubs. The number shows how many more."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo samo lokoti, a od šestog nivoa sve što smo naučili.",
+            "en": "First only padlocks, and from the sixth level everything we have learned."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Riznica je otvorena! Kralj je rekao da možeš zadržati ključeve. Lijepo od njega.",
+            "en": "The treasury is open! The king said you may keep the keys. Nice of him."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "pk-lokot-1",
+          "version": 1,
+          "name": {
+            "bs": "Crveni lokot",
+            "en": "Red Padlock"
+          },
+          "layoutId": "pk-lokot-1",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 52000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 70500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 97000
+            }
+          ]
+        },
+        {
+          "id": "pk-lokot-4",
+          "version": 1,
+          "name": {
+            "bs": "Tri brave",
+            "en": "Three Locks"
+          },
+          "layoutId": "pk-lokot-4",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 53000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 73500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 97000
+            }
+          ]
+        },
+        {
+          "id": "pk-lokot-2",
+          "version": 1,
+          "name": {
+            "bs": "Crno i crveno",
+            "en": "Red and Black"
+          },
+          "layoutId": "pk-lokot-2",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 58000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 84500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 117500
+            }
+          ]
+        },
+        {
+          "id": "pk-lokot-3",
+          "version": 1,
+          "name": {
+            "bs": "Riznica",
+            "en": "The Treasury"
+          },
+          "layoutId": "pk-lokot-3",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 47000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 62500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 82500
+            }
+          ]
+        },
+        {
+          "id": "pk-lokot-5",
+          "version": 1,
+          "name": {
+            "bs": "Stepenice riznice",
+            "en": "Treasury Stairs"
+          },
+          "layoutId": "pk-lokot-5",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 37500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 52500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 67000
+            }
+          ]
+        },
+        {
+          "id": "obst-locks",
+          "version": 1,
+          "name": {
+            "bs": "Crveno i crno",
+            "en": "Red and black"
+          },
+          "layoutId": "obst-locks",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 52500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 66500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 85500
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što znaš, zajedno! Polako, gledaj cijeli sto prije prvog poteza.",
+                "en": "Now everything you know, together! Easy does it, look at the whole table before your first move."
+              }
+            }
+          ]
+        },
+        {
+          "id": "pk-lokot-9",
+          "version": 1,
+          "name": {
+            "bs": "Lanac brava",
+            "en": "Chain of Locks"
+          },
+          "layoutId": "pk-lokot-9",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 64500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 84500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 107000
+            }
+          ]
+        },
+        {
+          "id": "pk-lokot-7",
+          "version": 1,
+          "name": {
+            "bs": "Kraljevska kruna",
+            "en": "Royal Crown"
+          },
+          "layoutId": "pk-lokot-7",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 70500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 97500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 132500
+            }
+          ]
+        },
+        {
+          "id": "pk-lokot-10",
+          "version": 1,
+          "name": {
+            "bs": "Velika riznica",
+            "en": "Great Treasury"
+          },
+          "layoutId": "pk-lokot-10",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 21000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 28000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 38500
+            }
+          ]
+        },
+        {
+          "id": "pk-lokot-8",
+          "version": 1,
+          "name": {
+            "bs": "Čuvar riznice",
+            "en": "Treasury Guard"
+          },
+          "layoutId": "pk-lokot-8",
           "goals": [
             {
               "metric": "score",
@@ -871,20 +2167,20 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 55000
+              "value": 54500
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 74500
+              "value": 78500
             }
           ]
         }
       ],
       "reward": {
-        "coins": 250,
-        "xp": 120,
-        "hints": 3
+        "coins": 350,
+        "xp": 160,
+        "hints": 4
       }
     },
     {
@@ -893,12 +2189,25 @@
         "bs": "Kamena piramida",
         "en": "Stone Pyramid"
       },
-      "starsToUnlock": 39,
+      "starsToUnlock": 94,
       "intro": [
         {
           "text": {
-            "bs": "Stari graditelji su složili piramidu od karata. Parovi daju 13, a kralj ide sam.",
-            "en": "Old builders stacked a pyramid of cards. Pairs make 13, and the king goes alone."
+            "bs": "Stari graditelji su složili piramidu od karata. Ovdje se karte uzimaju u parovima.",
+            "en": "Old builders stacked a pyramid of cards. Here cards are taken in pairs."
+          },
+          "show": "pyramid"
+        },
+        {
+          "text": {
+            "bs": "Dvije slobodne karte koje zajedno daju 13 idu sa stola. Kralj vrijedi 13, pa ide sam.",
+            "en": "Two free cards that add up to 13 leave the table. The king is worth 13, so it goes alone."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pet čistih piramida, a onda piramide sa preprekama.",
+            "en": "Five pure pyramids, then pyramids with obstacles."
           }
         }
       ],
@@ -912,54 +2221,28 @@
       ],
       "levels": [
         {
-          "id": "c-pyr-blizanke",
+          "id": "pyramid-1",
           "version": 1,
           "name": {
-            "bs": "Blizanke",
-            "en": "Twin Pyramids"
+            "bs": "Piramida",
+            "en": "Pyramid"
           },
-          "layoutId": "c-pyr-blizanke",
+          "layoutId": "pyramid-1",
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 33500
+              "value": 32900
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 51000
+              "value": 42300
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 66500
-            }
-          ]
-        },
-        {
-          "id": "c-pyr-dvorci",
-          "version": 1,
-          "name": {
-            "bs": "Dva dvorca",
-            "en": "Two Castles"
-          },
-          "layoutId": "c-pyr-dvorci",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 59500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 73500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 92000
+              "value": 71700
             }
           ]
         },
@@ -1016,32 +2299,6 @@
           ]
         },
         {
-          "id": "c-pyr-velika",
-          "version": 1,
-          "name": {
-            "bs": "Velika piramida",
-            "en": "Great Pyramid"
-          },
-          "layoutId": "c-pyr-velika",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 35000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 48500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 65000
-            }
-          ]
-        },
-        {
           "id": "c-pyr-sest",
           "version": 1,
           "name": {
@@ -1094,253 +2351,18 @@
           ]
         },
         {
-          "id": "c-pyr-hram",
+          "id": "pk-pir-7",
           "version": 1,
           "name": {
-            "bs": "Hram sunca",
-            "en": "Sun Temple"
+            "bs": "Sestre piramide",
+            "en": "Sister Pyramids"
           },
-          "layoutId": "c-pyr-hram",
+          "layoutId": "pk-pir-7",
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 31500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 50000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 75000
-            }
-          ]
-        },
-        {
-          "id": "c-pyr-obrnuta",
-          "version": 1,
-          "name": {
-            "bs": "Obrnuta",
-            "en": "Upside Down"
-          },
-          "layoutId": "c-pyr-obrnuta",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 23500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 43000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 63500
-            }
-          ],
-          "story": [
-            {
-              "text": {
-                "bs": "Naopako? Nema veze, i ja ponekad pokazujem jug. Zbir je i dalje 13.",
-                "en": "Upside down? No matter, I sometimes point south too. The sum is still 13."
-              }
-            }
-          ]
-        },
-        {
-          "id": "c-pyr-faraon",
-          "version": 1,
-          "name": {
-            "bs": "Faraon",
-            "en": "The Pharaoh"
-          },
-          "layoutId": "c-pyr-faraon",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 32500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 47500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 69000
-            }
-          ]
-        }
-      ],
-      "reward": {
-        "coins": 300,
-        "xp": 150,
-        "hints": 3
-      }
-    },
-    {
-      "id": "ledeni-greben",
-      "name": {
-        "bs": "Ledeni greben",
-        "en": "Icy Ridge"
-      },
-      "starsToUnlock": 52,
-      "intro": [
-        {
-          "text": {
-            "bs": "Brrr. Na grebenu je sve zaleđeno, zaključano, a negdje i šišti.",
-            "en": "Brrr. On the ridge everything is frozen, locked, and somewhere something is hissing."
-          }
-        },
-        {
-          "text": {
-            "bs": "Led se topi dok igraš, lokot traži karte svoje boje, a bombu ne ostavljaj dugo.",
-            "en": "Ice melts as you play, a padlock wants cards of its colour, and do not leave a bomb for long."
-          }
-        }
-      ],
-      "outro": [
-        {
-          "text": {
-            "bs": "Prošli smo greben! Ostao je još samo jedan vrh. Onaj najviši.",
-            "en": "We crossed the ridge! Only one peak remains. The highest one."
-          }
-        }
-      ],
-      "levels": [
-        {
-          "id": "c-ob-kljucar",
-          "version": 1,
-          "name": {
-            "bs": "Ključar",
-            "en": "Keymaster"
-          },
-          "layoutId": "c-ob-kljucar",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 64000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 86000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 116500
-            }
-          ],
-          "story": [
-            {
-              "text": {
-                "bs": "Ključ otvara lance. Prvo oslobodi ključ, pa karte ispod lanca.",
-                "en": "A key opens chains. Free the key first, then the cards under the chain."
-              }
-            }
-          ]
-        },
-        {
-          "id": "c-ob-inje",
-          "version": 1,
-          "name": {
-            "bs": "Inje",
-            "en": "Hoarfrost"
-          },
-          "layoutId": "c-ob-inje",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 59000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 85000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 117000
-            }
-          ]
-        },
-        {
-          "id": "c-ob-zamak",
-          "version": 1,
-          "name": {
-            "bs": "Zaključani zamak",
-            "en": "Locked Castle"
-          },
-          "layoutId": "c-ob-zamak",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 56000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 69000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 82000
-            }
-          ]
-        },
-        {
-          "id": "c-ob-barut",
-          "version": 1,
-          "name": {
-            "bs": "Barut",
-            "en": "Gunpowder"
-          },
-          "layoutId": "c-ob-barut",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 67500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 93500
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 135000
-            }
-          ]
-        },
-        {
-          "id": "c-ob-mecava",
-          "version": 1,
-          "name": {
-            "bs": "Mećava",
-            "en": "Blizzard"
-          },
-          "layoutId": "c-ob-mecava",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 47500
+              "value": 49000
             },
             {
               "metric": "score",
@@ -1350,50 +2372,253 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 90000
+              "value": 83500
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Led, lokoti i satovi rade i u piramidi. Par i dalje mora dati 13.",
+                "en": "Ice, padlocks and clocks work in the pyramid too. A pair still has to make 13."
+              }
             }
           ]
         },
         {
-          "id": "c-ob-lokoti",
+          "id": "pk-pir-9",
           "version": 1,
           "name": {
-            "bs": "Lokoti",
-            "en": "Padlocks"
+            "bs": "Dvorci u pijesku",
+            "en": "Castles in the Sand"
           },
-          "layoutId": "c-ob-lokoti",
+          "layoutId": "pk-pir-9",
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 56000
+              "value": 54000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 69500
+              "value": 75000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 86500
+              "value": 94000
             }
           ]
         },
         {
-          "id": "c-ob-fitilj",
+          "id": "pk-pir-6",
+          "version": 1,
+          "name": {
+            "bs": "Smrznuta piramida",
+            "en": "Frozen Pyramid"
+          },
+          "layoutId": "pk-pir-6",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 24500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 44500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 62500
+            }
+          ]
+        },
+        {
+          "id": "pk-pir-10",
+          "version": 1,
+          "name": {
+            "bs": "Hram sunca",
+            "en": "Sun Temple"
+          },
+          "layoutId": "pk-pir-10",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 40000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 56500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 77000
+            }
+          ]
+        },
+        {
+          "id": "pk-pir-8",
+          "version": 1,
+          "name": {
+            "bs": "Faraonova riznica",
+            "en": "Pharaoh's Treasury"
+          },
+          "layoutId": "pk-pir-8",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 34000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 43000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 52000
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 380,
+        "xp": 180,
+        "hints": 4
+      }
+    },
+    {
+      "id": "barutana",
+      "name": {
+        "bs": "Barutana",
+        "en": "Powder House"
+      },
+      "starsToUnlock": 108,
+      "intro": [
+        {
+          "text": {
+            "bs": "Čuješ li to šištanje? Bomba! Broj na njoj kaže koliko poteza još ima.",
+            "en": "Hear that hissing? A bomb! The number on it says how many moves are left."
+          },
+          "show": "bomb"
+        },
+        {
+          "text": {
+            "bs": "Svaki tvoj potez skine jedan. Uzmi bombu prije nule, inače eksplodira i odnese ti bodove.",
+            "en": "Every move takes one off. Take the bomb before it reaches zero, or it explodes and costs you points."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo samo bombe, a onda bombe uz sve ostalo. Drži hladnu glavu.",
+            "en": "First only bombs, then bombs with everything else. Keep a cool head."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Nijedna nije pukla! Ja sam se malo tresao, ali to je bio vjetar.",
+            "en": "Not a single one went off! I shook a little, but that was the wind."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "pk-bomba-3",
+          "version": 1,
+          "name": {
+            "bs": "Dva fitilja",
+            "en": "Two Fuses"
+          },
+          "layoutId": "pk-bomba-3",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 55000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 76000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 103000
+            }
+          ]
+        },
+        {
+          "id": "pk-bomba-1",
           "version": 1,
           "name": {
             "bs": "Fitilj",
             "en": "The Fuse"
           },
-          "layoutId": "c-ob-fitilj",
+          "layoutId": "pk-bomba-1",
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 31500
+              "value": 62000
             },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 83500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 121500
+            }
+          ]
+        },
+        {
+          "id": "pk-bomba-5",
+          "version": 1,
+          "name": {
+            "bs": "Vatromet",
+            "en": "Fireworks"
+          },
+          "layoutId": "pk-bomba-5",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 64000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 93000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 121500
+            }
+          ]
+        },
+        {
+          "id": "pk-bomba-2",
+          "version": 1,
+          "name": {
+            "bs": "Iskra u travi",
+            "en": "Spark in the Grass"
+          },
+          "layoutId": "pk-bomba-2",
+          "goals": [
             {
               "metric": "score",
               "op": "gte",
@@ -1403,25 +2628,160 @@
               "metric": "score",
               "op": "gte",
               "value": 52000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 67000
+            }
+          ]
+        },
+        {
+          "id": "pk-bomba-4",
+          "version": 1,
+          "name": {
+            "bs": "Barutna piramida",
+            "en": "Powder Pyramid"
+          },
+          "layoutId": "pk-bomba-4",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 33500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 43000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 57000
+            }
+          ]
+        },
+        {
+          "id": "pk-bomba-6",
+          "version": 1,
+          "name": {
+            "bs": "Ledeni barut",
+            "en": "Icy Powder"
+          },
+          "layoutId": "pk-bomba-6",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 48000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 68500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100000
             }
           ],
           "story": [
             {
               "text": {
-                "bs": "Čuješ li to šištanje? Bomba! Skini je prije nego što izgori fitilj.",
-                "en": "Hear that hissing? A bomb! Clear it before the fuse burns out."
+                "bs": "Sad sve što znaš, zajedno! Polako, gledaj cijeli sto prije prvog poteza.",
+                "en": "Now everything you know, together! Easy does it, look at the whole table before your first move."
               }
             }
           ]
         },
         {
-          "id": "c-ob-sef",
+          "id": "pk-bomba-9",
           "version": 1,
           "name": {
-            "bs": "Sef",
-            "en": "The Safe"
+            "bs": "Opsada dvoraca",
+            "en": "Siege of Castles"
           },
-          "layoutId": "c-ob-sef",
+          "layoutId": "pk-bomba-9",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 51500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 67000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 88000
+            }
+          ]
+        },
+        {
+          "id": "pk-bomba-8",
+          "version": 1,
+          "name": {
+            "bs": "Plamena kruna",
+            "en": "Flaming Crown"
+          },
+          "layoutId": "pk-bomba-8",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 66500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 93500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 122500
+            }
+          ]
+        },
+        {
+          "id": "pk-bomba-10",
+          "version": 1,
+          "name": {
+            "bs": "Lavina",
+            "en": "Avalanche"
+          },
+          "layoutId": "pk-bomba-10",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 17500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 22500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 30500
+            }
+          ]
+        },
+        {
+          "id": "pk-bomba-7",
+          "version": 1,
+          "name": {
+            "bs": "Barutni tornjevi",
+            "en": "Powder Towers"
+          },
+          "layoutId": "pk-bomba-7",
           "goals": [
             {
               "metric": "score",
@@ -1436,44 +2796,114 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 86500
+              "value": 84500
             }
           ]
+        }
+      ],
+      "reward": {
+        "coins": 420,
+        "xp": 200,
+        "hints": 4
+      }
+    },
+    {
+      "id": "sajam-cuda",
+      "name": {
+        "bs": "Sajam čuda",
+        "en": "Fair of Wonders"
+      },
+      "starsToUnlock": 121,
+      "intro": [
+        {
+          "text": {
+            "bs": "Džoker na stolu! Možeš ga uzeti bilo kad, a na njega onda ide bilo koja karta.",
+            "en": "A joker on the table! You can take it any time, and then any card fits on it."
+          },
+          "show": "wild"
         },
         {
-          "id": "c-ob-lavina",
+          "text": {
+            "bs": "Sačuvaj ga za trenutak kad niz zapne. Džoker spašava i najgori sto.",
+            "en": "Save it for the moment your run gets stuck. A joker saves even the worst table."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pet nivoa sa džokerom, a onda sve prepreke odjednom. Ovo je generalna proba.",
+            "en": "Five levels with the joker, then all obstacles at once. This is the dress rehearsal."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Sajam je bio čudo, a ti si bio najveće. Ostao je još samo jedan vrh.",
+            "en": "The fair was a wonder, and you were the greatest one. Only one peak remains."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "pk-dzoker-1",
           "version": 1,
           "name": {
-            "bs": "Lavina",
-            "en": "Avalanche"
+            "bs": "Džoker",
+            "en": "The Joker"
           },
-          "layoutId": "c-ob-lavina",
+          "layoutId": "pk-dzoker-1",
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 16000
+              "value": 64500
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 20500
+              "value": 84000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 29000
+              "value": 104500
             }
           ]
         },
         {
-          "id": "c-ob-sve",
+          "id": "pk-dzoker-4",
           "version": 1,
           "name": {
-            "bs": "Sve odjednom",
-            "en": "Everything at Once"
+            "bs": "Džokerov štit",
+            "en": "Joker's Shield"
           },
-          "layoutId": "c-ob-sve",
+          "layoutId": "pk-dzoker-4",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 63500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 87000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 109000
+            }
+          ]
+        },
+        {
+          "id": "pk-dzoker-2",
+          "version": 1,
+          "name": {
+            "bs": "Džoker na brdu",
+            "en": "Joker on the Hill"
+          },
+          "layoutId": "pk-dzoker-2",
           "goals": [
             {
               "metric": "score",
@@ -1483,20 +2913,210 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 66500
+              "value": 59500
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 87500
+              "value": 76000
+            }
+          ]
+        },
+        {
+          "id": "pk-dzoker-3",
+          "version": 1,
+          "name": {
+            "bs": "Džoker u piramidi",
+            "en": "Joker in the Pyramid"
+          },
+          "layoutId": "pk-dzoker-3",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 27000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 34000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 44500
+            }
+          ]
+        },
+        {
+          "id": "pk-dzoker-5",
+          "version": 1,
+          "name": {
+            "bs": "Osam staza i džoker",
+            "en": "Eight Lanes and a Joker"
+          },
+          "layoutId": "pk-dzoker-5",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 64500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 82500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 102000
+            }
+          ]
+        },
+        {
+          "id": "obst-bombs",
+          "version": 1,
+          "name": {
+            "bs": "Barutana",
+            "en": "Powder keg"
+          },
+          "layoutId": "obst-bombs",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 73000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 99500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 127000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što znaš, zajedno! Polako, gledaj cijeli sto prije prvog poteza.",
+                "en": "Now everything you know, together! Easy does it, look at the whole table before your first move."
+              }
+            }
+          ]
+        },
+        {
+          "id": "obst-pyramid",
+          "version": 1,
+          "name": {
+            "bs": "Zamrznuta piramida",
+            "en": "Frozen pyramid"
+          },
+          "layoutId": "obst-pyramid",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 35000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 45000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 69000
+            }
+          ]
+        },
+        {
+          "id": "pk-dzoker-8",
+          "version": 1,
+          "name": {
+            "bs": "Sajamski lanac",
+            "en": "Fair Chain"
+          },
+          "layoutId": "pk-dzoker-8",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 72500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 96500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 123000
+            }
+          ]
+        },
+        {
+          "id": "pk-dzoker-10",
+          "version": 1,
+          "name": {
+            "bs": "Sve odjednom",
+            "en": "Everything at Once"
+          },
+          "layoutId": "pk-dzoker-10",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 72500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 91500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 121000
+            }
+          ]
+        },
+        {
+          "id": "pk-dzoker-9",
+          "version": 1,
+          "name": {
+            "bs": "Šator čuda",
+            "en": "Tent of Wonders"
+          },
+          "layoutId": "pk-dzoker-9",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 52000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 73500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 97000
             }
           ]
         }
       ],
       "reward": {
-        "coins": 350,
-        "xp": 180,
-        "hints": 4
+        "coins": 450,
+        "xp": 220,
+        "hints": 5
       }
     },
     {
@@ -1505,12 +3125,18 @@
         "bs": "Krov svijeta",
         "en": "Roof of the World"
       },
-      "starsToUnlock": 66,
+      "starsToUnlock": 135,
       "intro": [
         {
           "text": {
-            "bs": "Ovdje gore je zrak rijedak, a sat brži. Imaš manje vremena, ali više iskustva.",
-            "en": "Up here the air is thin and the clock is faster. Less time, but more experience."
+            "bs": "Ovdje gore je zrak rijedak, a sat brži. Imaš manje vremena, ali sada znaš sve.",
+            "en": "Up here the air is thin and the clock is faster. Less time, but now you know everything."
+          }
+        },
+        {
+          "text": {
+            "bs": "Ključevi, led, zlato, satovi, lokoti, bombe i džokeri. Sve zajedno, na sva tri načina.",
+            "en": "Keys, ice, gold, clocks, padlocks, bombs and jokers. All together, in all three modes."
           }
         }
       ],
@@ -1676,14 +3302,6 @@
               "op": "gte",
               "value": 125500
             }
-          ],
-          "story": [
-            {
-              "text": {
-                "bs": "Ovo je to, putniče. Najviši vrh. Upali zadnju vatru i proljeće je naše!",
-                "en": "This is it, traveller. The highest peak. Light the last fire and spring is ours!"
-              }
-            }
           ]
         },
         {
@@ -1843,9 +3461,9 @@
         }
       ],
       "reward": {
-        "coins": 500,
-        "xp": 250,
-        "hints": 5
+        "coins": 600,
+        "xp": 300,
+        "hints": 6
       }
     }
   ]

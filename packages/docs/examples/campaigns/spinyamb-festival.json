@@ -1,7 +1,7 @@
 {
   "id": "spinyamb-festival",
   "game": "spinyamb",
-  "version": 2,
+  "version": 3,
   "name": {
     "bs": "Festival zmajeva",
     "en": "Kite Festival"
@@ -291,26 +291,77 @@
       "intro": [
         {
           "text": {
-            "bs": "Na brdu vjetar čupa rolne iz ruku. Ne možeš zadržati sve, a ponekad imaš i manje vrtnji!",
-            "en": "On the hill the wind tears the reels from your hands. You cannot hold them all, and sometimes you get fewer spins!"
+            "bs": "Na brdu vjetar čupa rolne iz ruku. Ne možeš zadržati sve: ovdje samo tri, pa dvije.",
+            "en": "On the hill the wind tears reels from your hands. You cannot hold them all: here only three, then two."
+          },
+          "show": "reelHold"
+        },
+        {
+          "text": {
+            "bs": "Zadrži one koje već grade kombinaciju, a ostale pusti da se vrte.",
+            "en": "Hold the ones already building a combination, and let the rest spin."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pet nivoa sa manje zadržavanja, a onda isto, ali sa višim ciljevima.",
+            "en": "Five levels with less holding, then the same with higher goals."
           }
         }
       ],
       "outro": [
         {
           "text": {
-            "bs": "Najviši zmaj na festivalu! Vrpca je naša. Ja sam... ja sam ponosan zmaj od papira!",
-            "en": "The highest kite at the festival! The ribbon is ours. I am... I am a proud paper kite!"
+            "bs": "Zmajevi lete visoko! A gore se skupljaju oblaci. Kiša stiže.",
+            "en": "The kites fly high! And clouds gather above. Rain is coming."
           }
         }
       ],
       "levels": [
         {
-          "id": "sy-brdo-1",
+          "id": "sy-vjetar-1",
           "version": 1,
           "name": {
             "bs": "Povjetarac",
             "en": "Breeze"
+          },
+          "rules": {
+            "rounds": {
+              "count": 3,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80
+              ]
+            },
+            "hold": {
+              "maxHeldReels": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-vjetar-2",
+          "version": 1,
+          "name": {
+            "bs": "Udar vjetra",
+            "en": "Gust"
           },
           "rules": {
             "rounds": {
@@ -345,11 +396,429 @@
           ]
         },
         {
-          "id": "sy-brdo-2",
+          "id": "sy-vjetar-3",
           "version": 1,
           "name": {
-            "bs": "Udar vjetra",
-            "en": "Gust"
+            "bs": "Vrtlog",
+            "en": "Whirl"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ]
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-vjetar-4",
+          "version": 1,
+          "name": {
+            "bs": "Bura",
+            "en": "Gale"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ]
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-vjetar-5",
+          "version": 1,
+          "name": {
+            "bs": "Košava",
+            "en": "Gust Wind"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 220000
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-vjetar-6",
+          "version": 1,
+          "name": {
+            "bs": "Zmaj na vjetru",
+            "en": "Kite in the Wind"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ],
+              "goalBase": 220000
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Isti vjetar, viši ciljevi. Zadrži samo rolne koje grade najbolju kombinaciju.",
+                "en": "Same wind, higher goals. Hold only the reels that build the best combination."
+              }
+            }
+          ]
+        },
+        {
+          "id": "sy-vjetar-7",
+          "version": 1,
+          "name": {
+            "bs": "Visoko",
+            "en": "Up High"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 230000
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-vjetar-8",
+          "version": 1,
+          "name": {
+            "bs": "Iznad oblaka",
+            "en": "Above the Clouds"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 240000
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-vjetar-9",
+          "version": 1,
+          "name": {
+            "bs": "Vjetrenjača",
+            "en": "Windmill"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 250000
+            },
+            "hold": {
+              "maxHeldReels": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-vjetar-10",
+          "version": 1,
+          "name": {
+            "bs": "Najviši let",
+            "en": "Highest Flight"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 260000
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 250,
+        "xp": 120,
+        "hints": 3
+      }
+    },
+    {
+      "id": "kisa",
+      "name": {
+        "bs": "Kiša",
+        "en": "The Rain"
+      },
+      "starsToUnlock": 21,
+      "intro": [
+        {
+          "text": {
+            "bs": "Po kiši imaš samo dvije vrtnje po potezu, a upis poslije druge vrijedi 30 % manje.",
+            "en": "In the rain you get only two spins per turn, and a score after the second is worth 30% less."
+          },
+          "show": "spins"
+        },
+        {
+          "text": {
+            "bs": "Ako prva vrtnja već donese dobru kombinaciju, upiši je odmah.",
+            "en": "If the first spin already brings a good combination, score it right away."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo samo kiša, a onda kiša i vjetar zajedno.",
+            "en": "First only rain, then rain and wind together."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Kiša je stala, a na nebu se pojavila duga. I nešto šareno u rolnama...",
+            "en": "The rain stopped and a rainbow appeared. And something colourful in the reels..."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sy-kisa-1",
+          "version": 1,
+          "name": {
+            "bs": "Prve kapi",
+            "en": "First Drops"
+          },
+          "rules": {
+            "rounds": {
+              "count": 3,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80
+              ]
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-kisa-2",
+          "version": 1,
+          "name": {
+            "bs": "Rominjanje",
+            "en": "Drizzle"
           },
           "rules": {
             "rounds": {
@@ -388,11 +857,54 @@
           ]
         },
         {
-          "id": "sy-brdo-3",
+          "id": "sy-kisa-3",
           "version": 1,
           "name": {
-            "bs": "Vrtlog",
-            "en": "Whirl"
+            "bs": "Pljusak",
+            "en": "Downpour"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ]
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-kisa-4",
+          "version": 1,
+          "name": {
+            "bs": "Lokve",
+            "en": "Puddles"
           },
           "rules": {
             "rounds": {
@@ -403,6 +915,101 @@
                 80,
                 130,
                 180
+              ]
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-kisa-5",
+          "version": 1,
+          "name": {
+            "bs": "Duga",
+            "en": "Rainbow"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 220000
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-kisa-6",
+          "version": 1,
+          "name": {
+            "bs": "Kiša i vjetar",
+            "en": "Wind and Rain"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ]
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
               ]
             },
             "hold": {
@@ -425,55 +1032,22 @@
               "op": "gte",
               "value": 3
             }
-          ]
-        },
-        {
-          "id": "sy-brdo-4",
-          "version": 1,
-          "name": {
-            "bs": "Bura",
-            "en": "Gale"
-          },
-          "rules": {
-            "rounds": {
-              "count": 5,
-              "goalIncreasePercent": [
-                0,
-                25,
-                80,
-                130,
-                180
-              ],
-              "goalBase": 220000
-            },
-            "hold": {
-              "maxHeldReels": 2
-            }
-          },
-          "goals": [
+          ],
+          "story": [
             {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 2
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
+              "text": {
+                "bs": "Sad sve zajedno. Prvo potraži kombinaciju koja nosi najviše bodova.",
+                "en": "Now all together. First look for the combination worth the most points."
+              }
             }
           ]
         },
         {
-          "id": "sy-brdo-5",
+          "id": "sy-kisa-7",
           "version": 1,
           "name": {
-            "bs": "Oluja zmajeva",
-            "en": "Kite Storm"
+            "bs": "Mokri zmaj",
+            "en": "Wet Kite"
           },
           "rules": {
             "rounds": {
@@ -516,11 +1090,107 @@
           ]
         },
         {
-          "id": "sy-brdo-6",
+          "id": "sy-kisa-8",
           "version": 1,
           "name": {
-            "bs": "Najviši let",
-            "en": "Highest Flight"
+            "bs": "Grmljavina",
+            "en": "Thunder"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 220000
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-kisa-9",
+          "version": 1,
+          "name": {
+            "bs": "Oluja",
+            "en": "The Storm"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 230000
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            },
+            "hold": {
+              "maxHeldReels": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-kisa-10",
+          "version": 1,
+          "name": {
+            "bs": "Poslije kiše",
+            "en": "After the Rain"
           },
           "rules": {
             "rounds": {
@@ -533,6 +1203,16 @@
                 180
               ],
               "goalBase": 240000
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            },
+            "hold": {
+              "maxHeldReels": 2
             }
           },
           "goals": [
@@ -555,9 +1235,2029 @@
         }
       ],
       "reward": {
-        "coins": 300,
-        "xp": 150,
+        "coins": 280,
+        "xp": 140,
         "hints": 3
+      }
+    },
+    {
+      "id": "dugin-zmaj",
+      "name": {
+        "bs": "Dugin zmaj",
+        "en": "Rainbow Kite"
+      },
+      "starsToUnlock": 35,
+      "intro": [
+        {
+          "text": {
+            "bs": "Na rolnama se pojavljuje dugin znak. On može biti bilo koji simbol!",
+            "en": "A rainbow sign appears on the reels. It can be any symbol!"
+          },
+          "show": "reelWild"
+        },
+        {
+          "text": {
+            "bs": "Dugin znak pomaže da skupiš tri iste, ful ili jamb. Zato su ciljevi ovdje veći.",
+            "en": "The rainbow sign helps you get three of a kind, a full house or a yamb. That is why the goals are higher here."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pet nivoa sa dugom, a onda duga uz vjetar i kišu.",
+            "en": "Five levels with the rainbow, then the rainbow with wind and rain."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Najšareniji zmaj na festivalu! Sad igramo kao stari majstori: do zadnje sekunde.",
+            "en": "The most colourful kite at the festival! Now we play like the old masters: to the last second."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sy-duga-1",
+          "version": 1,
+          "name": {
+            "bs": "Šarena rolna",
+            "en": "Colourful Reel"
+          },
+          "rules": {
+            "rounds": {
+              "count": 3,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80
+              ]
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-duga-2",
+          "version": 1,
+          "name": {
+            "bs": "Duga",
+            "en": "The Rainbow"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ]
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-duga-3",
+          "version": 1,
+          "name": {
+            "bs": "Sedam boja",
+            "en": "Seven Colours"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ],
+              "goalBase": 230000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-duga-4",
+          "version": 1,
+          "name": {
+            "bs": "Dugin most",
+            "en": "Rainbow Bridge"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 230000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-duga-5",
+          "version": 1,
+          "name": {
+            "bs": "Zlatni kraj duge",
+            "en": "Rainbow's End"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 250000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-duga-6",
+          "version": 1,
+          "name": {
+            "bs": "Duga u vjetru",
+            "en": "Rainbow in the Wind"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ],
+              "goalBase": 230000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Prvo potraži kombinaciju koja nosi najviše bodova.",
+                "en": "Now all together. First look for the combination worth the most points."
+              }
+            }
+          ]
+        },
+        {
+          "id": "sy-duga-7",
+          "version": 1,
+          "name": {
+            "bs": "Duga po kiši",
+            "en": "Rainbow in the Rain"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 230000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "sy-duga-8",
+          "version": 1,
+          "name": {
+            "bs": "Šareni vjetar",
+            "en": "Colourful Wind"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 240000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 2
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-duga-9",
+          "version": 1,
+          "name": {
+            "bs": "Dvostruka duga",
+            "en": "Double Rainbow"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 260000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 3
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-duga-10",
+          "version": 1,
+          "name": {
+            "bs": "Dugin zmaj",
+            "en": "Rainbow Kite"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 270000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 2
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 320,
+        "xp": 160,
+        "hints": 3
+      }
+    },
+    {
+      "id": "stari-majstori",
+      "name": {
+        "bs": "Stari majstori",
+        "en": "Old Masters"
+      },
+      "starsToUnlock": 48,
+      "intro": [
+        {
+          "text": {
+            "bs": "Stari majstori igraju Klasik: dostignut cilj ne završava rundu, igra se do kraja vremena.",
+            "en": "The old masters play Classic: reaching the goal does not end the round, you play until time runs out."
+          }
+        },
+        {
+          "text": {
+            "bs": "Cilj je samo minimum za uspješnu rundu. Zvjezdice traže što veći zbir.",
+            "en": "The goal is just the minimum for a good round. Stars ask for the biggest total you can get."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo čist Klasik, a onda Klasik uz vjetar, kišu i dugu.",
+            "en": "First pure Classic, then Classic with wind, rain and rainbow."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Stari majstori su ti klimnuli glavom. To se ne dešava često.",
+            "en": "The old masters nodded at you. That does not happen often."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sy-klasik-1",
+          "version": 1,
+          "name": {
+            "bs": "Prvi majstor",
+            "en": "First Master"
+          },
+          "rules": {
+            "rounds": {
+              "count": 3,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80
+              ],
+              "goalEndsRound": false
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-klasik-2",
+          "version": 1,
+          "name": {
+            "bs": "Strpljenje",
+            "en": "Patience"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ],
+              "goalEndsRound": false
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-klasik-3",
+          "version": 1,
+          "name": {
+            "bs": "Do kraja",
+            "en": "To the End"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ],
+              "goalBase": 220000,
+              "goalEndsRound": false
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-klasik-4",
+          "version": 1,
+          "name": {
+            "bs": "Zbir",
+            "en": "The Sum"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalEndsRound": false
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-klasik-5",
+          "version": 1,
+          "name": {
+            "bs": "Majstorski zbir",
+            "en": "Master's Sum"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 230000,
+              "goalEndsRound": false
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-klasik-6",
+          "version": 1,
+          "name": {
+            "bs": "Majstor vjetra",
+            "en": "Wind Master"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ],
+              "goalEndsRound": false
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Prvo potraži kombinaciju koja nosi najviše bodova.",
+                "en": "Now all together. First look for the combination worth the most points."
+              }
+            }
+          ]
+        },
+        {
+          "id": "sy-klasik-7",
+          "version": 1,
+          "name": {
+            "bs": "Majstor kiše",
+            "en": "Rain Master"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalEndsRound": false
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-klasik-8",
+          "version": 1,
+          "name": {
+            "bs": "Majstor duge",
+            "en": "Rainbow Master"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 240000,
+              "goalEndsRound": false
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-klasik-9",
+          "version": 1,
+          "name": {
+            "bs": "Stari zanat",
+            "en": "Old Craft"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 230000,
+              "goalEndsRound": false
+            },
+            "hold": {
+              "maxHeldReels": 3
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-klasik-10",
+          "version": 1,
+          "name": {
+            "bs": "Veliki majstor",
+            "en": "Grand Master"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 250000,
+              "goalEndsRound": false
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 2
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 360,
+        "xp": 180,
+        "hints": 4
+      }
+    },
+    {
+      "id": "brza-runda",
+      "name": {
+        "bs": "Brza runda",
+        "en": "Quick Round"
+      },
+      "starsToUnlock": 62,
+      "intro": [
+        {
+          "text": {
+            "bs": "Brza runda: svaka runda traje kraće, oko 20 sekundi.",
+            "en": "Quick round: every round is shorter, about 20 seconds."
+          },
+          "show": "clock"
+        },
+        {
+          "text": {
+            "bs": "Vrti odmah i upisuj brzo. Preostale sekunde u Sprintu i dalje donose bonus.",
+            "en": "Spin right away and score fast. Leftover seconds in Sprint still give a bonus."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo samo brze runde, a onda brze runde uz sve što znaš.",
+            "en": "First only quick rounds, then quick rounds with everything you know."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Brži od vjetra! Veliki festival počinje, i svi te čekaju.",
+            "en": "Faster than the wind! The great festival begins, and everyone is waiting for you."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sy-brzo-1",
+          "version": 1,
+          "name": {
+            "bs": "Brzi vjetar",
+            "en": "Quick Wind"
+          },
+          "rules": {
+            "rounds": {
+              "count": 3,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80
+              ]
+            },
+            "timer": {
+              "roundSec": 24
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brzo-2",
+          "version": 1,
+          "name": {
+            "bs": "Žurba",
+            "en": "Hurry"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ]
+            },
+            "timer": {
+              "roundSec": 22
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brzo-3",
+          "version": 1,
+          "name": {
+            "bs": "Treptaj",
+            "en": "Blink"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ]
+            },
+            "timer": {
+              "roundSec": 20
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brzo-4",
+          "version": 1,
+          "name": {
+            "bs": "Munja",
+            "en": "Lightning"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ]
+            },
+            "timer": {
+              "roundSec": 20
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brzo-5",
+          "version": 1,
+          "name": {
+            "bs": "Sokol",
+            "en": "The Falcon"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 210000
+            },
+            "timer": {
+              "roundSec": 20
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brzo-6",
+          "version": 1,
+          "name": {
+            "bs": "Brzi vjetar",
+            "en": "Swift Wind"
+          },
+          "rules": {
+            "rounds": {
+              "count": 4,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130
+              ]
+            },
+            "timer": {
+              "roundSec": 20
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Prvo potraži kombinaciju koja nosi najviše bodova.",
+                "en": "Now all together. First look for the combination worth the most points."
+              }
+            }
+          ]
+        },
+        {
+          "id": "sy-brzo-7",
+          "version": 1,
+          "name": {
+            "bs": "Brza kiša",
+            "en": "Swift Rain"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ]
+            },
+            "timer": {
+              "roundSec": 20
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brzo-8",
+          "version": 1,
+          "name": {
+            "bs": "Brza duga",
+            "en": "Swift Rainbow"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 230000
+            },
+            "timer": {
+              "roundSec": 20
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brzo-9",
+          "version": 1,
+          "name": {
+            "bs": "Brzi majstor",
+            "en": "Swift Master"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalEndsRound": false
+            },
+            "timer": {
+              "roundSec": 22
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-brzo-10",
+          "version": 1,
+          "name": {
+            "bs": "Munjevit let",
+            "en": "Lightning Flight"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 230000
+            },
+            "timer": {
+              "roundSec": 20
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 2
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 400,
+        "xp": 200,
+        "hints": 4
+      }
+    },
+    {
+      "id": "veliki-festival",
+      "name": {
+        "bs": "Veliki festival",
+        "en": "Grand Festival"
+      },
+      "starsToUnlock": 75,
+      "intro": [
+        {
+          "text": {
+            "bs": "Veliki festival! Vjetar, kiša, duga, stari majstori i brze runde, sve na jednom mjestu.",
+            "en": "The grand festival! Wind, rain, rainbow, old masters and quick rounds, all in one place."
+          }
+        },
+        {
+          "text": {
+            "bs": "Ovo je let za vrpcu. Pokaži im šta zmaj od papira može!",
+            "en": "This is the flight for the ribbon. Show them what a paper kite can do!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Najviši zmaj na festivalu! Vrpca je naša. Ja sam... ja sam ponosan zmaj od papira!",
+            "en": "The highest kite at the festival! The ribbon is ours. I am... I am a proud paper kite!"
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sy-festival-1",
+          "version": 1,
+          "name": {
+            "bs": "Otvaranje",
+            "en": "Opening"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 240000
+            },
+            "hold": {
+              "maxHeldReels": 2
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-festival-2",
+          "version": 1,
+          "name": {
+            "bs": "Parada zmajeva",
+            "en": "Kite Parade"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 250000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-festival-3",
+          "version": 1,
+          "name": {
+            "bs": "Majstorski krug",
+            "en": "Masters' Circle"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 240000,
+              "goalEndsRound": false
+            },
+            "hold": {
+              "maxHeldReels": 2
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-festival-4",
+          "version": 1,
+          "name": {
+            "bs": "Brza parada",
+            "en": "Quick Parade"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 230000
+            },
+            "timer": {
+              "roundSec": 20
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-festival-5",
+          "version": 1,
+          "name": {
+            "bs": "Nebeski ples",
+            "en": "Sky Dance"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 260000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 2
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-festival-6",
+          "version": 1,
+          "name": {
+            "bs": "Vjetar i duga",
+            "en": "Wind and Rainbow"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 260000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-festival-7",
+          "version": 1,
+          "name": {
+            "bs": "Noćni let",
+            "en": "Night Flight"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 250000,
+              "goalEndsRound": false
+            },
+            "timer": {
+              "roundSec": 22
+            },
+            "hold": {
+              "maxHeldReels": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-festival-8",
+          "version": 1,
+          "name": {
+            "bs": "Zlatna vrpca",
+            "en": "Golden Ribbon"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 270000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 2
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "sy-festival-9",
+          "version": 1,
+          "name": {
+            "bs": "Veliki finale",
+            "en": "Grand Finale"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 260000,
+              "goalEndsRound": false
+            },
+            "timer": {
+              "roundSec": 20
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "sy-festival-10",
+          "version": 1,
+          "name": {
+            "bs": "Kralj neba",
+            "en": "King of the Sky"
+          },
+          "rules": {
+            "rounds": {
+              "count": 5,
+              "goalIncreasePercent": [
+                0,
+                25,
+                80,
+                130,
+                180
+              ],
+              "goalBase": 280000
+            },
+            "reels": {
+              "wild": {
+                "enabled": true
+              }
+            },
+            "hold": {
+              "maxHeldReels": 2
+            },
+            "rolls": {
+              "maxRolls": 2,
+              "penaltyPercentByRoll": [
+                0,
+                30
+              ]
+            },
+            "timer": {
+              "roundSec": 22
+            }
+          },
+          "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 550,
+        "xp": 260,
+        "hints": 5
       }
     }
   ]

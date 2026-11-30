@@ -173,3 +173,26 @@ test('mahjong pairTimeBonusSec: svaki par dodaje sekunde (u clockMs, undo ih vra
   const u = act(r.s, { type: 'useBooster', at: 200, booster: 'undo' });
   assert.equal(u.s.timeLimitMs, before);
 });
+
+test('Mahjong sa ledom: zaleđen par se ne spaja; kad nijedan par nije slobodan, led popusti sam (partija ne staje)', () => {
+  // dvije pločice istog lica, obje pod ledom: bez popuštanja partija bi odmah stala (nema poteza)
+  const tiles: PeaksTileDraft[] = [{ ...tile('a', 0, 0), ice: 1 }, { ...tile('b', 3, 0), ice: 1 }];
+  const s = table(tiles, { a: 5, b: 5 });
+  assert.equal(s.status, 'playing', 'led je popustio na startu');
+  assert.equal(s.tiles.a!.ice, 0);
+  assert.equal(mahjongPairs(s).length, 1);
+  const { s: s2 } = act(s, { type: 'playPair', at: 1000, tileIds: ['a', 'b'] });
+  assert.equal(s2.status, 'ended');
+  assert.equal(s2.endReason, 'cleared');
+
+  // slobodan par bez leda postoji: led se ne dira dok ga potez ne otopi, a zaleđena pločica se odbija
+  const t2: PeaksTileDraft[] = [tile('c', 0, 0), tile('d', 3, 0), { ...tile('e', 6, 0), ice: 2 }, tile('f', 9, 0)];
+  const s3 = table(t2, { c: 7, d: 7, e: 9, f: 9 });
+  assert.equal(s3.tiles.e!.ice, 2);
+  assert.equal(reject(s3, { type: 'playPair', at: 500, tileIds: ['e', 'f'] }), 'TILE_FROZEN');
+  // par c–d otopi sloj; onda nema slobodnog para (e je još pod ledom), pa led sam popusti
+  const { s: s4, ev } = act(s3, { type: 'playPair', at: 1000, tileIds: ['c', 'd'] });
+  assert.equal(s4.status, 'playing');
+  assert.equal(s4.tiles.e!.ice, 0);
+  assert.ok(has(ev, 'iceCracked'));
+});

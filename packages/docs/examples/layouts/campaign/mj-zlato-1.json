@@ -1,0 +1,389 @@
+{
+  "id": "mj-zlato-1",
+  "name": {
+    "bs": "Zlatna kapija",
+    "en": "Golden Gate"
+  },
+  "variant": "mahjong",
+  "version": 1,
+  "pools": [
+    "campaign"
+  ],
+  "tags": [
+    "campaign",
+    "obstacles"
+  ],
+  "tiles": [
+    {
+      "id": "m00000",
+      "kind": "card",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m00001",
+      "kind": "card",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "m10000"
+      ]
+    },
+    {
+      "id": "m00002",
+      "kind": "card",
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "m10001"
+      ]
+    },
+    {
+      "id": "m00003",
+      "kind": "card",
+      "x": 4,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "m10002"
+      ]
+    },
+    {
+      "id": "m00004",
+      "kind": "card",
+      "x": 5,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "m10003"
+      ]
+    },
+    {
+      "id": "m00005",
+      "kind": "card",
+      "x": 6,
+      "y": 0,
+      "z": 0,
+      "gold": true,
+      "coveredBy": [
+        "m10004"
+      ]
+    },
+    {
+      "id": "m00006",
+      "kind": "card",
+      "x": 7,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "m10005"
+      ]
+    },
+    {
+      "id": "m00007",
+      "kind": "card",
+      "x": 8,
+      "y": 0,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m00100",
+      "kind": "card",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m00107",
+      "kind": "card",
+      "x": 8,
+      "y": 1,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m00200",
+      "kind": "card",
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m00207",
+      "kind": "card",
+      "x": 8,
+      "y": 2,
+      "z": 0,
+      "gold": true,
+      "coveredBy": []
+    },
+    {
+      "id": "m00300",
+      "kind": "card",
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m00301",
+      "kind": "card",
+      "x": 2,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m10200"
+      ]
+    },
+    {
+      "id": "m00302",
+      "kind": "card",
+      "x": 3,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m10201"
+      ]
+    },
+    {
+      "id": "m00303",
+      "kind": "card",
+      "x": 4,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m10202"
+      ]
+    },
+    {
+      "id": "m00304",
+      "kind": "card",
+      "x": 5,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m10203"
+      ]
+    },
+    {
+      "id": "m00305",
+      "kind": "card",
+      "x": 6,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m10204"
+      ]
+    },
+    {
+      "id": "m00306",
+      "kind": "card",
+      "x": 7,
+      "y": 3,
+      "z": 0,
+      "coveredBy": [
+        "m10205"
+      ]
+    },
+    {
+      "id": "m00307",
+      "kind": "card",
+      "x": 8,
+      "y": 3,
+      "z": 0,
+      "coveredBy": []
+    },
+    {
+      "id": "m10000",
+      "kind": "card",
+      "x": 2,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m10001",
+      "kind": "card",
+      "x": 3,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "m20000"
+      ]
+    },
+    {
+      "id": "m10002",
+      "kind": "card",
+      "x": 4,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "m20000",
+        "m20001"
+      ]
+    },
+    {
+      "id": "m10003",
+      "kind": "card",
+      "x": 5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "m20001",
+        "m20002"
+      ]
+    },
+    {
+      "id": "m10004",
+      "kind": "card",
+      "x": 6,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "m20002"
+      ]
+    },
+    {
+      "id": "m10005",
+      "kind": "card",
+      "x": 7,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m10100",
+      "kind": "card",
+      "x": 2,
+      "y": 1.5,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m10105",
+      "kind": "card",
+      "x": 7,
+      "y": 1.5,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m10200",
+      "kind": "card",
+      "x": 2,
+      "y": 2.5,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m10201",
+      "kind": "card",
+      "x": 3,
+      "y": 2.5,
+      "z": 1,
+      "coveredBy": [
+        "m20100"
+      ]
+    },
+    {
+      "id": "m10202",
+      "kind": "card",
+      "x": 4,
+      "y": 2.5,
+      "z": 1,
+      "coveredBy": [
+        "m20100",
+        "m20101"
+      ]
+    },
+    {
+      "id": "m10203",
+      "kind": "card",
+      "x": 5,
+      "y": 2.5,
+      "z": 1,
+      "coveredBy": [
+        "m20101",
+        "m20102"
+      ]
+    },
+    {
+      "id": "m10204",
+      "kind": "card",
+      "x": 6,
+      "y": 2.5,
+      "z": 1,
+      "coveredBy": [
+        "m20102"
+      ]
+    },
+    {
+      "id": "m10205",
+      "kind": "card",
+      "x": 7,
+      "y": 2.5,
+      "z": 1,
+      "coveredBy": []
+    },
+    {
+      "id": "m20000",
+      "kind": "card",
+      "x": 3.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "m20001",
+      "kind": "card",
+      "x": 4.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "m20002",
+      "kind": "card",
+      "x": 5.5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "m20100",
+      "kind": "card",
+      "x": 3.5,
+      "y": 2,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "m20101",
+      "kind": "card",
+      "x": 4.5,
+      "y": 2,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "m20102",
+      "kind": "card",
+      "x": 5.5,
+      "y": 2,
+      "z": 2,
+      "coveredBy": []
+    }
+  ],
+  "stars": [
+    164000,
+    174000,
+    195000
+  ]
+}

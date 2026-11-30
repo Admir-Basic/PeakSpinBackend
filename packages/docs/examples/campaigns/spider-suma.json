@@ -1,7 +1,7 @@
 {
   "id": "spider-suma",
   "game": "spider",
-  "version": 2,
+  "version": 3,
   "name": {
     "bs": "Mostovi Mračne šume",
     "en": "Bridges of the Dark Forest"
@@ -255,16 +255,29 @@
       "intro": [
         {
           "text": {
-            "bs": "Dublje u šumi grane se prepliću u dvije boje. Niz složi samo od jedne boje!",
-            "en": "Deeper in the forest, branches tangle in two suits. Build a run of one suit only!"
+            "bs": "Dublje u šumi grane se prepliću u dvije boje: pik i srce.",
+            "en": "Deeper in the forest, branches tangle in two suits: spades and hearts."
+          },
+          "show": "suits2"
+        },
+        {
+          "text": {
+            "bs": "Karte možeš slagati preko bilo kojeg znaka, ali niz od kralja do asa ide samo u jednom znaku.",
+            "en": "You can stack cards on any suit, but a run from king to ace goes in one suit only."
+          }
+        },
+        {
+          "text": {
+            "bs": "Zato kad možeš, slaži isti znak. Mješovit niz ne možeš pomjeriti odjednom.",
+            "en": "So when you can, stack the same suit. A mixed run cannot be moved at once."
           }
         }
       ],
       "outro": [
         {
           "text": {
-            "bs": "Mostovi preko granja stoje! Još samo srce šume.",
-            "en": "The bridges over the branches hold! Only the heart of the forest is left."
+            "bs": "Mostovi preko granja stoje! A dalje je gaj u koji se ne vraća.",
+            "en": "The bridges over the branches hold! And further on is a grove you do not return from."
           }
         }
       ],
@@ -425,16 +438,540 @@
           ]
         },
         {
-          "id": "sp-granje-6",
+          "id": "sp-granje-b-1",
           "version": 1,
           "name": {
-            "bs": "Granje 6",
-            "en": "Branches 6"
+            "bs": "Gusto granje 1",
+            "en": "Thick Branches 1"
           },
-          "seed": "campaign-sp-granje-6",
+          "seed": "campaign-sp-granje-b-1",
           "rules": {
             "deal": {
               "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 7
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Isto, ali gušće. Složi više nizova prije nego što podijeliš nove karte.",
+                "en": "The same, but thicker. Build more runs before you deal new cards."
+              }
+            }
+          ]
+        },
+        {
+          "id": "sp-granje-b-2",
+          "version": 1,
+          "name": {
+            "bs": "Gusto granje 2",
+            "en": "Thick Branches 2"
+          },
+          "seed": "campaign-sp-granje-b-2",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 7
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-granje-b-3",
+          "version": 1,
+          "name": {
+            "bs": "Gusto granje 3",
+            "en": "Thick Branches 3"
+          },
+          "seed": "campaign-sp-granje-b-3",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 7
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-granje-b-4",
+          "version": 1,
+          "name": {
+            "bs": "Gusto granje 4",
+            "en": "Thick Branches 4"
+          },
+          "seed": "campaign-sp-granje-b-4",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 7
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-granje-b-5",
+          "version": 1,
+          "name": {
+            "bs": "Gusto granje 5",
+            "en": "Thick Branches 5"
+          },
+          "seed": "campaign-sp-granje-b-5",
+          "rules": {
+            "deal": {
+              "suits": 2
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 7
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 300,
+        "xp": 150,
+        "hints": 3
+      }
+    },
+    {
+      "id": "tamni-gaj",
+      "name": {
+        "bs": "Tamni gaj",
+        "en": "Dark Grove"
+      },
+      "starsToUnlock": 21,
+      "intro": [
+        {
+          "text": {
+            "bs": "U tamnom gaju nema vraćanja. Dugme za poništavanje je isključeno.",
+            "en": "In the dark grove there is no going back. The undo button is off."
+          },
+          "show": "noUndo"
+        },
+        {
+          "text": {
+            "bs": "Prije svakog poteza pogledaj koju kartu on otkriva. Svaki potez se računa.",
+            "en": "Before each move, see which card it uncovers. Every move counts."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo jedna boja bez vraćanja, a onda dvije boje bez vraćanja.",
+            "en": "First one suit without undo, then two suits without undo."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Prošao si kroz tamu bez ijednog koraka nazad. Sove su klimnule glavom.",
+            "en": "You went through the dark without a single step back. The owls nodded."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sp-gaj-1",
+          "version": 1,
+          "name": {
+            "bs": "Tamni gaj 1",
+            "en": "Dark Grove 1"
+          },
+          "seed": "campaign-sp-gaj-1",
+          "rules": {
+            "deal": {
+              "suits": 1
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-gaj-2",
+          "version": 1,
+          "name": {
+            "bs": "Tamni gaj 2",
+            "en": "Dark Grove 2"
+          },
+          "seed": "campaign-sp-gaj-2",
+          "rules": {
+            "deal": {
+              "suits": 1
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-gaj-3",
+          "version": 1,
+          "name": {
+            "bs": "Tamni gaj 3",
+            "en": "Dark Grove 3"
+          },
+          "seed": "campaign-sp-gaj-3",
+          "rules": {
+            "deal": {
+              "suits": 1
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-gaj-4",
+          "version": 1,
+          "name": {
+            "bs": "Tamni gaj 4",
+            "en": "Dark Grove 4"
+          },
+          "seed": "campaign-sp-gaj-4",
+          "rules": {
+            "deal": {
+              "suits": 1
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-gaj-5",
+          "version": 1,
+          "name": {
+            "bs": "Tamni gaj 5",
+            "en": "Dark Grove 5"
+          },
+          "seed": "campaign-sp-gaj-5",
+          "rules": {
+            "deal": {
+              "suits": 1
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-gaj-b-1",
+          "version": 1,
+          "name": {
+            "bs": "Duboki gaj 1",
+            "en": "Deep Grove 1"
+          },
+          "seed": "campaign-sp-gaj-b-1",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Prvo otkrivaj karte licem dolje, one kriju put.",
+                "en": "Now all together. Uncover face-down cards first, they hide the way."
+              }
+            }
+          ]
+        },
+        {
+          "id": "sp-gaj-b-2",
+          "version": 1,
+          "name": {
+            "bs": "Duboki gaj 2",
+            "en": "Deep Grove 2"
+          },
+          "seed": "campaign-sp-gaj-b-2",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-gaj-b-3",
+          "version": 1,
+          "name": {
+            "bs": "Duboki gaj 3",
+            "en": "Deep Grove 3"
+          },
+          "seed": "campaign-sp-gaj-b-3",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-gaj-b-4",
+          "version": 1,
+          "name": {
+            "bs": "Duboki gaj 4",
+            "en": "Deep Grove 4"
+          },
+          "seed": "campaign-sp-gaj-b-4",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-gaj-b-5",
+          "version": 1,
+          "name": {
+            "bs": "Duboki gaj 5",
+            "en": "Deep Grove 5"
+          },
+          "seed": "campaign-sp-gaj-b-5",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "play": {
+              "undos": 0
             }
           },
           "goals": [
@@ -454,18 +991,201 @@
               "value": 1
             }
           ]
+        }
+      ],
+      "reward": {
+        "coins": 340,
+        "xp": 170,
+        "hints": 3
+      }
+    },
+    {
+      "id": "suton",
+      "name": {
+        "bs": "Suton",
+        "en": "Dusk"
+      },
+      "starsToUnlock": 35,
+      "intro": [
+        {
+          "text": {
+            "bs": "Sunce zalazi. Imaš deset minuta, upola manje nego inače.",
+            "en": "The sun is setting. You have ten minutes, half the usual time."
+          },
+          "show": "clock"
         },
         {
-          "id": "sp-granje-7",
+          "text": {
+            "bs": "Brzi potezi su dobri, ali zaglavljen sto je gori od sporog. Nađi ritam.",
+            "en": "Quick moves are good, but a stuck table is worse than a slow one. Find a rhythm."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo jedna boja na brzinu, a onda dvije boje, brzo i bez vraćanja.",
+            "en": "First one suit in a hurry, then two suits, fast and without undo."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Stigao si prije mraka. Srce šume je odmah iza onih stabala.",
+            "en": "You made it before dark. The heart of the forest is just behind those trees."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sp-suton-1",
           "version": 1,
           "name": {
-            "bs": "Granje 7",
-            "en": "Branches 7"
+            "bs": "Suton 1",
+            "en": "Dusk 1"
           },
-          "seed": "campaign-sp-granje-7",
+          "seed": "campaign-sp-suton-1",
           "rules": {
             "deal": {
-              "suits": 2
+              "suits": 1
+            },
+            "time": {
+              "limitSec": 600
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-suton-2",
+          "version": 1,
+          "name": {
+            "bs": "Suton 2",
+            "en": "Dusk 2"
+          },
+          "seed": "campaign-sp-suton-2",
+          "rules": {
+            "deal": {
+              "suits": 1
+            },
+            "time": {
+              "limitSec": 600
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-suton-3",
+          "version": 1,
+          "name": {
+            "bs": "Suton 3",
+            "en": "Dusk 3"
+          },
+          "seed": "campaign-sp-suton-3",
+          "rules": {
+            "deal": {
+              "suits": 1
+            },
+            "time": {
+              "limitSec": 600
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-suton-4",
+          "version": 1,
+          "name": {
+            "bs": "Suton 4",
+            "en": "Dusk 4"
+          },
+          "seed": "campaign-sp-suton-4",
+          "rules": {
+            "deal": {
+              "suits": 1
+            },
+            "time": {
+              "limitSec": 600
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-suton-5",
+          "version": 1,
+          "name": {
+            "bs": "Suton 5",
+            "en": "Dusk 5"
+          },
+          "seed": "campaign-sp-suton-5",
+          "rules": {
+            "deal": {
+              "suits": 1
+            },
+            "time": {
+              "limitSec": 600
             }
           },
           "goals": [
@@ -473,6 +1193,88 @@
               "metric": "runs",
               "op": "gte",
               "value": 6
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-suton-b-1",
+          "version": 1,
+          "name": {
+            "bs": "Mrak pada 1",
+            "en": "Nightfall 1"
+          },
+          "seed": "campaign-sp-suton-b-1",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "time": {
+              "limitSec": 600
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Prvo otkrivaj karte licem dolje, one kriju put.",
+                "en": "Now all together. Uncover face-down cards first, they hide the way."
+              }
+            }
+          ]
+        },
+        {
+          "id": "sp-suton-b-2",
+          "version": 1,
+          "name": {
+            "bs": "Mrak pada 2",
+            "en": "Nightfall 2"
+          },
+          "seed": "campaign-sp-suton-b-2",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "time": {
+              "limitSec": 600
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
             },
             {
               "metric": "runs",
@@ -487,23 +1289,103 @@
           ]
         },
         {
-          "id": "sp-granje-8",
+          "id": "sp-suton-b-3",
           "version": 1,
           "name": {
-            "bs": "Granje 8",
-            "en": "Branches 8"
+            "bs": "Mrak pada 3",
+            "en": "Nightfall 3"
           },
-          "seed": "campaign-sp-granje-8",
+          "seed": "campaign-sp-suton-b-3",
           "rules": {
             "deal": {
               "suits": 2
+            },
+            "time": {
+              "limitSec": 600
+            },
+            "play": {
+              "undos": 0
             }
           },
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
               "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-suton-b-4",
+          "version": 1,
+          "name": {
+            "bs": "Mrak pada 4",
+            "en": "Nightfall 4"
+          },
+          "seed": "campaign-sp-suton-b-4",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "time": {
+              "limitSec": 600
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-suton-b-5",
+          "version": 1,
+          "name": {
+            "bs": "Mrak pada 5",
+            "en": "Nightfall 5"
+          },
+          "seed": "campaign-sp-suton-b-5",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "time": {
+              "limitSec": 600
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
             },
             {
               "metric": "runs",
@@ -519,8 +1401,8 @@
         }
       ],
       "reward": {
-        "coins": 350,
-        "xp": 180,
+        "coins": 380,
+        "xp": 190,
         "hints": 4
       }
     },
@@ -530,20 +1412,33 @@
         "bs": "Srce šume",
         "en": "Heart of the Forest"
       },
-      "starsToUnlock": 18,
+      "starsToUnlock": 48,
       "intro": [
         {
           "text": {
             "bs": "U srcu šume sve četiri boje su zapetljane. Ovo je pravi ispit za pletilje.",
             "en": "In the heart of the forest all four suits are tangled. This is a real test for weavers."
+          },
+          "show": "suits4"
+        },
+        {
+          "text": {
+            "bs": "Niz od kralja do asa i dalje mora biti jednog znaka. Sa četiri znaka to je teško, pa slaži pažljivo.",
+            "en": "A run from king to ace still has to be one suit. With four suits that is hard, so stack carefully."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pet nivoa sa vraćanjem, a onda četiri boje bez vraćanja.",
+            "en": "Five levels with undo, then four suits without undo."
           }
         }
       ],
       "outro": [
         {
           "text": {
-            "bs": "Šuma je opet puna puteva. Putnici te pozdravljaju, a ja ti pletem šal. Osam pari naočala ne laže.",
-            "en": "The forest is full of paths again. Travellers greet you, and I am knitting you a scarf. Eight pairs of glasses do not lie."
+            "bs": "Srce šume kuca! Ostala je samo stara kraljica pauka.",
+            "en": "The heart of the forest beats! Only the old spider queen remains."
           }
         }
       ],
@@ -704,16 +1599,129 @@
           ]
         },
         {
-          "id": "sp-srce-6",
+          "id": "sp-srce-b-1",
           "version": 1,
           "name": {
-            "bs": "Srce šume 6",
-            "en": "Forest Heart 6"
+            "bs": "Korijenje 1",
+            "en": "The Roots 1"
           },
-          "seed": "campaign-sp-srce-6",
+          "seed": "campaign-sp-srce-b-1",
           "rules": {
             "deal": {
               "suits": 4
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Prvo otkrivaj karte licem dolje, one kriju put.",
+                "en": "Now all together. Uncover face-down cards first, they hide the way."
+              }
+            }
+          ]
+        },
+        {
+          "id": "sp-srce-b-2",
+          "version": 1,
+          "name": {
+            "bs": "Korijenje 2",
+            "en": "The Roots 2"
+          },
+          "seed": "campaign-sp-srce-b-2",
+          "rules": {
+            "deal": {
+              "suits": 4
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-srce-b-3",
+          "version": 1,
+          "name": {
+            "bs": "Korijenje 3",
+            "en": "The Roots 3"
+          },
+          "seed": "campaign-sp-srce-b-3",
+          "rules": {
+            "deal": {
+              "suits": 4
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-srce-b-4",
+          "version": 1,
+          "name": {
+            "bs": "Korijenje 4",
+            "en": "The Roots 4"
+          },
+          "seed": "campaign-sp-srce-b-4",
+          "rules": {
+            "deal": {
+              "suits": 4
+            },
+            "play": {
+              "undos": 0
             }
           },
           "goals": [
@@ -735,54 +1743,26 @@
           ]
         },
         {
-          "id": "sp-srce-7",
+          "id": "sp-srce-b-5",
           "version": 1,
           "name": {
-            "bs": "Srce šume 7",
-            "en": "Forest Heart 7"
+            "bs": "Korijenje 5",
+            "en": "The Roots 5"
           },
-          "seed": "campaign-sp-srce-7",
+          "seed": "campaign-sp-srce-b-5",
           "rules": {
             "deal": {
               "suits": 4
+            },
+            "play": {
+              "undos": 0
             }
           },
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
-            },
-            {
-              "metric": "runs",
-              "op": "gte",
-              "value": 5
-            },
-            {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "id": "sp-srce-8",
-          "version": 1,
-          "name": {
-            "bs": "Srce šume 8",
-            "en": "Forest Heart 8"
-          },
-          "seed": "campaign-sp-srce-8",
-          "rules": {
-            "deal": {
-              "suits": 4
-            }
-          },
-          "goals": [
-            {
-              "metric": "runs",
-              "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "runs",
@@ -798,9 +1778,416 @@
         }
       ],
       "reward": {
-        "coins": 500,
-        "xp": 250,
+        "coins": 450,
+        "xp": 220,
         "hints": 5
+      }
+    },
+    {
+      "id": "kraljica-sume",
+      "name": {
+        "bs": "Kraljica šume",
+        "en": "Queen of the Forest"
+      },
+      "starsToUnlock": 62,
+      "intro": [
+        {
+          "text": {
+            "bs": "Kraljica šume plete najljepše mreže. Bez vraćanja, kraće vrijeme, a na kraju sve četiri boje.",
+            "en": "The queen of the forest weaves the finest webs. No undo, less time, and at the end all four suits."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pokaži joj šta si naučio od mene. Ponosna sam na tebe već sada.",
+            "en": "Show her what you learned from me. I am proud of you already."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Šuma je opet puna puteva. Putnici te pozdravljaju, a ja ti pletem šal. Osam pari naočala ne laže.",
+            "en": "The forest is full of paths again. Travellers greet you, and I am knitting you a scarf. Eight pairs of glasses do not lie."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "sp-kraljica-1",
+          "version": 1,
+          "name": {
+            "bs": "Kraljičina mreža 1",
+            "en": "Queen's Web 1"
+          },
+          "seed": "campaign-sp-kraljica-1",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "time": {
+              "limitSec": 600
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-kraljica-2",
+          "version": 1,
+          "name": {
+            "bs": "Kraljičina mreža 2",
+            "en": "Queen's Web 2"
+          },
+          "seed": "campaign-sp-kraljica-2",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "time": {
+              "limitSec": 600
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-kraljica-3",
+          "version": 1,
+          "name": {
+            "bs": "Kraljičina mreža 3",
+            "en": "Queen's Web 3"
+          },
+          "seed": "campaign-sp-kraljica-3",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "time": {
+              "limitSec": 600
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-kraljica-4",
+          "version": 1,
+          "name": {
+            "bs": "Kraljičina mreža 4",
+            "en": "Queen's Web 4"
+          },
+          "seed": "campaign-sp-kraljica-4",
+          "rules": {
+            "deal": {
+              "suits": 2
+            },
+            "time": {
+              "limitSec": 600
+            },
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 7
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-kraljica-b-1",
+          "version": 1,
+          "name": {
+            "bs": "Kraljičin dvor 1",
+            "en": "Queen's Court 1"
+          },
+          "seed": "campaign-sp-kraljica-b-1",
+          "rules": {
+            "deal": {
+              "suits": 4
+            },
+            "play": {
+              "undos": 0
+            },
+            "time": {
+              "limitSec": 780
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-kraljica-b-2",
+          "version": 1,
+          "name": {
+            "bs": "Kraljičin dvor 2",
+            "en": "Queen's Court 2"
+          },
+          "seed": "campaign-sp-kraljica-b-2",
+          "rules": {
+            "deal": {
+              "suits": 4
+            },
+            "play": {
+              "undos": 0
+            },
+            "time": {
+              "limitSec": 780
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-kraljica-b-3",
+          "version": 1,
+          "name": {
+            "bs": "Kraljičin dvor 3",
+            "en": "Queen's Court 3"
+          },
+          "seed": "campaign-sp-kraljica-b-3",
+          "rules": {
+            "deal": {
+              "suits": 4
+            },
+            "play": {
+              "undos": 0
+            },
+            "time": {
+              "limitSec": 780
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-kraljica-b-4",
+          "version": 1,
+          "name": {
+            "bs": "Kraljičin dvor 4",
+            "en": "Queen's Court 4"
+          },
+          "seed": "campaign-sp-kraljica-b-4",
+          "rules": {
+            "deal": {
+              "suits": 4
+            },
+            "play": {
+              "undos": 0
+            },
+            "time": {
+              "limitSec": 780
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-kraljica-b-5",
+          "version": 1,
+          "name": {
+            "bs": "Kraljičin dvor 5",
+            "en": "Queen's Court 5"
+          },
+          "seed": "campaign-sp-kraljica-b-5",
+          "rules": {
+            "deal": {
+              "suits": 4
+            },
+            "play": {
+              "undos": 0
+            },
+            "time": {
+              "limitSec": 780
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "sp-kraljica-b-6",
+          "version": 1,
+          "name": {
+            "bs": "Kraljičin dvor 6",
+            "en": "Queen's Court 6"
+          },
+          "seed": "campaign-sp-kraljica-b-6",
+          "rules": {
+            "deal": {
+              "suits": 4
+            },
+            "play": {
+              "undos": 0
+            },
+            "time": {
+              "limitSec": 780
+            }
+          },
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "solved",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 600,
+        "xp": 300,
+        "hints": 6
       }
     }
   ]

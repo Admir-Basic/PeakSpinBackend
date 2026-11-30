@@ -1,0 +1,194 @@
+{
+  "id": "pk-dzoker-1",
+  "name": {
+    "bs": "Džoker",
+    "en": "The Joker"
+  },
+  "variant": "tripeaks",
+  "version": 1,
+  "pools": [
+    "campaign"
+  ],
+  "tags": [
+    "campaign",
+    "obstacles"
+  ],
+  "tiles": [
+    {
+      "id": "t200",
+      "kind": "card",
+      "x": 0,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "t202",
+      "kind": "card",
+      "x": 1,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "t204",
+      "kind": "card",
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "t206",
+      "kind": "card",
+      "x": 3,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "t208",
+      "kind": "card",
+      "x": 4,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "t210",
+      "kind": "wild",
+      "x": 5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "t212",
+      "kind": "card",
+      "x": 6,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "t214",
+      "kind": "card",
+      "x": 7,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "t216",
+      "kind": "card",
+      "x": 8,
+      "y": 1,
+      "z": 2,
+      "coveredBy": []
+    },
+    {
+      "id": "t101",
+      "kind": "card",
+      "x": 0.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t200",
+        "t202"
+      ]
+    },
+    {
+      "id": "t103",
+      "kind": "card",
+      "x": 1.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t202",
+        "t204"
+      ]
+    },
+    {
+      "id": "t107",
+      "kind": "card",
+      "x": 3.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t206",
+        "t208"
+      ]
+    },
+    {
+      "id": "t109",
+      "kind": "card",
+      "x": 4.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t208",
+        "t210"
+      ]
+    },
+    {
+      "id": "t113",
+      "kind": "card",
+      "x": 6.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t212",
+        "t214"
+      ]
+    },
+    {
+      "id": "t115",
+      "kind": "card",
+      "x": 7.5,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "t214",
+        "t216"
+      ]
+    },
+    {
+      "id": "t002",
+      "kind": "card",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "t101",
+        "t103"
+      ]
+    },
+    {
+      "id": "t008",
+      "kind": "card",
+      "x": 4,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "t107",
+        "t109"
+      ]
+    },
+    {
+      "id": "t014",
+      "kind": "card",
+      "x": 7,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "t113",
+        "t115"
+      ]
+    }
+  ],
+  "stars": [
+    64500,
+    84000,
+    104500
+  ]
+}

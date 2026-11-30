@@ -47,7 +47,9 @@
               "score",
               "campaignStars",
               "campaignChapters",
-              "campaignPerfect"
+              "campaignPerfect",
+              "solved",
+              "kockiceTarget"
             ],
             "title": "Metric",
             "label": {
@@ -176,7 +178,7 @@
       }
     },
     "achievements": {
-      "maxItems": 100,
+      "maxItems": 200,
       "type": "array",
       "items": {
         "type": "object",
@@ -220,7 +222,9 @@
               "score",
               "campaignStars",
               "campaignChapters",
-              "campaignPerfect"
+              "campaignPerfect",
+              "solved",
+              "kockiceTarget"
             ],
             "title": "Metric",
             "label": {
@@ -402,7 +406,9 @@
             "score",
             "campaignStars",
             "campaignChapters",
-            "campaignPerfect"
+            "campaignPerfect",
+            "solved",
+            "kockiceTarget"
           ],
           "title": "Metric",
           "label": {

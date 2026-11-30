@@ -188,8 +188,11 @@ test('raspored: najviše jedna prepreka i jedan bonus, samo na karti; Mahjong ih
   assert.throws(() => compileLayout({ ...base, tiles: [tile('a', 0, 0, 0, { gold: true, clock: true })] }), /jedan bonus/);
   assert.throws(() => compileLayout({ ...base, tiles: [tile('w', 0, 0, 0, { kind: 'wild', ice: 1 })] }), /samo na kartu/);
   assert.ok(compileLayout({ ...base, tiles: [tile('a', 0, 0, 0, { ice: 2, gold: true })] }));
-  const mj = compileLayout({ ...base, variant: 'mahjong', tiles: [tile('a', 0, 0, 0, { ice: 1 }), tile('b', 2, 0)] });
-  assert.throws(() => PeaksEngine.createGame({ rules: PEAKS_DEFAULT_RULES, seed: 'x', setup: { layout: mj } }), /Mahjong nema/);
+  // Mahjong: led, bomba, zlatna i sat mogu (2026-11-30), lokot boje i lanac ne
+  const mj = compileLayout({ ...base, variant: 'mahjong', tiles: [tile('a', 0, 0, 0, { ice: 1 }), tile('b', 2, 0, 0, { gold: true })] });
+  assert.doesNotThrow(() => PeaksEngine.createGame({ rules: PEAKS_DEFAULT_RULES, seed: 'x', setup: { layout: mj } }));
+  const mjLock = compileLayout({ ...base, variant: 'mahjong', tiles: [tile('a', 0, 0, 0, { suitLock: { color: 'red', count: 2 } }), tile('b', 2, 0)] });
+  assert.throws(() => PeaksEngine.createGame({ rules: PEAKS_DEFAULT_RULES, seed: 'x', setup: { layout: mjLock } }), /Mahjong nema/);
 });
 
 test('deterministički: isti potezi daju isto stanje i sa preprekama', () => {

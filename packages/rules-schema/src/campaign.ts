@@ -35,9 +35,13 @@ export const CampaignGoalSchema = z.object({
 export type CampaignGoal = z.infer<typeof CampaignGoalSchema>;
 
 /** Jedna replika priče. Bez `speaker` govori vodič kampanje. */
+/** Šta se nacrta uz repliku (uvod poglavlja koje uvodi novu prepreku ili način igre). */
+export const STORY_SHOWS = ['key', 'ice', 'gold', 'clock', 'lock', 'bomb', 'wild', 'golf', 'pyramid', 'tower', 'shuffle', 'cells', 'kingColumn', 'noUndo', 'suitBuild', 'suits2', 'suits4', 'dice6', 'dice5', 'opening', 'straight', 'reelHold', 'spins', 'reelWild'] as const;
 export const StoryLineSchema = z.object({
   speaker: LocalizedTextSchema.optional().meta(m('Ko govori', 'Speaker', { helpBs: 'Prazno = vodič kampanje', helpEn: 'Empty = campaign guide' })),
   text: LocalizedTextSchema.meta(m('Tekst', 'Text')),
+  /** dodano poslije (2026-11-30): crtež prepreke ili načina igre uz repliku */
+  show: z.enum(STORY_SHOWS).optional().meta(m('Crtež uz repliku', 'Picture with the line')),
 });
 export const StorySceneSchema = z.array(StoryLineSchema).min(1).max(8);
 export type StoryScene = z.infer<typeof StorySceneSchema>;

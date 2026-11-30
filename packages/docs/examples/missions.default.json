@@ -144,6 +144,23 @@
       "icon": "🧹"
     },
     {
+      "id": "a-streak8",
+      "name": {
+        "bs": "Niz od 8+ karata",
+        "en": "Streak of 8+ cards"
+      },
+      "metric": "peaksStreak",
+      "param": 8,
+      "target": 1,
+      "reward": {
+        "coins": 80,
+        "xp": 40
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🃏"
+    },
+    {
       "id": "a-goals10",
       "name": {
         "bs": "Nišandžija: 10 ciljeva runde",
@@ -208,6 +225,73 @@
       "enabled": true,
       "tier": "bronze",
       "icon": "⭐"
+    },
+    {
+      "id": "a-perfect3",
+      "name": {
+        "bs": "Bez greške: 3 nivoa sa 3★",
+        "en": "Flawless: 3 levels with 3★"
+      },
+      "metric": "campaignPerfect",
+      "target": 3,
+      "reward": {
+        "coins": 120,
+        "xp": 60,
+        "hints": 1
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "💫"
+    },
+    {
+      "id": "a-fc1",
+      "name": {
+        "bs": "Prvi FreeCell riješen",
+        "en": "First FreeCell solved"
+      },
+      "metric": "solved",
+      "gameId": "freecell",
+      "target": 1,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🗂️"
+    },
+    {
+      "id": "a-sp1",
+      "name": {
+        "bs": "Prvi Spider riješen",
+        "en": "First Spider solved"
+      },
+      "metric": "solved",
+      "gameId": "spider",
+      "target": 1,
+      "reward": {
+        "coins": 120,
+        "xp": 60
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🕸️"
+    },
+    {
+      "id": "a-kk10",
+      "name": {
+        "bs": "Bacač: 10 ciljeva u Kockicama",
+        "en": "Roller: 10 Kockice targets"
+      },
+      "metric": "kockiceTarget",
+      "target": 10,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🎲"
     },
     {
       "id": "a-games100",
@@ -275,6 +359,22 @@
       "icon": "🐉"
     },
     {
+      "id": "a-goals100",
+      "name": {
+        "bs": "Putokaz: 100 ciljeva runde",
+        "en": "Signpost: 100 round goals"
+      },
+      "metric": "spinGoals",
+      "target": 100,
+      "reward": {
+        "coins": 400,
+        "xp": 150
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🧭"
+    },
+    {
       "id": "a-race10",
       "name": {
         "bs": "Šampion: 10 pobjeda u utrci",
@@ -289,6 +389,73 @@
       "enabled": true,
       "tier": "silver",
       "icon": "🏆"
+    },
+    {
+      "id": "a-chapters3",
+      "name": {
+        "bs": "Čitač mapa: 3 poglavlja",
+        "en": "Map reader: 3 chapters"
+      },
+      "metric": "campaignChapters",
+      "target": 3,
+      "reward": {
+        "coins": 250,
+        "xp": 100,
+        "hints": 2
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "📚"
+    },
+    {
+      "id": "a-stars40",
+      "name": {
+        "bs": "Zvjezdana staza: 40 zvjezdica",
+        "en": "Star trail: 40 stars"
+      },
+      "metric": "campaignStars",
+      "target": 40,
+      "reward": {
+        "coins": 400,
+        "xp": 150,
+        "hints": 3
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🌠"
+    },
+    {
+      "id": "a-fc25",
+      "name": {
+        "bs": "Mornar: 25 riješenih FreeCella",
+        "en": "Sailor: 25 FreeCells solved"
+      },
+      "metric": "solved",
+      "gameId": "freecell",
+      "target": 25,
+      "reward": {
+        "coins": 500,
+        "xp": 200
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🗃️"
+    },
+    {
+      "id": "a-kk50",
+      "name": {
+        "bs": "Majstor kocki: 50 ciljeva",
+        "en": "Dice master: 50 targets"
+      },
+      "metric": "kockiceTarget",
+      "target": 50,
+      "reward": {
+        "coins": 400,
+        "xp": 150
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🎳"
     },
     {
       "id": "a-yamb1st",
@@ -339,6 +506,105 @@
       "enabled": true,
       "tier": "gold",
       "icon": "💎"
+    },
+    {
+      "id": "a-stars120",
+      "name": {
+        "bs": "Sazviježđe: 120 zvjezdica",
+        "en": "Constellation: 120 stars"
+      },
+      "metric": "campaignStars",
+      "target": 120,
+      "reward": {
+        "coins": 1200,
+        "xp": 400,
+        "hints": 5
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🌌"
+    },
+    {
+      "id": "a-clear100",
+      "name": {
+        "bs": "Gorski vodič: 100 stolova",
+        "en": "Mountain guide: 100 tables"
+      },
+      "metric": "peaksCleared",
+      "target": 100,
+      "reward": {
+        "coins": 1200,
+        "xp": 400
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🏔️"
+    },
+    {
+      "id": "a-streak18",
+      "name": {
+        "bs": "Kometa: niz od 18+ karata",
+        "en": "Comet: 18+ card streak"
+      },
+      "metric": "peaksStreak",
+      "param": 18,
+      "target": 1,
+      "reward": {
+        "coins": 800,
+        "xp": 300
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "☄️"
+    },
+    {
+      "id": "a-goals500",
+      "name": {
+        "bs": "Balonom do neba: 500 ciljeva",
+        "en": "Balloon to the sky: 500 goals"
+      },
+      "metric": "spinGoals",
+      "target": 500,
+      "reward": {
+        "coins": 1500,
+        "xp": 500
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🎈"
+    },
+    {
+      "id": "a-yamb25",
+      "name": {
+        "bs": "Zmajski jahač: 25 Jambova",
+        "en": "Dragon rider: 25 Yambs"
+      },
+      "metric": "spinYamb",
+      "target": 25,
+      "reward": {
+        "coins": 1200,
+        "xp": 400
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🐲"
+    },
+    {
+      "id": "a-sp25",
+      "name": {
+        "bs": "Paukova mreža: 25 Spidera",
+        "en": "Spider's web: 25 Spiders"
+      },
+      "metric": "solved",
+      "gameId": "spider",
+      "target": 25,
+      "reward": {
+        "coins": 1500,
+        "xp": 500
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🕷️"
     },
     {
       "id": "a-games500",
@@ -406,6 +672,56 @@
       "enabled": true,
       "tier": "platinum",
       "icon": "💠"
+    },
+    {
+      "id": "a-stars300",
+      "name": {
+        "bs": "Sunce kampanje: 300 zvjezdica",
+        "en": "Campaign sun: 300 stars"
+      },
+      "metric": "campaignStars",
+      "target": 300,
+      "reward": {
+        "coins": 3000,
+        "xp": 1000,
+        "hints": 10
+      },
+      "enabled": true,
+      "tier": "platinum",
+      "icon": "🌞"
+    },
+    {
+      "id": "a-chapters12",
+      "name": {
+        "bs": "Istraživač: 12 poglavlja",
+        "en": "Explorer: 12 chapters"
+      },
+      "metric": "campaignChapters",
+      "target": 12,
+      "reward": {
+        "coins": 2500,
+        "xp": 900,
+        "hints": 8
+      },
+      "enabled": true,
+      "tier": "platinum",
+      "icon": "🏛️"
+    },
+    {
+      "id": "a-clear300",
+      "name": {
+        "bs": "Krov svijeta: 300 stolova",
+        "en": "Roof of the world: 300 tables"
+      },
+      "metric": "peaksCleared",
+      "target": 300,
+      "reward": {
+        "coins": 3000,
+        "xp": 1000
+      },
+      "enabled": true,
+      "tier": "platinum",
+      "icon": "🗻"
     },
     {
       "id": "a-race100",

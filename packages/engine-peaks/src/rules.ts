@@ -19,7 +19,8 @@ export function deal(rules: PeaksRules, seed: string, layout: PeaksLayout): Peak
   if (mahjong) {
     // Mahjong: pločice iz rješivog dijeljenja, nema špila ni odlagališta
     const faces = dealMahjong(layout, seed);
-    for (const t of layout.tiles) tiles[t.id] = { card: faces[t.id]!, removed: false, chained: false, ice: 0, bomb: 0, lockLeft: 0 };
+    // led i bomba rade i na pločicama (2026-11-30); ključ, lanac i lokot boje Mahjong nema (validacija)
+    for (const t of layout.tiles) tiles[t.id] = { card: faces[t.id]!, removed: false, chained: false, ice: t.ice ?? 0, bomb: t.bomb ?? 0, lockLeft: 0 };
   } else {
     const cards = createRng(seed, 'peaks', 'deal').shuffle(fullDeck(rules.deck.deckCount));
     let i = 0;

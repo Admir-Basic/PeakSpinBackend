@@ -1,0 +1,247 @@
+{
+  "id": "pk-zlato-10",
+  "name": {
+    "bs": "Planina zlata",
+    "en": "Mountain of Gold"
+  },
+  "variant": "tripeaks",
+  "version": 1,
+  "pools": [
+    "campaign"
+  ],
+  "tags": [
+    "campaign",
+    "obstacles"
+  ],
+  "tiles": [
+    {
+      "id": "t504",
+      "kind": "card",
+      "x": 2,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "t506",
+      "kind": "card",
+      "x": 3,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "t508",
+      "kind": "card",
+      "x": 4,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "t510",
+      "kind": "card",
+      "x": 5,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "t512",
+      "kind": "card",
+      "x": 6,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "t514",
+      "kind": "card",
+      "x": 7,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "t405",
+      "kind": "key",
+      "x": 2.5,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "t504",
+        "t506"
+      ]
+    },
+    {
+      "id": "t407",
+      "kind": "card",
+      "x": 3.5,
+      "y": 2,
+      "z": 4,
+      "gold": true,
+      "coveredBy": [
+        "t506",
+        "t508"
+      ]
+    },
+    {
+      "id": "t409",
+      "kind": "card",
+      "x": 4.5,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "t508",
+        "t510"
+      ]
+    },
+    {
+      "id": "t411",
+      "kind": "card",
+      "x": 5.5,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "t510",
+        "t512"
+      ]
+    },
+    {
+      "id": "t413",
+      "kind": "card",
+      "x": 6.5,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "t512",
+        "t514"
+      ]
+    },
+    {
+      "id": "t306",
+      "kind": "card",
+      "x": 3,
+      "y": 1.5,
+      "z": 3,
+      "lockedByKey": "t405",
+      "coveredBy": [
+        "t405",
+        "t407"
+      ]
+    },
+    {
+      "id": "t308",
+      "kind": "card",
+      "x": 4,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": [
+        "t407",
+        "t409"
+      ]
+    },
+    {
+      "id": "t310",
+      "kind": "key",
+      "x": 5,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": [
+        "t409",
+        "t411"
+      ]
+    },
+    {
+      "id": "t312",
+      "kind": "card",
+      "x": 6,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": [
+        "t411",
+        "t413"
+      ]
+    },
+    {
+      "id": "t207",
+      "kind": "card",
+      "x": 3.5,
+      "y": 1,
+      "z": 2,
+      "ice": 1,
+      "coveredBy": [
+        "t306",
+        "t308"
+      ]
+    },
+    {
+      "id": "t209",
+      "kind": "card",
+      "x": 4.5,
+      "y": 1,
+      "z": 2,
+      "lockedByKey": "t310",
+      "coveredBy": [
+        "t308",
+        "t310"
+      ]
+    },
+    {
+      "id": "t211",
+      "kind": "card",
+      "x": 5.5,
+      "y": 1,
+      "z": 2,
+      "lockedByKey": "t310",
+      "gold": true,
+      "coveredBy": [
+        "t310",
+        "t312"
+      ]
+    },
+    {
+      "id": "t108",
+      "kind": "card",
+      "x": 4,
+      "y": 0.5,
+      "z": 1,
+      "ice": 1,
+      "gold": true,
+      "coveredBy": [
+        "t207",
+        "t209"
+      ]
+    },
+    {
+      "id": "t110",
+      "kind": "card",
+      "x": 5,
+      "y": 0.5,
+      "z": 1,
+      "lockedByKey": "t405",
+      "gold": true,
+      "coveredBy": [
+        "t209",
+        "t211"
+      ]
+    },
+    {
+      "id": "t009",
+      "kind": "card",
+      "x": 4.5,
+      "y": 0,
+      "z": 0,
+      "ice": 2,
+      "coveredBy": [
+        "t108",
+        "t110"
+      ]
+    }
+  ],
+  "stars": [
+    20000,
+    26000,
+    34000
+  ]
+}

@@ -10,7 +10,7 @@ export * from './rules';
 export * from './engine';
 export * from './mahjong';
 
-export const PEAKS_ENGINE_VERSION = 4; // 2: Golf i Piramida (layout.variant), 3: Mahjong, 4: prepreke (A1.11)
+export const PEAKS_ENGINE_VERSION = 5; // 2: Golf i Piramida (layout.variant), 3: Mahjong, 4: prepreke (A1.11), 5: Mahjong sa ledom (led popusti kad nema para)
 
 export const PeaksEngine: GameEngine<PeaksRules, PeaksSetup, PeaksState, PeaksAction, PeaksEvent, PeaksResult> = {
   gameId: 'peaks',

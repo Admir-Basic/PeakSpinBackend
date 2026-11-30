@@ -1,0 +1,440 @@
+{
+  "id": "pk-dzoker-9",
+  "name": {
+    "bs": "Šator čuda",
+    "en": "Tent of Wonders"
+  },
+  "variant": "golf",
+  "version": 1,
+  "pools": [
+    "campaign"
+  ],
+  "tags": [
+    "campaign",
+    "obstacles"
+  ],
+  "tiles": [
+    {
+      "id": "g00",
+      "kind": "card",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "suitLock": {
+        "color": "black",
+        "count": 2
+      },
+      "coveredBy": [
+        "g01"
+      ]
+    },
+    {
+      "id": "g01",
+      "kind": "card",
+      "x": 1,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "g02"
+      ]
+    },
+    {
+      "id": "g02",
+      "kind": "card",
+      "x": 1,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "g03"
+      ]
+    },
+    {
+      "id": "g03",
+      "kind": "card",
+      "x": 1,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": [
+        "g04"
+      ]
+    },
+    {
+      "id": "g04",
+      "kind": "card",
+      "x": 1,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "g05"
+      ]
+    },
+    {
+      "id": "g05",
+      "kind": "card",
+      "x": 1,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "g10",
+      "kind": "card",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "g11"
+      ]
+    },
+    {
+      "id": "g11",
+      "kind": "card",
+      "x": 2,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "g12"
+      ]
+    },
+    {
+      "id": "g12",
+      "kind": "card",
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "g13"
+      ]
+    },
+    {
+      "id": "g13",
+      "kind": "card",
+      "x": 2,
+      "y": 1.5,
+      "z": 3,
+      "clock": true,
+      "coveredBy": [
+        "g14"
+      ]
+    },
+    {
+      "id": "g14",
+      "kind": "card",
+      "x": 2,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "g15"
+      ]
+    },
+    {
+      "id": "g15",
+      "kind": "card",
+      "x": 2,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "g20",
+      "kind": "card",
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "g21"
+      ]
+    },
+    {
+      "id": "g21",
+      "kind": "card",
+      "x": 3,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "g22"
+      ]
+    },
+    {
+      "id": "g22",
+      "kind": "card",
+      "x": 3,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "g23"
+      ]
+    },
+    {
+      "id": "g23",
+      "kind": "card",
+      "x": 3,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": [
+        "g24"
+      ]
+    },
+    {
+      "id": "g24",
+      "kind": "card",
+      "x": 3,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "g25"
+      ]
+    },
+    {
+      "id": "g25",
+      "kind": "card",
+      "x": 3,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "g30",
+      "kind": "card",
+      "x": 4,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "g31"
+      ]
+    },
+    {
+      "id": "g31",
+      "kind": "card",
+      "x": 4,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "g32"
+      ]
+    },
+    {
+      "id": "g32",
+      "kind": "card",
+      "x": 4,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "g33"
+      ]
+    },
+    {
+      "id": "g33",
+      "kind": "card",
+      "x": 4,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": [
+        "g34"
+      ]
+    },
+    {
+      "id": "g34",
+      "kind": "card",
+      "x": 4,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "g35"
+      ]
+    },
+    {
+      "id": "g35",
+      "kind": "card",
+      "x": 4,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "g40",
+      "kind": "card",
+      "x": 5,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "g41"
+      ]
+    },
+    {
+      "id": "g41",
+      "kind": "card",
+      "x": 5,
+      "y": 0.5,
+      "z": 1,
+      "suitLock": {
+        "color": "black",
+        "count": 4
+      },
+      "coveredBy": [
+        "g42"
+      ]
+    },
+    {
+      "id": "g42",
+      "kind": "card",
+      "x": 5,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "g43"
+      ]
+    },
+    {
+      "id": "g43",
+      "kind": "card",
+      "x": 5,
+      "y": 1.5,
+      "z": 3,
+      "clock": true,
+      "coveredBy": [
+        "g44"
+      ]
+    },
+    {
+      "id": "g44",
+      "kind": "card",
+      "x": 5,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "g45"
+      ]
+    },
+    {
+      "id": "g45",
+      "kind": "wild",
+      "x": 5,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "g50",
+      "kind": "card",
+      "x": 6,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "g51"
+      ]
+    },
+    {
+      "id": "g51",
+      "kind": "card",
+      "x": 6,
+      "y": 0.5,
+      "z": 1,
+      "gold": true,
+      "coveredBy": [
+        "g52"
+      ]
+    },
+    {
+      "id": "g52",
+      "kind": "card",
+      "x": 6,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "g53"
+      ]
+    },
+    {
+      "id": "g53",
+      "kind": "card",
+      "x": 6,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": [
+        "g54"
+      ]
+    },
+    {
+      "id": "g54",
+      "kind": "card",
+      "x": 6,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "g55"
+      ]
+    },
+    {
+      "id": "g55",
+      "kind": "card",
+      "x": 6,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    },
+    {
+      "id": "g60",
+      "kind": "card",
+      "x": 7,
+      "y": 0,
+      "z": 0,
+      "coveredBy": [
+        "g61"
+      ]
+    },
+    {
+      "id": "g61",
+      "kind": "card",
+      "x": 7,
+      "y": 0.5,
+      "z": 1,
+      "coveredBy": [
+        "g62"
+      ]
+    },
+    {
+      "id": "g62",
+      "kind": "card",
+      "x": 7,
+      "y": 1,
+      "z": 2,
+      "coveredBy": [
+        "g63"
+      ]
+    },
+    {
+      "id": "g63",
+      "kind": "card",
+      "x": 7,
+      "y": 1.5,
+      "z": 3,
+      "coveredBy": [
+        "g64"
+      ]
+    },
+    {
+      "id": "g64",
+      "kind": "card",
+      "x": 7,
+      "y": 2,
+      "z": 4,
+      "coveredBy": [
+        "g65"
+      ]
+    },
+    {
+      "id": "g65",
+      "kind": "card",
+      "x": 7,
+      "y": 2.5,
+      "z": 5,
+      "coveredBy": []
+    }
+  ],
+  "stars": [
+    52000,
+    73500,
+    97000
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "kockice-karavan",
   "game": "kockice",
-  "version": 2,
+  "version": 3,
   "name": {
     "bs": "Karavan na putu",
     "en": "Caravan on the Road"
@@ -240,109 +240,55 @@
       }
     },
     {
-      "id": "planinski-prolaz",
+      "id": "krcma",
       "name": {
-        "bs": "Planinski prolaz",
-        "en": "Mountain Pass"
+        "bs": "Krčma",
+        "en": "The Tavern"
       },
       "starsToUnlock": 8,
       "intro": [
         {
           "text": {
-            "bs": "Planinski prolaz! Ovdje igraju ozbiljno: manje poteza, a prvi upis mora biti velik.",
-            "en": "The mountain pass! They play seriously here: fewer turns, and the first entry must be big."
+            "bs": "U krčmi je red: prvi upis mora biti bar onoliko koliko piše, inače se ne broji.",
+            "en": "The tavern has a rule: your first score must be at least the shown amount, or it does not count."
+          },
+          "show": "opening"
+        },
+        {
+          "text": {
+            "bs": "Tri petice, recimo, su 500. Dok ne skupiš toliko u jednom potezu, nastavi bacati.",
+            "en": "Three fives, for example, are 500. Until you collect that much in one turn, keep rolling."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvih pet: ulaz raste od 300 do 500. Onda isti ulaz, ali veći cilj.",
+            "en": "First five: the entry grows from 300 to 500. Then the same entry, but a bigger target."
           }
         }
       ],
       "outro": [
         {
           "text": {
-            "bs": "Prošli smo prolaz! Karavan ide dalje, a ja sam i dalje siguran: sljedeća je šestica.",
-            "en": "We made it through the pass! The caravan moves on, and I am still sure: the next one is a six."
+            "bs": "Krčmar te časti! Kaže da takvog bacača nije vidio od svoje mladosti.",
+            "en": "The innkeeper treats you! He says he has not seen such a roller since his youth."
           }
         }
       ],
       "levels": [
         {
-          "id": "ko-prolaz-1",
+          "id": "kk-krcma-1",
           "version": 1,
           "name": {
-            "bs": "Stražar",
-            "en": "The Guard"
+            "bs": "Prva runda",
+            "en": "First Round"
           },
           "rules": {
+            "turns": {
+              "openingMin": 300
+            },
             "target": {
               "points": 4000
-            },
-            "turns": {
-              "count": 8
-            }
-          },
-          "goals": [
-            {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "id": "ko-prolaz-2",
-          "version": 1,
-          "name": {
-            "bs": "Krčmar",
-            "en": "The Innkeeper"
-          },
-          "rules": {
-            "target": {
-              "points": 5000
-            },
-            "turns": {
-              "openingMin": 350
-            }
-          },
-          "goals": [
-            {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "id": "ko-prolaz-3",
-          "version": 1,
-          "name": {
-            "bs": "Pastir",
-            "en": "The Shepherd"
-          },
-          "rules": {
-            "target": {
-              "points": 4500
-            },
-            "turns": {
-              "count": 8,
-              "openingMin": 300
             }
           },
           "goals": [
@@ -364,13 +310,115 @@
           ]
         },
         {
-          "id": "ko-prolaz-4",
+          "id": "kk-krcma-2",
           "version": 1,
           "name": {
-            "bs": "Trgovac",
-            "en": "The Merchant"
+            "bs": "Krčmar",
+            "en": "The Innkeeper"
           },
           "rules": {
+            "turns": {
+              "openingMin": 350
+            },
+            "target": {
+              "points": 4500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 7
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-krcma-3",
+          "version": 1,
+          "name": {
+            "bs": "Puna krčma",
+            "en": "Full House"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 400
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 7
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-krcma-4",
+          "version": 1,
+          "name": {
+            "bs": "Stari kockar",
+            "en": "The Old Roller"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 450
+            },
+            "target": {
+              "points": 5500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-krcma-5",
+          "version": 1,
+          "name": {
+            "bs": "Gazdina runda",
+            "en": "The Host's Round"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 500
+            },
             "target": {
               "points": 6000
             }
@@ -394,19 +442,871 @@
           ]
         },
         {
-          "id": "ko-prolaz-5",
+          "id": "kk-krcma-6",
+          "version": 1,
+          "name": {
+            "bs": "Pjesma do zore",
+            "en": "Song till Dawn"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 500
+            },
+            "target": {
+              "points": 6500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 9
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Isti ulaz, veći cilj. Pazi da prvi upis ne bude premali.",
+                "en": "Same entry, bigger target. Make sure your first score is not too small."
+              }
+            }
+          ]
+        },
+        {
+          "id": "kk-krcma-7",
+          "version": 1,
+          "name": {
+            "bs": "Zdravica",
+            "en": "The Toast"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 500
+            },
+            "target": {
+              "points": 7000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 9
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-krcma-8",
+          "version": 1,
+          "name": {
+            "bs": "Kartaška večer",
+            "en": "Game Night"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 500
+            },
+            "target": {
+              "points": 7500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-krcma-9",
+          "version": 1,
+          "name": {
+            "bs": "Ponoć",
+            "en": "Midnight"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 500
+            },
+            "target": {
+              "points": 8000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-krcma-10",
+          "version": 1,
+          "name": {
+            "bs": "Zadnja tura",
+            "en": "Last Call"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 500
+            },
+            "target": {
+              "points": 8500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 250,
+        "xp": 120,
+        "hints": 3
+      }
+    },
+    {
+      "id": "planinski-prolaz",
+      "name": {
+        "bs": "Planinski prolaz",
+        "en": "Mountain Pass"
+      },
+      "starsToUnlock": 21,
+      "intro": [
+        {
+          "text": {
+            "bs": "Planinski prolaz je kratak: imaš manje poteza do cilja.",
+            "en": "The mountain pass is short: you have fewer turns to reach the target."
+          },
+          "show": "dice6"
+        },
+        {
+          "text": {
+            "bs": "Svaki potez mora nešto donijeti. Ponekad je bolje upisati manje nego izgubiti sve.",
+            "en": "Every turn has to bring something. Sometimes it is better to score less than to lose it all."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo samo manje poteza, a onda manje poteza i ulaz zajedno.",
+            "en": "First only fewer turns, then fewer turns and the entry together."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Prošli smo prolaz! A iza njega... pijesak, dokle pogled seže.",
+            "en": "We made it through the pass! And beyond it... sand, as far as the eye can see."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "kk-prolaz-1",
+          "version": 1,
+          "name": {
+            "bs": "Stražar",
+            "en": "The Guard"
+          },
+          "rules": {
+            "turns": {
+              "count": 8
+            },
+            "target": {
+              "points": 4000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-prolaz-2",
+          "version": 1,
+          "name": {
+            "bs": "Kozja staza",
+            "en": "Goat Path"
+          },
+          "rules": {
+            "turns": {
+              "count": 8
+            },
+            "target": {
+              "points": 4500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-prolaz-3",
+          "version": 1,
+          "name": {
+            "bs": "Pastir",
+            "en": "The Shepherd"
+          },
+          "rules": {
+            "turns": {
+              "count": 8
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-prolaz-4",
+          "version": 1,
+          "name": {
+            "bs": "Uski klanac",
+            "en": "Narrow Gorge"
+          },
+          "rules": {
+            "turns": {
+              "count": 7
+            },
+            "target": {
+              "points": 4500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-prolaz-5",
+          "version": 1,
+          "name": {
+            "bs": "Sedlo",
+            "en": "The Saddle"
+          },
+          "rules": {
+            "turns": {
+              "count": 7
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-prolaz-6",
+          "version": 1,
+          "name": {
+            "bs": "Trgovac",
+            "en": "The Merchant"
+          },
+          "rules": {
+            "turns": {
+              "count": 8,
+              "openingMin": 350
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Ne riskiraj kad imaš dobar upis, a kad ga nemaš, bacaj hrabro.",
+                "en": "Now all together. Do not risk it when you have a good score, and when you do not, roll bravely."
+              }
+            }
+          ]
+        },
+        {
+          "id": "kk-prolaz-7",
           "version": 1,
           "name": {
             "bs": "Mudrac",
             "en": "The Sage"
           },
           "rules": {
+            "turns": {
+              "count": 7,
+              "openingMin": 400
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-prolaz-8",
+          "version": 1,
+          "name": {
+            "bs": "Snježni prevoj",
+            "en": "Snowy Col"
+          },
+          "rules": {
+            "turns": {
+              "count": 7,
+              "openingMin": 500
+            },
             "target": {
               "points": 5500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-prolaz-9",
+          "version": 1,
+          "name": {
+            "bs": "Orlovo gnijezdo",
+            "en": "Eagle's Nest"
+          },
+          "rules": {
+            "turns": {
+              "count": 6,
+              "openingMin": 350
+            },
+            "target": {
+              "points": 4500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-prolaz-10",
+          "version": 1,
+          "name": {
+            "bs": "Vođa karavana",
+            "en": "Caravan Master"
+          },
+          "rules": {
+            "turns": {
+              "count": 6,
+              "openingMin": 500
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 280,
+        "xp": 140,
+        "hints": 3
+      }
+    },
+    {
+      "id": "pustinja",
+      "name": {
+        "bs": "Pustinja",
+        "en": "The Desert"
+      },
+      "starsToUnlock": 35,
+      "intro": [
+        {
+          "text": {
+            "bs": "Vjetar je u pustinji odnio jednu kocku. Ovdje bacaš samo pet.",
+            "en": "In the desert the wind took one die. Here you roll only five."
+          },
+          "show": "dice5"
+        },
+        {
+          "text": {
+            "bs": "Sa pet kocki nema kente ni tri para, a tri iste se teže skupe. Ciljevi su zato manji.",
+            "en": "With five dice there is no straight or three pairs, and three of a kind is harder. So the targets are lower."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pet nivoa sa pet kocki, a onda pet kocki uz ulaz i manje poteza.",
+            "en": "Five levels with five dice, then five dice with the entry and fewer turns."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Oaza na vidiku! A tamo, na sajmu, kenta vrijedi zlata.",
+            "en": "An oasis in sight! And over there, at the fair, a straight is worth gold."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "kk-pijesak-1",
+          "version": 1,
+          "name": {
+            "bs": "Dina",
+            "en": "The Dune"
+          },
+          "rules": {
+            "dice": {
+              "count": 5
+            },
+            "target": {
+              "points": 3000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pijesak-2",
+          "version": 1,
+          "name": {
+            "bs": "Oaza",
+            "en": "The Oasis"
+          },
+          "rules": {
+            "dice": {
+              "count": 5
+            },
+            "target": {
+              "points": 3500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pijesak-3",
+          "version": 1,
+          "name": {
+            "bs": "Fatamorgana",
+            "en": "Mirage"
+          },
+          "rules": {
+            "dice": {
+              "count": 5
+            },
+            "target": {
+              "points": 4000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pijesak-4",
+          "version": 1,
+          "name": {
+            "bs": "Karavan deva",
+            "en": "Camel Caravan"
+          },
+          "rules": {
+            "dice": {
+              "count": 5
+            },
+            "target": {
+              "points": 4500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 9
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pijesak-5",
+          "version": 1,
+          "name": {
+            "bs": "Pješčana oluja",
+            "en": "Sandstorm"
+          },
+          "rules": {
+            "dice": {
+              "count": 5
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 9
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pijesak-6",
+          "version": 1,
+          "name": {
+            "bs": "Bunar",
+            "en": "The Well"
+          },
+          "rules": {
+            "dice": {
+              "count": 5
             },
             "turns": {
-              "count": 8,
-              "openingMin": 500
+              "openingMin": 350
+            },
+            "target": {
+              "points": 4000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Ne riskiraj kad imaš dobar upis, a kad ga nemaš, bacaj hrabro.",
+                "en": "Now all together. Do not risk it when you have a good score, and when you do not, roll bravely."
+              }
+            }
+          ]
+        },
+        {
+          "id": "kk-pijesak-7",
+          "version": 1,
+          "name": {
+            "bs": "Zvijezde pustinje",
+            "en": "Desert Stars"
+          },
+          "rules": {
+            "dice": {
+              "count": 5
+            },
+            "turns": {
+              "count": 8
+            },
+            "target": {
+              "points": 3500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pijesak-8",
+          "version": 1,
+          "name": {
+            "bs": "Vrela dina",
+            "en": "Hot Dune"
+          },
+          "rules": {
+            "dice": {
+              "count": 5
+            },
+            "turns": {
+              "openingMin": 400,
+              "count": 8
+            },
+            "target": {
+              "points": 3500
             }
           },
           "goals": [
@@ -428,18 +1328,238 @@
           ]
         },
         {
-          "id": "ko-prolaz-6",
+          "id": "kk-pijesak-9",
           "version": 1,
           "name": {
-            "bs": "Vođa karavana",
-            "en": "Caravan Master"
+            "bs": "Žedni put",
+            "en": "Thirsty Road"
           },
           "rules": {
-            "target": {
-              "points": 7000
+            "dice": {
+              "count": 5
             },
             "turns": {
               "openingMin": 500
+            },
+            "target": {
+              "points": 4500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pijesak-10",
+          "version": 1,
+          "name": {
+            "bs": "Kraj pustinje",
+            "en": "Desert's End"
+          },
+          "rules": {
+            "dice": {
+              "count": 5
+            },
+            "turns": {
+              "openingMin": 500,
+              "count": 8
+            },
+            "target": {
+              "points": 4000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 320,
+        "xp": 160,
+        "hints": 3
+      }
+    },
+    {
+      "id": "sajam",
+      "name": {
+        "bs": "Sajam",
+        "en": "The Fair"
+      },
+      "starsToUnlock": 48,
+      "intro": [
+        {
+          "text": {
+            "bs": "Na sajmu kenta (1–6) vrijedi 3.000, a tri para 1.500. Dvostruko više nego inače!",
+            "en": "At the fair a straight (1–6) is worth 3,000, and three pairs 1,500. Double the usual!"
+          },
+          "show": "straight"
+        },
+        {
+          "text": {
+            "bs": "Kad vidiš četiri različite, vrijedi bacati dalje. Ciljevi su veći, ali i nagrade.",
+            "en": "When you see four different faces, it is worth rolling on. The targets are bigger, but so are the rewards."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pet nivoa sajma, a onda sajam uz ulaz i manje poteza.",
+            "en": "Five fair levels, then the fair with the entry and fewer turns."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Sajam je tvoj! Prodavci su te zapamtili. I to po dobrom, mislim.",
+            "en": "The fair is yours! The merchants remember you. In a good way, I think."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "kk-sajam-1",
+          "version": 1,
+          "name": {
+            "bs": "Šarena tezga",
+            "en": "Colourful Stall"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "target": {
+              "points": 6000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 7
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-sajam-2",
+          "version": 1,
+          "name": {
+            "bs": "Lončar",
+            "en": "The Potter"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "target": {
+              "points": 6500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-sajam-3",
+          "version": 1,
+          "name": {
+            "bs": "Kovač",
+            "en": "The Smith"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "target": {
+              "points": 7000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-sajam-4",
+          "version": 1,
+          "name": {
+            "bs": "Žongler",
+            "en": "The Juggler"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "target": {
+              "points": 7500
             }
           },
           "goals": [
@@ -459,12 +1579,1043 @@
               "value": 1
             }
           ]
+        },
+        {
+          "id": "kk-sajam-5",
+          "version": 1,
+          "name": {
+            "bs": "Glavni trg",
+            "en": "Main Square"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "target": {
+              "points": 8000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-sajam-6",
+          "version": 1,
+          "name": {
+            "bs": "Sajamska vaga",
+            "en": "Fair Scales"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "turns": {
+              "openingMin": 400
+            },
+            "target": {
+              "points": 7000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Ne riskiraj kad imaš dobar upis, a kad ga nemaš, bacaj hrabro.",
+                "en": "Now all together. Do not risk it when you have a good score, and when you do not, roll bravely."
+              }
+            }
+          ]
+        },
+        {
+          "id": "kk-sajam-7",
+          "version": 1,
+          "name": {
+            "bs": "Ringišpil",
+            "en": "Merry-go-round"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "turns": {
+              "count": 8
+            },
+            "target": {
+              "points": 6500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 7
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-sajam-8",
+          "version": 1,
+          "name": {
+            "bs": "Bubnjari",
+            "en": "The Drummers"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "turns": {
+              "openingMin": 500,
+              "count": 8
+            },
+            "target": {
+              "points": 6500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-sajam-9",
+          "version": 1,
+          "name": {
+            "bs": "Vatromet",
+            "en": "Fireworks"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "turns": {
+              "openingMin": 500
+            },
+            "target": {
+              "points": 8000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-sajam-10",
+          "version": 1,
+          "name": {
+            "bs": "Sajamska noć",
+            "en": "Fair Night"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "turns": {
+              "openingMin": 500,
+              "count": 8
+            },
+            "target": {
+              "points": 7500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
         }
       ],
       "reward": {
-        "coins": 300,
-        "xp": 150,
-        "hints": 3
+        "coins": 360,
+        "xp": 180,
+        "hints": 4
+      }
+    },
+    {
+      "id": "brzi-pazar",
+      "name": {
+        "bs": "Brzi pazar",
+        "en": "Quick Market"
+      },
+      "starsToUnlock": 62,
+      "intro": [
+        {
+          "text": {
+            "bs": "Pazar se brzo zatvara. Imaš svega dvije minute za cijelu partiju.",
+            "en": "The market closes fast. You have only two minutes for the whole game."
+          },
+          "show": "clock"
+        },
+        {
+          "text": {
+            "bs": "Ne razmišljaj predugo. Prvi dobar upis je često i najbolji.",
+            "en": "Do not think too long. The first good score is often the best one."
+          }
+        },
+        {
+          "text": {
+            "bs": "Prvo samo sat, a onda sat uz sve što smo naučili.",
+            "en": "First only the clock, then the clock with everything we have learned."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Stigao si prije zatvaranja! Još samo vrh puta, gdje igraju najbolji.",
+            "en": "You made it before closing! Only the top of the road is left, where the best play."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "kk-pazar-1",
+          "version": 1,
+          "name": {
+            "bs": "Jutarnji pazar",
+            "en": "Morning Market"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 150
+            },
+            "target": {
+              "points": 4500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pazar-2",
+          "version": 1,
+          "name": {
+            "bs": "Gužva",
+            "en": "The Crowd"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 140
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pazar-3",
+          "version": 1,
+          "name": {
+            "bs": "Cjenkanje",
+            "en": "Haggling"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 130
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pazar-4",
+          "version": 1,
+          "name": {
+            "bs": "Podne",
+            "en": "Noon"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 120
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pazar-5",
+          "version": 1,
+          "name": {
+            "bs": "Zatvaranje",
+            "en": "Closing Time"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 120
+            },
+            "target": {
+              "points": 5500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pazar-6",
+          "version": 1,
+          "name": {
+            "bs": "Brza tezga",
+            "en": "Quick Stall"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 130
+            },
+            "turns": {
+              "openingMin": 400
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno. Ne riskiraj kad imaš dobar upis, a kad ga nemaš, bacaj hrabro.",
+                "en": "Now all together. Do not risk it when you have a good score, and when you do not, roll bravely."
+              }
+            }
+          ]
+        },
+        {
+          "id": "kk-pazar-7",
+          "version": 1,
+          "name": {
+            "bs": "Trka na pazaru",
+            "en": "Market Dash"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 120
+            },
+            "turns": {
+              "count": 8
+            },
+            "target": {
+              "points": 4500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pazar-8",
+          "version": 1,
+          "name": {
+            "bs": "Pijesak u satu",
+            "en": "Sand in the Glass"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 120
+            },
+            "dice": {
+              "count": 5
+            },
+            "target": {
+              "points": 3500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pazar-9",
+          "version": 1,
+          "name": {
+            "bs": "Sajamska žurba",
+            "en": "Fair Rush"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 120
+            },
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "turns": {
+              "openingMin": 400
+            },
+            "target": {
+              "points": 6000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 7
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-pazar-10",
+          "version": 1,
+          "name": {
+            "bs": "Zadnji kupac",
+            "en": "Last Customer"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 110
+            },
+            "turns": {
+              "openingMin": 500,
+              "count": 8
+            },
+            "target": {
+              "points": 5000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 400,
+        "xp": 200,
+        "hints": 4
+      }
+    },
+    {
+      "id": "kraj-puta",
+      "name": {
+        "bs": "Kraj puta",
+        "en": "Road's End"
+      },
+      "starsToUnlock": 75,
+      "intro": [
+        {
+          "text": {
+            "bs": "Kraj puta! Ovdje igraju šampioni: ulaz 500, manje poteza, a negdje i pet kocki ili sat.",
+            "en": "The end of the road! Champions play here: entry 500, fewer turns, and sometimes five dice or a clock."
+          }
+        },
+        {
+          "text": {
+            "bs": "Zadnji nivo je pravi ispit: 10.000 u osam poteza.",
+            "en": "The last level is the real test: 10,000 in eight turns."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Šampion karavana! A ja i dalje kažem: sljedeća je šestica.",
+            "en": "Caravan champion! And I still say: the next one is a six."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "kk-kraj-1",
+          "version": 1,
+          "name": {
+            "bs": "Kapija grada",
+            "en": "City Gate"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 500,
+              "count": 8
+            },
+            "target": {
+              "points": 6000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 7
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-kraj-2",
+          "version": 1,
+          "name": {
+            "bs": "Gradski trg",
+            "en": "Town Square"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "turns": {
+              "openingMin": 500,
+              "count": 8
+            },
+            "target": {
+              "points": 7000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-kraj-3",
+          "version": 1,
+          "name": {
+            "bs": "Tvrđava",
+            "en": "The Fortress"
+          },
+          "rules": {
+            "dice": {
+              "count": 5
+            },
+            "turns": {
+              "openingMin": 500,
+              "count": 8
+            },
+            "target": {
+              "points": 4500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 7
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-kraj-4",
+          "version": 1,
+          "name": {
+            "bs": "Kraljev stol",
+            "en": "King's Table"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 500,
+              "count": 7
+            },
+            "target": {
+              "points": 6000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-kraj-5",
+          "version": 1,
+          "name": {
+            "bs": "Dvorana",
+            "en": "The Hall"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 150
+            },
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "turns": {
+              "openingMin": 500
+            },
+            "target": {
+              "points": 8000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 7
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-kraj-6",
+          "version": 1,
+          "name": {
+            "bs": "Kraljica",
+            "en": "The Queen"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 500,
+              "count": 7
+            },
+            "target": {
+              "points": 6500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-kraj-7",
+          "version": 1,
+          "name": {
+            "bs": "Kralj",
+            "en": "The King"
+          },
+          "rules": {
+            "scoring": {
+              "straight": 3000,
+              "threePairs": 1500
+            },
+            "turns": {
+              "openingMin": 500,
+              "count": 7
+            },
+            "target": {
+              "points": 7500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-kraj-8",
+          "version": 1,
+          "name": {
+            "bs": "Riznica",
+            "en": "The Treasury"
+          },
+          "rules": {
+            "dice": {
+              "count": 5
+            },
+            "turns": {
+              "openingMin": 500,
+              "count": 7
+            },
+            "target": {
+              "points": 4500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-kraj-9",
+          "version": 1,
+          "name": {
+            "bs": "Prijestolje",
+            "en": "The Throne"
+          },
+          "rules": {
+            "time": {
+              "limitSec": 120
+            },
+            "turns": {
+              "openingMin": 500,
+              "count": 8
+            },
+            "target": {
+              "points": 6500
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "kk-kraj-10",
+          "version": 1,
+          "name": {
+            "bs": "Šampion karavana",
+            "en": "Caravan Champion"
+          },
+          "rules": {
+            "turns": {
+              "openingMin": 500,
+              "count": 8
+            },
+            "target": {
+              "points": 10000
+            }
+          },
+          "goals": [
+            {
+              "metric": "targetReached",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 7
+            },
+            {
+              "metric": "busts",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 550,
+        "xp": 260,
+        "hints": 5
       }
     }
   ]

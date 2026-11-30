@@ -153,6 +153,26 @@ function obstaclesAfterMove(s: PeaksState, before: PeaksState, table: CardId[] |
   }
 }
 
+/**
+ * Mahjong sa ledom: kad nijedan par nije slobodan, a neke pločice su pod ledom, led popušta sloj po sloj
+ * dok se par ne pojavi (ili leda više nema). Led se inače topi samo od parova, pa bi partija sa
+ * zaleđenim slobodnim pločicama stala bez ijednog mogućeg poteza.
+ */
+function thawIfStuck(s: PeaksState, events: PeaksEvent[]) {
+  if (variantOf(s) !== 'mahjong') return;
+  while (mahjongPairs(s).length === 0) {
+    const ice: Record<TileId, number> = {};
+    for (const def of s.layout.tiles) {
+      const st = s.tiles[def.id]!;
+      if (st.removed || st.ice <= 0) continue;
+      s.tiles[def.id] = { ...st, ice: st.ice - 1 };
+      ice[def.id] = st.ice - 1;
+    }
+    if (Object.keys(ice).length === 0) return;
+    events.push({ type: 'iceCracked', tiles: ice });
+  }
+}
+
 /** Poslije svakog poteza: prepreke, drugo odlagalište, očišćen sto, nema poteza. */
 function afterMove(s: PeaksState, events: PeaksEvent[], before: PeaksState, table: CardId[] | null) {
   if (isCleared(s)) return finish(s, 'cleared', events);
@@ -164,6 +184,7 @@ function afterMove(s: PeaksState, events: PeaksEvent[], before: PeaksState, tabl
     s.secondPileOpenings += 1;
     events.push({ type: 'secondPileOpened', card, deckLeft: s.deck.length });
   }
+  thawIfStuck(s, events);
   if (noMovesLeft(s)) finish(s, 'noMoves', events);
 }
 
@@ -239,6 +260,7 @@ export function applyPeaksAction(state: PeaksState, action: PeaksAction): Result
     s.nowMs = 0;
     events.push({ type: 'started', timeLimitMs: s.timeLimitMs });
     // rijedak slučaj: layout bez ijednog poteza i bez špila
+    thawIfStuck(s, events);
     if (noMovesLeft(s)) finish(s, 'noMoves', events);
     return { ok: true, state: s, events };
   }
@@ -416,6 +438,7 @@ export function applyPeaksAction(state: PeaksState, action: PeaksAction): Result
       events.push({ type: 'tilesShuffled', faces, shufflesLeft: s.rules.mahjong.shuffles - s.shufflesUsed, penalty });
       breakStreak(s, events);
       s.lastPairAt = -1;
+      thawIfStuck(s, events);
       if (noMovesLeft(s)) finish(s, 'noMoves', events);
       return { ok: true, state: s, events };
     }
