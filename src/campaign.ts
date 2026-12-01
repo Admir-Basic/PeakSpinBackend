@@ -205,6 +205,8 @@ export class CampaignService {
       add(await this.rewards.grant(playerId, 'campaign', `${ref}:${input.seed}`, this.rewards.gameItems(engine, facts)));
       // prvi prelazak nivoa (izvor ostaje `campaign-star`, da se nagrada ne dobije ponovo za stari prelazak)
       if (won) add(await this.rewards.grant(playerId, 'campaign-star', ref, [{ ...this.rewards.rules.campaignFirstStar, reason: 'firstStar' }]));
+      // prva pobjeda boss nivoa (PLAN A11): booster druga šansa, jednom
+      if (won && level.boss) add(await this.rewards.grant(playerId, 'campaign-boss', ref, [{ coins: 0, xp: 0, boosters: { undo: 1 }, reason: 'boss' }]));
       // prve 3★ na nivou: pomoć (PLAN A8.6), jednom zauvijek
       if (stars === 3 && this.rewards.rules.campaignThreeStarsHints > 0) add(await this.rewards.grant(playerId, 'campaign-3star', ref, [{ coins: 0, xp: 0, hints: this.rewards.rules.campaignThreeStarsHints, reason: 'threeStars' }]));
       if (won) {

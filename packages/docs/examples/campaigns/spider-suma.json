@@ -1,7 +1,7 @@
 {
   "id": "spider-suma",
   "game": "spider",
-  "version": 4,
+  "version": 5,
   "name": {
     "bs": "Mostovi Mračne šume",
     "en": "Bridges of the Dark Forest"
@@ -634,7 +634,7 @@
         },
         {
           "id": "sp-granje-b-5",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Gusto granje 5",
             "en": "Thick Branches 5"
@@ -643,6 +643,9 @@
           "rules": {
             "deal": {
               "suits": 2
+            },
+            "boss": {
+              "autoDealMoves": 25
             }
           },
           "win": [
@@ -668,7 +671,16 @@
               "op": "gte",
               "value": 1
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Pauk žuri: Poslije 25 poteza bez dijeljenja špil sam podijeli novi red.",
+                "en": "Boss level! Hasty spider: After 25 moves without a deal, the stock deals a new row by itself."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1058,7 +1070,7 @@
         },
         {
           "id": "sp-gaj-b-5",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Duboki gaj 5",
             "en": "Deep Grove 5"
@@ -1070,6 +1082,9 @@
             },
             "play": {
               "undos": 0
+            },
+            "boss": {
+              "autoDealMoves": 25
             }
           },
           "win": [
@@ -1095,7 +1110,16 @@
               "op": "gte",
               "value": 1
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Pauk žuri: Poslije 25 poteza bez dijeljenja špil sam podijeli novi red.",
+                "en": "Boss level! Hasty spider: After 25 moves without a deal, the stock deals a new row by itself."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1497,7 +1521,7 @@
         },
         {
           "id": "sp-suton-b-5",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Mrak pada 5",
             "en": "Nightfall 5"
@@ -1512,6 +1536,9 @@
             },
             "play": {
               "undos": 0
+            },
+            "boss": {
+              "autoDealMoves": 25
             }
           },
           "win": [
@@ -1537,7 +1564,16 @@
               "op": "gte",
               "value": 1
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Pauk žuri: Poslije 25 poteza bez dijeljenja špil sam podijeli novi red.",
+                "en": "Boss level! Hasty spider: After 25 moves without a deal, the stock deals a new row by itself."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1947,7 +1983,7 @@
         },
         {
           "id": "sp-srce-b-5",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Korijenje 5",
             "en": "The Roots 5"
@@ -1959,6 +1995,9 @@
             },
             "play": {
               "undos": 0
+            },
+            "boss": {
+              "autoDealMoves": 25
             }
           },
           "win": [
@@ -1984,7 +2023,16 @@
               "op": "gte",
               "value": 1
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Pauk žuri: Poslije 25 poteza bez dijeljenja špil sam podijeli novi red.",
+                "en": "Boss level! Hasty spider: After 25 moves without a deal, the stock deals a new row by itself."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -2421,7 +2469,7 @@
         },
         {
           "id": "sp-kraljica-b-6",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Kraljičin dvor 6",
             "en": "Queen's Court 6"
@@ -2436,6 +2484,9 @@
             },
             "time": {
               "limitSec": 780
+            },
+            "boss": {
+              "autoDealMoves": 25
             }
           },
           "win": [
@@ -2461,7 +2512,16 @@
               "op": "gte",
               "value": 1
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Pauk žuri: Poslije 25 poteza bez dijeljenja špil sam podijeli novi red.",
+                "en": "Boss level! Hasty spider: After 25 moves without a deal, the stock deals a new row by itself."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {

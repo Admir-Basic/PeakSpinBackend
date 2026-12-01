@@ -1,7 +1,7 @@
 {
   "id": "spinyamb-festival",
   "game": "spinyamb",
-  "version": 4,
+  "version": 5,
   "name": {
     "bs": "Festival zmajeva",
     "en": "Kite Festival"
@@ -793,7 +793,7 @@
         },
         {
           "id": "sy-vjetar-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Najviši let",
             "en": "Highest Flight"
@@ -812,6 +812,9 @@
             },
             "hold": {
               "maxHeldReels": 2
+            },
+            "boss": {
+              "requiredCombo": "full_house"
             }
           },
           "win": [
@@ -825,19 +828,28 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 965000
+              "value": 950000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1135000
+              "value": 1095000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1345000
+              "value": 1295000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Obavezna kombinacija: Cilj runde važi tek kad u rundi upišeš: Ful.",
+                "en": "Boss level! Required combination: A round goal only counts once you score: Full house."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1362,7 +1374,7 @@
         },
         {
           "id": "sy-kisa-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Poslije kiše",
             "en": "After the Rain"
@@ -1388,6 +1400,9 @@
             },
             "hold": {
               "maxHeldReels": 2
+            },
+            "boss": {
+              "requiredCombo": "full_house"
             }
           },
           "win": [
@@ -1401,19 +1416,28 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1285000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 2
+              "value": 1266000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1750000
+              "value": 1391000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1655000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Obavezna kombinacija: Cilj runde važi tek kad u rundi upišeš: Ful.",
+                "en": "Boss level! Required combination: A round goal only counts once you score: Full house."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1942,7 +1966,7 @@
         },
         {
           "id": "sy-duga-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Dugin zmaj",
             "en": "Rainbow Kite"
@@ -1973,32 +1997,44 @@
                 0,
                 30
               ]
+            },
+            "boss": {
+              "requiredCombo": "full_house"
             }
           },
           "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 2
+              "value": 1
             }
           ],
           "goals": [
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1980000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2194000
+              "value": 2153000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2469000
+              "value": 2485000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Obavezna kombinacija: Cilj runde važi tek kad u rundi upišeš: Ful.",
+                "en": "Boss level! Required combination: A round goal only counts once you score: Full house."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -2485,7 +2521,7 @@
         },
         {
           "id": "sy-klasik-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Veliki majstor",
             "en": "Grand Master"
@@ -2517,32 +2553,44 @@
                 0,
                 30
               ]
+            },
+            "boss": {
+              "requiredCombo": "full_house"
             }
           },
           "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 2
+              "value": 1
             }
           ],
           "goals": [
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2025000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
+              "value": 1972000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2514000
+              "value": 2207000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2483000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Obavezna kombinacija: Cilj runde važi tek kad u rundi upišeš: Ful.",
+                "en": "Boss level! Required combination: A round goal only counts once you score: Full house."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -3044,7 +3092,7 @@
         },
         {
           "id": "sy-brzo-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Munjevit let",
             "en": "Lightning Flight"
@@ -3078,32 +3126,44 @@
                 0,
                 30
               ]
+            },
+            "boss": {
+              "requiredCombo": "full_house"
             }
           },
           "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 2
+              "value": 1
             }
           ],
           "goals": [
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1533000
+              "value": 1547000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1675000
+              "value": 1691000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 2007000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Obavezna kombinacija: Cilj runde važi tek kad u rundi upišeš: Ful.",
+                "en": "Boss level! Required combination: A round goal only counts once you score: Full house."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -3654,7 +3714,7 @@
         },
         {
           "id": "sy-festival-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Kralj neba",
             "en": "King of the Sky"
@@ -3688,6 +3748,9 @@
             },
             "timer": {
               "roundSec": 22
+            },
+            "boss": {
+              "requiredCombo": "full_house"
             }
           },
           "win": [
@@ -3701,19 +3764,28 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1648000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 2
+              "value": 1686000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2018000
+              "value": 1833000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2084000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Obavezna kombinacija: Cilj runde važi tek kad u rundi upišeš: Ful.",
+                "en": "Boss level! Required combination: A round goal only counts once you score: Full house."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {

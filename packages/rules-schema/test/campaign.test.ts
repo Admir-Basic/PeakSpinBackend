@@ -23,6 +23,8 @@ import {
   goalText,
   goalTwist,
   campaignTotalStars,
+  bossText,
+  campaignBoss,
   chapterUnlocked,
   mergeRules,
   type Campaign,
@@ -130,4 +132,20 @@ test('kampanje: Peaks i Mahjong iz rasporeda (id nivoa = id rasporeda, ciljevi i
   const lvl = peaks.chapters[0]!.levels[0]!;
   assert.equal(campaignStars(lvl, { score: p1.stars![1] }), 2);
   assert.equal(campaignFromLayouts('mahjong', layouts.filter((l) => l.variant !== 'mahjong')), null);
+});
+
+test('kampanje: boss nivo (A11) iz izmjene pravila i tekst pravila', () => {
+  assert.deepEqual(campaignBoss('peaks', { rules: { boss: { avalancheSec: 15 } } }), { kind: 'avalanche', sec: 15 });
+  assert.deepEqual(campaignBoss('mahjong', { rules: { boss: { fog: true } } }), { kind: 'fog' });
+  assert.deepEqual(campaignBoss('kockice', { rules: { scoring: { noTriples: true } } }), { kind: 'noTriples' });
+  assert.deepEqual(campaignBoss('spinyamb', { rules: { boss: { requiredCombo: 'full_house' } } }), { kind: 'requiredCombo', combo: 'full_house' });
+  assert.equal(campaignBoss('freecell', { rules: { deal: { cells: 3 } } }), null);
+  assert.equal(campaignBoss('peaks', {}), null);
+  const t = bossText({ kind: 'lockedCell', cards: 8 }, 'bs');
+  assert.equal(t.name, 'Zaključana ćelija');
+  assert.match(t.text, /8 karata/);
+  assert.match(bossText({ kind: 'requiredCombo', combo: 'full_house' }, 'en', 'Full house').text, /Full house/);
+  const c = structuredClone(STARTER_CAMPAIGNS.kockice) as Campaign;
+  c.chapters[0]!.levels[0]!.boss = true;
+  assert.ok(CampaignSchema.safeParse(c).success);
 });

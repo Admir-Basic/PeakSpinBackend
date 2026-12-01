@@ -1,7 +1,7 @@
 {
   "id": "freecell-luka",
   "game": "freecell",
-  "version": 5,
+  "version": 6,
   "name": {
     "bs": "Luka prije oluje",
     "en": "Harbour Before the Storm"
@@ -554,7 +554,7 @@
         },
         {
           "id": "fc-kralj-b-5",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Kraljev pristan 5",
             "en": "King's Pier 5"
@@ -563,6 +563,9 @@
           "rules": {
             "play": {
               "emptyColumn": "king"
+            },
+            "boss": {
+              "lockedCellUntilHome": 8
             }
           },
           "goals": [
@@ -581,7 +584,16 @@
               "op": "lte",
               "value": 0
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zaključana ćelija: Jedna slobodna ćelija je zaključana dok 8 karata ne ode u kuće.",
+                "en": "Boss level! Locked cell: One free cell stays locked until 8 cards are home."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -920,7 +932,7 @@
         },
         {
           "id": "fc-pucina-b-5",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Daleka pučina 5",
             "en": "Far Seas 5"
@@ -930,6 +942,9 @@
             "play": {
               "undos": 0,
               "emptyColumn": "king"
+            },
+            "boss": {
+              "lockedCellUntilHome": 8
             }
           },
           "goals": [
@@ -946,9 +961,18 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 90
+              "value": 75
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zaključana ćelija: Jedna slobodna ćelija je zaključana dok 8 karata ne ode u kuće.",
+                "en": "Boss level! Locked cell: One free cell stays locked until 8 cards are home."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1299,7 +1323,7 @@
         },
         {
           "id": "fc-plima3-b-5",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Visoka plima 5",
             "en": "Spring Tide 5"
@@ -1312,6 +1336,9 @@
             "play": {
               "emptyColumn": "king",
               "undos": 0
+            },
+            "boss": {
+              "lockedCellUntilHome": 8
             }
           },
           "goals": [
@@ -1321,16 +1348,25 @@
               "value": 100000
             },
             {
-              "metric": "maxCombo",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 6
+              "value": 170000
             },
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 85
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 240000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zaključana ćelija: Jedna slobodna ćelija je zaključana dok 8 karata ne ode u kuće.",
+                "en": "Boss level! Locked cell: One free cell stays locked until 8 cards are home."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1681,7 +1717,7 @@
         },
         {
           "id": "fc-znak-b-5",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Puni brodovi 5",
             "en": "Full Holds 5"
@@ -1694,13 +1730,16 @@
             },
             "deal": {
               "cells": 3
+            },
+            "boss": {
+              "lockedCellUntilHome": 8
             }
           },
           "goals": [
             {
-              "metric": "maxCombo",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 4
+              "value": 100000
             },
             {
               "metric": "timeLeftMs",
@@ -1708,11 +1747,20 @@
               "value": 170000
             },
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 50
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 240000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zaključana ćelija: Jedna slobodna ćelija je zaključana dok 8 karata ne ode u kuće.",
+                "en": "Boss level! Locked cell: One free cell stays locked until 8 cards are home."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -2071,7 +2119,7 @@
         },
         {
           "id": "fc-vrijeme-b-5",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "U nevremenu 5",
             "en": "In the Squall 5"
@@ -2086,6 +2134,9 @@
             },
             "play": {
               "undos": 0
+            },
+            "boss": {
+              "lockedCellUntilHome": 8
             }
           },
           "goals": [
@@ -2102,9 +2153,18 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 105
+              "value": 90
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zaključana ćelija: Jedna slobodna ćelija je zaključana dok 8 karata ne ode u kuće.",
+                "en": "Boss level! Locked cell: One free cell stays locked until 8 cards are home."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -2471,7 +2531,7 @@
         },
         {
           "id": "fc-oluja3-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Brod u oluji 10",
             "en": "Ship in the Storm 10"
@@ -2483,6 +2543,9 @@
             },
             "play": {
               "undos": 0
+            },
+            "boss": {
+              "lockedCellUntilHome": 8
             }
           },
           "goals": [
@@ -2492,16 +2555,25 @@
               "value": 100000
             },
             {
-              "metric": "maxCombo",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 6
+              "value": 170000
             },
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 95
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 240000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zaključana ćelija: Jedna slobodna ćelija je zaključana dok 8 karata ne ode u kuće.",
+                "en": "Boss level! Locked cell: One free cell stays locked until 8 cards are home."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {

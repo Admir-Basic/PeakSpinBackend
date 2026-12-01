@@ -1,7 +1,7 @@
 {
   "id": "peaks-vrhovi",
   "game": "peaks",
-  "version": 3,
+  "version": 4,
   "name": {
     "bs": "Vrhovi koji spavaju",
     "en": "Sleeping Peaks"
@@ -627,12 +627,17 @@
         },
         {
           "id": "pk-kljuc-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Kruna od gvožđa",
             "en": "Iron Crown"
           },
           "layoutId": "pk-kljuc-10",
+          "rules": {
+            "boss": {
+              "avalancheSec": 15
+            }
+          },
           "win": [
             {
               "metric": "tilesLeft",
@@ -656,7 +661,16 @@
               "op": "gte",
               "value": 13
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Ako 15 s nema poteza, karta iz špila sama ode na odlagalište i prekine niz.",
+                "en": "Boss level! Avalanche: If you make no move for 15 s, a stock card goes to the pile by itself and breaks the streak."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -988,12 +1002,17 @@
         },
         {
           "id": "pk-led-9",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Kristalna kruna",
             "en": "Crystal Crown"
           },
           "layoutId": "pk-led-9",
+          "rules": {
+            "boss": {
+              "avalancheSec": 15
+            }
+          },
           "win": [
             {
               "metric": "tilesLeft",
@@ -1017,7 +1036,16 @@
               "op": "gte",
               "value": 34
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Ako 15 s nema poteza, karta iz špila sama ode na odlagalište i prekine niz.",
+                "en": "Boss level! Avalanche: If you make no move for 15 s, a stock card goes to the pile by itself and breaks the streak."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1328,12 +1356,17 @@
         },
         {
           "id": "pk-zlato-7",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Zaključani trezor",
             "en": "Locked Vault"
           },
           "layoutId": "pk-zlato-7",
+          "rules": {
+            "boss": {
+              "avalancheSec": 15
+            }
+          },
           "win": [
             {
               "metric": "tilesLeft",
@@ -1357,7 +1390,16 @@
               "op": "gte",
               "value": 36
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Ako 15 s nema poteza, karta iz špila sama ode na odlagalište i prekine niz.",
+                "en": "Boss level! Avalanche: If you make no move for 15 s, a stock card goes to the pile by itself and breaks the streak."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1710,12 +1752,17 @@
         },
         {
           "id": "pk-golf-9",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Smrznuta trava",
             "en": "Frozen Grass"
           },
           "layoutId": "pk-golf-9",
+          "rules": {
+            "boss": {
+              "avalancheSec": 15
+            }
+          },
           "win": [
             {
               "metric": "tilesLeft",
@@ -1739,7 +1786,16 @@
               "op": "gte",
               "value": 31
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Ako 15 s nema poteza, karta iz špila sama ode na odlagalište i prekine niz.",
+                "en": "Boss level! Avalanche: If you make no move for 15 s, a stock card goes to the pile by itself and breaks the streak."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -2071,12 +2127,17 @@
         },
         {
           "id": "pk-sat-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Sahat-kula",
             "en": "Clock Tower"
           },
           "layoutId": "pk-sat-10",
+          "rules": {
+            "boss": {
+              "avalancheSec": 15
+            }
+          },
           "win": [
             {
               "metric": "tilesLeft",
@@ -2100,7 +2161,16 @@
               "op": "gte",
               "value": 32
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Ako 15 s nema poteza, karta iz špila sama ode na odlagalište i prekine niz.",
+                "en": "Boss level! Avalanche: If you make no move for 15 s, a stock card goes to the pile by itself and breaks the streak."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -2425,12 +2495,17 @@
         },
         {
           "id": "pk-lokot-8",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Čuvar riznice",
             "en": "Treasury Guard"
           },
           "layoutId": "pk-lokot-8",
+          "rules": {
+            "boss": {
+              "avalancheSec": 15
+            }
+          },
           "win": [
             {
               "metric": "tilesLeft",
@@ -2454,7 +2529,16 @@
               "op": "gte",
               "value": 31
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Ako 15 s nema poteza, karta iz špila sama ode na odlagalište i prekine niz.",
+                "en": "Boss level! Avalanche: If you make no move for 15 s, a stock card goes to the pile by itself and breaks the streak."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -2800,12 +2884,17 @@
         },
         {
           "id": "pk-pir-9",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Dvorci u pijesku",
             "en": "Castles in the Sand"
           },
           "layoutId": "pk-pir-9",
+          "rules": {
+            "boss": {
+              "avalancheSec": 15
+            }
+          },
           "win": [
             {
               "metric": "tilesLeft",
@@ -2829,7 +2918,16 @@
               "op": "gte",
               "value": 8
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Ako 15 s nema poteza, karta iz špila sama ode na odlagalište i prekine niz.",
+                "en": "Boss level! Avalanche: If you make no move for 15 s, a stock card goes to the pile by itself and breaks the streak."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -3161,12 +3259,17 @@
         },
         {
           "id": "pk-bomba-7",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Barutni tornjevi",
             "en": "Powder Towers"
           },
           "layoutId": "pk-bomba-7",
+          "rules": {
+            "boss": {
+              "avalancheSec": 15
+            }
+          },
           "win": [
             {
               "metric": "tilesLeft",
@@ -3190,7 +3293,16 @@
               "op": "gte",
               "value": 31
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Ako 15 s nema poteza, karta iz špila sama ode na odlagalište i prekine niz.",
+                "en": "Boss level! Avalanche: If you make no move for 15 s, a stock card goes to the pile by itself and breaks the streak."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -3515,12 +3627,17 @@
         },
         {
           "id": "pk-dzoker-9",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Šator čuda",
             "en": "Tent of Wonders"
           },
           "layoutId": "pk-dzoker-9",
+          "rules": {
+            "boss": {
+              "avalancheSec": 15
+            }
+          },
           "win": [
             {
               "metric": "tilesLeft",
@@ -3544,7 +3661,16 @@
               "op": "gte",
               "value": 33
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Ako 15 s nema poteza, karta iz špila sama ode na odlagalište i prekine niz.",
+                "en": "Boss level! Avalanche: If you make no move for 15 s, a stock card goes to the pile by itself and breaks the streak."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -3913,7 +4039,7 @@
         },
         {
           "id": "c-krov-ponor",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Ponor",
             "en": "The Abyss"
@@ -3922,6 +4048,9 @@
           "rules": {
             "time": {
               "limitSec": 100
+            },
+            "boss": {
+              "avalancheSec": 15
             }
           },
           "win": [
@@ -3947,7 +4076,16 @@
               "op": "gte",
               "value": 5
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Ako 15 s nema poteza, karta iz špila sama ode na odlagalište i prekine niz.",
+                "en": "Boss level! Avalanche: If you make no move for 15 s, a stock card goes to the pile by itself and breaks the streak."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {

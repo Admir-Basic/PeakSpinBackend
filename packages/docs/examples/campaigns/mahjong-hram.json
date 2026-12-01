@@ -1,7 +1,7 @@
 {
   "id": "mahjong-hram",
   "game": "mahjong",
-  "version": 3,
+  "version": 4,
   "name": {
     "bs": "Hram na brdu",
     "en": "Temple on the Hill"
@@ -555,12 +555,17 @@
         },
         {
           "id": "c-mj-zvonik",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Zvonik",
             "en": "Bell Tower"
           },
           "layoutId": "c-mj-zvonik",
+          "rules": {
+            "boss": {
+              "fog": true
+            }
+          },
           "goals": [
             {
               "metric": "score",
@@ -585,7 +590,8 @@
                 "en": "When the last tile falls, the bell will ring over the whole valley."
               }
             }
-          ]
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -882,12 +888,17 @@
         },
         {
           "id": "mj-led-7",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Ledena kupola",
             "en": "Ice Dome"
           },
           "layoutId": "mj-led-7",
+          "rules": {
+            "boss": {
+              "fog": true
+            }
+          },
           "goals": [
             {
               "metric": "tilesCleared",
@@ -904,7 +915,16 @@
               "op": "gte",
               "value": 10
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Magla: Vide se samo slobodne pločice; ostale su okrenute dok se ne oslobode.",
+                "en": "Boss level! Fog: Only free tiles are shown; the rest stay face down until they are freed."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1201,12 +1221,17 @@
         },
         {
           "id": "mj-zlato-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Zmajevo blago",
             "en": "Dragon's Hoard"
           },
           "layoutId": "mj-zlato-10",
+          "rules": {
+            "boss": {
+              "fog": true
+            }
+          },
           "goals": [
             {
               "metric": "timeLeftMs",
@@ -1223,7 +1248,16 @@
               "op": "gte",
               "value": 198000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Magla: Vide se samo slobodne pločice; ostale su okrenute dok se ne oslobode.",
+                "en": "Boss level! Fog: Only free tiles are shown; the rest stay face down until they are freed."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1565,7 +1599,7 @@
         },
         {
           "id": "mj-sat-6",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Zvono podneva",
             "en": "Noon Bell"
@@ -1574,6 +1608,9 @@
           "rules": {
             "mahjong": {
               "limitSec": 300
+            },
+            "boss": {
+              "fog": true
             }
           },
           "win": [
@@ -1599,7 +1636,16 @@
               "op": "gte",
               "value": 9
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Magla: Vide se samo slobodne pločice; ostale su okrenute dok se ne oslobode.",
+                "en": "Boss level! Fog: Only free tiles are shown; the rest stay face down until they are freed."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1941,7 +1987,7 @@
         },
         {
           "id": "mj-tiho-9",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Kupola tišine",
             "en": "Dome of Silence"
@@ -1950,6 +1996,9 @@
           "rules": {
             "mahjong": {
               "shuffles": 0
+            },
+            "boss": {
+              "fog": true
             }
           },
           "win": [
@@ -1975,7 +2024,16 @@
               "op": "gte",
               "value": 30000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Magla: Vide se samo slobodne pločice; ostale su okrenute dok se ne oslobode.",
+                "en": "Boss level! Fog: Only free tiles are shown; the rest stay face down until they are freed."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -2277,7 +2335,7 @@
         },
         {
           "id": "mj-vatra-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Kupola plamena",
             "en": "Dome of Flame"
@@ -2286,6 +2344,9 @@
           "rules": {
             "mahjong": {
               "shuffles": 1
+            },
+            "boss": {
+              "fog": true
             }
           },
           "goals": [
@@ -2304,7 +2365,16 @@
               "op": "gte",
               "value": 30000
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Magla: Vide se samo slobodne pločice; ostale su okrenute dok se ne oslobode.",
+                "en": "Boss level! Fog: Only free tiles are shown; the rest stay face down until they are freed."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -2661,7 +2731,7 @@
         },
         {
           "id": "mj-nebo-8",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Zvonik neba",
             "en": "Bell Tower of Heaven"
@@ -2671,6 +2741,9 @@
             "mahjong": {
               "limitSec": 280,
               "shuffles": 1
+            },
+            "boss": {
+              "fog": true
             }
           },
           "win": [
@@ -2696,7 +2769,16 @@
               "op": "gte",
               "value": 102
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Magla: Vide se samo slobodne pločice; ostale su okrenute dok se ne oslobode.",
+                "en": "Boss level! Fog: Only free tiles are shown; the rest stay face down until they are freed."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {

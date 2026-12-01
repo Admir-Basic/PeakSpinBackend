@@ -1,7 +1,7 @@
 {
   "id": "kockice-karavan",
   "game": "kockice",
-  "version": 4,
+  "version": 5,
   "name": {
     "bs": "Karavan na putu",
     "en": "Caravan on the Road"
@@ -595,7 +595,7 @@
         },
         {
           "id": "kk-krcma-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Zadnja tura",
             "en": "Last Call"
@@ -606,25 +606,37 @@
             },
             "target": {
               "points": 8500
+            },
+            "scoring": {
+              "noTriples": true
             }
           },
           "goals": [
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1100
+              "value": 650
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 4
             },
             {
               "metric": "hotDice",
               "op": "gte",
               "value": 1
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zabranjena trojka: Tri i više istih ne boduju kao kombinacija; jedinice i petice i dalje boduju same.",
+                "en": "Boss level! No three of a kind: Three or more of a kind score nothing as a combination; ones and fives still score alone."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -993,7 +1005,7 @@
         },
         {
           "id": "kk-prolaz-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Vođa karavana",
             "en": "Caravan Master"
@@ -1005,25 +1017,37 @@
             },
             "target": {
               "points": 5000
+            },
+            "scoring": {
+              "noTriples": true
             }
           },
           "goals": [
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1000
+              "value": 550
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 3
             },
             {
               "metric": "hotDice",
               "op": "gte",
               "value": 1
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zabranjena trojka: Tri i više istih ne boduju kao kombinacija; jedinice i petice i dalje boduju same.",
+                "en": "Boss level! No three of a kind: Three or more of a kind score nothing as a combination; ones and fives still score alone."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1401,7 +1425,7 @@
         },
         {
           "id": "kk-pijesak-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Kraj pustinje",
             "en": "Desert's End"
@@ -1416,25 +1440,37 @@
             },
             "target": {
               "points": 4000
+            },
+            "scoring": {
+              "noTriples": true
             }
           },
           "goals": [
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 650
+              "value": 500
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 3
+              "value": 4
             },
             {
               "metric": "hotDice",
               "op": "gte",
               "value": 1
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zabranjena trojka: Tri i više istih ne boduju kao kombinacija; jedinice i petice i dalje boduju same.",
+                "en": "Boss level! No three of a kind: Three or more of a kind score nothing as a combination; ones and fives still score alone."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -1821,7 +1857,7 @@
         },
         {
           "id": "kk-sajam-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Sajamska noć",
             "en": "Fair Night"
@@ -1829,7 +1865,8 @@
           "rules": {
             "scoring": {
               "straight": 3000,
-              "threePairs": 1500
+              "threePairs": 1500,
+              "noTriples": true
             },
             "turns": {
               "openingMin": 500,
@@ -1843,19 +1880,28 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1050
+              "value": 600
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "hotDice",
               "op": "gte",
               "value": 1
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zabranjena trojka: Tri i više istih ne boduju kao kombinacija; jedinice i petice i dalje boduju same.",
+                "en": "Boss level! No three of a kind: Three or more of a kind score nothing as a combination; ones and fives still score alone."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -2236,7 +2282,7 @@
         },
         {
           "id": "kk-pazar-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Zadnji kupac",
             "en": "Last Customer"
@@ -2251,25 +2297,37 @@
             },
             "target": {
               "points": 5000
+            },
+            "scoring": {
+              "noTriples": true
             }
           },
           "goals": [
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1000
+              "value": 600
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 3
             },
             {
               "metric": "hotDice",
               "op": "gte",
               "value": 1
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zabranjena trojka: Tri i više istih ne boduju kao kombinacija; jedinice i petice i dalje boduju same.",
+                "en": "Boss level! No three of a kind: Three or more of a kind score nothing as a combination; ones and fives still score alone."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {
@@ -2651,7 +2709,7 @@
         },
         {
           "id": "kk-kraj-10",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Šampion karavana",
             "en": "Caravan Champion"
@@ -2663,25 +2721,37 @@
             },
             "target": {
               "points": 10000
+            },
+            "scoring": {
+              "noTriples": true
             }
           },
           "goals": [
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1050
+              "value": 550
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "hotDice",
               "op": "gte",
               "value": 1
             }
-          ]
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Zabranjena trojka: Tri i više istih ne boduju kao kombinacija; jedinice i petice i dalje boduju same.",
+                "en": "Boss level! No three of a kind: Three or more of a kind score nothing as a combination; ones and fives still score alone."
+              }
+            }
+          ],
+          "boss": true
         }
       ],
       "reward": {

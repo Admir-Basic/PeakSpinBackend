@@ -11,6 +11,7 @@ export type RewardSource =
   | 'campaign-star'
   | 'campaign-chapter'
   | 'campaign-3star'
+  | 'campaign-boss'
   | 'hint-spend'
   | 'booster-spend'
   | 'race'

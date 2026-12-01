@@ -80,8 +80,58 @@ export const CampaignLevelSchema = z.object({
   /** do tri cilja; svaki ispunjen daje jednu zvjezdicu (i bez pobjede) */
   goals: z.array(CampaignGoalSchema).max(3).meta(m('Ciljevi za zvjezdice', 'Star goals', { helpBs: 'Svaki ispunjen cilj = 1★ (redom od lakšeg)', helpEn: 'Each goal met = 1★ (easiest first)' })),
   story: StorySceneSchema.optional().meta(m('Replika prije nivoa', 'Line before level')),
+  /** boss nivo (PLAN A11): posebno pravilo je u `rules` (npr. boss.avalancheSec), ova oznaka je za mapu i prozor prije nivoa */
+  boss: z.boolean().optional().meta(m('Boss nivo', 'Boss level', { helpBs: 'Pravilo bossa ide u izmjenu pravila (npr. boss.avalancheSec, scoring.noTriples).', helpEn: 'The boss rule goes into the rules override (e.g. boss.avalancheSec, scoring.noTriples).' })),
 });
 export type CampaignLevel = z.infer<typeof CampaignLevelSchema>;
+
+/** Boss pravilo (PLAN A11) iz izmjene pravila nivoa. */
+export type CampaignBoss =
+  | { kind: 'avalanche'; sec: number }
+  | { kind: 'fog' }
+  | { kind: 'lockedCell'; cards: number }
+  | { kind: 'autoDeal'; moves: number }
+  | { kind: 'noTriples' }
+  | { kind: 'requiredCombo'; combo: string };
+
+export function campaignBoss(game: CampaignGame, level: Pick<CampaignLevel, 'rules'>): CampaignBoss | null {
+  const r = (level.rules ?? {}) as { boss?: Record<string, unknown>; scoring?: Record<string, unknown> };
+  const b = r.boss ?? {};
+  if (game === 'peaks' && typeof b.avalancheSec === 'number' && b.avalancheSec > 0) return { kind: 'avalanche', sec: b.avalancheSec };
+  if (game === 'mahjong' && b.fog === true) return { kind: 'fog' };
+  if (game === 'freecell' && typeof b.lockedCellUntilHome === 'number' && b.lockedCellUntilHome > 0) return { kind: 'lockedCell', cards: b.lockedCellUntilHome };
+  if (game === 'spider' && typeof b.autoDealMoves === 'number' && b.autoDealMoves > 0) return { kind: 'autoDeal', moves: b.autoDealMoves };
+  if (game === 'kockice' && r.scoring?.noTriples === true) return { kind: 'noTriples' };
+  if (game === 'spinyamb' && typeof b.requiredCombo === 'string' && b.requiredCombo) return { kind: 'requiredCombo', combo: b.requiredCombo };
+  return null;
+}
+
+/** Naziv i opis boss pravila; `comboName` = naziv kombinacije za Spin Yamb (iz pravila igre). */
+export function bossText(b: CampaignBoss, lang: GoalLang, comboName?: string): { name: string; text: string } {
+  const bs = lang === 'bs';
+  switch (b.kind) {
+    case 'avalanche':
+      return bs
+        ? { name: 'Lavina', text: `Ako ${b.sec} s nema poteza, karta iz špila sama ode na odlagalište i prekine niz.` }
+        : { name: 'Avalanche', text: `If you make no move for ${b.sec} s, a stock card goes to the pile by itself and breaks the streak.` };
+    case 'fog':
+      return bs ? { name: 'Magla', text: 'Vide se samo slobodne pločice; ostale su okrenute dok se ne oslobode.' } : { name: 'Fog', text: 'Only free tiles are shown; the rest stay face down until they are freed.' };
+    case 'lockedCell':
+      return bs
+        ? { name: 'Zaključana ćelija', text: `Jedna slobodna ćelija je zaključana dok ${b.cards} karata ne ode u kuće.` }
+        : { name: 'Locked cell', text: `One free cell stays locked until ${b.cards} cards are home.` };
+    case 'autoDeal':
+      return bs
+        ? { name: 'Pauk žuri', text: `Poslije ${b.moves} poteza bez dijeljenja špil sam podijeli novi red.` }
+        : { name: 'Hasty spider', text: `After ${b.moves} moves without a deal, the stock deals a new row by itself.` };
+    case 'noTriples':
+      return bs ? { name: 'Zabranjena trojka', text: 'Tri i više istih ne boduju kao kombinacija; jedinice i petice i dalje boduju same.' } : { name: 'No three of a kind', text: 'Three or more of a kind score nothing as a combination; ones and fives still score alone.' };
+    case 'requiredCombo':
+      return bs
+        ? { name: 'Obavezna kombinacija', text: `Cilj runde važi tek kad u rundi upišeš: ${comboName ?? b.combo}.` }
+        : { name: 'Required combination', text: `A round goal only counts once you score: ${comboName ?? b.combo}.` };
+  }
+}
 
 export const CampaignRewardSchema = z.object({
   coins: z.number().int().min(0).default(0).meta(m('Coinsi', 'Coins')),

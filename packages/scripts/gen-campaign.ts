@@ -42,6 +42,8 @@ import {
   type PeaksTileDraft,
   type PeaksVariant,
   type StoryScene,
+  bossText,
+  campaignBoss,
 } from '@peakspin/rules-schema';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
@@ -1305,7 +1307,8 @@ const allLayouts = new Map([...existing, ...generated].map((l) => [l.id, l]));
 const TWIST_WIN_GAMES = new Set(['peaks', 'mahjong', 'kockice']);
 
 function levelGoals(c: Campaign, l: CampaignLevel, ci: number, li: number): Pick<CampaignLevel, 'win' | 'goals'> {
-  const twist: GoalMixOptions['twist'] = ci === 0 ? undefined : li === 3 ? 'star' : li === 8 && TWIST_WIN_GAMES.has(c.game) ? 'win' : undefined;
+  // boss nivo nema obrnut cilj (dosta mu je njegovo pravilo)
+  const twist: GoalMixOptions['twist'] = ci === 0 || l.boss ? undefined : li === 3 ? 'star' : li === 8 && TWIST_WIN_GAMES.has(c.game) ? 'win' : undefined;
   const opts: GoalMixOptions = { pick: ci * 7 + li, twist };
   const cal = `cal2-${l.id}`;
   let sug: { win?: CampaignGoal[]; goals: CampaignGoal[]; summary: string[] };
@@ -1329,15 +1332,52 @@ function withGoals(c: Campaign): Campaign {
       ...ch,
       levels: ch.levels.map((l, li) => {
         const { win: _old, ...rest } = l;
-        return { ...rest, version: Math.max(2, l.version + 1), ...levelGoals(c, l, ci, li) };
+        // boss nivo (PLAN A11) dobija još jednu verziju: pravila su mu se promijenila
+        return { ...rest, version: Math.max(2, l.version + 1) + (l.boss ? 1 : 0), ...levelGoals(c, l, ci, li) };
       }),
     })),
   };
 }
 
+// ─────────────────────────── boss nivoi (PLAN A11, 2026-12-01) ───────────────────────────
+//
+// Od drugog poglavlja zadnji nivo je boss: jedno posebno pravilo (engine ga zna), replika vodiča prije nivoa.
+
+const BOSS_RULES: Record<Campaign['game'], Record<string, unknown>> = {
+  peaks: { boss: { avalancheSec: 15 } },
+  mahjong: { boss: { fog: true } },
+  freecell: { boss: { lockedCellUntilHome: 8 } },
+  spider: { boss: { autoDealMoves: 25 } },
+  kockice: { scoring: { noTriples: true } },
+  spinyamb: { boss: { requiredCombo: 'full_house' } },
+};
+
+function withBoss(c: Campaign): Campaign {
+  return {
+    ...c,
+    chapters: c.chapters.map((ch, ci) =>
+      ci === 0
+        ? ch
+        : {
+            ...ch,
+            levels: ch.levels.map((l, li) => {
+              if (li !== ch.levels.length - 1) return l;
+              const rules = R(l.rules ?? {}, BOSS_RULES[c.game]);
+              const b = campaignBoss(c.game, { rules })!;
+              const combo = c.game === 'spinyamb' ? 'Ful' : undefined;
+              const [bs, en] = [bossText(b, 'bs', combo), bossText(b, 'en', combo === 'Ful' ? 'Full house' : undefined)];
+              const story: StoryScene = l.story ?? [say(`Boss nivo! ${bs.name}: ${bs.text}`, `Boss level! ${en.name}: ${en.text}`)];
+              return { ...l, boss: true, rules, story };
+            }),
+          },
+    ),
+  };
+}
+
 // ─────────────────────────── upis ───────────────────────────
 
-const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb].map((c) => withGoals({ ...c, version: c.version + 1 }));
+// verzija +2: zadnji upis (2026-12-01, mješoviti ciljevi) je bio +1, a boss nivoi su nova verzija kampanje
+const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb].map((c) => withGoals(withBoss({ ...c, version: c.version + 2 })));
 for (const c of campaigns) {
   const p = CampaignSchema.safeParse(c);
   if (!p.success) throw new Error(`${c.id}: ${JSON.stringify(p.error.issues.slice(0, 5))}`);
