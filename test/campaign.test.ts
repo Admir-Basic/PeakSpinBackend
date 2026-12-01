@@ -49,7 +49,9 @@ test('kampanja: server odigra replay, čuva najbolji, odbija podmetnut i zastari
   const ok = await call('POST', '/campaign/results', body(best), g.accessToken);
   assert.equal(ok.status, 200);
   assert.equal(ok.body.score, best.run.result.score, 'server izračunao iste bodove');
-  assert.equal(ok.body.stars, best.run.result.stars);
+  // zvjezdice iz ciljeva nivoa u objavljenoj kampanji (mješoviti ciljevi, PLAN A8.10)
+  const pl = (content.campaigns.find((c: any) => c.game === 'peaks') as Campaign).chapters[0]!.levels.find((l) => l.id === 'proto-1')!;
+  assert.equal(ok.body.stars, campaignStars(pl, campaignFacts('peaks', best.run.result)));
   assert.equal(ok.body.improved, true);
 
   // slabiji pokušaj ne briše najbolji
@@ -117,8 +119,24 @@ test('kampanje svih igara (PLAN A8): FreeCell fiksno dijeljenje, zvjezdice po ci
 
   const mine = await call('GET', '/campaign/progress?game=freecell', undefined, g.accessToken);
   assert.equal(mine.body.length, chapter.levels.length);
-  assert.ok(mine.body.every((p: any) => p.game === 'freecell' && p.stars >= 1));
+  assert.ok(mine.body.every((p: any) => p.game === 'freecell' && p.won === true && p.cleared === true));
   assert.equal((await call('GET', '/campaign/progress', undefined, g.accessToken)).body.length, 0, 'stara aplikacija vidi samo Peaks i Mahjong');
+
+  // model od 2026-12-01: izgubljena partija nije prelazak; pobjeda ostaje i kad kasnija partija izgubi
+  const g2 = (await call('POST', '/auth/guest', {})).body;
+  const win1 = play(first);
+  const cut = win1.actions.slice(0, 4);
+  const lost = [...cut, { type: 'forfeit', at: (cut.at(-1) as { at: number }).at + 500 }];
+  const lr = await call('POST', '/campaign/results', { ...body(first, win1), actions: lost }, g2.accessToken);
+  assert.equal(lr.status, 200, JSON.stringify(lr.body));
+  assert.equal(lr.body.passed, false);
+  assert.equal(lr.body.progress.won, false);
+  const wr = await call('POST', '/campaign/results', body(first, win1), g2.accessToken);
+  assert.equal(wr.body.passed, true);
+  assert.equal(wr.body.progress.won, true);
+  const lr2 = await call('POST', '/campaign/results', { ...body(first, win1), actions: lost }, g2.accessToken);
+  assert.equal(lr2.body.passed, false);
+  assert.equal(lr2.body.progress.won, true, 'pobjeda se ne gubi');
 
   // Kockice: seed je nov u svakom pokušaju, nivo mijenja cilj
   const ko = content.campaigns.find((c: any) => c.game === 'kockice') as Campaign;

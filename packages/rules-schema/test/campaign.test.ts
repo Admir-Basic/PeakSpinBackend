@@ -17,7 +17,11 @@ import {
   campaignFacts,
   campaignFromLayouts,
   campaignLevelUnlocked,
+  campaignLevelPassed,
   campaignStars,
+  campaignWon,
+  goalText,
+  goalTwist,
   campaignTotalStars,
   chapterUnlocked,
   mergeRules,
@@ -57,14 +61,39 @@ test('kampanje: mergeRules spaja duboko, nizove zamijeni', () => {
   assert.equal(mergeRules(SPINYAMB_DEFAULT_RULES, undefined), SPINYAMB_DEFAULT_RULES);
 });
 
-test('kampanje: zvjezdice samo uz glavni cilj; činjenice iz rezultata (da/ne = 1/0)', () => {
-  const level = STARTER_CAMPAIGNS.freecell.chapters[0]!.levels[0]!; // riješi, ≥ 180 s, ≤ 100 poteza
+test('kampanje: pobjeda otvara sljedeći nivo, svaki cilj daje ★ i bez pobjede; činjenice iz rezultata (da/ne = 1/0)', () => {
+  const level = STARTER_CAMPAIGNS.freecell.chapters[0]!.levels[0]!; // ≥ 90 s, ≥ 180 s, ≤ 100 poteza; pobjeda = riješeno
   const facts = campaignFacts('freecell', { solved: true, timeLeftMs: 200_000, moves: 120, score: 9, extra: 5 });
   assert.deepEqual(facts, { solved: 1, score: 9, moves: 120, timeLeftMs: 200_000 });
+  assert.equal(campaignWon('freecell', level, facts), true);
   assert.equal(campaignStars(level, facts), 2);
   assert.equal(campaignStars(level, { ...facts, moves: 90 }), 3);
-  assert.equal(campaignStars(level, { ...facts, solved: 0, moves: 90 }), 0);
+  // izgubljena partija: nije pobjeda, ali ciljevi i dalje daju zvjezdice
+  assert.equal(campaignWon('freecell', level, { ...facts, solved: 0 }), false);
+  assert.equal(campaignStars(level, { ...facts, solved: 0, moves: 90 }), 3);
   assert.equal(campaignStars(level, {}), 0);
+  // prelazak = pobjeda (i sa 0★); stari zapis bez `won`: bar 1★
+  assert.equal(campaignLevelPassed({ levelId: 'x', levelVersion: 1, stars: 0, bestScore: 0, won: true }), true);
+  assert.equal(campaignLevelPassed({ levelId: 'x', levelVersion: 1, stars: 3, bestScore: 0, won: false }), false);
+  assert.equal(campaignLevelPassed({ levelId: 'x', levelVersion: 1, stars: 1, bestScore: 0 }), true);
+});
+
+test('kampanje: obrnuti ciljevi (tačno, ostavi karte, greške) i preostale karte iz rezultata', () => {
+  const facts = campaignFacts('peaks', { score: 50_000, cleared: false, tilesTotal: 28, tilesCleared: 26, wrongTaps: 3, maxStreak: 7, deckLeft: 0, moves: 40, timeLeftMs: 0 });
+  assert.equal(facts.tilesLeft, 2);
+  const leaveTwo = { metric: 'tilesLeft', op: 'eq' as const, value: 2 };
+  assert.equal(campaignWon('peaks', { win: [leaveTwo] }, facts), true);
+  assert.equal(campaignWon('peaks', { win: [leaveTwo] }, { ...facts, tilesLeft: 0 }), false);
+  assert.equal(campaignWon('peaks', {}, facts), false); // zadano: očisti sto
+  assert.equal(goalTwist(leaveTwo), true);
+  assert.equal(goalTwist({ metric: 'wrongTaps', op: 'gte', value: 2 }), true);
+  assert.equal(goalTwist({ metric: 'wrongTaps', op: 'lte', value: 0 }), false);
+  assert.equal(goalTwist({ metric: 'score', op: 'gte', value: 100 }), false);
+  assert.equal(goalTwist({ metric: 'targetReached', op: 'eq', value: 0 }), true);
+  assert.equal(goalTwist({ metric: 'cleared', op: 'gte', value: 1 }), false);
+  assert.equal(goalText(leaveTwo, 'bs'), 'Ostavi tačno 2 karte na stolu');
+  assert.equal(goalText(leaveTwo, 'bs', String, 'mahjong'), 'Ostavi tačno 2 pločice na stolu');
+  assert.equal(goalText({ metric: 'wrongTaps', op: 'gte', value: 3 }, 'bs'), 'Napravi bar 3 pogrešna dodira');
 });
 
 test('kampanje: poglavlje traži pređeno prethodno i dovoljno zvjezdica; nivoi idu redom', () => {

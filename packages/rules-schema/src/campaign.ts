@@ -4,8 +4,10 @@ import type { PeaksLayout } from './peaks-layout';
 
 /**
  * Kampanje (PLAN A8): svaka igra ima svoju kampanju (poglavlja → nivoi) i svoju priču.
- * Nivo mijenja pravila kampanje te igre (`rules`), a zvjezdice daju ciljevi nad rezultatom enginea.
- * Sve ovdje je čisto (bez I/O), pa aplikacija i server računaju isto.
+ * Nivo mijenja pravila kampanje te igre (`rules`). Od 2026-12-01 nivo ima uslov pobjede (`win`, bez njega
+ * zadani za igru: očišćen sto, riješeno, dostignut cilj) koji otvara sljedeći nivo, i do tri cilja (`goals`)
+ * od kojih svaki ispunjen daje jednu zvjezdicu (i u izgubljenoj partiji). Sve ovdje je čisto (bez I/O),
+ * pa aplikacija i server računaju isto.
  */
 
 /** Igre sa kampanjom. Mahjong je tehnički Peaks, ali ima svoju kampanju i priču. Nova igra = nova vrijednost. */
@@ -17,19 +19,25 @@ export const campaignEngine = (g: CampaignGame) => (g === 'mahjong' ? 'peaks' : 
 
 /** Polja rezultata enginea po kojima se mogu zadati ciljevi (isti nazivi kao u `*Result`). */
 export const CAMPAIGN_METRICS = {
-  peaks: ['score', 'cleared', 'maxStreak', 'timeLeftMs', 'moves'],
-  mahjong: ['score', 'cleared', 'maxStreak', 'timeLeftMs', 'moves'],
-  freecell: ['solved', 'score', 'moves', 'timeLeftMs', 'undosUsed', 'homeCards'],
+  // tilesLeft = tilesTotal − tilesCleared (izvedeno u `campaignFacts`)
+  peaks: ['score', 'cleared', 'maxStreak', 'timeLeftMs', 'moves', 'tilesCleared', 'tilesLeft', 'deckLeft', 'wrongTaps'],
+  mahjong: ['score', 'cleared', 'maxStreak', 'timeLeftMs', 'moves', 'tilesCleared', 'tilesLeft', 'wrongTaps'],
+  freecell: ['solved', 'score', 'moves', 'timeLeftMs', 'undosUsed', 'homeCards', 'maxCombo'],
   spider: ['solved', 'score', 'runs', 'moves', 'timeLeftMs', 'undosUsed'],
-  kockice: ['targetReached', 'score', 'total', 'turnsPlayed', 'busts', 'bestTurn'],
+  kockice: ['targetReached', 'score', 'total', 'turnsPlayed', 'busts', 'bestTurn', 'hotDice'],
   spinyamb: ['totalScore', 'goalsReached'],
 } as const satisfies Record<CampaignGame, readonly string[]>;
+
+/** Mjere kod kojih je manje bolje (za prepoznavanje obrnutih ciljeva). */
+const LOWER_BETTER = new Set(['moves', 'undosUsed', 'busts', 'wrongTaps', 'turnsPlayed', 'tilesLeft']);
+/** Da/ne mjere (1 = da). */
+export const YES_NO_METRICS = new Set(['cleared', 'solved', 'targetReached']);
 
 export const CampaignMetricSchema = z.enum([...new Set(Object.values(CAMPAIGN_METRICS).flat())] as [string, ...string[]]);
 
 export const CampaignGoalSchema = z.object({
   metric: CampaignMetricSchema.meta(m('Mjera', 'Metric', { helpBs: 'Polje rezultata partije (da/ne polja: 1 = da).', helpEn: 'Result field (yes/no fields: 1 = yes).' })),
-  op: z.enum(['gte', 'lte']).default('gte').meta(m('Uslov', 'Condition', { helpBs: 'gte = najmanje, lte = najviše', helpEn: 'gte = at least, lte = at most' })),
+  op: z.enum(['gte', 'lte', 'eq']).default('gte').meta(m('Uslov', 'Condition', { helpBs: 'gte = najmanje, lte = najviše, eq = tačno', helpEn: 'gte = at least, lte = at most, eq = exactly' })),
   value: z.number().meta(m('Vrijednost', 'Value')),
 });
 export type CampaignGoal = z.infer<typeof CampaignGoalSchema>;
@@ -62,8 +70,15 @@ export const CampaignLevelSchema = z.object({
   seed: z.string().min(1).max(64).optional().meta(m('Seed', 'Seed', { helpBs: 'FreeCell i Spider: isto dijeljenje u svakom pokušaju', helpEn: 'FreeCell and Spider: same deal on every attempt' })),
   /** izmjena pravila kampanje te igre (spaja se duboko; nizovi se zamijene) */
   rules: z.record(z.string(), z.unknown()).optional().meta(m('Izmjena pravila', 'Rules override')),
-  /** [glavni cilj (1★), 2★, 3★]; zvjezdica se dobija samo uz glavni cilj */
-  goals: z.array(CampaignGoalSchema).min(1).max(3).meta(m('Ciljevi', 'Goals', { helpBs: 'Prvi = prelazak (1★), drugi i treći = 2★ i 3★', helpEn: 'First = pass (1★), second and third = 2★ and 3★' })),
+  /** uslov pobjede (svi moraju biti ispunjeni); bez njega zadani za igru (`DEFAULT_WIN`). Pobjeda otvara sljedeći nivo. */
+  win: z
+    .array(CampaignGoalSchema)
+    .min(1)
+    .max(3)
+    .optional()
+    .meta(m('Uslov pobjede', 'Win condition', { helpBs: 'Prazno = očisti sto / riješi / dostigni cilj. Može biti i obrnut (npr. ostavi tačno 2 karte).', helpEn: 'Empty = clear / solve / reach the target. Can be a twist (e.g. leave exactly 2 cards).' })),
+  /** do tri cilja; svaki ispunjen daje jednu zvjezdicu (i bez pobjede) */
+  goals: z.array(CampaignGoalSchema).max(3).meta(m('Ciljevi za zvjezdice', 'Star goals', { helpBs: 'Svaki ispunjen cilj = 1★ (redom od lakšeg)', helpEn: 'Each goal met = 1★ (easiest first)' })),
   story: StorySceneSchema.optional().meta(m('Replika prije nivoa', 'Line before level')),
 });
 export type CampaignLevel = z.infer<typeof CampaignLevelSchema>;
@@ -111,6 +126,8 @@ export const CampaignSchema = z
         seen.add(l.id);
         for (const [gi, g] of l.goals.entries())
           if (!allowed.has(g.metric)) ctx.addIssue({ code: 'custom', path: [...path, 'goals', gi, 'metric'], message: `${g.metric} ne postoji u igri ${c.game}` });
+        for (const [gi, g] of (l.win ?? []).entries())
+          if (!allowed.has(g.metric)) ctx.addIssue({ code: 'custom', path: [...path, 'win', gi, 'metric'], message: `${g.metric} ne postoji u igri ${c.game}` });
         const peaksLike = c.game === 'peaks' || c.game === 'mahjong';
         if (peaksLike && !l.layoutId) ctx.addIssue({ code: 'custom', path: [...path, 'layoutId'], message: 'Peaks/Mahjong nivo treba raspored' });
         if ((c.game === 'freecell' || c.game === 'spider') && !l.seed) ctx.addIssue({ code: 'custom', path: [...path, 'seed'], message: 'FreeCell/Spider nivo treba seed' });
@@ -136,7 +153,8 @@ export function mergeRules<T>(base: T, patch: Record<string, unknown> | undefine
 
 /** Činjenice partije za ciljeve: brojevi iz rezultata enginea (da/ne → 1/0), samo dozvoljena polja igre. */
 export function campaignFacts(game: CampaignGame, result: object): Record<string, number> {
-  const r = result as Record<string, unknown>;
+  const r = { ...(result as Record<string, unknown>) };
+  if (typeof r.tilesTotal === 'number' && typeof r.tilesCleared === 'number') r.tilesLeft = r.tilesTotal - r.tilesCleared;
   const out: Record<string, number> = {};
   for (const k of CAMPAIGN_METRICS[game]) {
     const v = r[k];
@@ -149,14 +167,38 @@ export function campaignFacts(game: CampaignGame, result: object): Record<string
 export const goalMet = (g: CampaignGoal, facts: Record<string, number>) => {
   const v = facts[g.metric];
   if (v === undefined) return false;
-  return g.op === 'lte' ? v <= g.value : v >= g.value;
+  return g.op === 'lte' ? v <= g.value : g.op === 'eq' ? v === g.value : v >= g.value;
 };
 
-/** 0–3: glavni cilj daje 1★, svaki ispunjen dodatni cilj još po jednu (samo uz glavni). */
+/** Zadani uslov pobjede po igri (kad nivo nema `win`). */
+export const DEFAULT_WIN: Record<CampaignGame, CampaignGoal[]> = {
+  peaks: [{ metric: 'cleared', op: 'gte', value: 1 }],
+  mahjong: [{ metric: 'cleared', op: 'gte', value: 1 }],
+  freecell: [{ metric: 'solved', op: 'gte', value: 1 }],
+  spider: [{ metric: 'solved', op: 'gte', value: 1 }],
+  kockice: [{ metric: 'targetReached', op: 'gte', value: 1 }],
+  spinyamb: [{ metric: 'goalsReached', op: 'gte', value: 1 }],
+};
+
+/** Uslov pobjede nivoa (svoj ili zadani za igru). */
+export const campaignWin = (game: CampaignGame, level: Pick<CampaignLevel, 'win'>): CampaignGoal[] => level.win ?? DEFAULT_WIN[game];
+
+/** Pobjeda: svi uslovi pobjede ispunjeni. Samo pobjeda otvara sljedeći nivo. */
+export const campaignWon = (game: CampaignGame, level: Pick<CampaignLevel, 'win'>, facts: Record<string, number>) => campaignWin(game, level).every((g) => goalMet(g, facts));
+
+/** 0–3: svaki ispunjen cilj daje jednu zvjezdicu, i kad partija nije pobijeđena. */
 export function campaignStars(level: Pick<CampaignLevel, 'goals'>, facts: Record<string, number>): 0 | 1 | 2 | 3 {
-  const [main, ...extra] = level.goals;
-  if (!main || !goalMet(main, facts)) return 0;
-  return Math.min(3, 1 + extra.filter((g) => goalMet(g, facts)).length) as 1 | 2 | 3;
+  return Math.min(3, level.goals.filter((g) => goalMet(g, facts)).length) as 0 | 1 | 2 | 3;
+}
+
+/**
+ * Obrnut cilj (crveno u aplikaciji): traži ono što je inače loše, npr. ostavi karte na stolu,
+ * napravi pogrešne dodire, najviše N bodova, ne očisti sto.
+ */
+export function goalTwist(g: CampaignGoal): boolean {
+  if (LOWER_BETTER.has(g.metric)) return g.op !== 'lte' && g.value > 0;
+  if (YES_NO_METRICS.has(g.metric)) return g.op === 'lte' || (g.op === 'eq' && g.value < 1);
+  return g.op === 'lte' || g.op === 'eq';
 }
 
 // ─────────────────────────── tekst ciljeva (aplikacija i dashboard) ───────────────────────────
@@ -177,18 +219,45 @@ const clock = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
-/** Tekst cilja za ekran rezultata i mapu ("Najviše 90 poteza"). */
-export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => string = String): string {
+/** "najmanje / najviše / tačno" ispred broja */
+function amount(g: CampaignGoal, bs: boolean): string {
+  if (g.op === 'eq') return bs ? 'tačno' : 'exactly';
+  if (g.op === 'lte') return bs ? 'najviše' : 'at most';
+  return bs ? 'bar' : 'at least';
+}
+
+/** Tekst cilja za ekran rezultata i mapu ("Najviše 90 poteza"). Mahjong: pločice umjesto karata. */
+export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => string = String, game?: CampaignGame): string {
   const bs = lang === 'bs';
   const v = g.value;
   const atLeast = g.op === 'gte';
+  const no = YES_NO_METRICS.has(g.metric) && (g.op === 'lte' || (g.op === 'eq' && v < 1));
+  const mj = game === 'mahjong';
+  const cards = (n: number) => (bs ? (mj ? plural(n, 'pločicu', 'pločice', 'pločica') : plural(n, 'kartu', 'karte', 'karata')) : mj ? (n === 1 ? 'tile' : 'tiles') : n === 1 ? 'card' : 'cards');
   switch (g.metric) {
     case 'cleared':
+      if (no) return bs ? 'Ne čisti sto do kraja' : 'Do not clear the table';
       return bs ? 'Očisti sto' : 'Clear the table';
     case 'solved':
+      if (no) return bs ? 'Ne rješavaj partiju' : 'Do not solve the deal';
       return bs ? 'Riješi partiju' : 'Solve the deal';
     case 'targetReached':
+      if (no) return bs ? 'Ne dostigni cilj' : 'Do not reach the target';
       return bs ? 'Dostigni cilj' : 'Reach the target';
+    case 'tilesLeft':
+      if (g.op === 'lte' && v <= 0) return bs ? 'Očisti sto' : 'Clear the table';
+      return bs ? `Ostavi ${amount(g, bs)} ${v} ${cards(v)} na stolu` : `Leave ${amount(g, bs)} ${v} ${cards(v)} on the table`;
+    case 'tilesCleared':
+      return bs ? `Skini ${amount(g, bs)} ${v} ${cards(v)}` : `Clear ${amount(g, bs)} ${v} ${cards(v)}`;
+    case 'deckLeft':
+      return bs ? `Završi sa ${amount(g, bs)} ${v} ${plural(v, 'kartom', 'karte', 'karata')} u špilu` : `Finish with ${amount(g, bs)} ${v} card${v === 1 ? '' : 's'} in the deck`;
+    case 'wrongTaps':
+      if (g.op === 'lte' && v <= 0) return bs ? 'Bez pogrešnog dodira' : 'No wrong taps';
+      return bs ? `Napravi ${amount(g, bs)} ${v} ${plural(v, 'pogrešan dodir', 'pogrešna dodira', 'pogrešnih dodira')}` : `Make ${amount(g, bs)} ${v} wrong tap${v === 1 ? '' : 's'}`;
+    case 'hotDice':
+      return bs ? `Iskoristi sve kocke ${amount(g, bs)} ${v} ${plural(v, 'put', 'puta', 'puta')}` : `Use all dice ${amount(g, bs)} ${v} time${v === 1 ? '' : 's'}`;
+    case 'maxCombo':
+      return bs ? `Niz od ${amount(g, bs)} ${v} karata u kuću` : `Run of ${amount(g, bs)} ${v} cards home`;
     case 'score':
     case 'totalScore':
       return atLeast ? (bs ? `Najmanje ${fmt(v)} bodova` : `At least ${fmt(v)} points`) : bs ? `Najviše ${fmt(v)} bodova` : `At most ${fmt(v)} points`;
@@ -197,10 +266,11 @@ export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => st
     case 'moves':
       return atLeast ? (bs ? `Bar ${v} poteza` : `At least ${v} moves`) : bs ? `Najviše ${v} poteza` : `At most ${v} moves`;
     case 'undosUsed':
+      if (g.op !== 'lte') return bs ? `Vrati potez ${amount(g, bs)} ${v} ${plural(v, 'put', 'puta', 'puta')}` : `Undo ${amount(g, bs)} ${v} time${v === 1 ? '' : 's'}`;
       if (v <= 0) return bs ? 'Bez vraćanja poteza' : 'No undo';
       return bs ? `Najviše ${v} ${plural(v, 'vraćanje', 'vraćanja', 'vraćanja')}` : `At most ${v} undo${v === 1 ? '' : 's'}`;
     case 'maxStreak':
-      return bs ? `Niz od bar ${v} karata` : `Streak of ${v}+ cards`;
+      return mj ? (bs ? `Niz od bar ${v} parova` : `Streak of ${v}+ pairs`) : bs ? `Niz od bar ${v} karata` : `Streak of ${v}+ cards`;
     case 'homeCards':
       return bs ? `Bar ${v} karata u kućama` : `At least ${v} cards home`;
     case 'runs':
@@ -208,6 +278,7 @@ export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => st
     case 'turnsPlayed':
       return bs ? `U najviše ${v} poteza` : `Within ${v} turns`;
     case 'busts':
+      if (g.op !== 'lte') return bs ? `Padni ${amount(g, bs)} ${v} ${plural(v, 'put', 'puta', 'puta')}` : `Bust ${amount(g, bs)} ${v} time${v === 1 ? '' : 's'}`;
       if (v <= 0) return bs ? 'Bez pada' : 'No busts';
       return bs ? `Najviše ${v} ${plural(v, 'pad', 'pada', 'padova')}` : `At most ${v} bust${v === 1 ? '' : 's'}`;
     case 'total':
@@ -217,7 +288,7 @@ export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => st
     case 'goalsReached':
       return bs ? `Dostigni ${v} ${plural(v, 'cilj', 'cilja', 'ciljeva')} rundi` : `Reach ${v} round goal${v === 1 ? '' : 's'}`;
     default:
-      return `${g.metric} ${atLeast ? '≥' : '≤'} ${fmt(v)}`;
+      return `${g.metric} ${g.op === 'eq' ? '=' : atLeast ? '≥' : '≤'} ${fmt(v)}`;
   }
 }
 
@@ -229,11 +300,13 @@ export interface CampaignLevelProgress {
   levelVersion: number;
   stars: number;
   bestScore: number;
+  /** nivo je bar jednom pobijeđen (od 2026-12-01; stari zapis bez polja: pređen = bar 1★) */
+  won?: boolean;
 }
 export type CampaignProgressMap = Readonly<Record<string, CampaignLevelProgress | undefined>>;
 
-/** Nivo je pređen kad ima bar 1★ (glavni cilj). Izmjena nivoa ne briše prelazak. */
-export const campaignLevelPassed = (p: CampaignLevelProgress | undefined) => !!p && p.stars >= 1;
+/** Nivo je pređen kad je bar jednom pobijeđen (može i sa 0★). Izmjena nivoa ne briše prelazak. */
+export const campaignLevelPassed = (p: CampaignLevelProgress | undefined) => !!p && (p.won ?? p.stars >= 1);
 
 export const campaignTotalStars = (c: Campaign, progress: CampaignProgressMap) =>
   c.chapters.reduce((n, ch) => n + ch.levels.reduce((k, l) => k + Math.min(3, progress[l.id]?.stars ?? 0), 0), 0);

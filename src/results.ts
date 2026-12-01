@@ -55,7 +55,7 @@ export class ResultStore {
               reason: v.reason ?? null,
               suspicious: v.suspicious,
               fastestRun: v.fastestRun,
-              replay: { actions: r.actions, claimedResult: r.claimedResult } as object,
+              replay: { actions: r.actions, claimedResult: r.claimedResult, ...(r.seed ? { seed: r.seed } : {}) } as object,
             };
           }),
         },

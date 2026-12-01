@@ -1,7 +1,7 @@
 {
   "id": "mahjong-hram",
   "game": "mahjong",
-  "version": 2,
+  "version": 3,
   "name": {
     "bs": "Hram na brdu",
     "en": "Temple on the Hill"
@@ -46,7 +46,7 @@
       "levels": [
         {
           "id": "mahjong-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Toranj",
             "en": "Tower"
@@ -56,23 +56,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 149500
+              "value": 153000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 162500
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 206000
+              "value": 160000
             }
           ]
         },
         {
           "id": "mahjong-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Dvorac",
             "en": "Castle"
@@ -80,25 +80,25 @@
           "layoutId": "mahjong-2",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 145500
+              "value": 55000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 167000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 200500
+              "value": 192000
             }
           ]
         },
         {
           "id": "c-mj-stepenik",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Stepenik",
             "en": "Steps"
@@ -106,25 +106,25 @@
           "layoutId": "c-mj-stepenik",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 152000
+              "value": 130000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 166000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 188000
+              "value": 191000
             }
           ]
         },
         {
           "id": "c-mj-most",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Most",
             "en": "The Bridge"
@@ -132,25 +132,25 @@
           "layoutId": "c-mj-most",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 155000
+              "value": 165000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 171000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 195000
+              "value": 194000
             }
           ]
         },
         {
           "id": "c-mj-pagoda",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pagoda",
             "en": "Pagoda"
@@ -160,23 +160,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 150000
+              "value": 153000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 167000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 204000
+              "value": 135000
             }
           ]
         },
         {
           "id": "c-mj-kapija",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kapija",
             "en": "The Gate"
@@ -184,25 +184,25 @@
           "layoutId": "c-mj-kapija",
           "goals": [
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 162000
+              "value": 5
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 174000
+              "value": 245000
             },
             {
-              "metric": "score",
-              "op": "gte",
-              "value": 189000
+              "metric": "wrongTaps",
+              "op": "lte",
+              "value": 0
             }
           ]
         },
         {
           "id": "c-mj-fenjer",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Fenjer",
             "en": "Lantern"
@@ -212,23 +212,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 153000
+              "value": 157000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 169000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 187000
+              "value": 185000
             }
           ]
         },
         {
           "id": "c-mj-ribnjak",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Ribnjak",
             "en": "Koi Pond"
@@ -241,14 +241,14 @@
               "value": 151000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 166000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 190000
+              "value": 155000
             }
           ]
         }
@@ -298,7 +298,7 @@
       "levels": [
         {
           "id": "c-mj-bambus",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Bambus",
             "en": "Bamboo"
@@ -308,23 +308,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 151000
+              "value": 155000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 169000
+              "value": 6
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 192000
+              "value": 170000
             }
           ]
         },
         {
           "id": "c-mj-cajanka",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Čajanka",
             "en": "Tea House"
@@ -334,23 +334,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 149000
+              "value": 151000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 168000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 195000
+              "value": 125000
             }
           ]
         },
         {
           "id": "c-mj-zmaj",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zmaj",
             "en": "Dragon"
@@ -363,14 +363,14 @@
               "value": 158000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 173000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 200000
+              "value": 190000
             }
           ],
           "story": [
@@ -384,7 +384,7 @@
         },
         {
           "id": "c-mj-leptir",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Leptir",
             "en": "Butterfly"
@@ -392,25 +392,25 @@
           "layoutId": "c-mj-leptir",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 154000
+              "value": 150000
+            },
+            {
+              "metric": "wrongTaps",
+              "op": "gte",
+              "value": 2
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 171000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 193000
+              "value": 189000
             }
           ]
         },
         {
           "id": "c-mj-lotos",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Lotos",
             "en": "Lotus"
@@ -418,25 +418,25 @@
           "layoutId": "c-mj-lotos",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 156000
+              "value": 150000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 174000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 197000
+              "value": 188000
             }
           ]
         },
         {
           "id": "c-mj-kula",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kula",
             "en": "The Keep"
@@ -444,19 +444,19 @@
           "layoutId": "c-mj-kula",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 147000
+              "value": 65000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 169000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 202000
+              "value": 196000
             }
           ],
           "story": [
@@ -470,7 +470,7 @@
         },
         {
           "id": "c-mj-tvrdjava",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tvrđava",
             "en": "Fortress"
@@ -480,23 +480,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 144000
+              "value": 146000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 168000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 200000
+              "value": 55000
             }
           ]
         },
         {
           "id": "c-mj-ljestve",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Ljestve",
             "en": "The Ladder"
@@ -506,49 +506,56 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 143000
+              "value": 146000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 168000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 193000
+              "value": 55000
             }
           ]
         },
         {
           "id": "c-mj-zvono",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zvono",
             "en": "The Bell"
           },
           "layoutId": "c-mj-zvono",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "eq",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 141000
+              "value": 146000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 167000
+              "value": 164000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 199000
+              "value": 192000
             }
           ]
         },
         {
           "id": "c-mj-zvonik",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zvonik",
             "en": "Bell Tower"
@@ -558,17 +565,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 143000
+              "value": 137000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 170000
+              "value": 8
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 200000
+              "value": 30000
             }
           ],
           "story": [
@@ -626,7 +633,7 @@
       "levels": [
         {
           "id": "mj-led-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Smrznuti oblak",
             "en": "Frozen Cloud"
@@ -636,23 +643,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 154000
+              "value": 153000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 168000
+              "value": 6
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 187000
+              "value": 175000
             }
           ]
         },
         {
           "id": "mj-led-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Smrznuti trščak",
             "en": "Frozen Reeds"
@@ -665,20 +672,20 @@
               "value": 149000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 168000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 192000
+              "value": 125000
             }
           ]
         },
         {
           "id": "mj-led-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Inje na kamenu",
             "en": "Frost on Stone"
@@ -688,23 +695,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 146000
+              "value": 147000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 168000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 201000
+              "value": 105000
             }
           ]
         },
         {
           "id": "mj-led-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Ledeni labirint",
             "en": "Ice Maze"
@@ -714,23 +721,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 145000
+              "value": 147000
             },
             {
-              "metric": "score",
+              "metric": "wrongTaps",
               "op": "gte",
-              "value": 166000
+              "value": 2
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 198000
+              "value": 80000
             }
           ]
         },
         {
           "id": "mj-led-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zimska sakura",
             "en": "Winter Sakura"
@@ -740,23 +747,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 153000
+              "value": 144000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 171000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 200000
+              "value": 95000
             }
           ]
         },
         {
           "id": "mj-led-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Snježna planina",
             "en": "Snowy Mountain"
@@ -764,14 +771,14 @@
           "layoutId": "mj-led-6",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 144000
+              "value": 30000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 165000
+              "value": 7
             },
             {
               "metric": "score",
@@ -790,7 +797,7 @@
         },
         {
           "id": "mj-led-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Labud na ledu",
             "en": "Swan on Ice"
@@ -798,25 +805,25 @@
           "layoutId": "mj-led-8",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 147000
+              "value": 60000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 168000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 190000
+              "value": 188000
             }
           ]
         },
         {
           "id": "mj-led-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Smrznuto gnijezdo",
             "en": "Frozen Nest"
@@ -824,51 +831,58 @@
           "layoutId": "mj-led-9",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 144000
+              "value": 15000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 167000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 191000
+              "value": 187000
             }
           ]
         },
         {
           "id": "mj-led-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Ledeni hram",
             "en": "Ice Temple"
           },
           "layoutId": "mj-led-10",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "eq",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 138000
+              "value": 140000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 165000
+              "value": 158000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 199000
+              "value": 183000
             }
           ]
         },
         {
           "id": "mj-led-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Ledena kupola",
             "en": "Ice Dome"
@@ -876,19 +890,19 @@
           "layoutId": "mj-led-7",
           "goals": [
             {
-              "metric": "score",
+              "metric": "tilesCleared",
               "op": "gte",
-              "value": 139000
+              "value": 122
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 159000
+              "value": 162000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 200000
+              "value": 10
             }
           ]
         }
@@ -938,7 +952,7 @@
       "levels": [
         {
           "id": "mj-zlato-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zlatna kapija",
             "en": "Golden Gate"
@@ -946,25 +960,25 @@
           "layoutId": "mj-zlato-1",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 164000
+              "value": 240000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 174000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 195000
+              "value": 192000
             }
           ]
         },
         {
           "id": "mj-zlato-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zlatni most",
             "en": "Golden Bridge"
@@ -974,23 +988,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 165000
+              "value": 158000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 179000
+              "value": 6
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 201000
+              "value": 180000
             }
           ]
         },
         {
           "id": "mj-zlato-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zlatni stepenik",
             "en": "Golden Step"
@@ -1000,23 +1014,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 159000
+              "value": 158000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 175000
+              "value": 6
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 195000
+              "value": 150000
             }
           ]
         },
         {
           "id": "mj-zlato-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zlatne ribice",
             "en": "Goldfish Pond"
@@ -1029,20 +1043,20 @@
               "value": 161000
             },
             {
-              "metric": "score",
+              "metric": "wrongTaps",
               "op": "gte",
-              "value": 177000
+              "value": 2
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 203000
+              "value": 155000
             }
           ]
         },
         {
           "id": "mj-zlato-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zlatni fenjer",
             "en": "Golden Lantern"
@@ -1052,23 +1066,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 163000
+              "value": 162000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 177000
+              "value": 6
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 201000
+              "value": 180000
             }
           ]
         },
         {
           "id": "mj-zlato-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zlato u bambusu",
             "en": "Gold in the Bamboo"
@@ -1078,17 +1092,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 158000
+              "value": 161000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 173000
+              "value": 6
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 195000
+              "value": 170000
             }
           ],
           "story": [
@@ -1102,7 +1116,7 @@
         },
         {
           "id": "mj-zlato-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zlatni čaj",
             "en": "Golden Tea"
@@ -1115,20 +1129,20 @@
               "value": 156000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 173000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 198000
+              "value": 125000
             }
           ]
         },
         {
           "id": "mj-zlato-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zlatni leptir",
             "en": "Golden Butterfly"
@@ -1136,51 +1150,58 @@
           "layoutId": "mj-zlato-7",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 164000
+              "value": 150000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 183000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 203000
+              "value": 196000
             }
           ]
         },
         {
           "id": "mj-zlato-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zlatni lotos",
             "en": "Golden Lotus"
           },
           "layoutId": "mj-zlato-6",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "eq",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 157000
+              "value": 158000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 174000
+              "value": 171000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 198000
+              "value": 195000
             }
           ]
         },
         {
           "id": "mj-zlato-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zmajevo blago",
             "en": "Dragon's Hoard"
@@ -1188,19 +1209,19 @@
           "layoutId": "mj-zlato-10",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 162000
+              "value": 175000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 177000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 202000
+              "value": 198000
             }
           ]
         }
@@ -1250,7 +1271,7 @@
       "levels": [
         {
           "id": "mj-sat-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Oblak vremena",
             "en": "Cloud of Time"
@@ -1263,25 +1284,25 @@
           },
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 135000
+              "value": 120000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 151000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 174000
+              "value": 167000
             }
           ]
         },
         {
           "id": "mj-sat-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Vodeni sat",
             "en": "Water Clock"
@@ -1294,25 +1315,25 @@
           },
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 133000
+              "value": 80000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 153000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 177000
+              "value": 170000
             }
           ]
         },
         {
           "id": "mj-sat-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Sakura u podne",
             "en": "Sakura at Noon"
@@ -1325,25 +1346,25 @@
           },
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 132000
+              "value": 45000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 154000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 179000
+              "value": 172000
             }
           ]
         },
         {
           "id": "mj-sat-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Vremenski labirint",
             "en": "Time Maze"
@@ -1361,20 +1382,20 @@
               "value": 131000
             },
             {
-              "metric": "score",
+              "metric": "wrongTaps",
               "op": "gte",
-              "value": 151000
+              "value": 2
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
+              "value": 45000
             }
           ]
         },
         {
           "id": "mj-sat-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kameni sat",
             "en": "Stone Clock"
@@ -1389,23 +1410,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 137000
+              "value": 140000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 159000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 181000
+              "value": 85000
             }
           ]
         },
         {
           "id": "mj-sat-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Sahat-kula",
             "en": "Clock Keep"
@@ -1420,17 +1441,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 129000
+              "value": 127000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 150000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 178000
+              "value": 45000
             }
           ],
           "story": [
@@ -1444,7 +1465,7 @@
         },
         {
           "id": "mj-sat-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Ljestve sati",
             "en": "Ladder of Hours"
@@ -1459,23 +1480,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 135000
+              "value": 133000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 156000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 186000
+              "value": 30000
             }
           ]
         },
         {
           "id": "mj-sat-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tvrđava vremena",
             "en": "Fortress of Time"
@@ -1490,54 +1511,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 124000
+              "value": 123000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 145000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 171000
-            }
-          ]
-        },
-        {
-          "id": "mj-sat-6",
-          "version": 1,
-          "name": {
-            "bs": "Zvono podneva",
-            "en": "Noon Bell"
-          },
-          "layoutId": "mj-sat-6",
-          "rules": {
-            "mahjong": {
-              "limitSec": 300
-            }
-          },
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 125000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 143000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 178000
+              "value": 20000
             }
           ]
         },
         {
           "id": "mj-sat-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Ponoćni zvonik",
             "en": "Midnight Bell Tower"
@@ -1548,21 +1538,66 @@
               "limitSec": 300
             }
           },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "eq",
+              "value": 6
+            }
+          ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 126000
+              "value": 127000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 116
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-6",
+          "version": 2,
+          "name": {
+            "bs": "Zvono podneva",
+            "en": "Noon Bell"
+          },
+          "layoutId": "mj-sat-6",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 106
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 151000
+              "value": 141000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 180000
+              "value": 9
             }
           ]
         }
@@ -1612,7 +1647,7 @@
       "levels": [
         {
           "id": "mj-tiho-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tiha pagoda",
             "en": "Quiet Pagoda"
@@ -1627,23 +1662,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 152000
+              "value": 151000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 175000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 201000
+              "value": 135000
             }
           ]
         },
         {
           "id": "mj-tiho-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Mirni ribnjak",
             "en": "Still Pond"
@@ -1661,20 +1696,20 @@
               "value": 152000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 165000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 191000
+              "value": 150000
             }
           ]
         },
         {
           "id": "mj-tiho-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Most tišine",
             "en": "Bridge of Silence"
@@ -1687,25 +1722,25 @@
           },
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 157000
+              "value": 165000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 171000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 189000
+              "value": 187000
             }
           ]
         },
         {
           "id": "mj-tiho-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Čajna ceremonija",
             "en": "Tea Ceremony"
@@ -1718,25 +1753,25 @@
           },
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 134000
+              "value": 110000
+            },
+            {
+              "metric": "wrongTaps",
+              "op": "gte",
+              "value": 2
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 160000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 184000
+              "value": 193000
             }
           ]
         },
         {
           "id": "mj-tiho-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Leptirov let",
             "en": "Butterfly's Flight"
@@ -1749,25 +1784,25 @@
           },
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 131000
+              "value": 150000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 164000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 185000
+              "value": 189000
             }
           ]
         },
         {
           "id": "mj-tiho-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Uspavani zmaj",
             "en": "Sleeping Dragon"
@@ -1782,17 +1817,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 158000
+              "value": 154000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 182000
+              "value": 6
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 206000
+              "value": 205000
             }
           ],
           "story": [
@@ -1806,7 +1841,7 @@
         },
         {
           "id": "mj-tiho-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Bambus u magli",
             "en": "Bamboo in the Mist"
@@ -1821,23 +1856,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 139000
+              "value": 148000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 164000
+              "value": 6
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 193000
+              "value": 170000
             }
           ]
         },
         {
           "id": "mj-tiho-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Labudova pjesma",
             "en": "Swan Song"
@@ -1850,25 +1885,25 @@
           },
           "goals": [
             {
-              "metric": "score",
+              "metric": "tilesCleared",
               "op": "gte",
-              "value": 113000
+              "value": 80
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 157000
+              "value": 155000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 190000
+              "value": 9
             }
           ]
         },
         {
           "id": "mj-tiho-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tiha planina",
             "en": "Silent Mountain"
@@ -1879,27 +1914,34 @@
               "shuffles": 0
             }
           },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "eq",
+              "value": 2
+            }
+          ],
           "goals": [
             {
-              "metric": "score",
+              "metric": "tilesCleared",
               "op": "gte",
-              "value": 88000
+              "value": 72
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 136000
+              "value": 133000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 174000
+              "value": 9
             }
           ]
         },
         {
           "id": "mj-tiho-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kupola tišine",
             "en": "Dome of Silence"
@@ -1910,21 +1952,28 @@
               "shuffles": 0
             }
           },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 10
+            }
+          ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 92000
+              "value": 98000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 145000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 182000
+              "value": 30000
             }
           ]
         }
@@ -1974,7 +2023,7 @@
       "levels": [
         {
           "id": "mj-vatra-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Grmljavina",
             "en": "Thunder"
@@ -1984,23 +2033,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 154000
+              "value": 150000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 170000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 200000
+              "value": 175000
             }
           ]
         },
         {
           "id": "mj-vatra-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Vatrena sakura",
             "en": "Fire Sakura"
@@ -2010,23 +2059,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 149000
+              "value": 146000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 164000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 203000
+              "value": 95000
             }
           ]
         },
         {
           "id": "mj-vatra-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Labirint fitilja",
             "en": "Maze of Fuses"
@@ -2036,23 +2085,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 141000
+              "value": 144000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 162000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 186000
+              "value": 80000
             }
           ]
         },
         {
           "id": "mj-vatra-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zmajev dah",
             "en": "Dragon's Breath"
@@ -2062,23 +2111,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 151000
+              "value": 157000
             },
             {
-              "metric": "score",
+              "metric": "wrongTaps",
               "op": "gte",
-              "value": 172000
+              "value": 2
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 193000
+              "value": 190000
             }
           ]
         },
         {
           "id": "mj-vatra-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Iskra u lotosu",
             "en": "Spark in the Lotus"
@@ -2086,25 +2135,25 @@
           "layoutId": "mj-vatra-1",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 154000
+              "value": 150000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 173000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 193000
+              "value": 192000
             }
           ]
         },
         {
           "id": "mj-vatra-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Gorući toranj",
             "en": "Burning Keep"
@@ -2112,19 +2161,19 @@
           "layoutId": "mj-vatra-9",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 148000
+              "value": 65000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 167000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 193000
+              "value": 192000
             }
           ],
           "story": [
@@ -2138,7 +2187,7 @@
         },
         {
           "id": "mj-vatra-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Opsada tvrđave",
             "en": "Fortress Siege"
@@ -2146,25 +2195,25 @@
           "layoutId": "mj-vatra-7",
           "goals": [
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 148000
+              "value": 40000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 169000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 203000
+              "value": 191000
             }
           ]
         },
         {
           "id": "mj-vatra-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zvono vatre",
             "en": "Fire Bell"
@@ -2174,23 +2223,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 142000
+              "value": 138000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 158000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 186000
+              "value": 45000
             }
           ]
         },
         {
           "id": "mj-vatra-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zmajevo gnijezdo",
             "en": "Dragon's Nest"
@@ -2201,27 +2250,34 @@
               "shuffles": 1
             }
           },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "eq",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 139000
+              "value": 140000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 173000
+              "value": 162000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 201000
+              "value": 187000
             }
           ]
         },
         {
           "id": "mj-vatra-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kupola plamena",
             "en": "Dome of Flame"
@@ -2236,17 +2292,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 145000
+              "value": 147000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 162000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 188000
+              "value": 30000
             }
           ]
         }
@@ -2289,7 +2345,7 @@
       "levels": [
         {
           "id": "mj-nebo-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Nebeski trščak",
             "en": "Heavenly Reeds"
@@ -2305,23 +2361,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 120000
+              "value": 114000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 135000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 156000
+              "value": 65000
             }
           ]
         },
         {
           "id": "mj-nebo-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Iznad oblaka",
             "en": "Above the Clouds"
@@ -2337,23 +2393,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 122000
+              "value": 117000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 138000
+              "value": 6
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 165000
+              "value": 105000
             }
           ]
         },
         {
           "id": "mj-nebo-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Nebeska pagoda",
             "en": "Heavenly Pagoda"
@@ -2369,23 +2425,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 117000
+              "value": 119000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 134000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 159000
+              "value": 65000
             }
           ]
         },
         {
           "id": "mj-nebo-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kameni vrt neba",
             "en": "Stone Garden of Heaven"
@@ -2401,23 +2457,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 115000
+              "value": 118000
             },
             {
-              "metric": "score",
+              "metric": "wrongTaps",
               "op": "gte",
-              "value": 137000
+              "value": 2
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 162000
+              "value": 40000
             }
           ]
         },
         {
           "id": "mj-nebo-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Nebeski labud",
             "en": "Heavenly Swan"
@@ -2433,23 +2489,23 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 108000
+              "value": 113000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 130000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 158000
+              "value": 20000
             }
           ]
         },
         {
           "id": "mj-nebo-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Ljestve do neba",
             "en": "Ladder to Heaven"
@@ -2461,27 +2517,34 @@
               "shuffles": 1
             }
           },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 8
+            }
+          ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 110000
+              "value": 111000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 130000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "tilesCleared",
               "op": "gte",
-              "value": 158000
+              "value": 104
             }
           ]
         },
         {
           "id": "mj-nebo-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Sveti vrh",
             "en": "Holy Peak"
@@ -2493,27 +2556,34 @@
               "shuffles": 1
             }
           },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 12
+            }
+          ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 116000
+              "value": 109000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 137000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "tilesCleared",
               "op": "gte",
-              "value": 171000
+              "value": 102
             }
           ]
         },
         {
           "id": "mj-nebo-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zmajev let",
             "en": "Dragon's Flight"
@@ -2525,38 +2595,13 @@
               "shuffles": 1
             }
           },
-          "goals": [
+          "win": [
             {
-              "metric": "score",
-              "op": "gte",
-              "value": 112000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 133000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 161000
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 12
             }
-          ]
-        },
-        {
-          "id": "mj-nebo-8",
-          "version": 1,
-          "name": {
-            "bs": "Zvonik neba",
-            "en": "Bell Tower of Heaven"
-          },
-          "layoutId": "mj-nebo-8",
-          "rules": {
-            "mahjong": {
-              "limitSec": 280,
-              "shuffles": 1
-            }
-          },
+          ],
           "goals": [
             {
               "metric": "score",
@@ -2564,20 +2609,20 @@
               "value": 113000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 132000
+              "value": 7
             },
             {
-              "metric": "score",
+              "metric": "tilesCleared",
               "op": "gte",
-              "value": 159000
+              "value": 106
             }
           ]
         },
         {
           "id": "mj-nebo-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Hram neba",
             "en": "Temple of Heaven"
@@ -2589,21 +2634,67 @@
               "shuffles": 1
             }
           },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 12
+            }
+          ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 108000
+              "value": 110000
             },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 104
+            }
+          ]
+        },
+        {
+          "id": "mj-nebo-8",
+          "version": 2,
+          "name": {
+            "bs": "Zvonik neba",
+            "en": "Bell Tower of Heaven"
+          },
+          "layoutId": "mj-nebo-8",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 12
+            }
+          ],
+          "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 135000
+              "value": 110000
             },
             {
-              "metric": "score",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 161000
+              "value": 7
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 102
             }
           ]
         }

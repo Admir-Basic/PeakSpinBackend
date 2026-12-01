@@ -5,6 +5,7 @@ import {
   campaignEngine,
   campaignFacts,
   campaignStars,
+  campaignWon,
   chapterComplete,
   findCampaignLevel,
   mergeRules,
@@ -133,8 +134,8 @@ export class CampaignService {
     if (!campaign || !found) throw new CampaignError('NOT_CAMPAIGN', `${levelId} nije nivo kampanje (${game})`);
     const { level, chapter } = found;
     // nivo je u međuvremenu izmijenjen: stari replay bi dao drugu partiju
-    const levelVersion = input.levelVersion ?? input.layoutVersion;
-    if (levelVersion !== undefined && levelVersion !== level.version) throw new CampaignError('LAYOUT_CHANGED', `Nivo ${levelId} je sada v${level.version}`);
+    // (stara aplikacija šalje samo verziju rasporeda; nju provjerava raspored ispod)
+    if (input.levelVersion !== undefined && input.levelVersion !== level.version) throw new CampaignError('LAYOUT_CHANGED', `Nivo ${levelId} je sada v${level.version}`);
     if (level.seed && input.seed !== level.seed) throw new CampaignError('WRONG_SEED', `Nivo ${levelId} ima svoje dijeljenje`);
     const engine = campaignEngine(game);
     const merged = RULES_SCHEMA[engine].safeParse(mergeRules(this.baseRules(engine, input.ruleSetId, input.rulesVersion), level.rules));
@@ -156,23 +157,34 @@ export class CampaignService {
       throw e;
     }
     const facts = campaignFacts(game, result);
+    // pobjeda (uslov nivoa ili zadani za igru) otvara sljedeći nivo; zvjezdice daju ciljevi i bez pobjede
+    const won = campaignWon(game, level, facts);
     const stars = campaignStars(level, facts);
     const score = 'totalScore' in result ? result.totalScore : result.score;
-    return { game, engine, campaign, chapter, level, result, stars, score, suspicious: timingReport(input.actions).suspicious };
+    return { game, engine, campaign, chapter, level, result, won, stars, score, suspicious: timingReport(input.actions).suspicious };
   }
 
   async submit(playerId: string, input: CampaignResultInput) {
-    const { game, engine, campaign, chapter, level, result, stars, score, suspicious } = this.replay(input);
-    const cleared = engine === 'peaks' ? (result as { cleared: boolean }).cleared : stars >= 1;
-    await this.activity?.played(playerId, { game: playGame(game), mode: 'campaign', won: stars >= 1, score, ref: `campaign:${game}:${level.id}:${input.seed}:${hashJson(input.actions)}` });
+    const { game, engine, campaign, chapter, level, result, won, stars, score, suspicious } = this.replay(input);
+    // kolona `cleared` = nivo pobijeđen (od 2026-12-01; ranije: Peaks očišćen sto, ostale igre bar 1★)
+    const cleared = won;
+    await this.activity?.played(playerId, { game: playGame(game), mode: 'campaign', won, score, ref: `campaign:${game}:${level.id}:${input.seed}:${hashJson(input.actions)}` });
     const key = { playerId_game_levelId: { playerId, game, levelId: level.id } };
     const prev = await this.db.campaignProgress.findUnique({ where: key });
     const sameVersion = !!prev && prev.levelVersion === level.version;
-    const better = !prev || !sameVersion || stars > prev.stars || (stars === prev.stars && score > prev.bestScore);
-    const best = { levelVersion: level.version, bestScore: score, stars, cleared, ruleSetId: input.ruleSetId, rulesVersion: input.rulesVersion, seed: input.seed, replay: { actions: input.actions } as object, suspicious };
+    // najbolja partija (njen replay se čuva): pobjeda, pa zvjezdice, pa bodovi
+    const rank = (w: boolean, st: number, sc: number) => [w ? 1 : 0, st, sc];
+    const cmp = (a: number[], b: number[]) => {
+      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i]! - b[i]!;
+      return 0;
+    };
+    const better = !prev || !sameVersion || cmp(rank(won, stars, score), rank(prev.cleared, prev.stars, prev.bestScore)) > 0;
+    // napredak je zbir najboljeg: pobijeđen ikad, najviše zvjezdica, najviše bodova (zvjezdice mogu doći i iz izgubljene partije)
+    const agg = prev && sameVersion ? { cleared: cleared || prev.cleared, stars: Math.max(stars, prev.stars), bestScore: Math.max(score, prev.bestScore) } : { cleared, stars, bestScore: score };
+    const best = { levelVersion: level.version, ...agg, ruleSetId: input.ruleSetId, rulesVersion: input.rulesVersion, seed: input.seed, replay: { actions: input.actions } as object, suspicious };
     const row = better
       ? await this.db.campaignProgress.upsert({ where: key, create: { playerId, game, levelId: level.id, ...best }, update: { ...best, attempts: { increment: 1 }, updatedAt: new Date() } })
-      : await this.db.campaignProgress.update({ where: key, data: { attempts: { increment: 1 } } });
+      : await this.db.campaignProgress.update({ where: key, data: { ...agg, attempts: { increment: 1 } } });
 
     // nagrade: partija (seed → dnevni limit; fiksno dijeljenje daje jednom), prva zvjezdica (jednom zauvijek), poglavlje (jednom)
     const legacy = game === 'peaks' || game === 'mahjong'; // isti sourceId kao prije A8, da se nagrada ne dobije ponovo
@@ -187,12 +199,13 @@ export class CampaignService {
         wallet = g.wallet;
       };
       add(await this.rewards.grant(playerId, 'campaign', `${ref}:${input.seed}`, this.rewards.gameItems(engine, facts)));
-      if (stars >= 1) add(await this.rewards.grant(playerId, 'campaign-star', ref, [{ ...this.rewards.rules.campaignFirstStar, reason: 'firstStar' }]));
+      // prvi prelazak nivoa (izvor ostaje `campaign-star`, da se nagrada ne dobije ponovo za stari prelazak)
+      if (won) add(await this.rewards.grant(playerId, 'campaign-star', ref, [{ ...this.rewards.rules.campaignFirstStar, reason: 'firstStar' }]));
       // prve 3★ na nivou: pomoć (PLAN A8.6), jednom zauvijek
       if (stars === 3 && this.rewards.rules.campaignThreeStarsHints > 0) add(await this.rewards.grant(playerId, 'campaign-3star', ref, [{ coins: 0, xp: 0, hints: this.rewards.rules.campaignThreeStarsHints, reason: 'threeStars' }]));
-      if (stars >= 1) {
+      if (won) {
         const rows = await this.db.campaignProgress.findMany({ where: { playerId, game, levelId: { in: chapter.levels.map((l) => l.id) } } });
-        const map = Object.fromEntries(rows.map((r) => [r.levelId, { levelId: r.levelId, levelVersion: r.levelVersion, stars: r.stars, bestScore: r.bestScore }]));
+        const map = Object.fromEntries(rows.map((r) => [r.levelId, { levelId: r.levelId, levelVersion: r.levelVersion, stars: r.stars, bestScore: r.bestScore, won: r.cleared }]));
         if (chapterComplete(chapter, map)) {
           const r = chapter.reward;
           const g = await this.rewards.grant(playerId, 'campaign-chapter', `${campaign.id}:${chapter.id}`, [{ coins: r.coins, xp: r.xp, hints: r.hints, reason: 'chapter' }]);
@@ -205,13 +218,13 @@ export class CampaignService {
     if (this.rewards && input.hintsUsed) wallet = (await this.rewards.spendHints(playerId, `campaign:${ref}:${hashJson(input.actions)}`, input.hintsUsed)) ?? wallet;
     // energija (PLAN A9.1): pređen nivo vrati ⚡ skinutu na početku (karta je za taj nivo, jednom)
     let energyRefunded = false;
-    if (this.energy && input.energyTickets?.length && stars >= 1) {
+    if (this.energy && input.energyTickets?.length && won) {
       for (const t of new Set(input.energyTickets)) if (await this.energy.refundCampaign(playerId, t, game, level.id)) energyRefunded = true;
       if (energyRefunded) wallet = walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } }));
     }
     // misije: partija (ako je prvi put nagrađena) + nove zvjezdice na nivou
     let completed: Completed[] = [];
-    const newStars = better ? Math.max(0, stars - (prev && sameVersion ? prev.stars : 0)) : 0;
+    const newStars = Math.max(0, agg.stars - (prev && sameVersion ? prev.stars : 0));
     const fresh = !!granted && granted.reasons.includes('finished');
     // misije kampanje: završeno poglavlje i prve 3★ na nivou (obje nagrade se daju samo jednom, pa i ovo broji jednom)
     const chaptersCompleted = chapterDone ? 1 : 0;
@@ -219,7 +232,7 @@ export class CampaignService {
     if (this.missions && (fresh || newStars > 0 || chaptersCompleted || perfectLevels))
       completed = await this.missions.record(playerId, { ...missionFacts(engine, result), newStars, chaptersCompleted, perfectLevels, countsAsGame: fresh });
     if (completed.length) wallet = walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } }));
-    return { game, levelId: level.id, progress: toRow(row), score, stars, cleared, passed: stars >= 1, improved: better, granted, wallet, completed, chapterCompleted: chapterDone, energyRefunded };
+    return { game, levelId: level.id, progress: toRow(row), score, stars, cleared, won, passed: won, improved: better, granted, wallet, completed, chapterCompleted: chapterDone, energyRefunded };
   }
 
   /** Napredak igrača; bez `game` samo Peaks i Mahjong (stara aplikacija), `all` = sve igre. */
@@ -240,6 +253,7 @@ function toRow(r: { game: string; levelId: string; levelVersion: number; bestSco
     bestScore: r.bestScore,
     stars: r.stars,
     cleared: r.cleared,
+    won: r.cleared,
     attempts: r.attempts,
     updatedAt: r.updatedAt.toISOString(),
   };

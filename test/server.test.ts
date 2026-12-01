@@ -179,7 +179,19 @@ test('Mahjong utrka: posebna soba (variant u metapodacima), Peaks soba je druga'
   await b.waitFor('welcome');
   const rooms = (await fetch(`http://127.0.0.1:${HTTP_PORT}/rooms`).then((r) => r.json())) as any[];
   assert.equal(rooms.find((r) => r.roomId === mj.roomId)?.metadata.variant, 'mahjong');
-  assert.equal(rooms.find((r) => r.roomId === pk.roomId)?.metadata.variant, undefined);
+  assert.equal(rooms.find((r) => r.roomId === pk.roomId)?.metadata.variant, 'classic');
+  // izabrani način: Golf soba je odvojena od TriPeaks sobe i igra samo Golf raspored
+  const [g3, g4] = [await guest(), await guest()];
+  const golf = await client().joinOrCreate(ONLINE_ROOM, { gameId: 'peaks', mode: 'quick', variant: 'golf', accessToken: g3.token });
+  const tri = await client().joinOrCreate(ONLINE_ROOM, { gameId: 'peaks', mode: 'quick', variant: 'tripeaks', accessToken: g4.token });
+  assert.notEqual(golf.roomId, tri.roomId);
+  assert.notEqual(golf.roomId, pk.roomId);
+  const c = new Player(g3.id).attach(golf as unknown as OnlineRoomLike);
+  const w = await c.waitFor('welcome');
+  assert.equal(w.room.settings?.sub, 'golf');
+  assert.equal(w.room.editable, undefined, 'javni meč: postavke se ne mijenjaju');
+  await golf.leave();
+  await tri.leave();
   await mj.leave();
   await pk.leave();
 });
@@ -191,9 +203,20 @@ test('FreeCell utrka: privatna soba, isti seed, kraj i verifikovan replay', asyn
   await a.waitFor('welcome');
   const room2 = await client().joinById(room.roomId, { accessToken: g2.token });
   const b = new Player(g2.id).attach(room2 as unknown as OnlineRoomLike);
-  await b.waitFor('welcome');
+  const bw = await b.waitFor('welcome');
+  assert.equal(bw.room.editable, true, 'privatna soba: vlasnik mijenja postavke');
+  // gost ne mijenja postavke; vlasnik bira Teško (3 ćelije) i svako svoje dijeljenje
+  b.tr.send({ t: 'settings', settings: { ...bw.room.settings!, sub: 'easy' } });
+  assert.equal((await b.waitFor('startFailed')).reason, 'NOT_HOST');
+  a.tr.send({ t: 'settings', settings: { ...bw.room.settings!, sub: 'hard', sameDeal: false, timeSec: 300 } });
+  for (let i = 0; i < 50 && b.inbox.filter((m) => m.t === 'room').at(-1)?.room.settings?.sub !== 'hard'; i++) await sleep(20);
+  assert.equal((b.inbox.filter((m) => m.t === 'room').at(-1) as any).room.settings.sub, 'hard', 'gost vidi nove postavke');
   a.tr.send({ t: 'start' });
   const start = await a.waitFor('start', 3000);
+  const startB = await b.waitFor('start', 3000);
+  assert.notEqual(start.seed, startB.seed, 'svako svoje dijeljenje');
+  assert.equal(start.match.gameId === 'freecell' && start.match.rules.deal.cells, 3);
+  assert.equal(start.match.gameId === 'freecell' && start.match.rules.time.limitSec, 300);
   assert.equal(start.match.gameId, 'freecell');
   assert.equal(start.match.gameId === 'freecell' && start.match.rules.play.undos, 0);
   await sleep(start.startsInMs + 50);
@@ -201,6 +224,14 @@ test('FreeCell utrka: privatna soba, isti seed, kraj i verifikovan replay', asyn
   b.act({ type: 'forfeit' });
   const end = await a.waitFor('end');
   assert.equal(end.ranking.length, 2);
+  // Igraj opet: soba se vraća u lobi sa istim igračima
+  a.inbox.length = 0;
+  a.tr.send({ t: 'rematch' });
+  for (let i = 0; i < 50 && !a.inbox.some((m) => m.t === 'room' && m.room.status === 'lobby'); i++) await sleep(20);
+  const lobby = a.inbox.find((m) => m.t === 'room' && m.room.status === 'lobby') as any;
+  assert.ok(lobby, 'soba je opet u lobiju');
+  assert.equal(lobby.room.players.length, 2);
+  assert.equal(lobby.room.settings.sub, 'hard', 'postavke ostaju');
   await room.leave();
   await room2.leave();
 });

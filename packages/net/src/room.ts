@@ -28,6 +28,7 @@ import {
   type RoomInfo,
   type WireAction,
 } from '@peakspin/protocol';
+import { playerSeed, type RoomSettings } from '@peakspin/rules-schema';
 import type { Clock } from './clock';
 
 /** Veza prema jednom klijentu (TCP socket, loopback, kasnije Colyseus klijent). */
@@ -85,6 +86,14 @@ export interface RoomHostOptions {
    * Online soba ga nema (server ima svoj kanal sa provjerom grupe), pa se poruke `voice` tamo ignorišu.
    */
   voice?: { iceServers: IceServer[] };
+  /** postavke sobe (lobi ih pokazuje svima); `sameDeal: false` = svaki igrač ima svoj seed */
+  settings?: RoomSettings;
+  /** vlasnik smije mijenjati postavke i pokrenuti Igraj opet (LAN, privatna online soba) */
+  editable?: boolean;
+  /** nove postavke → nova partija (pravila, raspored); null = ne prihvata */
+  configure?: (settings: RoomSettings) => MatchSetup | null;
+  /** Igraj opet: novi seed i id meča (isti igrači, nova partija) */
+  onRematch?: () => { seed: string; matchId: string };
   /** kraj meča: poredak i replay svakog igrača (server ih verifikuje i čuva) */
   onEnd?: (ranking: RankingRow[], replays: MatchReplay[]) => void;
 }
@@ -95,6 +104,8 @@ export interface MatchReplay {
   name: string;
   actions: WireAction[];
   claimedResult: unknown;
+  /** seed ovog igrača kad nije isti za sve (postavka "svako svoje dijeljenje") */
+  seed?: string;
 }
 
 const HOST_ONLY = new Set(['start', 'nextRound', 'raceEnd', 'eliminate']);
@@ -109,7 +120,10 @@ const HOST_ONLY = new Set(['start', 'nextRound', 'raceEnd', 'eliminate']);
  */
 export class RoomHost {
   readonly code: string;
-  readonly match: MatchSetup;
+  private _match: MatchSetup;
+  private _seed: string;
+  private _matchId: string;
+  private _settings: RoomSettings | undefined;
   private readonly o: RoomHostOptions;
   private readonly clock: Clock;
   private readonly slots = new Map<string, Slot>();
@@ -137,13 +151,30 @@ export class RoomHost {
     this.o = o;
     this.code = o.code;
     this.clock = o.clock;
-    // u multiplayeru tajmer runde kreće sa početkom runde, da svi imaju isto vrijeme
-    this.match =
-      o.match.gameId === 'spinyamb'
-        ? { ...o.match, rules: { ...o.match.rules, timer: { ...o.match.rules.timer, startsOn: 'roundStart' } } }
-        : o.match;
-    this.countdownMs = o.countdownMs ?? (this.match.gameId === 'spinyamb' ? this.match.rules.sync.countdownSec * 1000 : 3000);
+    this._match = RoomHost.normalize(o.match);
+    this._seed = o.seed;
+    this._matchId = o.matchId;
+    this._settings = o.settings;
+    this.countdownMs = o.countdownMs ?? (this._match.gameId === 'spinyamb' ? this._match.rules.sync.countdownSec * 1000 : 3000);
     this.graceMs = o.tickGraceMs ?? 1500;
+  }
+
+  /** u multiplayeru tajmer runde kreće sa početkom runde, da svi imaju isto vrijeme */
+  private static normalize(m: MatchSetup): MatchSetup {
+    return m.gameId === 'spinyamb' ? { ...m, rules: { ...m.rules, timer: { ...m.rules.timer, startsOn: 'roundStart' } } } : m;
+  }
+
+  get match(): MatchSetup {
+    return this._match;
+  }
+
+  get settings(): RoomSettings | undefined {
+    return this._settings;
+  }
+
+  /** seed igrača: isti za sve ili svoj (postavka sobe) */
+  seedFor(playerId: string): string {
+    return playerSeed(this._seed, playerId, this._settings?.sameDeal);
   }
 
   // ─────────────────────────── veze ───────────────────────────
@@ -168,6 +199,8 @@ export class RoomHost {
       players: [...this.slots.values()].map(
         (s): PlayerInfo => ({ playerId: s.playerId, name: s.name, isHost: s.isHost, ready: s.ready, connected: s.peer !== null, ...(s.left ? { left: true } : {}), ...(s.medal ? { medal: s.medal } : {}) }),
       ),
+      ...(this._settings ? { settings: this._settings } : {}),
+      ...(this.o.editable ? { editable: true } : {}),
     };
   }
 
@@ -190,6 +223,72 @@ export class RoomHost {
     if (msg.t === 'action') return this.onAction(slot, msg.action);
     if (msg.t === 'leave') return this.leave(slot);
     if (msg.t === 'voice') return this.onVoice(slot, msg.m);
+    if (msg.t === 'settings') {
+      const err = slot.isHost ? this.changeSettings(msg.settings) : 'NOT_HOST';
+      if (err) peer.link.send({ t: 'startFailed', reason: err });
+      return;
+    }
+    if (msg.t === 'rematch') {
+      const err = slot.isHost ? this.rematch() : 'NOT_HOST';
+      if (err) peer.link.send({ t: 'startFailed', reason: err });
+      return;
+    }
+  }
+
+  /** Vlasnik mijenja postavke u lobiju: nova partija po njima (pravila, raspored), svi vide promjenu. */
+  changeSettings(settings: RoomSettings): string | null {
+    if (!this.o.editable || !this.o.configure) return 'NOT_EDITABLE';
+    if (this._status !== 'lobby') return 'NOT_IN_LOBBY';
+    const m = this.o.configure(settings);
+    if (!m) return 'BAD_SETTINGS';
+    this._match = RoomHost.normalize(m);
+    this._settings = settings;
+    this.broadcastRoom();
+    return null;
+  }
+
+  /**
+   * Igraj opet: poslije kraja meča soba se vraća u lobi sa istim igračima (ko je izašao ili nije povezan
+   * ispada), novim seedom i novom partijom po istim postavkama. Vlasnik onda pokreće kao i prvi put.
+   */
+  rematch(): string | null {
+    if (!this.o.editable) return 'NOT_EDITABLE';
+    if (this._status !== 'ended') return 'NOT_ENDED';
+    for (const t of this.timers) this.clock.clearTimeout(t);
+    this.timers.clear();
+    if (this.commitTimer !== null) this.clock.clearTimeout(this.commitTimer);
+    this.commitTimer = null;
+    const next = this.o.onRematch?.();
+    if (next) {
+      this._seed = next.seed;
+      this._matchId = next.matchId;
+    }
+    if (this._settings && this.o.configure) {
+      const m = this.o.configure(this._settings);
+      if (m) this._match = RoomHost.normalize(m);
+    }
+    for (const s of [...this.slots.values()]) {
+      if (!s.peer || s.left) {
+        this.slots.delete(s.playerId);
+        continue;
+      }
+      s.state = null;
+      s.log = [];
+      s.ready = false;
+    }
+    if (![...this.slots.values()].some((s) => s.isHost)) {
+      const first = this.slots.values().next().value;
+      if (first) first.isHost = true;
+    }
+    this.ranking = null;
+    this.round = 1;
+    this.roundHandled = false;
+    this.pendingNextAt = null;
+    this.lastStandings = null;
+    this.raceEnded = false;
+    this._status = 'lobby';
+    this.broadcastRoom();
+    return null;
   }
 
   private fail(peer: Peer, code: HostErrorCode, message: string) {
@@ -299,7 +398,7 @@ export class RoomHost {
     for (const s of this.slots.values()) {
       s.ready = false;
       s.log = [];
-      s.state = this.newState();
+      s.state = this.newState(s.playerId);
     }
     this._status = 'playing';
     for (const s of this.slots.values()) s.peer?.link.send(this.startMessage(s, false));
@@ -309,33 +408,33 @@ export class RoomHost {
     return null;
   }
 
-  private newState(): GameState {
+  private newState(playerId: string): GameState {
     const m = this.match;
     if (m.gameId === 'peaks') {
-      const s = PeaksEngine.createGame({ rules: m.rules, seed: this.o.seed, setup: m.setup });
+      const s = PeaksEngine.createGame({ rules: m.rules, seed: this.seedFor(playerId), setup: m.setup });
       const r = PeaksEngine.applyAction(s, { type: 'start', at: 0 });
       if (!r.ok) throw new Error(r.error.code);
       return r.state;
     }
     if (m.gameId === 'freecell') {
-      const s = FreeCellEngine.createGame({ rules: m.rules, seed: this.o.seed, setup: {} });
+      const s = FreeCellEngine.createGame({ rules: m.rules, seed: this.seedFor(playerId), setup: {} });
       const r = FreeCellEngine.applyAction(s, { type: 'start', at: 0 });
       if (!r.ok) throw new Error(r.error.code);
       return r.state;
     }
     if (m.gameId === 'kockice') {
-      const s = KockiceEngine.createGame({ rules: m.rules, seed: this.o.seed, setup: {} });
+      const s = KockiceEngine.createGame({ rules: m.rules, seed: this.seedFor(playerId), setup: {} });
       const r = KockiceEngine.applyAction(s, { type: 'start', at: 0 });
       if (!r.ok) throw new Error(r.error.code);
       return r.state;
     }
     if (m.gameId === 'spider') {
-      const s = SpiderEngine.createGame({ rules: m.rules, seed: this.o.seed, setup: {} });
+      const s = SpiderEngine.createGame({ rules: m.rules, seed: this.seedFor(playerId), setup: {} });
       const r = SpiderEngine.applyAction(s, { type: 'start', at: 0 });
       if (!r.ok) throw new Error(r.error.code);
       return r.state;
     }
-    const s = SpinYambEngine.createGame({ rules: m.rules, seed: this.o.seed, setup: m.setup });
+    const s = SpinYambEngine.createGame({ rules: m.rules, seed: this.seedFor(playerId), setup: m.setup });
     const r = SpinYambEngine.applyAction(s, { type: 'start', at: 0 });
     if (!r.ok) throw new Error(r.error.code);
     return r.state;
@@ -344,8 +443,8 @@ export class RoomHost {
   private startMessage(slot: Slot, rejoin: boolean): HostMessage {
     return {
       t: 'start',
-      matchId: this.o.matchId,
-      seed: this.o.seed,
+      matchId: this._matchId,
+      seed: this.seedFor(slot.playerId),
       rulesVersion: this.o.rulesVersion,
       match: this.match,
       startsInMs: this.matchStartWall - this.clock.now(),
@@ -572,6 +671,7 @@ export class RoomHost {
       .map((s) => ({
         playerId: s.playerId,
         name: s.name,
+        ...(this._settings?.sameDeal === false ? { seed: this.seedFor(s.playerId) } : {}),
         actions: [{ type: 'start', at: 0 }, ...s.log],
         claimedResult:
           this.match.gameId === 'peaks'
@@ -587,11 +687,11 @@ export class RoomHost {
   }
 
   get matchId() {
-    return this.o.matchId;
+    return this._matchId;
   }
 
   get seed() {
-    return this.o.seed;
+    return this._seed;
   }
 
   get rulesVersion() {

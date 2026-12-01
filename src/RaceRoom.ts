@@ -3,6 +3,7 @@ import type { TokenService } from './auth/tokens';
 import { ONLINE_MESSAGE, RoomHost, randomRoomCode, systemClock, type PeerHandle } from '@peakspin/net';
 import { ClientMessageSchema, VOICE_MESSAGE, VoiceClientMessageSchema, type ClientMessage, type MatchSetup, type VoiceHostMessage } from '@peakspin/protocol';
 import { generateSeed } from '@peakspin/rng';
+import { applyRoomSettings, defaultRoomSettings, validRoomSub, type PeaksVariant, type RoomSettings } from '@peakspin/rules-schema';
 import type { ServerConfig } from './config';
 import type { ContentStore } from './content';
 import type { ResultStore } from './results';
@@ -17,10 +18,11 @@ export interface RaceRoomOptions {
   /** quick = javni brzi meč (joinOrCreate), private = soba sa kodom (create + joinById) */
   mode: 'quick' | 'private';
   /**
-   * Peaks: 'mahjong' = Mahjong utrka (u aplikaciji posebna igra), 'classic' = TriPeaks, Golf ili Piramida.
-   * Klijent ga uvijek šalje za Peaks: Colyseus filterBy ne filtrira po polju koje klijent nije poslao.
+   * Način ili težina (filterBy: brzi meč spaja samo isti izbor). Peaks: 'tripeaks' | 'golf' | 'pyramid' | 'mahjong'
+   * ('classic' = stari klijent: bilo koji Peaks raspored), Spider / FreeCell: 'easy' | 'medium' | 'hard',
+   * Spin Yamb: 'sprint' | 'classic', Kockice: 'standard'. Klijent ga uvijek šalje (filterBy ne filtrira polje koje nije poslano).
    */
-  variant?: 'mahjong' | 'classic';
+  variant?: string;
   /** access token iz /auth (gost ili registrovan) */
   accessToken?: string;
 }
@@ -79,36 +81,37 @@ export class RaceRoom extends Room {
     this.roomId = code;
 
     const variant = gameId === 'peaks' && options.variant === 'mahjong' ? 'mahjong' : undefined;
-    // pravila: objavljeni RuleSet za mod "race" (admin), inače ugrađeni default.
-    // Mahjong i Peaks se ne miješaju: Mahjong soba bira samo Mahjong nivoe, Peaks soba sve ostale.
-    const layouts = variant ? content.quickLayouts('mahjong') : content.quickLayouts().filter((l) => l.variant !== 'mahjong');
-    if (gameId === 'peaks' && layouts.length === 0) throw new Error('NO_LAYOUT');
-    let ruleSet: { id: string; version: number };
-    let match: MatchSetup;
-    if (gameId === 'peaks') {
-      const rs = content.resolve('peaks', 'race');
-      ruleSet = rs;
-      match = { gameId, rules: rs.rules, setup: { layout: layouts[Math.floor(Math.random() * layouts.length)]! } };
-    } else if (gameId === 'freecell') {
-      // FreeCell: partija je samo seed (isti za sve u sobi)
-      const rs = content.resolve('freecell', 'race');
-      ruleSet = rs;
-      match = { gameId, rules: rs.rules, setup: {} };
-    } else if (gameId === 'spider') {
-      // Spider: partija je samo seed (isti za sve u sobi), utrka bez undo
-      const rs = content.resolve('spider', 'race');
-      ruleSet = rs;
-      match = { gameId, rules: rs.rules, setup: {} };
-    } else if (gameId === 'kockice') {
-      // Kockice: isti seed za sve, svako baca svoje (iste kocke za iste izbore)
-      const rs = content.resolve('kockice', 'race');
-      ruleSet = rs;
-      match = { gameId, rules: rs.rules, setup: {} };
-    } else {
-      const rs = content.resolve('spinyamb', 'race');
-      ruleSet = rs;
-      match = { gameId, rules: rs.rules, setup: { streamKey: 'shared' } };
-    }
+    // način / težina iz opcija (provjeren); stari Peaks klijent šalje 'classic' = bilo koji raspored osim Mahjonga
+    const legacyPeaks = gameId === 'peaks' && options.variant === 'classic';
+    const sub = legacyPeaks ? undefined : validRoomSub(gameId, options.variant) ? options.variant : gameId === 'peaks' ? 'tripeaks' : gameId === 'spinyamb' ? 'sprint' : gameId === 'kockice' ? undefined : 'medium';
+    // pravila: objavljeni RuleSet za mod "race" (admin), inače ugrađeni default, pa postavke sobe
+    const rs = content.resolve(gameId as 'peaks', 'race');
+    const ruleSet: { id: string; version: number } = rs;
+    // Mahjong i Peaks se ne miješaju: Mahjong soba bira samo Mahjong nivoe, Peaks soba samo izabrani način
+    const layoutsFor = (s: RoomSettings) => {
+      if (s.sub === 'mahjong') return content.quickLayouts('mahjong');
+      const all = content.quickLayouts().filter((l) => l.variant !== 'mahjong');
+      const pick = s.sub ? all.filter((l) => l.variant === (s.sub as PeaksVariant)) : all;
+      return pick.length ? pick : all;
+    };
+    const buildMatch = (s: RoomSettings): MatchSetup => {
+      const rules = applyRoomSettings(gameId, rs.rules, s) as never;
+      if (gameId === 'peaks') {
+        const layouts = layoutsFor(s);
+        if (layouts.length === 0) throw new Error('NO_LAYOUT');
+        return { gameId, rules, setup: { layout: layouts[Math.floor(Math.random() * layouts.length)]! } };
+      }
+      if (gameId === 'spinyamb') return { gameId, rules, setup: { streamKey: 'shared' } };
+      return { gameId, rules, setup: {} } as MatchSetup;
+    };
+    const settings = defaultRoomSettings(gameId, rs.rules, sub);
+    const match = buildMatch(settings);
+    // privatna soba: vlasnik mijenja postavke (način ostaje u istoj igri: Mahjong soba ostaje Mahjong)
+    const configure = (s: RoomSettings): MatchSetup | null => {
+      const fixed: RoomSettings = variant ? { ...s, sub: 'mahjong' } : s;
+      if (!validRoomSub(gameId, fixed.sub) || (gameId === 'peaks' && !variant && fixed.sub === 'mahjong')) return null;
+      return buildMatch(fixed);
+    };
 
     this.maxClients = match.rules.room.maxPlayers;
     this.autoDispose = true;
@@ -118,11 +121,18 @@ export class RaceRoom extends Room {
       seed: generateSeed(),
       rulesVersion: ruleSet.version,
       match,
+      settings,
+      editable: this.mode === 'private',
+      configure: this.mode === 'private' ? configure : undefined,
+      onRematch: () => ({ seed: generateSeed(), matchId: `on-${code}-${Date.now().toString(36)}` }),
       clock: systemClock,
       onChange: (room) => {
         if (room.status !== 'lobby') {
           void this.lock();
           this.chargeEnergy(room.players.map((p) => p.playerId));
+        } else if (this.mode === 'private' && this.locked) {
+          // Igraj opet: soba je opet u lobiju, prijatelji mogu ući sa kodom
+          void this.unlock();
         }
         if (this.mode === 'quick') this.scheduleQuickStart();
       },
@@ -149,7 +159,7 @@ export class RaceRoom extends Room {
           .catch((e) => console.error('[race] rezultat nije sačuvan', e));
       },
     });
-    void this.setMetadata({ gameId, variant, mode: this.mode, code });
+    void this.setMetadata({ gameId, variant: options.variant, sub, mode: this.mode, code });
     if (this.mode === 'private') void this.setPrivate(true);
 
     this.onMessage(ONLINE_MESSAGE, (client: Client, payload: unknown) => {

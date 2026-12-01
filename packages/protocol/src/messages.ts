@@ -1,9 +1,9 @@
-import { MedalTierSchema, FreeCellRulesSchema, KockiceRulesSchema, PeaksLayoutSchema, PeaksRulesSchema, SpiderRulesSchema, SpinYambRulesSchema } from '@peakspin/rules-schema';
+import { MedalTierSchema, RoomSettingsSchema, FreeCellRulesSchema, KockiceRulesSchema, PeaksLayoutSchema, PeaksRulesSchema, SpiderRulesSchema, SpinYambRulesSchema } from '@peakspin/rules-schema';
 import { z } from 'zod';
 import { VoiceClientMessageSchema, VoiceHostMessageSchema } from './voice';
 
 /** Povećati kad se promijeni oblik poruka (host odbija stariju verziju). */
-export const PROTOCOL_VERSION = 8; // 8: glas na LAN-u (poruka voice), 2: Golf i Piramida (layout.variant, nove Peaks akcije), 3: Mahjong (shuffle), 4: FreeCell, 5: prepreke u rasporedu (A1.11) i nova pravila (A5.8: eliminacija, FreeCell buildBy/emptyColumn, Mahjong pairTimeBonusSec), 6: Kockice, 7: Spider
+export const PROTOCOL_VERSION = 9; // 9: postavke sobe (settings, seed po igraču) i Igraj opet (rematch), 8: glas na LAN-u (poruka voice), 2: Golf i Piramida (layout.variant, nove Peaks akcije), 3: Mahjong (shuffle), 4: FreeCell, 5: prepreke u rasporedu (A1.11) i nova pravila (A5.8: eliminacija, FreeCell buildBy/emptyColumn, Mahjong pairTimeBonusSec), 6: Kockice, 7: Spider
 
 /**
  * Poruke između igrača i autoriteta meča (LAN host na telefonu ili online server).
@@ -41,6 +41,10 @@ export const ClientMessageSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('leave') }),
   /** LAN: glas (WebRTC spajanje preko domaćina); online ide posebnim kanalom VOICE_MESSAGE, pa server ovo ignoriše */
   z.object({ t: z.literal('voice'), m: VoiceClientMessageSchema }),
+  /** vlasnik sobe mijenja postavke u lobiju (LAN i privatna online soba) */
+  z.object({ t: z.literal('settings'), settings: RoomSettingsSchema }),
+  /** vlasnik vraća sobu u lobi poslije kraja meča: isti igrači, nova partija */
+  z.object({ t: z.literal('rematch') }),
 ]);
 export type ClientMessage = z.infer<typeof ClientMessageSchema>;
 
@@ -68,6 +72,10 @@ export const RoomInfoSchema = z.object({
   minPlayers: z.number().int(),
   maxPlayers: z.number().int(),
   players: z.array(PlayerInfoSchema),
+  /** postavke sobe (svi ih vide u lobiju) */
+  settings: RoomSettingsSchema.optional(),
+  /** vlasnik smije mijenjati postavke i pokrenuti Igraj opet (LAN, privatna online soba) */
+  editable: z.boolean().optional(),
 });
 export type RoomInfo = z.infer<typeof RoomInfoSchema>;
 

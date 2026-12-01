@@ -6,6 +6,7 @@ import { PeaksEngine } from '@peakspin/engine-peaks';
 import { SpinYambEngine } from '@peakspin/engine-spinyamb';
 import type { MatchSetup, WireAction } from '@peakspin/protocol';
 import { hashString } from '@peakspin/rng';
+import { playerSeed } from '@peakspin/rules-schema';
 
 /** JSON sa sortiranim ključevima (isti objekat = isti tekst, bez obzira na redoslijed polja). */
 export function stableStringify(v: unknown): string {
@@ -30,7 +31,7 @@ export interface MatchInfo {
   match: MatchSetup;
 }
 
-export function buildReplay(info: MatchInfo, p: { playerId: string; actions: WireAction[]; claimedResult: unknown }): Replay<TimedAction, unknown> {
+export function buildReplay(info: MatchInfo, p: { playerId: string; actions: WireAction[]; claimedResult: unknown; seed?: string }): Replay<TimedAction, unknown> {
   const engine = info.match.gameId === 'peaks' ? PeaksEngine : info.match.gameId === 'freecell' ? FreeCellEngine : info.match.gameId === 'kockice' ? KockiceEngine : info.match.gameId === 'spider' ? SpiderEngine : SpinYambEngine;
   return {
     gameId: info.match.gameId,
@@ -40,7 +41,9 @@ export function buildReplay(info: MatchInfo, p: { playerId: string; actions: Wir
     ruleSetId: info.ruleSetId ?? 'default',
     rulesVersion: info.rulesVersion,
     rulesHash: hashJson(info.match.rules),
-    seed: info.seed,
+    // postavka sobe "svako svoje dijeljenje": igrač ima svoj seed (seed meča + id igrača)
+    // (seed se izvodi iz seeda meča, ne uzima se od klijenta)
+    seed: p.seed !== undefined ? playerSeed(info.seed, p.playerId, false) : info.seed,
     setup: info.match.setup,
     setupHash: hashJson(info.match.setup),
     actions: p.actions,
@@ -86,7 +89,7 @@ const same = (a: unknown, b: unknown) => stableStringify(a) === stableStringify(
  * Ponovo odigra replay svakog igrača i uporedi rezultat (+ hash pravila/setupa i tempo).
  * Server ovo radi na kraju online meča i za LAN rezultate koji se pošalju naknadno.
  */
-export function verifyMatch(info: MatchInfo, players: readonly { playerId: string; actions: WireAction[]; claimedResult: unknown }[], hashes?: { rulesHash: string; setupHash: string }): MatchVerdict[] {
+export function verifyMatch(info: MatchInfo, players: readonly { playerId: string; actions: WireAction[]; claimedResult: unknown; seed?: string }[], hashes?: { rulesHash: string; setupHash: string }): MatchVerdict[] {
   const rulesHash = hashJson(info.match.rules);
   const setupHash = hashJson(info.match.setup);
   return players.map((p) => {

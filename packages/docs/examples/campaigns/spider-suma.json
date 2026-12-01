@@ -1,7 +1,7 @@
 {
   "id": "spider-suma",
   "game": "spider",
-  "version": 3,
+  "version": 4,
   "name": {
     "bs": "Mostovi Mračne šume",
     "en": "Bridges of the Dark Forest"
@@ -46,7 +46,7 @@
       "levels": [
         {
           "id": "sp-rub-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Prvi most",
             "en": "First bridge"
@@ -59,25 +59,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 140000
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 300000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 180
+              "value": 360000
             }
           ]
         },
         {
           "id": "sp-rub-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Drugi most",
             "en": "Second bridge"
@@ -90,25 +90,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 140000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 300000
+              "value": 270000
             },
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 175
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 410000
             }
           ]
         },
         {
           "id": "sp-rub-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Treći most",
             "en": "Third bridge"
@@ -121,25 +121,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 140000
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 300000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 170
+              "value": 360000
             }
           ]
         },
         {
           "id": "sp-rub-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Četvrti most",
             "en": "Fourth bridge"
@@ -152,19 +152,19 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 140000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 300000
+              "value": 270000
             },
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 165
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 410000
             }
           ],
           "story": [
@@ -178,7 +178,7 @@
         },
         {
           "id": "sp-rub-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Peti most",
             "en": "Fifth bridge"
@@ -191,25 +191,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 140000
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 300000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 160
+              "value": 360000
             }
           ]
         },
         {
           "id": "sp-rub-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Šesti most",
             "en": "Sixth bridge"
@@ -222,19 +222,19 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 140000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 300000
+              "value": 270000
             },
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 150
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 410000
             }
           ]
         }
@@ -284,7 +284,7 @@
       "levels": [
         {
           "id": "sp-granje-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Granje 1",
             "en": "Branches 1"
@@ -295,6 +295,13 @@
               "suits": 2
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -304,7 +311,7 @@
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -315,7 +322,7 @@
         },
         {
           "id": "sp-granje-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Granje 2",
             "en": "Branches 2"
@@ -326,6 +333,13 @@
               "suits": 2
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -333,9 +347,9 @@
               "value": 3
             },
             {
-              "metric": "runs",
-              "op": "gte",
-              "value": 6
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "solved",
@@ -346,7 +360,7 @@
         },
         {
           "id": "sp-granje-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Granje 3",
             "en": "Branches 3"
@@ -357,16 +371,23 @@
               "suits": 2
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -377,7 +398,7 @@
         },
         {
           "id": "sp-granje-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Granje 4",
             "en": "Branches 4"
@@ -388,16 +409,23 @@
               "suits": 2
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
-              "metric": "runs",
+              "metric": "undosUsed",
               "op": "gte",
-              "value": 6
+              "value": 2
             },
             {
               "metric": "solved",
@@ -408,7 +436,7 @@
         },
         {
           "id": "sp-granje-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Granje 5",
             "en": "Branches 5"
@@ -419,16 +447,23 @@
               "suits": 2
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -439,7 +474,7 @@
         },
         {
           "id": "sp-granje-b-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Gusto granje 1",
             "en": "Thick Branches 1"
@@ -450,16 +485,23 @@
               "suits": 2
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
-              "metric": "runs",
-              "op": "gte",
-              "value": 7
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "solved",
@@ -478,7 +520,7 @@
         },
         {
           "id": "sp-granje-b-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Gusto granje 2",
             "en": "Thick Branches 2"
@@ -489,16 +531,23 @@
               "suits": 2
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "solved",
@@ -509,7 +558,7 @@
         },
         {
           "id": "sp-granje-b-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Gusto granje 3",
             "en": "Thick Branches 3"
@@ -520,16 +569,23 @@
               "suits": 2
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 3
             },
             {
-              "metric": "runs",
-              "op": "gte",
-              "value": 7
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "solved",
@@ -540,7 +596,7 @@
         },
         {
           "id": "sp-granje-b-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Gusto granje 4",
             "en": "Thick Branches 4"
@@ -551,16 +607,23 @@
               "suits": 2
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "solved",
@@ -571,7 +634,7 @@
         },
         {
           "id": "sp-granje-b-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Gusto granje 5",
             "en": "Thick Branches 5"
@@ -582,16 +645,23 @@
               "suits": 2
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 3
             },
             {
-              "metric": "runs",
-              "op": "gte",
-              "value": 7
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "solved",
@@ -646,7 +716,7 @@
       "levels": [
         {
           "id": "sp-gaj-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tamni gaj 1",
             "en": "Dark Grove 1"
@@ -662,25 +732,25 @@
           },
           "goals": [
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 4
+              "value": 140000
             },
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 8
+              "value": 270000
             },
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 410000
             }
           ]
         },
         {
           "id": "sp-gaj-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tamni gaj 2",
             "en": "Dark Grove 2"
@@ -696,25 +766,25 @@
           },
           "goals": [
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 4
+              "value": 140000
             },
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 8
+              "value": 270000
             },
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 410000
             }
           ]
         },
         {
           "id": "sp-gaj-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tamni gaj 3",
             "en": "Dark Grove 3"
@@ -730,25 +800,25 @@
           },
           "goals": [
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 5
+              "value": 140000
             },
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 8
+              "value": 270000
             },
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 410000
             }
           ]
         },
         {
           "id": "sp-gaj-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tamni gaj 4",
             "en": "Dark Grove 4"
@@ -764,25 +834,25 @@
           },
           "goals": [
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 5
+              "value": 140000
             },
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 8
+              "value": 270000
             },
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 410000
             }
           ]
         },
         {
           "id": "sp-gaj-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tamni gaj 5",
             "en": "Dark Grove 5"
@@ -798,25 +868,25 @@
           },
           "goals": [
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 6
+              "value": 140000
             },
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 8
+              "value": 270000
             },
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 410000
             }
           ]
         },
         {
           "id": "sp-gaj-b-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Duboki gaj 1",
             "en": "Deep Grove 1"
@@ -830,6 +900,13 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -839,7 +916,7 @@
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -858,7 +935,7 @@
         },
         {
           "id": "sp-gaj-b-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Duboki gaj 2",
             "en": "Deep Grove 2"
@@ -872,6 +949,13 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -881,7 +965,7 @@
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -892,7 +976,7 @@
         },
         {
           "id": "sp-gaj-b-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Duboki gaj 3",
             "en": "Deep Grove 3"
@@ -906,16 +990,23 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -926,7 +1017,7 @@
         },
         {
           "id": "sp-gaj-b-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Duboki gaj 4",
             "en": "Deep Grove 4"
@@ -940,16 +1031,23 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -960,7 +1058,7 @@
         },
         {
           "id": "sp-gaj-b-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Duboki gaj 5",
             "en": "Deep Grove 5"
@@ -974,16 +1072,23 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1038,7 +1143,7 @@
       "levels": [
         {
           "id": "sp-suton-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Suton 1",
             "en": "Dusk 1"
@@ -1054,25 +1159,25 @@
           },
           "goals": [
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 4
+              "value": 90000
             },
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 8
+              "value": 180000
             },
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 270000
             }
           ]
         },
         {
           "id": "sp-suton-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Suton 2",
             "en": "Dusk 2"
@@ -1088,25 +1193,25 @@
           },
           "goals": [
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 4
+              "value": 90000
             },
             {
-              "metric": "runs",
-              "op": "gte",
-              "value": 8
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 240000
             }
           ]
         },
         {
           "id": "sp-suton-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Suton 3",
             "en": "Dusk 3"
@@ -1122,25 +1227,25 @@
           },
           "goals": [
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 5
+              "value": 90000
             },
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 8
+              "value": 180000
             },
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 270000
             }
           ]
         },
         {
           "id": "sp-suton-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Suton 4",
             "en": "Dusk 4"
@@ -1156,25 +1261,25 @@
           },
           "goals": [
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 5
+              "value": 90000
             },
             {
-              "metric": "runs",
+              "metric": "undosUsed",
               "op": "gte",
-              "value": 8
+              "value": 2
             },
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 240000
             }
           ]
         },
         {
           "id": "sp-suton-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Suton 5",
             "en": "Dusk 5"
@@ -1190,25 +1295,25 @@
           },
           "goals": [
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 6
+              "value": 90000
             },
             {
-              "metric": "runs",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 8
+              "value": 180000
             },
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 270000
             }
           ]
         },
         {
           "id": "sp-suton-b-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Mrak pada 1",
             "en": "Nightfall 1"
@@ -1225,6 +1330,13 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -1234,7 +1346,7 @@
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1253,7 +1365,7 @@
         },
         {
           "id": "sp-suton-b-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Mrak pada 2",
             "en": "Nightfall 2"
@@ -1270,6 +1382,13 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -1279,7 +1398,7 @@
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1290,7 +1409,7 @@
         },
         {
           "id": "sp-suton-b-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Mrak pada 3",
             "en": "Nightfall 3"
@@ -1307,16 +1426,23 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1327,7 +1453,7 @@
         },
         {
           "id": "sp-suton-b-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Mrak pada 4",
             "en": "Nightfall 4"
@@ -1344,16 +1470,23 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1364,7 +1497,7 @@
         },
         {
           "id": "sp-suton-b-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Mrak pada 5",
             "en": "Nightfall 5"
@@ -1381,16 +1514,23 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1445,7 +1585,7 @@
       "levels": [
         {
           "id": "sp-srce-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Srce šume 1",
             "en": "Forest Heart 1"
@@ -1456,16 +1596,23 @@
               "suits": 4
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "runs",
               "op": "gte",
               "value": 2
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 3
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "solved",
@@ -1476,7 +1623,7 @@
         },
         {
           "id": "sp-srce-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Srce šume 2",
             "en": "Forest Heart 2"
@@ -1487,16 +1634,23 @@
               "suits": 4
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "runs",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1507,7 +1661,7 @@
         },
         {
           "id": "sp-srce-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Srce šume 3",
             "en": "Forest Heart 3"
@@ -1518,16 +1672,23 @@
               "suits": 4
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "runs",
               "op": "gte",
               "value": 2
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 3
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "solved",
@@ -1538,7 +1699,7 @@
         },
         {
           "id": "sp-srce-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Srce šume 4",
             "en": "Forest Heart 4"
@@ -1549,6 +1710,13 @@
               "suits": 4
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -1556,9 +1724,9 @@
               "value": 3
             },
             {
-              "metric": "runs",
+              "metric": "undosUsed",
               "op": "gte",
-              "value": 5
+              "value": 2
             },
             {
               "metric": "solved",
@@ -1569,7 +1737,7 @@
         },
         {
           "id": "sp-srce-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Srce šume 5",
             "en": "Forest Heart 5"
@@ -1580,6 +1748,13 @@
               "suits": 4
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -1587,9 +1762,9 @@
               "value": 3
             },
             {
-              "metric": "runs",
-              "op": "gte",
-              "value": 5
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "solved",
@@ -1600,7 +1775,7 @@
         },
         {
           "id": "sp-srce-b-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Korijenje 1",
             "en": "The Roots 1"
@@ -1614,16 +1789,23 @@
               "undos": 0
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "runs",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1642,7 +1824,7 @@
         },
         {
           "id": "sp-srce-b-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Korijenje 2",
             "en": "The Roots 2"
@@ -1656,16 +1838,23 @@
               "undos": 0
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "runs",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1676,7 +1865,7 @@
         },
         {
           "id": "sp-srce-b-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Korijenje 3",
             "en": "The Roots 3"
@@ -1690,16 +1879,23 @@
               "undos": 0
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "runs",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1710,7 +1906,7 @@
         },
         {
           "id": "sp-srce-b-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Korijenje 4",
             "en": "The Roots 4"
@@ -1724,6 +1920,13 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -1733,7 +1936,7 @@
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1744,7 +1947,7 @@
         },
         {
           "id": "sp-srce-b-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Korijenje 5",
             "en": "The Roots 5"
@@ -1758,6 +1961,13 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -1767,7 +1977,7 @@
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1815,7 +2025,7 @@
       "levels": [
         {
           "id": "sp-kraljica-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljičina mreža 1",
             "en": "Queen's Web 1"
@@ -1832,16 +2042,23 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1852,7 +2069,7 @@
         },
         {
           "id": "sp-kraljica-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljičina mreža 2",
             "en": "Queen's Web 2"
@@ -1869,16 +2086,23 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1889,7 +2113,7 @@
         },
         {
           "id": "sp-kraljica-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljičina mreža 3",
             "en": "Queen's Web 3"
@@ -1906,16 +2130,23 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1926,7 +2157,7 @@
         },
         {
           "id": "sp-kraljica-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljičina mreža 4",
             "en": "Queen's Web 4"
@@ -1943,16 +2174,23 @@
               "undos": 0
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 7
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "solved",
@@ -1963,7 +2201,7 @@
         },
         {
           "id": "sp-kraljica-b-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljičin dvor 1",
             "en": "Queen's Court 1"
@@ -1980,6 +2218,13 @@
               "limitSec": 780
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -1989,7 +2234,7 @@
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -2000,7 +2245,7 @@
         },
         {
           "id": "sp-kraljica-b-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljičin dvor 2",
             "en": "Queen's Court 2"
@@ -2017,6 +2262,13 @@
               "limitSec": 780
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
@@ -2026,7 +2278,7 @@
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -2037,7 +2289,7 @@
         },
         {
           "id": "sp-kraljica-b-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljičin dvor 3",
             "en": "Queen's Court 3"
@@ -2054,16 +2306,23 @@
               "limitSec": 780
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -2074,7 +2333,7 @@
         },
         {
           "id": "sp-kraljica-b-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljičin dvor 4",
             "en": "Queen's Court 4"
@@ -2091,16 +2350,23 @@
               "limitSec": 780
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -2111,7 +2377,7 @@
         },
         {
           "id": "sp-kraljica-b-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljičin dvor 5",
             "en": "Queen's Court 5"
@@ -2128,16 +2394,23 @@
               "limitSec": 780
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",
@@ -2148,7 +2421,7 @@
         },
         {
           "id": "sp-kraljica-b-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljičin dvor 6",
             "en": "Queen's Court 6"
@@ -2165,16 +2438,23 @@
               "limitSec": 780
             }
           },
+          "win": [
+            {
+              "metric": "runs",
+              "op": "gte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "runs",
               "op": "gte",
-              "value": 5
+              "value": 3
             },
             {
               "metric": "runs",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "solved",

@@ -1,7 +1,7 @@
 {
   "id": "freecell-luka",
   "game": "freecell",
-  "version": 4,
+  "version": 5,
   "name": {
     "bs": "Luka prije oluje",
     "en": "Harbour Before the Storm"
@@ -46,7 +46,7 @@
       "levels": [
         {
           "id": "fc-luka-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Prvi brod",
             "en": "First ship"
@@ -54,25 +54,25 @@
           "seed": "campaign-fc-luka-1",
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
+              "value": 100000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 100
+              "value": 75
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             }
           ]
         },
         {
           "id": "fc-luka-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Drugi brod",
             "en": "Second ship"
@@ -80,25 +80,25 @@
           "seed": "campaign-fc-luka-2",
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
+              "value": 170000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 96
+              "value": 60
             }
           ]
         },
         {
           "id": "fc-luka-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Treći brod",
             "en": "Third ship"
@@ -106,19 +106,19 @@
           "seed": "campaign-fc-luka-3",
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
+              "metric": "moves",
+              "op": "lte",
+              "value": 155
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 92
+              "value": 240000
             }
           ],
           "story": [
@@ -132,7 +132,7 @@
         },
         {
           "id": "fc-luka-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Četvrti brod",
             "en": "Fourth ship"
@@ -140,25 +140,25 @@
           "seed": "campaign-fc-luka-4",
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 90
+              "value": 70
             }
           ]
         },
         {
           "id": "fc-luka-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Peti brod",
             "en": "Fifth ship"
@@ -166,25 +166,25 @@
           "seed": "campaign-fc-luka-5",
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
+              "value": 100000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 88
+              "value": 75
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             }
           ]
         },
         {
           "id": "fc-luka-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Šesti brod",
             "en": "Sixth ship"
@@ -197,19 +197,19 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
+              "value": 170000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 85
+              "value": 95
             }
           ],
           "story": [
@@ -267,7 +267,7 @@
       "levels": [
         {
           "id": "fc-kralj-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljevski vez 1",
             "en": "Royal Mooring 1"
@@ -280,25 +280,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 45
             }
           ]
         },
         {
           "id": "fc-kralj-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljevski vez 2",
             "en": "Royal Mooring 2"
@@ -311,25 +311,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
             },
             {
               "metric": "moves",
               "op": "lte",
               "value": 70
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             }
           ]
         },
         {
           "id": "fc-kralj-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljevski vez 3",
             "en": "Royal Mooring 3"
@@ -342,9 +342,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -354,13 +354,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 65
             }
           ]
         },
         {
           "id": "fc-kralj-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljevski vez 4",
             "en": "Royal Mooring 4"
@@ -373,25 +373,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "moves",
+              "op": "lte",
+              "value": 115
+            },
+            {
+              "metric": "undosUsed",
               "op": "gte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 85
+              "value": 240000
             }
           ]
         },
         {
           "id": "fc-kralj-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljevski vez 5",
             "en": "Royal Mooring 5"
@@ -404,25 +404,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 110
+              "value": 90
             }
           ]
         },
         {
           "id": "fc-kralj-b-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljev pristan 1",
             "en": "King's Pier 1"
@@ -435,19 +435,19 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
             },
             {
               "metric": "moves",
               "op": "lte",
               "value": 75
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             }
           ],
           "story": [
@@ -461,7 +461,7 @@
         },
         {
           "id": "fc-kralj-b-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljev pristan 2",
             "en": "King's Pier 2"
@@ -474,9 +474,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -486,13 +486,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 90
+              "value": 75
             }
           ]
         },
         {
           "id": "fc-kralj-b-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljev pristan 3",
             "en": "King's Pier 3"
@@ -505,25 +505,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
+              "metric": "moves",
+              "op": "lte",
+              "value": 135
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 100
+              "value": 240000
             }
           ]
         },
         {
           "id": "fc-kralj-b-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljev pristan 4",
             "en": "King's Pier 4"
@@ -536,25 +536,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 100
+              "value": 80
             }
           ]
         },
         {
           "id": "fc-kralj-b-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljev pristan 5",
             "en": "King's Pier 5"
@@ -567,19 +567,19 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
             },
             {
               "metric": "moves",
               "op": "lte",
               "value": 105
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             }
           ]
         }
@@ -629,7 +629,7 @@
       "levels": [
         {
           "id": "fc-pucina-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pučina 1",
             "en": "Open Sea 1"
@@ -642,9 +642,71 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 1
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 60
+            }
+          ]
+        },
+        {
+          "id": "fc-pucina-2",
+          "version": 2,
+          "name": {
+            "bs": "Pučina 2",
+            "en": "Open Sea 2"
+          },
+          "seed": "campaign-fc-pucina-6-8",
+          "rules": {
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 65
+            }
+          ]
+        },
+        {
+          "id": "fc-pucina-3",
+          "version": 2,
+          "name": {
+            "bs": "Pučina 3",
+            "en": "Open Sea 3"
+          },
+          "seed": "campaign-fc-pucina-3-5",
+          "rules": {
+            "play": {
+              "undos": 0
+            }
+          },
+          "goals": [
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -659,13 +721,13 @@
           ]
         },
         {
-          "id": "fc-pucina-2",
-          "version": 1,
+          "id": "fc-pucina-4",
+          "version": 2,
           "name": {
-            "bs": "Pučina 2",
-            "en": "Open Sea 2"
+            "bs": "Pučina 4",
+            "en": "Open Sea 4"
           },
-          "seed": "campaign-fc-pucina-6-8",
+          "seed": "campaign-fc-pucina-1-2",
           "rules": {
             "play": {
               "undos": 0
@@ -673,9 +735,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -690,70 +752,8 @@
           ]
         },
         {
-          "id": "fc-pucina-3",
-          "version": 1,
-          "name": {
-            "bs": "Pučina 3",
-            "en": "Open Sea 3"
-          },
-          "seed": "campaign-fc-pucina-3-5",
-          "rules": {
-            "play": {
-              "undos": 0
-            }
-          },
-          "goals": [
-            {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 170000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 95
-            }
-          ]
-        },
-        {
-          "id": "fc-pucina-4",
-          "version": 1,
-          "name": {
-            "bs": "Pučina 4",
-            "en": "Open Sea 4"
-          },
-          "seed": "campaign-fc-pucina-1-2",
-          "rules": {
-            "play": {
-              "undos": 0
-            }
-          },
-          "goals": [
-            {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 170000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 100
-            }
-          ]
-        },
-        {
           "id": "fc-pucina-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pučina 5",
             "en": "Open Sea 5"
@@ -766,25 +766,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 105
+              "value": 85
             }
           ]
         },
         {
           "id": "fc-pucina-b-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Daleka pučina 1",
             "en": "Far Seas 1"
@@ -798,19 +798,19 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 50
             }
           ],
           "story": [
@@ -824,7 +824,7 @@
         },
         {
           "id": "fc-pucina-b-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Daleka pučina 2",
             "en": "Far Seas 2"
@@ -838,9 +838,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -850,13 +850,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 65
             }
           ]
         },
         {
           "id": "fc-pucina-b-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Daleka pučina 3",
             "en": "Far Seas 3"
@@ -870,9 +870,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -882,13 +882,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 65
             }
           ]
         },
         {
           "id": "fc-pucina-b-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Daleka pučina 4",
             "en": "Far Seas 4"
@@ -902,25 +902,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 85
+              "value": 70
             }
           ]
         },
         {
           "id": "fc-pucina-b-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Daleka pučina 5",
             "en": "Far Seas 5"
@@ -934,19 +934,19 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 110
+              "value": 90
             }
           ]
         }
@@ -996,7 +996,7 @@
       "levels": [
         {
           "id": "fc-plima3-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Teretnjak 1",
             "en": "Freighter 1"
@@ -1009,9 +1009,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -1021,13 +1021,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 90
+              "value": 75
             }
           ]
         },
         {
           "id": "fc-plima3-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Teretnjak 2",
             "en": "Freighter 2"
@@ -1040,25 +1040,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
+              "metric": "moves",
+              "op": "lte",
+              "value": 135
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 100
+              "value": 240000
             }
           ]
         },
         {
           "id": "fc-plima3-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Teretnjak 3",
             "en": "Freighter 3"
@@ -1071,25 +1071,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 105
+              "value": 85
             }
           ]
         },
         {
           "id": "fc-plima3-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Teretnjak 4",
             "en": "Freighter 4"
@@ -1102,25 +1102,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
             },
             {
-              "metric": "moves",
+              "metric": "undosUsed",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "undosUsed",
               "op": "lte",
-              "value": 110
+              "value": 0
             }
           ]
         },
         {
           "id": "fc-plima3-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Teretnjak 5",
             "en": "Freighter 5"
@@ -1133,9 +1133,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -1145,13 +1145,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 115
+              "value": 95
             }
           ]
         },
         {
           "id": "fc-plima3-b-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Visoka plima 1",
             "en": "Spring Tide 1"
@@ -1168,19 +1168,19 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 70
+              "value": 55
             }
           ],
           "story": [
@@ -1194,7 +1194,7 @@
         },
         {
           "id": "fc-plima3-b-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Visoka plima 2",
             "en": "Spring Tide 2"
@@ -1211,25 +1211,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 85
+              "value": 70
             }
           ]
         },
         {
           "id": "fc-plima3-b-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Visoka plima 3",
             "en": "Spring Tide 3"
@@ -1246,9 +1246,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -1258,13 +1258,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 95
+              "value": 80
             }
           ]
         },
         {
           "id": "fc-plima3-b-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Visoka plima 4",
             "en": "Spring Tide 4"
@@ -1281,9 +1281,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -1293,13 +1293,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 100
+              "value": 80
             }
           ]
         },
         {
           "id": "fc-plima3-b-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Visoka plima 5",
             "en": "Spring Tide 5"
@@ -1316,19 +1316,19 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 105
+              "value": 85
             }
           ]
         }
@@ -1378,7 +1378,7 @@
       "levels": [
         {
           "id": "fc-znak-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tovar po znaku 1",
             "en": "Cargo by Suit 1"
@@ -1391,25 +1391,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 45
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             }
           ]
         },
         {
           "id": "fc-znak-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tovar po znaku 2",
             "en": "Cargo by Suit 2"
@@ -1422,9 +1422,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -1434,13 +1434,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 45
             }
           ]
         },
         {
           "id": "fc-znak-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tovar po znaku 3",
             "en": "Cargo by Suit 3"
@@ -1453,25 +1453,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
+              "metric": "moves",
+              "op": "lte",
+              "value": 85
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 60
+              "value": 240000
             }
           ]
         },
         {
           "id": "fc-znak-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tovar po znaku 4",
             "en": "Cargo by Suit 4"
@@ -1484,25 +1484,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "undosUsed",
+              "op": "gte",
+              "value": 2
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 65
+              "value": 50
             }
           ]
         },
         {
           "id": "fc-znak-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tovar po znaku 5",
             "en": "Cargo by Suit 5"
@@ -1515,25 +1515,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
             },
             {
               "metric": "moves",
               "op": "lte",
               "value": 80
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             }
           ]
         },
         {
           "id": "fc-znak-b-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Puni brodovi 1",
             "en": "Full Holds 1"
@@ -1550,9 +1550,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -1562,7 +1562,7 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 40
             }
           ],
           "story": [
@@ -1576,7 +1576,7 @@
         },
         {
           "id": "fc-znak-b-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Puni brodovi 2",
             "en": "Full Holds 2"
@@ -1593,25 +1593,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
+              "metric": "moves",
+              "op": "lte",
+              "value": 75
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 60
+              "value": 240000
             }
           ]
         },
         {
           "id": "fc-znak-b-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Puni brodovi 3",
             "en": "Full Holds 3"
@@ -1628,25 +1628,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 45
             }
           ]
         },
         {
           "id": "fc-znak-b-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Puni brodovi 4",
             "en": "Full Holds 4"
@@ -1663,25 +1663,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 55
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             }
           ]
         },
         {
           "id": "fc-znak-b-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Puni brodovi 5",
             "en": "Full Holds 5"
@@ -1698,9 +1698,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -1710,7 +1710,7 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 65
+              "value": 50
             }
           ]
         }
@@ -1760,7 +1760,7 @@
       "levels": [
         {
           "id": "fc-vrijeme-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pred nevrijeme 1",
             "en": "Before the Squall 1"
@@ -1773,25 +1773,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 110000
+              "value": 60000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 65
             }
           ]
         },
         {
           "id": "fc-vrijeme-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pred nevrijeme 2",
             "en": "Before the Squall 2"
@@ -1804,25 +1804,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 110000
+              "value": 60000
             },
             {
               "metric": "moves",
               "op": "lte",
               "value": 85
+            },
+            {
+              "metric": "undosUsed",
+              "op": "lte",
+              "value": 0
             }
           ]
         },
         {
           "id": "fc-vrijeme-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pred nevrijeme 3",
             "en": "Before the Squall 3"
@@ -1835,9 +1835,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -1847,13 +1847,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 90
+              "value": 70
             }
           ]
         },
         {
           "id": "fc-vrijeme-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pred nevrijeme 4",
             "en": "Before the Squall 4"
@@ -1866,25 +1866,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "moves",
+              "op": "lte",
+              "value": 130
+            },
+            {
+              "metric": "undosUsed",
               "op": "gte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 110000
-            },
-            {
-              "metric": "moves",
-              "op": "lte",
-              "value": 95
+              "value": 150000
             }
           ]
         },
         {
           "id": "fc-vrijeme-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pred nevrijeme 5",
             "en": "Before the Squall 5"
@@ -1897,25 +1897,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 110000
+              "value": 60000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 100
+              "value": 80
             }
           ]
         },
         {
           "id": "fc-vrijeme-b-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "U nevremenu 1",
             "en": "In the Squall 1"
@@ -1934,9 +1934,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -1946,7 +1946,7 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 65
             }
           ],
           "story": [
@@ -1960,7 +1960,7 @@
         },
         {
           "id": "fc-vrijeme-b-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "U nevremenu 2",
             "en": "In the Squall 2"
@@ -1979,9 +1979,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -1991,13 +1991,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 100
+              "value": 80
             }
           ]
         },
         {
           "id": "fc-vrijeme-b-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "U nevremenu 3",
             "en": "In the Squall 3"
@@ -2016,25 +2016,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 110000
+              "value": 60000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 105
+              "value": 85
             }
           ]
         },
         {
           "id": "fc-vrijeme-b-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "U nevremenu 4",
             "en": "In the Squall 4"
@@ -2053,25 +2053,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 110000
+              "value": 60000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 110
+              "value": 90
             }
           ]
         },
         {
           "id": "fc-vrijeme-b-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "U nevremenu 5",
             "en": "In the Squall 5"
@@ -2090,9 +2090,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -2102,7 +2102,7 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 125
+              "value": 105
             }
           ]
         }
@@ -2145,7 +2145,7 @@
       "levels": [
         {
           "id": "fc-oluja3-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brod u oluji 1",
             "en": "Ship in the Storm 1"
@@ -2163,25 +2163,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 40
             }
           ]
         },
         {
           "id": "fc-oluja3-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brod u oluji 2",
             "en": "Ship in the Storm 2"
@@ -2199,25 +2199,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 40
             }
           ]
         },
         {
           "id": "fc-oluja3-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brod u oluji 3",
             "en": "Ship in the Storm 3"
@@ -2235,9 +2235,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -2247,13 +2247,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 45
             }
           ]
         },
         {
           "id": "fc-oluja3-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brod u oluji 4",
             "en": "Ship in the Storm 4"
@@ -2271,9 +2271,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -2283,13 +2283,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 45
             }
           ]
         },
         {
           "id": "fc-oluja3-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brod u oluji 5",
             "en": "Ship in the Storm 5"
@@ -2309,25 +2309,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 130000
+              "value": 70000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 75
+              "value": 60
             }
           ]
         },
         {
           "id": "fc-oluja3-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brod u oluji 6",
             "en": "Ship in the Storm 6"
@@ -2347,25 +2347,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 130000
+              "value": 70000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 90
+              "value": 75
             }
           ]
         },
         {
           "id": "fc-oluja3-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brod u oluji 7",
             "en": "Ship in the Storm 7"
@@ -2385,9 +2385,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -2397,13 +2397,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 125
+              "value": 105
             }
           ]
         },
         {
           "id": "fc-oluja3-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brod u oluji 8",
             "en": "Ship in the Storm 8"
@@ -2419,9 +2419,9 @@
           },
           "goals": [
             {
-              "metric": "solved",
+              "metric": "maxCombo",
               "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -2431,13 +2431,13 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 90
+              "value": 75
             }
           ]
         },
         {
           "id": "fc-oluja3-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brod u oluji 9",
             "en": "Ship in the Storm 9"
@@ -2453,25 +2453,25 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 100
+              "value": 80
             }
           ]
         },
         {
           "id": "fc-oluja3-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brod u oluji 10",
             "en": "Ship in the Storm 10"
@@ -2487,19 +2487,19 @@
           },
           "goals": [
             {
-              "metric": "solved",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 120
+              "value": 95
             }
           ]
         }

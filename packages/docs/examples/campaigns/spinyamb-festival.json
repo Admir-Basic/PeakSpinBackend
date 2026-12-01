@@ -1,7 +1,7 @@
 {
   "id": "spinyamb-festival",
   "game": "spinyamb",
-  "version": 3,
+  "version": 4,
   "name": {
     "bs": "Festival zmajeva",
     "en": "Kite Festival"
@@ -46,7 +46,7 @@
       "levels": [
         {
           "id": "sy-livada-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Prvi let",
             "en": "First flight"
@@ -62,27 +62,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 890000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1045000
             }
           ]
         },
         {
           "id": "sy-livada-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Drugi let",
             "en": "Second flight"
@@ -98,11 +105,18 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 755000
             },
             {
               "metric": "goalsReached",
@@ -110,15 +124,15 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1120000
             }
           ]
         },
         {
           "id": "sy-livada-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Treći let",
             "en": "Third flight"
@@ -135,16 +149,23 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1200000
             },
             {
               "metric": "goalsReached",
@@ -163,7 +184,7 @@
         },
         {
           "id": "sy-livada-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Četvrti let",
             "en": "Fourth flight"
@@ -180,11 +201,18 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 995000
             },
             {
               "metric": "goalsReached",
@@ -192,15 +220,15 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1335000
             }
           ]
         },
         {
           "id": "sy-livada-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Peti let",
             "en": "Fifth flight"
@@ -218,6 +246,13 @@
               ]
             }
           },
+          "win": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            }
+          ],
           "goals": [
             {
               "metric": "goalsReached",
@@ -225,20 +260,20 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1465000
             },
             {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 4
+              "value": 3
             }
           ]
         },
         {
           "id": "sy-livada-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Šesti let",
             "en": "Sixth flight"
@@ -256,21 +291,28 @@
               ]
             }
           },
+          "win": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 1
+            }
+          ],
           "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1310000
+            },
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 4
+              "value": 1695000
             }
           ]
         }
@@ -320,7 +362,7 @@
       "levels": [
         {
           "id": "sy-vjetar-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Povjetarac",
             "en": "Breeze"
@@ -338,11 +380,18 @@
               "maxHeldReels": 3
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 690000
             },
             {
               "metric": "goalsReached",
@@ -350,15 +399,15 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1010000
             }
           ]
         },
         {
           "id": "sy-vjetar-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Udar vjetra",
             "en": "Gust"
@@ -377,27 +426,34 @@
               "maxHeldReels": 3
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1065000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1235000
             }
           ]
         },
         {
           "id": "sy-vjetar-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Vrtlog",
             "en": "Whirl"
@@ -416,27 +472,34 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 790000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 945000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1200000
             }
           ]
         },
         {
           "id": "sy-vjetar-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Bura",
             "en": "Gale"
@@ -456,27 +519,34 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1010000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1130000
             },
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
             }
           ]
         },
         {
           "id": "sy-vjetar-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Košava",
             "en": "Gust Wind"
@@ -497,27 +567,34 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 965000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 1140000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1390000
             }
           ]
         },
         {
           "id": "sy-vjetar-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zmaj na vjetru",
             "en": "Kite in the Wind"
@@ -537,21 +614,28 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 770000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 940000
             },
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
             }
           ],
           "story": [
@@ -565,7 +649,7 @@
         },
         {
           "id": "sy-vjetar-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Visoko",
             "en": "Up High"
@@ -586,27 +670,34 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1000000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 1125000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1345000
             }
           ]
         },
         {
           "id": "sy-vjetar-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Iznad oblaka",
             "en": "Above the Clouds"
@@ -627,27 +718,34 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 975000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1145000
             },
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
             }
           ]
         },
         {
           "id": "sy-vjetar-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Vjetrenjača",
             "en": "Windmill"
@@ -668,27 +766,34 @@
               "maxHeldReels": 1
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 795000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 980000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1195000
             }
           ]
         },
         {
           "id": "sy-vjetar-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Najviši let",
             "en": "Highest Flight"
@@ -709,21 +814,28 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 965000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 1135000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1345000
             }
           ]
         }
@@ -773,7 +885,7 @@
       "levels": [
         {
           "id": "sy-kisa-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Prve kapi",
             "en": "First Drops"
@@ -795,16 +907,23 @@
               ]
             }
           },
-          "goals": [
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 1
-            },
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 888000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1057000
             },
             {
               "metric": "goalsReached",
@@ -815,7 +934,7 @@
         },
         {
           "id": "sy-kisa-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Rominjanje",
             "en": "Drizzle"
@@ -838,27 +957,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1163000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1372000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 1567000
             }
           ]
         },
         {
           "id": "sy-kisa-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pljusak",
             "en": "Downpour"
@@ -881,27 +1007,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 3
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 1373000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1611000
             }
           ]
         },
         {
           "id": "sy-kisa-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Lokve",
             "en": "Puddles"
@@ -925,27 +1058,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1414000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1640000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 1930000
             }
           ]
         },
         {
           "id": "sy-kisa-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Duga",
             "en": "Rainbow"
@@ -970,16 +1110,23 @@
               ]
             }
           },
-          "goals": [
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 1
-            },
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1486000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1694000
             },
             {
               "metric": "goalsReached",
@@ -990,7 +1137,7 @@
         },
         {
           "id": "sy-kisa-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kiša i vjetar",
             "en": "Wind and Rain"
@@ -1016,11 +1163,18 @@
               "maxHeldReels": 3
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1058000
             },
             {
               "metric": "goalsReached",
@@ -1028,9 +1182,9 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1507000
             }
           ],
           "story": [
@@ -1044,7 +1198,7 @@
         },
         {
           "id": "sy-kisa-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Mokri zmaj",
             "en": "Wet Kite"
@@ -1071,16 +1225,23 @@
               "maxHeldReels": 3
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1486000
             },
             {
               "metric": "goalsReached",
@@ -1091,7 +1252,7 @@
         },
         {
           "id": "sy-kisa-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Grmljavina",
             "en": "Thunder"
@@ -1119,11 +1280,18 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1288000
             },
             {
               "metric": "goalsReached",
@@ -1131,15 +1299,15 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1753000
             }
           ]
         },
         {
           "id": "sy-kisa-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Oluja",
             "en": "The Storm"
@@ -1167,27 +1335,34 @@
               "maxHeldReels": 3
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1442000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1783000
             }
           ]
         },
         {
           "id": "sy-kisa-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Poslije kiše",
             "en": "After the Rain"
@@ -1215,11 +1390,18 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1285000
             },
             {
               "metric": "goalsReached",
@@ -1227,9 +1409,9 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1750000
             }
           ]
         }
@@ -1279,7 +1461,7 @@
       "levels": [
         {
           "id": "sy-duga-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Šarena rolna",
             "en": "Colourful Reel"
@@ -1299,27 +1481,34 @@
               }
             }
           },
-          "goals": [
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 1
-            },
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1160000
             },
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 3
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1890000
             }
           ]
         },
         {
           "id": "sy-duga-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Duga",
             "en": "The Rainbow"
@@ -1340,16 +1529,23 @@
               }
             }
           },
-          "goals": [
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 2
-            },
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 3
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1530000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1680000
             },
             {
               "metric": "goalsReached",
@@ -1360,7 +1556,7 @@
         },
         {
           "id": "sy-duga-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Sedam boja",
             "en": "Seven Colours"
@@ -1382,11 +1578,18 @@
               }
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1545000
             },
             {
               "metric": "goalsReached",
@@ -1394,15 +1597,15 @@
               "value": 3
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 1940000
             }
           ]
         },
         {
           "id": "sy-duga-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Dugin most",
             "en": "Rainbow Bridge"
@@ -1425,16 +1628,23 @@
               }
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 3
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2095000
             },
             {
               "metric": "goalsReached",
@@ -1445,7 +1655,7 @@
         },
         {
           "id": "sy-duga-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zlatni kraj duge",
             "en": "Rainbow's End"
@@ -1468,11 +1678,18 @@
               }
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1885000
             },
             {
               "metric": "goalsReached",
@@ -1480,15 +1697,15 @@
               "value": 3
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 2320000
             }
           ]
         },
         {
           "id": "sy-duga-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Duga u vjetru",
             "en": "Rainbow in the Wind"
@@ -1513,21 +1730,28 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1215000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1400000
             },
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 3
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 4
             }
           ],
           "story": [
@@ -1541,7 +1765,7 @@
         },
         {
           "id": "sy-duga-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Duga po kiši",
             "en": "Rainbow in the Rain"
@@ -1571,27 +1795,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 3
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2153000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 2363000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 5
+              "value": 2598000
             }
           ]
         },
         {
           "id": "sy-duga-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Šareni vjetar",
             "en": "Colourful Wind"
@@ -1624,27 +1855,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 3
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 2188000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2449000
             }
           ]
         },
         {
           "id": "sy-duga-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Dvostruka duga",
             "en": "Double Rainbow"
@@ -1677,11 +1915,18 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1951000
             },
             {
               "metric": "goalsReached",
@@ -1689,15 +1934,15 @@
               "value": 3
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 2532000
             }
           ]
         },
         {
           "id": "sy-duga-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Dugin zmaj",
             "en": "Rainbow Kite"
@@ -1730,21 +1975,28 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 3
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 2194000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2469000
             }
           ]
         }
@@ -1793,7 +2045,7 @@
       "levels": [
         {
           "id": "sy-klasik-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Prvi majstor",
             "en": "First Master"
@@ -1809,27 +2061,34 @@
               "goalEndsRound": false
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 820000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1005000
             }
           ]
         },
         {
           "id": "sy-klasik-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Strpljenje",
             "en": "Patience"
@@ -1846,11 +2105,18 @@
               "goalEndsRound": false
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 990000
             },
             {
               "metric": "goalsReached",
@@ -1858,15 +2124,15 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1345000
             }
           ]
         },
         {
           "id": "sy-klasik-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Do kraja",
             "en": "To the End"
@@ -1884,27 +2150,34 @@
               "goalEndsRound": false
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1125000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1315000
             }
           ]
         },
         {
           "id": "sy-klasik-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zbir",
             "en": "The Sum"
@@ -1922,11 +2195,18 @@
               "goalEndsRound": false
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1275000
             },
             {
               "metric": "goalsReached",
@@ -1934,15 +2214,15 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1625000
             }
           ]
         },
         {
           "id": "sy-klasik-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Majstorski zbir",
             "en": "Master's Sum"
@@ -1961,27 +2241,34 @@
               "goalEndsRound": false
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1425000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1610000
             }
           ]
         },
         {
           "id": "sy-klasik-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Majstor vjetra",
             "en": "Wind Master"
@@ -2001,21 +2288,28 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 755000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 880000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1090000
             }
           ],
           "story": [
@@ -2029,7 +2323,7 @@
         },
         {
           "id": "sy-klasik-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Majstor kiše",
             "en": "Rain Master"
@@ -2054,27 +2348,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 3
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 1665000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2003000
             }
           ]
         },
         {
           "id": "sy-klasik-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Majstor duge",
             "en": "Rainbow Master"
@@ -2101,11 +2402,18 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1530000
             },
             {
               "metric": "goalsReached",
@@ -2113,15 +2421,15 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1950000
             }
           ]
         },
         {
           "id": "sy-klasik-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Stari zanat",
             "en": "Old Craft"
@@ -2150,27 +2458,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1481000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1796000
             }
           ]
         },
         {
           "id": "sy-klasik-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Veliki majstor",
             "en": "Grand Master"
@@ -2204,11 +2519,18 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2025000
             },
             {
               "metric": "goalsReached",
@@ -2216,9 +2538,9 @@
               "value": 3
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 2514000
             }
           ]
         }
@@ -2268,7 +2590,7 @@
       "levels": [
         {
           "id": "sy-brzo-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brzi vjetar",
             "en": "Quick Wind"
@@ -2286,27 +2608,34 @@
               "roundSec": 24
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 620000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 735000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 890000
             }
           ]
         },
         {
           "id": "sy-brzo-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Žurba",
             "en": "Hurry"
@@ -2325,27 +2654,34 @@
               "roundSec": 22
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 770000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 870000
             },
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
             }
           ]
         },
         {
           "id": "sy-brzo-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Treptaj",
             "en": "Blink"
@@ -2364,27 +2700,34 @@
               "roundSec": 20
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 705000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 810000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1020000
             }
           ]
         },
         {
           "id": "sy-brzo-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Munja",
             "en": "Lightning"
@@ -2404,27 +2747,34 @@
               "roundSec": 20
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 875000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1015000
             },
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
             }
           ]
         },
         {
           "id": "sy-brzo-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Sokol",
             "en": "The Falcon"
@@ -2445,27 +2795,34 @@
               "roundSec": 20
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 845000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 965000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1180000
             }
           ]
         },
         {
           "id": "sy-brzo-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brzi vjetar",
             "en": "Swift Wind"
@@ -2487,21 +2844,28 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 565000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 660000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 800000
             }
           ],
           "story": [
@@ -2515,7 +2879,7 @@
         },
         {
           "id": "sy-brzo-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brza kiša",
             "en": "Swift Rain"
@@ -2542,11 +2906,18 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1159000
             },
             {
               "metric": "goalsReached",
@@ -2554,15 +2925,15 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1507000
             }
           ]
         },
         {
           "id": "sy-brzo-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brza duga",
             "en": "Swift Rainbow"
@@ -2591,27 +2962,34 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1085000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1220000
             },
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
             }
           ]
         },
         {
           "id": "sy-brzo-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brzi majstor",
             "en": "Swift Master"
@@ -2639,11 +3017,18 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1269000
             },
             {
               "metric": "goalsReached",
@@ -2651,15 +3036,15 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1608000
             }
           ]
         },
         {
           "id": "sy-brzo-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Munjevit let",
             "en": "Lightning Flight"
@@ -2695,16 +3080,23 @@
               ]
             }
           },
-          "goals": [
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 1
-            },
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1533000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1675000
             },
             {
               "metric": "goalsReached",
@@ -2752,7 +3144,7 @@
       "levels": [
         {
           "id": "sy-festival-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Otvaranje",
             "en": "Opening"
@@ -2780,27 +3172,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1470000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1709000
             }
           ]
         },
         {
           "id": "sy-festival-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Parada zmajeva",
             "en": "Kite Parade"
@@ -2826,11 +3225,18 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1540000
             },
             {
               "metric": "goalsReached",
@@ -2838,15 +3244,15 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 2025000
             }
           ]
         },
         {
           "id": "sy-festival-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Majstorski krug",
             "en": "Masters' Circle"
@@ -2875,27 +3281,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1468000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1750000
             }
           ]
         },
         {
           "id": "sy-festival-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brza parada",
             "en": "Quick Parade"
@@ -2928,11 +3341,18 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1681000
             },
             {
               "metric": "goalsReached",
@@ -2940,15 +3360,15 @@
               "value": 3
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 2049000
             }
           ]
         },
         {
           "id": "sy-festival-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Nebeski ples",
             "en": "Sky Dance"
@@ -2981,27 +3401,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
+            }
+          ],
+          "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 3
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 2154000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2387000
             }
           ]
         },
         {
           "id": "sy-festival-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Vjetar i duga",
             "en": "Wind and Rainbow"
@@ -3027,11 +3454,18 @@
               "maxHeldReels": 1
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1450000
             },
             {
               "metric": "goalsReached",
@@ -3039,15 +3473,15 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1960000
             }
           ]
         },
         {
           "id": "sy-festival-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Noćni let",
             "en": "Night Flight"
@@ -3072,27 +3506,34 @@
               "maxHeldReels": 2
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 720000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 830000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1040000
             }
           ]
         },
         {
           "id": "sy-festival-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zlatna vrpca",
             "en": "Golden Ribbon"
@@ -3125,27 +3566,34 @@
               ]
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2001000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 2180000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 2493000
             }
           ]
         },
         {
           "id": "sy-festival-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Veliki finale",
             "en": "Grand Finale"
@@ -3179,16 +3627,23 @@
               ]
             }
           },
-          "goals": [
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 1
-            },
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1725000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1878000
             },
             {
               "metric": "goalsReached",
@@ -3199,7 +3654,7 @@
         },
         {
           "id": "sy-festival-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kralj neba",
             "en": "King of the Sky"
@@ -3235,11 +3690,18 @@
               "roundSec": 22
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "goalsReached",
               "op": "gte",
               "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1648000
             },
             {
               "metric": "goalsReached",
@@ -3247,9 +3709,9 @@
               "value": 2
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 2018000
             }
           ]
         }

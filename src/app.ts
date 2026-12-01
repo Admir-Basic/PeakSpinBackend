@@ -40,7 +40,7 @@ const LanUploadSchema = z.object({
   match: MatchSetupSchema,
   ranking: z.array(z.object({ playerId: z.string(), name: z.string(), place: z.number().int(), score: z.number(), detail: z.number().optional() })),
   replays: z
-    .array(z.object({ playerId: z.string().min(1).max(64), name: z.string().max(24), actions: z.array(WireActionSchema).max(5000), claimedResult: z.unknown() }))
+    .array(z.object({ playerId: z.string().min(1).max(64), name: z.string().max(24), actions: z.array(WireActionSchema).max(5000), claimedResult: z.unknown(), seed: z.string().max(160).optional() }))
     .min(1)
     .max(6),
 });

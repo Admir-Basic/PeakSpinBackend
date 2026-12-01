@@ -7,15 +7,28 @@ import { playSpider } from './spider';
 import { playSpinYamb } from './spinyamb';
 
 /**
- * Prijedlog ciljeva nivoa kampanje (PLAN A8.4): bot odigra nivo i predloži tri cilja (1★, 2★, 3★).
+ * Prijedlog uslova pobjede i ciljeva nivoa kampanje (PLAN A8.4, model od 2026-12-01): bot odigra nivo,
+ * pa se iz njegovih rezultata uzmu pragovi za mješavinu ciljeva (bodovi, niz, vrijeme, potezi, greške ...),
+ * poredani od lakšeg ka težem (1★, 2★, 3★). Svaki cilj daje jednu zvjezdicu.
  * Isto koriste generator (`pnpm gen:campaign`) i dugme "Simuliraj" u dashboardu.
  */
 export interface GoalSuggestion {
+  /** uslov pobjede kad nije zadani za igru (npr. obrnut: ostavi tačno 2 karte) */
+  win?: CampaignGoal[];
   goals: CampaignGoal[];
   /** kratko objašnjenje za admina ("bot očisti 53 %…") */
   summary: string[];
-  /** % partija u kojima bot pređe glavni cilj (0–1), ako ima smisla */
+  /** % partija u kojima bot pobijedi (0–1), ako ima smisla */
   winRate?: number;
+}
+
+/**
+ * `pick` bira mješavinu ciljeva (generator ga mijenja od nivoa do nivoa, da nisu svi isti),
+ * `twist` traži obrnut cilj: `star` = jedan od ciljeva za zvjezdicu, `win` = obrnut uslov pobjede.
+ */
+export interface GoalMixOptions {
+  pick?: number;
+  twist?: 'win' | 'star';
 }
 
 const q = (xs: number[], p: number) => {
@@ -26,17 +39,48 @@ const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / Math.max(1, xs.len
 const down = (n: number, step: number) => Math.max(step, Math.floor(n / step) * step);
 const gte = (metric: string, value: number): CampaignGoal => ({ metric, op: 'gte', value });
 const lte = (metric: string, value: number): CampaignGoal => ({ metric, op: 'lte', value });
+const eq = (metric: string, value: number): CampaignGoal => ({ metric, op: 'eq', value });
 const pct = (x: number) => `${Math.round(x * 100)} %`;
+/** težina zvjezdice po mjestu: 1★ lako, 2★ srednje, 3★ teško (percentil bota) */
+const P = [0.35, 0.6, 0.85] as const;
+
+/** Kandidat cilja: pravi cilj za datu težinu (percentil), ili null kad nema smisla na ovom nivou. */
+type Maker = (p: number) => CampaignGoal | null;
 
 /**
- * Peaks i Mahjong: bodovi p35 / p65 / p88. Ljudski tempo: karte ~2 s po potezu, Mahjong ~5,5 s po paru
- * (tako se poklapaju sa ručno postavljenim pragovima postojećih nivoa).
+ * Iz liste mješavina (svaka je niz od tri naziva kandidata) uzme `pick`-tu koja se može napraviti
+ * i sastavi ciljeve od lakšeg ka težem. Isti kandidat se ne ponavlja.
  */
-export function suggestPeaksGoals(rules: PeaksRules, layout: PeaksLayout, runs = 200, seedPrefix = `cal-${layout.id}`): GoalSuggestion & { stars: [number, number, number] } {
+function mix(makers: Record<string, Maker>, combos: string[][], pick: number): CampaignGoal[] {
+  for (let k = 0; k < combos.length; k++) {
+    const combo = combos[(pick + k) % combos.length]!;
+    const goals = combo.map((name, i) => makers[name]?.(P[i]!) ?? null);
+    if (goals.every((g): g is CampaignGoal => g !== null)) return goals;
+  }
+  // rezerva: bodovi na tri praga
+  return P.map((p) => makers.score?.(p)).filter((g): g is CampaignGoal => !!g);
+}
+
+/** Zamijeni drugi cilj obrnutim (crveni cilj u sredini, da ostanu lakši i teži obični). */
+const withTwist = (goals: CampaignGoal[], twist: CampaignGoal | null) => (twist && goals.length === 3 ? [goals[0]!, twist, goals[2]!] : goals);
+
+/**
+ * Peaks i Mahjong: pobjeda = očišćen sto; ciljevi iz bodova, najdužeg niza, preostalog vremena,
+ * karata u špilu i grešaka. Obrnuta pobjeda: ostavi tačno 2 karte (Mahjong: jedan par) na stolu.
+ * Ljudski tempo: karte ~2 s po potezu, Mahjong ~5,5 s po paru.
+ */
+export function suggestPeaksGoals(
+  rules: PeaksRules,
+  layout: PeaksLayout,
+  runs = 200,
+  seedPrefix = `cal-${layout.id}`,
+  opts: GoalMixOptions = {},
+): GoalSuggestion & { stars: [number, number, number] } {
   const mahjong = layout.variant === 'mahjong';
   const res = Array.from({ length: runs }, (_, i) => playPeaks(rules, layout, `${seedPrefix}-${i}`, { mistakeRate: 0.05, msPerMove: mahjong ? 5500 : 2000 }).result);
   const scores = res.map((r) => r.score);
-  const winRate = avg(res.map((r) => (r.cleared ? 1 : 0)));
+  const won = res.filter((r) => r.cleared);
+  const winRate = won.length / Math.max(1, res.length);
   const step = mahjong ? 1000 : 500;
   const a = down(q(scores, 0.35), step);
   let b = down(q(scores, 0.65), step);
@@ -44,48 +88,176 @@ export function suggestPeaksGoals(rules: PeaksRules, layout: PeaksLayout, runs =
   if (b <= a) b = a + step;
   if (c <= b) c = b + step;
   const stars: [number, number, number] = [a, b, c];
-  return { stars, winRate, goals: stars.map((v) => gte('score', v)), summary: [`bot očisti sto u ${pct(winRate)} partija (${runs})`, `bodovi: p35 ${a}, p65 ${b}, p88 ${c}`] };
+  const total = layout.tiles.length;
+  const left = res.map((r) => r.tilesTotal - r.tilesCleared);
+  const within = (k: number) => avg(left.map((x) => (x <= k ? 1 : 0)));
+  // obrnuta pobjeda: ostavi tačno k na stolu (2, a na teškom stolu 4 ili 6; Mahjong u parovima)
+  const twistK = [2, 4, 6].find((k) => within(k) >= 0.35);
+  const twistWin = opts.twist === 'win' && twistK !== undefined;
+  const nearRate = twistK !== undefined ? within(twistK) : 0;
+  // težak sto (bot ga očisti u manje od 40 % partija): pobjeda = ostavi najviše k karata, da nivo bude prolazan
+  const easyK = winRate >= 0.4 ? 0 : [1, 2, 3, 4, 5, 6, 8, 10, 12].find((k) => within(k) >= 0.4) ?? 12;
+
+  const makers: Record<string, Maker> = {
+    score: (p) => gte('score', down(q(scores, p), step)),
+    streak: (p) => {
+      const v = q(res.map((r) => r.maxStreak), p);
+      return v >= 3 ? gte('maxStreak', v) : null;
+    },
+    time: (p) => {
+      if (twistWin || won.length < runs * 0.25) return null;
+      const v = Math.floor(q(won.map((r) => r.timeLeftMs), p) / 5000) * 5000;
+      return v >= 10_000 ? gte('timeLeftMs', v) : null;
+    },
+    deck: (p) => {
+      if (mahjong || twistWin || won.length < runs * 0.25) return null;
+      const v = q(won.map((r) => r.deckLeft), p);
+      return v >= 1 ? gte('deckLeft', v) : null;
+    },
+    clean: (p) => (p >= 0.6 && avg(res.map((r) => (r.wrongTaps === 0 ? 1 : 0))) >= 0.25 ? lte('wrongTaps', 0) : null),
+    tiles: (p) => {
+      const v = q(res.map((r) => r.tilesCleared), p);
+      return v >= 4 && v < total ? gte('tilesCleared', v) : null;
+    },
+  };
+  // mješavine (prve dvije liste kad bot često očisti sto, ostale i za teške stolove)
+  const combos = [
+    ['score', 'streak', 'time'],
+    ['streak', 'score', 'deck'],
+    ['score', 'time', 'clean'],
+    ['time', 'streak', 'score'],
+    ['deck', 'score', 'streak'],
+    ['streak', 'time', 'clean'],
+    ['score', 'streak', 'tiles'],
+    ['tiles', 'score', 'streak'],
+    ['streak', 'tiles', 'clean'],
+  ];
+  let goals = mix(makers, combos, opts.pick ?? 0);
+  if (opts.twist === 'star' && !twistWin) goals = withTwist(goals, gte('wrongTaps', 2));
+  const summary = [`bot očisti sto u ${pct(winRate)} partija (${runs})`, `bodovi: p35 ${a}, p65 ${b}, p88 ${c}`];
+  if (twistWin) {
+    summary.push(`obrnuto: ostavi tačno ${twistK}, bot ostavi najviše toliko u ${pct(nearRate)} partija`);
+    return { stars, winRate: nearRate, win: [eq('tilesLeft', twistK!)], goals, summary };
+  }
+  if (easyK > 0) {
+    summary.push(`težak sto: pobjeda = ostavi najviše ${easyK} (bot ${pct(within(easyK))})`);
+    return { stars, winRate: within(easyK), win: [lte('tilesLeft', easyK)], goals, summary };
+  }
+  return { stars, winRate, goals, summary };
 }
 
-/** FreeCell: bot traži rješenje fiksnog dijeljenja; ★★★ ≈ 1,6 × poteza bota, ★★ = 35 % vremena preostalo. */
-export function suggestFreeCellGoals(rules: FreeCellRules, seed: string, budget = 25_000): GoalSuggestion & { solutionMoves: number | null } {
+/**
+ * FreeCell: pobjeda = riješeno; ciljevi iz rješenja bota (potezi), vremena i vraćanja poteza.
+ * Obrnut cilj: vrati potez bar 2 puta (samo kad nivo dozvoljava vraćanje).
+ */
+export function suggestFreeCellGoals(rules: FreeCellRules, seed: string, budget = 25_000, opts: GoalMixOptions = {}): GoalSuggestion & { solutionMoves: number | null } {
   const st = FreeCellEngine.applyAction(FreeCellEngine.createGame({ rules, seed, setup: {} }), { type: 'start', at: 0 });
   const plan = st.ok ? planFreeCell(st.state, budget) : null;
   const limit = rules.time.limitSec * 1000;
-  const time = Math.round((limit * 0.35) / 10_000) * 10_000;
-  if (!plan) return { solutionMoves: null, goals: [gte('solved', 1), gte('timeLeftMs', time), gte('homeCards', 52)], summary: ['bot nije našao rješenje (dijeljenje je teško ili nerješivo); probaj drugi seed'] };
-  const moves = Math.max(60, Math.round((plan.length * 1.6) / 5) * 5);
-  return { solutionMoves: plan.length, winRate: 1, goals: [gte('solved', 1), gte('timeLeftMs', time), lte('moves', moves)], summary: [`rješenje bota: ${plan.length} poteza`, `★★★ do ${moves} poteza, ★★ bar ${time / 1000} s na satu`] };
+  const time = (share: number) => Math.round((limit * share) / 10_000) * 10_000;
+  const undo = rules.play.undos > 0;
+  if (!plan) return { solutionMoves: null, goals: [gte('timeLeftMs', time(0.2)), gte('timeLeftMs', time(0.35)), gte('timeLeftMs', time(0.5))], summary: ['bot nije našao rješenje (dijeljenje je teško ili nerješivo); probaj drugi seed'] };
+  const moves = (k: number) => Math.max(40, Math.round((plan.length * k) / 5) * 5);
+  const makers: Record<string, Maker> = {
+    time: (p) => gte('timeLeftMs', time(p === P[0] ? 0.2 : p === P[1] ? 0.35 : 0.5)),
+    moves: (p) => lte('moves', moves(p === P[0] ? 2.2 : p === P[1] ? 1.6 : 1.3)),
+    noUndo: (p) => (undo && p >= 0.6 ? lte('undosUsed', 0) : null),
+    combo: (p) => (p <= 0.6 ? gte('maxCombo', p === P[0] ? 4 : 6) : null),
+  };
+  const combos = [
+    ['time', 'moves', 'noUndo'],
+    ['combo', 'time', 'moves'],
+    ['moves', 'noUndo', 'time'],
+    ['time', 'combo', 'moves'],
+  ];
+  let goals = mix(makers, combos, opts.pick ?? 0);
+  if (opts.twist && undo) goals = withTwist(goals, gte('undosUsed', 2));
+  return { solutionMoves: plan.length, winRate: 1, goals, summary: [`rješenje bota: ${plan.length} poteza`] };
 }
 
-/** Spider: bot slabo rješava, pa su ciljevi broj složenih nizova (p50 / p90 bota), ★★★ = riješeno. */
-export function suggestSpiderGoals(rules: SpiderRules, seed: string, runs = 30): GoalSuggestion {
+/**
+ * Spider: bot slabo rješava. Jedna boja: pobjeda = riješeno; dvije i četiri boje: pobjeda = bar N nizova
+ * (p50 bota), a riješeno je cilj za zvjezdicu. Obrnut cilj: vrati potez bar 2 puta (kad je dozvoljeno).
+ */
+export function suggestSpiderGoals(rules: SpiderRules, seed: string, runs = 30, opts: GoalMixOptions = {}): GoalSuggestion {
   const res = Array.from({ length: runs }, (_, i) => playSpider(rules, seed, { botSeed: `cal-${seed}-${i}` }).result);
   const r = res.map((x) => x.runs);
-  const a = Math.max(1, q(r, 0.5));
-  const b = Math.min(7, Math.max(a + 1, q(r, 0.9) + 1));
   const solved = avg(res.map((x) => (x.solved ? 1 : 0)));
-  return { winRate: solved, goals: [gte('runs', a), gte('runs', b), gte('solved', 1)], summary: [`bot složi prosječno ${avg(r).toFixed(1)} nizova, riješi ${pct(solved)}`, 'bot je slabiji od čovjeka: ciljeve po potrebi podigni'] };
+  const limit = rules.time.limitSec * 1000;
+  const time = (share: number) => Math.round((limit * share) / 10_000) * 10_000;
+  const undo = rules.play.undos > 0;
+  const one = rules.deal.suits === 1;
+  const a = Math.max(2, Math.min(6, q(r, 0.5)));
+  const b = Math.min(7, Math.max(a + 1, q(r, 0.9) + 1));
+  let win: CampaignGoal[] | undefined;
+  let goals: CampaignGoal[];
+  if (one) {
+    goals = undo && (opts.pick ?? 0) % 2 === 0 ? [gte('timeLeftMs', time(0.15)), lte('undosUsed', 0), gte('timeLeftMs', time(0.4))] : [gte('timeLeftMs', time(0.15)), gte('timeLeftMs', time(0.3)), gte('timeLeftMs', time(0.45))];
+  } else {
+    win = [gte('runs', a)];
+    goals = undo && (opts.pick ?? 0) % 2 === 0 ? [gte('runs', b), lte('undosUsed', 0), gte('solved', 1)] : [gte('runs', b), gte('runs', Math.min(8, b + 1)), gte('solved', 1)];
+    if (goals[1]!.metric === 'runs' && goals[1]!.value === goals[0]!.value) goals = [goals[0]!, gte('timeLeftMs', time(0.1)), goals[2]!];
+  }
+  if (opts.twist && undo) goals = withTwist(goals, gte('undosUsed', 2));
+  return { winRate: one ? solved : avg(r.map((x) => (x >= a ? 1 : 0))), ...(win ? { win } : {}), goals, summary: [`bot složi prosječno ${avg(r).toFixed(1)} nizova, riješi ${pct(solved)}`, 'bot je slabiji od čovjeka: ciljeve po potrebi podigni'] };
 }
 
-/** Kockice: glavni cilj = dostignut cilj; ★★ = potez manje od p50 bota; ★★★ = najviše 1 pad. */
-export function suggestKockiceGoals(rules: KockiceRules, runs = 200, seedPrefix = 'cal-kockice'): GoalSuggestion {
+/**
+ * Kockice: pobjeda = dostignut cilj; ciljevi iz poteza do cilja, padova, najboljeg poteza i vrućih kocki.
+ * Obrnut cilj: padni bar 2 puta; obrnuta pobjeda: ne dostigni cilj, ali skupi bar 60 % njega.
+ */
+export function suggestKockiceGoals(rules: KockiceRules, runs = 200, seedPrefix = 'cal-kockice', opts: GoalMixOptions = {}): GoalSuggestion {
   const res = Array.from({ length: runs }, (_, i) => playKockice(rules, `${seedPrefix}-${i}`).result);
   const winRate = avg(res.map((x) => (x.targetReached ? 1 : 0)));
-  const turns = q(res.filter((x) => x.targetReached).map((x) => x.turnsPlayed), 0.5) || rules.turns.count;
-  const maxTurns = Math.max(3, Math.min(rules.turns.count - 1, turns - 1));
-  return { winRate, goals: [gte('targetReached', 1), lte('turnsPlayed', maxTurns), lte('busts', 1)], summary: [`bot dostigne ${rules.target.points} u ${pct(winRate)} partija (${runs})`, `p50 poteza do cilja: ${turns}`] };
+  const won = res.filter((x) => x.targetReached);
+  const makers: Record<string, Maker> = {
+    turns: (p) => {
+      const v = q(won.map((x) => x.turnsPlayed), 1 - p) || rules.turns.count;
+      return won.length >= runs * 0.2 ? lte('turnsPlayed', Math.max(2, Math.min(rules.turns.count - 1, v))) : null;
+    },
+    busts: (p) => {
+      const v = q(res.map((x) => x.busts), 1 - p);
+      return lte('busts', Math.max(0, v));
+    },
+    best: (p) => {
+      const v = Math.floor(q(res.map((x) => x.bestTurn), p) / 50) * 50;
+      return v >= 300 ? gte('bestTurn', v) : null;
+    },
+    hot: (p) => (p >= 0.6 && avg(res.map((x) => (x.hotDice >= 1 ? 1 : 0))) >= 0.3 ? gte('hotDice', 1) : null),
+    total: (p) => gte('total', Math.max(500, Math.floor(q(res.map((x) => x.total), p) / 250) * 250)),
+  };
+  const combos = [
+    ['busts', 'turns', 'best'],
+    ['best', 'busts', 'hot'],
+    ['turns', 'best', 'busts'],
+    ['busts', 'hot', 'turns'],
+  ];
+  if (opts.twist === 'win') {
+    const total = Math.round((rules.target.points * 0.6) / 250) * 250;
+    const goals = mix({ ...makers, turns: () => null }, [['busts', 'best', 'hot'], ['best', 'busts', 'total']], opts.pick ?? 0);
+    return { win: [eq('targetReached', 0), gte('total', total)], winRate: avg(res.map((x) => (x.total >= total ? 1 : 0))), goals, summary: [`obrnuto: ne dostigni ${rules.target.points}, skupi bar ${total}`] };
+  }
+  let goals = mix(makers, combos, opts.pick ?? 0);
+  if (opts.twist === 'star') goals = withTwist(goals, gte('busts', 2));
+  const turns = q(won.map((x) => x.turnsPlayed), 0.5) || rules.turns.count;
+  return { winRate, goals, summary: [`bot dostigne ${rules.target.points} u ${pct(winRate)} partija (${runs})`, `p50 poteza do cilja: ${turns}`] };
 }
 
-/** Spin Yamb: broj dostignutih ciljeva rundi (p40 / p75 / p92 bota, najviše broj rundi). */
-export function suggestSpinYambGoals(rules: SpinYambRules, runs = 200, seedPrefix = 'cal-spinyamb'): GoalSuggestion {
-  const g = Array.from({ length: runs }, (_, i) => playSpinYamb(rules, `${seedPrefix}-${i}`).result.goalsReached);
+/** Spin Yamb: pobjeda = bar N ciljeva rundi (p40 bota); ciljevi: više ciljeva rundi i ukupni bodovi. */
+export function suggestSpinYambGoals(rules: SpinYambRules, runs = 200, seedPrefix = 'cal-spinyamb', opts: GoalMixOptions = {}): GoalSuggestion {
+  const res = Array.from({ length: runs }, (_, i) => playSpinYamb(rules, `${seedPrefix}-${i}`).result);
+  const g = res.map((x) => x.goalsReached);
+  const scores = res.map((x) => x.totalScore);
   const n = rules.rounds.count;
-  let a = Math.max(1, q(g, 0.4));
-  let b = Math.max(a + 1, q(g, 0.75));
-  let c = Math.max(b + 1, q(g, 0.92));
-  c = Math.min(n, c);
-  b = Math.min(c - 1, b);
-  a = Math.max(1, Math.min(b - 1, a));
-  return { goals: [gte('goalsReached', a), gte('goalsReached', b), gte('goalsReached', c)], summary: [`bot prosječno dostigne ${avg(g).toFixed(1)} od ${n} ciljeva rundi`] };
+  const a = Math.max(1, Math.min(n, q(g, 0.4)));
+  const b = Math.min(n, Math.max(a, q(g, 0.75)));
+  const c = Math.min(n, Math.max(b, q(g, 0.92)));
+  const s60 = down(q(scores, 0.6), 1000);
+  const s88 = down(q(scores, 0.88), 1000);
+  const pick = opts.pick ?? 0;
+  const goals: CampaignGoal[] =
+    pick % 2 === 0
+      ? [b > a ? gte('goalsReached', b) : gte('totalScore', down(q(scores, 0.35), 1000)), gte('totalScore', s60), c > b ? gte('goalsReached', c) : gte('totalScore', Math.max(s60 + 1000, s88))]
+      : [gte('totalScore', down(q(scores, 0.35), 1000)), b > a ? gte('goalsReached', b) : gte('totalScore', s60), gte('totalScore', Math.max(s60 + 1000, s88))];
+  return { win: [gte('goalsReached', a)], winRate: avg(g.map((x) => (x >= a ? 1 : 0))), goals, summary: [`bot prosječno dostigne ${avg(g).toFixed(1)} od ${n} ciljeva rundi`] };
 }

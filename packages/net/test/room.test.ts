@@ -364,3 +364,87 @@ test('RoomHost glas (LAN): stanje svima, signal samo između uključenih; bez op
   x.handle!.receive({ t: 'voice', m: { t: 'voice', on: true } });
   assert.equal(x.inbox.filter((m) => m.t === 'voice').length, 0);
 });
+
+test('RoomHost postavke sobe: samo vlasnik mijenja, svako svoje spinove (seed po igraču), replay prolazi, Igraj opet', async () => {
+  const { applyRoomSettings, defaultRoomSettings } = await import('@peakspin/rules-schema');
+  const { verifyMatch } = await import('../src/index');
+  const clock = new ManualClock();
+  const build = (s: any): MatchSetup => ({ gameId: 'spinyamb', rules: applyRoomSettings('spinyamb', SPINYAMB_DEFAULT_RULES, s), setup: { streamKey: 'shared' } });
+  const settings = defaultRoomSettings('spinyamb', SPINYAMB_DEFAULT_RULES, 'sprint');
+  assert.equal(settings.sameDeal, false, 'Spin Yamb: po zadanom svako svoje spinove');
+  let ended: any = null;
+  let n = 1;
+  const room = new RoomHost({
+    code: 'K7QX', matchId: 'm1', seed: 'lan-seed-1', rulesVersion: 1, match: build(settings), hostPlayerId: 'host', clock,
+    settings, editable: true, configure: build,
+    onRematch: () => ({ seed: `lan-seed-${++n}`, matchId: `m${n}` }),
+    onEnd: (ranking, replays) => (ended = { ranking, replays }),
+  });
+  const host = new FakeClient(room, clock, 'host');
+  const a = new FakeClient(room, clock, 'a');
+  host.connect();
+  a.connect();
+
+  a.handle!.receive({ t: 'settings', settings: { ...settings, rounds: 1 } });
+  assert.ok(a.inbox.some((m) => m.t === 'startFailed' && m.reason === 'NOT_HOST'), 'gost ne mijenja postavke');
+  host.handle!.receive({ t: 'settings', settings: { ...settings, rounds: 2, timeSec: 20 } });
+  assert.equal(room.info.settings?.rounds, 2);
+  assert.equal(room.info.editable, true);
+  assert.equal(room.match.gameId === 'spinyamb' && room.match.rules.rounds.count, 2);
+  assert.equal(room.match.gameId === 'spinyamb' && room.match.rules.rounds.goalIncreasePercent.length, 2);
+  const lastRoom = a.inbox.filter((m) => m.t === 'room').at(-1) as Extract<HostMessage, { t: 'room' }>;
+  assert.equal(lastRoom.room.settings?.timeSec, 20, 'gost vidi nove postavke');
+
+  assert.equal(room.start(), null);
+  const seedOf = (c: FakeClient) => (c.inbox.find((m) => m.t === 'start') as Extract<HostMessage, { t: 'start' }>).seed;
+  assert.notEqual(seedOf(host), seedOf(a), 'svako ima svoj seed');
+  run(clock, [host, a], () => !!host.ranking && !!a.ranking, 600);
+  assert.ok(ended, 'meč završen');
+  assert.ok(ended.replays.every((r: any) => r.seed), 'replay nosi seed igrača');
+  const verdicts = verifyMatch({ matchId: room.matchId, seed: room.seed, rulesVersion: 1, match: room.match }, ended.replays);
+  assert.ok(verdicts.every((v) => v.verdict.valid), JSON.stringify(verdicts.map((v) => v.verdict)));
+
+  // Igraj opet: samo vlasnik, soba se vrati u lobi sa istim igračima i novim seedom
+  a.handle!.receive({ t: 'rematch' });
+  assert.equal(room.status, 'ended');
+  host.handle!.receive({ t: 'rematch' });
+  assert.equal(room.status, 'lobby');
+  assert.equal(room.matchId, 'm2');
+  assert.equal(room.info.players.length, 2);
+  assert.equal(room.info.settings?.rounds, 2, 'postavke ostaju');
+  host.ranking = a.ranking = null;
+  host.inbox = [];
+  a.inbox = [];
+  assert.equal(room.start(), null);
+  assert.notEqual(seedOf(host), 'lan-seed-1~host');
+  run(clock, [host, a], () => !!host.ranking && !!a.ranking, 600);
+  assert.ok(host.ranking && a.ranking, 'druga partija završena');
+});
+
+test('Postavke sobe: primjena na pravila svake igre i isto dijeljenje = isti seed', async () => {
+  const rs = await import('@peakspin/rules-schema');
+  const pk = rs.applyRoomSettings('peaks', rs.PEAKS_DEFAULT_RULES, { sub: 'golf', sameDeal: true, timeSec: 120, firstEnds: true });
+  assert.equal(pk.time.limitSec, 120);
+  assert.equal(pk.race.endMode, 'firstClear');
+  const mj = rs.applyRoomSettings('peaks', rs.PEAKS_DEFAULT_RULES, { sub: 'mahjong', sameDeal: true, timeSec: 480, firstEnds: false });
+  assert.equal(mj.mahjong.limitSec, 480);
+  const sp = rs.applyRoomSettings('spider', rs.SPIDER_DEFAULT_RULES, { sub: 'hard', sameDeal: true, timeSec: 600, firstEnds: false });
+  assert.equal(sp.deal.suits, 4);
+  const fc = rs.applyRoomSettings('freecell', rs.FREECELL_DEFAULT_RULES, { sub: 'easy', sameDeal: true, timeSec: 300, firstEnds: true });
+  assert.equal(fc.deal.cells, 5);
+  assert.equal(fc.race.endMode, 'firstSolve');
+  const kk = rs.applyRoomSettings('kockice', rs.KOCKICE_DEFAULT_RULES, { sameDeal: false, timeSec: 300, firstEnds: true, target: 5000 });
+  assert.equal(kk.target.points, 5000);
+  const sy = rs.applyRoomSettings('spinyamb', rs.SPINYAMB_DEFAULT_RULES, { sub: 'classic', sameDeal: false, timeSec: 40, firstEnds: false, rounds: 7, elimination: true });
+  assert.equal(sy.rounds.count, 7);
+  assert.equal(sy.rounds.goalIncreasePercent.length, 7);
+  assert.equal(sy.rounds.goalEndsRound, false);
+  assert.equal(sy.sync.elimination, true);
+  for (const r of [pk, mj, sp, fc, kk]) assert.ok(r);
+  assert.equal(rs.playerSeed('s', 'p', true), 's');
+  assert.equal(rs.playerSeed('s', 'p', undefined), 's');
+  assert.equal(rs.playerSeed('s', 'p', false), 's~p');
+  assert.equal(rs.validRoomSub('peaks', 'golf'), true);
+  assert.equal(rs.validRoomSub('peaks', 'hard'), false);
+  assert.equal(rs.validRoomSub('kockice', undefined), true);
+});

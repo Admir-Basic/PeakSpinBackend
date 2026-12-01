@@ -1,7 +1,7 @@
 {
   "id": "kockice-karavan",
   "game": "kockice",
-  "version": 3,
+  "version": 4,
   "name": {
     "bs": "Karavan na putu",
     "en": "Caravan on the Road"
@@ -46,7 +46,7 @@
       "levels": [
         {
           "id": "ko-konaciste-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Izazivač 1",
             "en": "Challenger 1"
@@ -58,25 +58,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
+              "metric": "busts",
+              "op": "lte",
               "value": 1
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 6
             },
             {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1900
             }
           ]
         },
         {
           "id": "ko-konaciste-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Izazivač 2",
             "en": "Challenger 2"
@@ -88,25 +88,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "ko-konaciste-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Izazivač 3",
             "en": "Challenger 3"
@@ -118,19 +118,19 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1550
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 0
             }
           ],
           "story": [
@@ -144,7 +144,7 @@
         },
         {
           "id": "ko-konaciste-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Izazivač 4",
             "en": "Challenger 4"
@@ -156,25 +156,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
               "op": "gte",
               "value": 1
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
+              "value": 7
             }
           ]
         },
         {
           "id": "ko-konaciste-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Izazivač 5",
             "en": "Challenger 5"
@@ -186,25 +186,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
             },
             {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 2000
             }
           ]
         },
         {
           "id": "ko-konaciste-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Izazivač 6",
             "en": "Challenger 6"
@@ -216,18 +216,18 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
@@ -278,7 +278,7 @@
       "levels": [
         {
           "id": "kk-krcma-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Prva runda",
             "en": "First Round"
@@ -293,25 +293,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
               "op": "gte",
               "value": 1
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 7
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
+              "value": 6
             }
           ]
         },
         {
           "id": "kk-krcma-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Krčmar",
             "en": "The Innkeeper"
@@ -326,25 +326,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 7
+              "value": 8
             },
             {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 2000
             }
           ]
         },
         {
           "id": "kk-krcma-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Puna krčma",
             "en": "Full House"
@@ -359,25 +359,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 7
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-krcma-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Stari kockar",
             "en": "The Old Roller"
@@ -392,14 +392,14 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
+            },
+            {
+              "metric": "busts",
+              "op": "gte",
+              "value": 2
             },
             {
               "metric": "busts",
@@ -410,7 +410,7 @@
         },
         {
           "id": "kk-krcma-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Gazdina runda",
             "en": "The Host's Round"
@@ -425,25 +425,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-krcma-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pjesma do zore",
             "en": "Song till Dawn"
@@ -458,18 +458,18 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 9
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ],
@@ -484,7 +484,7 @@
         },
         {
           "id": "kk-krcma-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zdravica",
             "en": "The Toast"
@@ -499,25 +499,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 9
+              "value": 1100
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-krcma-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kartaška večer",
             "en": "Game Night"
@@ -532,25 +532,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-krcma-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Ponoć",
             "en": "Midnight"
@@ -563,27 +563,39 @@
               "points": 8000
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "op": "eq",
+              "value": 0
             },
             {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "metric": "total",
+              "op": "gte",
+              "value": 4750
+            }
+          ],
+          "goals": [
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
+            },
+            {
+              "metric": "total",
+              "op": "gte",
+              "value": 6250
             }
           ]
         },
         {
           "id": "kk-krcma-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zadnja tura",
             "en": "Last Call"
@@ -598,18 +610,18 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 1100
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
@@ -660,7 +672,7 @@
       "levels": [
         {
           "id": "kk-prolaz-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Stražar",
             "en": "The Guard"
@@ -675,25 +687,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 6
+              "value": 7
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1200
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 0
             }
           ]
         },
         {
           "id": "kk-prolaz-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kozja staza",
             "en": "Goat Path"
@@ -708,7 +720,12 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
               "op": "gte",
               "value": 1
             },
@@ -716,17 +733,12 @@
               "metric": "turnsPlayed",
               "op": "lte",
               "value": 6
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
             }
           ]
         },
         {
           "id": "kk-prolaz-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pastir",
             "en": "The Shepherd"
@@ -741,25 +753,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 5
+              "value": 7
             },
             {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 2000
             }
           ]
         },
         {
           "id": "kk-prolaz-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Uski klanac",
             "en": "Narrow Gorge"
@@ -774,25 +786,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 5
+              "value": 1000
             },
             {
               "metric": "busts",
-              "op": "lte",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-prolaz-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Sedlo",
             "en": "The Saddle"
@@ -807,25 +819,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
+              "value": 950
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-prolaz-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Trgovac",
             "en": "The Merchant"
@@ -841,19 +853,19 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
               "op": "gte",
               "value": 1
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 6
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
+              "value": 5
             }
           ],
           "story": [
@@ -867,7 +879,7 @@
         },
         {
           "id": "kk-prolaz-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Mudrac",
             "en": "The Sage"
@@ -883,25 +895,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-prolaz-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Snježni prevoj",
             "en": "Snowy Col"
@@ -917,25 +929,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 5
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-prolaz-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Orlovo gnijezdo",
             "en": "Eagle's Nest"
@@ -949,27 +961,39 @@
               "points": 4500
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "op": "eq",
+              "value": 0
             },
             {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 5
-            },
+              "metric": "total",
+              "op": "gte",
+              "value": 2750
+            }
+          ],
+          "goals": [
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1100
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-prolaz-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Vođa karavana",
             "en": "Caravan Master"
@@ -985,18 +1009,18 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 5
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
@@ -1047,7 +1071,7 @@
       "levels": [
         {
           "id": "kk-pijesak-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Dina",
             "en": "The Dune"
@@ -1062,25 +1086,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 700
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-pijesak-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Oaza",
             "en": "The Oasis"
@@ -1095,14 +1119,14 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 900
             },
             {
               "metric": "busts",
@@ -1113,7 +1137,7 @@
         },
         {
           "id": "kk-pijesak-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Fatamorgana",
             "en": "Mirage"
@@ -1128,25 +1152,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 600
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-pijesak-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Karavan deva",
             "en": "Camel Caravan"
@@ -1161,25 +1185,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 9
+              "value": 650
             },
             {
               "metric": "busts",
-              "op": "lte",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-pijesak-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pješčana oluja",
             "en": "Sandstorm"
@@ -1194,25 +1218,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 9
+              "value": 600
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-pijesak-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Bunar",
             "en": "The Well"
@@ -1230,18 +1254,18 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 650
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ],
@@ -1256,7 +1280,7 @@
         },
         {
           "id": "kk-pijesak-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zvijezde pustinje",
             "en": "Desert Stars"
@@ -1274,25 +1298,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
+              "value": 600
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-pijesak-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Vrela dina",
             "en": "Hot Dune"
@@ -1311,25 +1335,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 7
+              "value": 650
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-pijesak-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Žedni put",
             "en": "Thirsty Road"
@@ -1345,27 +1369,39 @@
               "points": 4500
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "op": "eq",
+              "value": 0
             },
             {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "metric": "total",
+              "op": "gte",
+              "value": 2750
+            }
+          ],
+          "goals": [
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 700
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 3
+            },
+            {
+              "metric": "total",
+              "op": "gte",
+              "value": 4000
             }
           ]
         },
         {
           "id": "kk-pijesak-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraj pustinje",
             "en": "Desert's End"
@@ -1384,18 +1420,18 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
+              "value": 650
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
@@ -1446,7 +1482,7 @@
       "levels": [
         {
           "id": "kk-sajam-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Šarena tezga",
             "en": "Colourful Stall"
@@ -1462,25 +1498,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 7
+              "value": 8
             },
             {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 3050
             }
           ]
         },
         {
           "id": "kk-sajam-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Lončar",
             "en": "The Potter"
@@ -1496,25 +1532,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 1150
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-sajam-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kovač",
             "en": "The Smith"
@@ -1530,25 +1566,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1750
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 0
             }
           ]
         },
         {
           "id": "kk-sajam-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Žongler",
             "en": "The Juggler"
@@ -1564,25 +1600,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 9
+              "value": 1100
             },
             {
               "metric": "busts",
-              "op": "lte",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-sajam-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Glavni trg",
             "en": "Main Square"
@@ -1598,25 +1634,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 1250
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-sajam-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Sajamska vaga",
             "en": "Fair Scales"
@@ -1635,18 +1671,18 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 1100
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ],
@@ -1661,7 +1697,7 @@
         },
         {
           "id": "kk-sajam-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Ringišpil",
             "en": "Merry-go-round"
@@ -1680,25 +1716,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 7
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-sajam-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Bubnjari",
             "en": "The Drummers"
@@ -1718,25 +1754,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
+              "value": 1100
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-sajam-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Vatromet",
             "en": "Fireworks"
@@ -1753,27 +1789,39 @@
               "points": 8000
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "op": "eq",
+              "value": 0
             },
             {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
-            },
+              "metric": "total",
+              "op": "gte",
+              "value": 4750
+            }
+          ],
+          "goals": [
             {
               "metric": "busts",
               "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1750
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-sajam-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Sajamska noć",
             "en": "Fair Night"
@@ -1793,18 +1841,18 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
@@ -1855,7 +1903,7 @@
       "levels": [
         {
           "id": "kk-pazar-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Jutarnji pazar",
             "en": "Morning Market"
@@ -1870,25 +1918,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
               "op": "gte",
               "value": 1
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
+              "value": 6
             }
           ]
         },
         {
           "id": "kk-pazar-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Gužva",
             "en": "The Crowd"
@@ -1903,9 +1951,9 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
             },
             {
               "metric": "turnsPlayed",
@@ -1913,15 +1961,15 @@
               "value": 8
             },
             {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 2000
             }
           ]
         },
         {
           "id": "kk-pazar-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Cjenkanje",
             "en": "Haggling"
@@ -1936,25 +1984,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 8
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-pazar-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Podne",
             "en": "Noon"
@@ -1969,25 +2017,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
+            },
+            {
+              "metric": "busts",
+              "op": "gte",
+              "value": 2
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 0
             }
           ]
         },
         {
           "id": "kk-pazar-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zatvaranje",
             "en": "Closing Time"
@@ -2002,7 +2050,12 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
               "op": "gte",
               "value": 1
             },
@@ -2010,17 +2063,12 @@
               "metric": "turnsPlayed",
               "op": "lte",
               "value": 8
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
             }
           ]
         },
         {
           "id": "kk-pazar-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Brza tezga",
             "en": "Quick Stall"
@@ -2038,19 +2086,19 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "metric": "busts",
+              "op": "lte",
+              "value": 2
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
             },
             {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 2000
             }
           ],
           "story": [
@@ -2064,7 +2112,7 @@
         },
         {
           "id": "kk-pazar-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Trka na pazaru",
             "en": "Market Dash"
@@ -2082,25 +2130,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-pazar-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Pijesak u satu",
             "en": "Sand in the Glass"
@@ -2118,14 +2166,14 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1000
             },
             {
               "metric": "busts",
@@ -2136,7 +2184,7 @@
         },
         {
           "id": "kk-pazar-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Sajamska žurba",
             "en": "Fair Rush"
@@ -2156,27 +2204,39 @@
               "points": 6000
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "op": "eq",
+              "value": 0
             },
             {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 7
+              "metric": "total",
+              "op": "gte",
+              "value": 3500
+            }
+          ],
+          "goals": [
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1200
             },
             {
               "metric": "busts",
               "op": "lte",
               "value": 1
+            },
+            {
+              "metric": "total",
+              "op": "gte",
+              "value": 6750
             }
           ]
         },
         {
           "id": "kk-pazar-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Zadnji kupac",
             "en": "Last Customer"
@@ -2195,18 +2255,18 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
@@ -2250,7 +2310,7 @@
       "levels": [
         {
           "id": "kk-kraj-1",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kapija grada",
             "en": "City Gate"
@@ -2266,25 +2326,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 7
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-kraj-2",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Gradski trg",
             "en": "Town Square"
@@ -2304,25 +2364,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-kraj-3",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Tvrđava",
             "en": "The Fortress"
@@ -2341,25 +2401,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 7
+              "value": 650
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-kraj-4",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljev stol",
             "en": "King's Table"
@@ -2375,25 +2435,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 5
+              "value": 1000
             },
             {
               "metric": "busts",
-              "op": "lte",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-kraj-5",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Dvorana",
             "en": "The Hall"
@@ -2415,25 +2475,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 7
+              "value": 1100
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-kraj-6",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kraljica",
             "en": "The Queen"
@@ -2449,25 +2509,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 3
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-kraj-7",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Kralj",
             "en": "The King"
@@ -2487,25 +2547,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-kraj-8",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Riznica",
             "en": "The Treasury"
@@ -2524,25 +2584,25 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 5
+              "value": 650
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-kraj-9",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Prijestolje",
             "en": "The Throne"
@@ -2559,27 +2619,39 @@
               "points": 6500
             }
           },
-          "goals": [
+          "win": [
             {
               "metric": "targetReached",
-              "op": "gte",
-              "value": 1
+              "op": "eq",
+              "value": 0
             },
             {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 6
-            },
+              "metric": "total",
+              "op": "gte",
+              "value": 4000
+            }
+          ],
+          "goals": [
             {
               "metric": "busts",
               "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1150
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]
         },
         {
           "id": "kk-kraj-10",
-          "version": 1,
+          "version": 2,
           "name": {
             "bs": "Šampion karavana",
             "en": "Caravan Champion"
@@ -2595,18 +2667,18 @@
           },
           "goals": [
             {
-              "metric": "targetReached",
+              "metric": "bestTurn",
               "op": "gte",
-              "value": 1
-            },
-            {
-              "metric": "turnsPlayed",
-              "op": "lte",
-              "value": 7
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "hotDice",
+              "op": "gte",
               "value": 1
             }
           ]

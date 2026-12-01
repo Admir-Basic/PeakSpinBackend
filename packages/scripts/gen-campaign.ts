@@ -11,7 +11,7 @@
  */
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { planFreeCell, suggestKockiceGoals, suggestPeaksGoals, suggestSpinYambGoals } from '@peakspin/bots';
+import { planFreeCell, suggestFreeCellGoals, suggestKockiceGoals, suggestPeaksGoals, suggestSpiderGoals, suggestSpinYambGoals, type GoalMixOptions } from '@peakspin/bots';
 import { FreeCellEngine } from '@peakspin/engine-freecell';
 import { createRng } from '@peakspin/rng';
 import {
@@ -1294,9 +1294,50 @@ const spinyamb: Campaign = {
   ]),
 };
 
+// ─────────────────────────── ciljevi (model od 2026-12-01) ───────────────────────────
+//
+// Svaki nivo dobija uslov pobjede (bez `win` = zadani za igru) i tri cilja iz mješavine (bodovi, niz, vrijeme,
+// potezi, greške ...), mijenja se od nivoa do nivoa. Od drugog poglavlja: 4. nivo ima jedan obrnut (crveni) cilj
+// za zvjezdicu, 9. nivo obrnut uslov pobjede (Peaks i Mahjong: ostavi tačno 2 na stolu; Kockice: ne dostigni cilj).
+// Nivoi dobiju verziju 2 (stari replayevi sa prvim modelom ciljeva više ne važe).
+
+const allLayouts = new Map([...existing, ...generated].map((l) => [l.id, l]));
+const TWIST_WIN_GAMES = new Set(['peaks', 'mahjong', 'kockice']);
+
+function levelGoals(c: Campaign, l: CampaignLevel, ci: number, li: number): Pick<CampaignLevel, 'win' | 'goals'> {
+  const twist: GoalMixOptions['twist'] = ci === 0 ? undefined : li === 3 ? 'star' : li === 8 && TWIST_WIN_GAMES.has(c.game) ? 'win' : undefined;
+  const opts: GoalMixOptions = { pick: ci * 7 + li, twist };
+  const cal = `cal2-${l.id}`;
+  let sug: { win?: CampaignGoal[]; goals: CampaignGoal[]; summary: string[] };
+  if (c.game === 'peaks' || c.game === 'mahjong') {
+    const layout = allLayouts.get(l.layoutId ?? '');
+    if (!layout) throw new Error(`${l.id}: nema rasporeda ${l.layoutId}`);
+    sug = suggestPeaksGoals(PeaksRulesSchema.parse(mergeRules(PEAKS_DEFAULT_RULES, l.rules)), layout, RUNS, cal, opts);
+  } else if (c.game === 'freecell') sug = suggestFreeCellGoals(FreeCellRulesSchema.parse(mergeRules(FREECELL_DEFAULT_RULES, l.rules)), l.seed!, 25_000, opts);
+  else if (c.game === 'spider') sug = suggestSpiderGoals(SpiderRulesSchema.parse(mergeRules(SPIDER_DEFAULT_RULES, l.rules)), l.seed!, 30, opts);
+  else if (c.game === 'kockice') sug = suggestKockiceGoals(KockiceRulesSchema.parse(mergeRules(KOCKICE_DEFAULT_RULES, l.rules)), RUNS, cal, opts);
+  else sug = suggestSpinYambGoals(SpinYambRulesSchema.parse(mergeRules(SPINYAMB_DEFAULT_RULES, l.rules)), RUNS, cal, opts);
+  log(`  ${l.id.padEnd(18)} ${sug.win ? `pobjeda: ${sug.win.map((g) => `${g.metric} ${g.op} ${g.value}`).join(' & ')}  ` : ''}★ ${sug.goals.map((g) => `${g.metric} ${g.op} ${g.value}`).join(' | ')}${twist ? `  (obrnuto: ${twist})` : ''}`);
+  return { ...(sug.win ? { win: sug.win } : {}), goals: sug.goals };
+}
+
+function withGoals(c: Campaign): Campaign {
+  log(`\nCiljevi: ${c.id}`);
+  return {
+    ...c,
+    chapters: c.chapters.map((ch, ci) => ({
+      ...ch,
+      levels: ch.levels.map((l, li) => {
+        const { win: _old, ...rest } = l;
+        return { ...rest, version: Math.max(2, l.version + 1), ...levelGoals(c, l, ci, li) };
+      }),
+    })),
+  };
+}
+
 // ─────────────────────────── upis ───────────────────────────
 
-const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb];
+const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb].map((c) => withGoals({ ...c, version: c.version + 1 }));
 for (const c of campaigns) {
   const p = CampaignSchema.safeParse(c);
   if (!p.success) throw new Error(`${c.id}: ${JSON.stringify(p.error.issues.slice(0, 5))}`);

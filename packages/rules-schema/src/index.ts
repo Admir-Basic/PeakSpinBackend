@@ -15,3 +15,4 @@ export * from './missions';
 export * from './seasons';
 export * from './campaign';
 export * from './campaign-defaults';
+export * from './room-settings';
