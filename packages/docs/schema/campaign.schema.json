@@ -210,6 +210,40 @@
                     "bs": "Tekst",
                     "en": "Text"
                   }
+                },
+                "show": {
+                  "title": "Picture with the line",
+                  "label": {
+                    "bs": "Crtež uz repliku",
+                    "en": "Picture with the line"
+                  },
+                  "type": "string",
+                  "enum": [
+                    "key",
+                    "ice",
+                    "gold",
+                    "clock",
+                    "lock",
+                    "bomb",
+                    "wild",
+                    "golf",
+                    "pyramid",
+                    "tower",
+                    "shuffle",
+                    "cells",
+                    "kingColumn",
+                    "noUndo",
+                    "suitBuild",
+                    "suits2",
+                    "suits4",
+                    "dice6",
+                    "dice5",
+                    "opening",
+                    "straight",
+                    "reelHold",
+                    "spins",
+                    "reelWild"
+                  ]
                 }
               },
               "required": [
@@ -276,6 +310,40 @@
                     "bs": "Tekst",
                     "en": "Text"
                   }
+                },
+                "show": {
+                  "title": "Picture with the line",
+                  "label": {
+                    "bs": "Crtež uz repliku",
+                    "en": "Picture with the line"
+                  },
+                  "type": "string",
+                  "enum": [
+                    "key",
+                    "ice",
+                    "gold",
+                    "clock",
+                    "lock",
+                    "bomb",
+                    "wild",
+                    "golf",
+                    "pyramid",
+                    "tower",
+                    "shuffle",
+                    "cells",
+                    "kingColumn",
+                    "noUndo",
+                    "suitBuild",
+                    "suits2",
+                    "suits4",
+                    "dice6",
+                    "dice5",
+                    "opening",
+                    "straight",
+                    "reelHold",
+                    "spins",
+                    "reelWild"
+                  ]
                 }
               },
               "required": [
@@ -374,7 +442,16 @@
                   },
                   "additionalProperties": {}
                 },
-                "goals": {
+                "win": {
+                  "title": "Win condition",
+                  "label": {
+                    "bs": "Uslov pobjede",
+                    "en": "Win condition"
+                  },
+                  "help": {
+                    "bs": "Prazno = očisti sto / riješi / dostigni cilj. Može biti i obrnut (npr. ostavi tačno 2 karte).",
+                    "en": "Empty = clear / solve / reach the target. Can be a twist (e.g. leave exactly 2 cards)."
+                  },
                   "minItems": 1,
                   "maxItems": 3,
                   "type": "array",
@@ -389,15 +466,21 @@
                           "maxStreak",
                           "timeLeftMs",
                           "moves",
+                          "tilesCleared",
+                          "tilesLeft",
+                          "deckLeft",
+                          "wrongTaps",
                           "solved",
                           "undosUsed",
                           "homeCards",
+                          "maxCombo",
                           "runs",
                           "targetReached",
                           "total",
                           "turnsPlayed",
                           "busts",
                           "bestTurn",
+                          "hotDice",
                           "totalScore",
                           "goalsReached"
                         ],
@@ -419,13 +502,89 @@
                           "en": "Condition"
                         },
                         "help": {
-                          "bs": "gte = najmanje, lte = najviše",
-                          "en": "gte = at least, lte = at most"
+                          "bs": "gte = najmanje, lte = najviše, eq = tačno",
+                          "en": "gte = at least, lte = at most, eq = exactly"
                         },
                         "type": "string",
                         "enum": [
                           "gte",
-                          "lte"
+                          "lte",
+                          "eq"
+                        ]
+                      },
+                      "value": {
+                        "type": "number",
+                        "title": "Value",
+                        "label": {
+                          "bs": "Vrijednost",
+                          "en": "Value"
+                        }
+                      }
+                    },
+                    "required": [
+                      "metric",
+                      "value"
+                    ]
+                  }
+                },
+                "goals": {
+                  "maxItems": 3,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "metric": {
+                        "type": "string",
+                        "enum": [
+                          "score",
+                          "cleared",
+                          "maxStreak",
+                          "timeLeftMs",
+                          "moves",
+                          "tilesCleared",
+                          "tilesLeft",
+                          "deckLeft",
+                          "wrongTaps",
+                          "solved",
+                          "undosUsed",
+                          "homeCards",
+                          "maxCombo",
+                          "runs",
+                          "targetReached",
+                          "total",
+                          "turnsPlayed",
+                          "busts",
+                          "bestTurn",
+                          "hotDice",
+                          "totalScore",
+                          "goalsReached"
+                        ],
+                        "title": "Metric",
+                        "label": {
+                          "bs": "Mjera",
+                          "en": "Metric"
+                        },
+                        "help": {
+                          "bs": "Polje rezultata partije (da/ne polja: 1 = da).",
+                          "en": "Result field (yes/no fields: 1 = yes)."
+                        }
+                      },
+                      "op": {
+                        "default": "gte",
+                        "title": "Condition",
+                        "label": {
+                          "bs": "Uslov",
+                          "en": "Condition"
+                        },
+                        "help": {
+                          "bs": "gte = najmanje, lte = najviše, eq = tačno",
+                          "en": "gte = at least, lte = at most, eq = exactly"
+                        },
+                        "type": "string",
+                        "enum": [
+                          "gte",
+                          "lte",
+                          "eq"
                         ]
                       },
                       "value": {
@@ -442,14 +601,14 @@
                       "value"
                     ]
                   },
-                  "title": "Goals",
+                  "title": "Star goals",
                   "label": {
-                    "bs": "Ciljevi",
-                    "en": "Goals"
+                    "bs": "Ciljevi za zvjezdice",
+                    "en": "Star goals"
                   },
                   "help": {
-                    "bs": "Prvi = prelazak (1★), drugi i treći = 2★ i 3★",
-                    "en": "First = pass (1★), second and third = 2★ and 3★"
+                    "bs": "Svaki ispunjen cilj = 1★ (redom od lakšeg)",
+                    "en": "Each goal met = 1★ (easiest first)"
                   }
                 },
                 "story": {
@@ -511,6 +670,40 @@
                           "bs": "Tekst",
                           "en": "Text"
                         }
+                      },
+                      "show": {
+                        "title": "Picture with the line",
+                        "label": {
+                          "bs": "Crtež uz repliku",
+                          "en": "Picture with the line"
+                        },
+                        "type": "string",
+                        "enum": [
+                          "key",
+                          "ice",
+                          "gold",
+                          "clock",
+                          "lock",
+                          "bomb",
+                          "wild",
+                          "golf",
+                          "pyramid",
+                          "tower",
+                          "shuffle",
+                          "cells",
+                          "kingColumn",
+                          "noUndo",
+                          "suitBuild",
+                          "suits2",
+                          "suits4",
+                          "dice6",
+                          "dice5",
+                          "opening",
+                          "straight",
+                          "reelHold",
+                          "spins",
+                          "reelWild"
+                        ]
                       }
                     },
                     "required": [

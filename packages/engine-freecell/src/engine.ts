@@ -1,6 +1,6 @@
 import type { ActionResult } from '@peakspin/engine-core';
-import { buildResult, cardAt, computeEndBonus, fitsHome, isSafeHome, isSolved, maxMovable, rankOf, runLength, stacksOn, suitOf } from './rules';
-import type { CardId, FreeCellAction, FreeCellEndReason, FreeCellEvent, FreeCellRejectionCode, FreeCellSnapshot, FreeCellState, Loc } from './types';
+import { buildResult, cardAt, cellLocked, computeEndBonus, fitsHome, homeCards, isSafeHome, isSolved, maxMovable, rankOf, runLength, stacksOn, suitOf } from './rules';
+import type { CardId, FreeCellAction, FreeCellBooster, FreeCellEndReason, FreeCellEvent, FreeCellRejectionCode, FreeCellSnapshot, FreeCellState, Loc } from './types';
 
 type Result = ActionResult<FreeCellState, FreeCellEvent>;
 
@@ -8,7 +8,7 @@ const reject = (state: FreeCellState, code: FreeCellRejectionCode, message: stri
 
 /** Kopija stanja koja se smije mijenjati (rules ostaju zajednička referenca). */
 function draft(s: FreeCellState): FreeCellState {
-  return { ...s, cols: s.cols.map((c) => [...c]), cells: [...s.cells], home: [...s.home], history: [...s.history], bonus: { ...s.bonus } };
+  return { ...s, cols: s.cols.map((c) => [...c]), cells: [...s.cells], home: [...s.home], history: [...s.history], bonus: { ...s.bonus }, boostersUsed: { ...s.boostersUsed } };
 }
 
 const snapshot = (s: FreeCellState): FreeCellSnapshot => ({
@@ -23,6 +23,10 @@ const snapshot = (s: FreeCellState): FreeCellSnapshot => ({
 });
 
 const undosLeft = (s: FreeCellState) => Math.max(0, s.rules.play.undos - s.undosUsed);
+/** boosteri iste vrste koji se još smiju potrošiti u partiji */
+const boosterLeft = (s: FreeCellState, b: FreeCellBooster) => (s.rules.boosters.enabled ? Math.max(0, s.rules.boosters.maxPerMatch[b] - s.boostersUsed[b]) : 0);
+/** koliko stanja se pamti za vraćanje: obični undo-i + druga šansa */
+const historyKeep = (s: FreeCellState) => undosLeft(s) + boosterLeft(s, 'undo');
 
 function finish(s: FreeCellState, reason: FreeCellEndReason, events: FreeCellEvent[]) {
   const solved = reason === 'solved';
@@ -112,6 +116,7 @@ export function checkMove(s: FreeCellState, from: Loc, to: Loc, count = 1): { ok
     if (to.i < 0 || to.i >= s.cells.length) return { ok: false, code: 'BAD_TARGET' };
     if (from.kind === 'cell' && from.i === to.i) return { ok: false, code: 'BAD_TARGET' };
     if (cards.length !== 1) return { ok: false, code: 'TOO_MANY' };
+    if (cellLocked(s, to.i)) return { ok: false, code: 'CELL_LOCKED' };
     return s.cells[to.i] === null ? { ok: true, cards } : { ok: false, code: 'ILLEGAL' };
   }
   const target = s.cols[to.i];
@@ -134,7 +139,7 @@ export function legalMoves(s: FreeCellState): Extract<FreeCellAction, { type: 'm
   s.cells.forEach((c, i) => c !== null && sources.push({ loc: { kind: 'cell', i }, max: 1 }));
   if (s.rules.play.fromFoundation) s.home.forEach((r, suit) => r > 0 && sources.push({ loc: { kind: 'home', suit }, max: 1 }));
   const firstEmptyCol = s.cols.findIndex((c) => c.length === 0);
-  const firstEmptyCell = s.cells.findIndex((c) => c === null);
+  const firstEmptyCell = s.cells.findIndex((c, i) => c === null && !cellLocked(s, i));
   for (const src of sources) {
     if (checkMove(s, src.loc, { kind: 'home' }).ok) out.push({ type: 'move', at, from: src.loc, to: { kind: 'home' } });
     for (let j = 0; j < s.cols.length; j++) {
@@ -152,8 +157,10 @@ export function legalMoves(s: FreeCellState): Extract<FreeCellAction, { type: 'm
 /** Kraj bez poteza: nema nijednog poteza ni undo-a. */
 const stuck = (s: FreeCellState) => legalMoves(s).length === 0 && (undosLeft(s) === 0 || s.history.length === 0);
 
-function afterMove(s: FreeCellState, events: FreeCellEvent[]) {
+function afterMove(s: FreeCellState, events: FreeCellEvent[], before?: FreeCellState) {
   autoHome(s, events);
+  const last = s.cells.length - 1;
+  if (before && cellLocked(before, last) && !cellLocked(s, last)) events.push({ type: 'cellUnlocked', cell: last });
   if (isSolved(s)) return finish(s, 'solved', events);
   if (stuck(s)) finish(s, 'noMoves', events);
 }
@@ -203,12 +210,32 @@ export function applyFreeCellAction(state: FreeCellState, action: FreeCellAction
       return { ok: true, state: s, events };
     }
 
+    case 'useBooster': {
+      const b = action.booster;
+      if (!s.rules.boosters.enabled) return reject(state, 'BOOSTER_DISABLED');
+      if (b !== 'addTime' && b !== 'undo') return reject(state, 'BOOSTER_DISABLED');
+      if (boosterLeft(state, b) === 0) return reject(state, 'BOOSTER_LIMIT');
+      if (b === 'undo') {
+        const snap = s.history.pop();
+        if (!snap) return reject(state, 'NOTHING_TO_UNDO');
+        Object.assign(s, snap);
+        s.boostersUsed.undo += 1;
+        events.push({ type: 'boosterUsed', booster: b }, { type: 'undone', undosLeft: undosLeft(s) });
+      } else {
+        const addedMs = s.rules.boosters.addTimeSec * 1000;
+        s.timeLimitMs += addedMs;
+        s.boostersUsed.addTime += 1;
+        events.push({ type: 'boosterUsed', booster: b }, { type: 'timeAdded', addedMs, timeLimitMs: s.timeLimitMs });
+      }
+      return { ok: true, state: s, events };
+    }
+
     case 'move': {
       const count = action.count ?? 1;
       const chk = checkMove(state, action.from, action.to, count);
       if (!chk.ok) return reject(state, chk.code);
-      // undo: pamti se onoliko stanja koliko je undo-a ostalo
-      const keep = undosLeft(state);
+      // undo: pamti se onoliko stanja koliko je undo-a (i druge šanse) ostalo
+      const keep = historyKeep(state);
       if (keep > 0) {
         s.history.push(snapshot(state));
         if (s.history.length > keep) s.history.shift();
@@ -224,7 +251,7 @@ export function applyFreeCellAction(state: FreeCellState, action: FreeCellAction
         else s.cols[to.i]!.push(...chk.cards);
         events.push({ type: 'moved', from, to, cards: chk.cards });
       }
-      afterMove(s, events);
+      afterMove(s, events, state);
       return { ok: true, state: s, events };
     }
   }

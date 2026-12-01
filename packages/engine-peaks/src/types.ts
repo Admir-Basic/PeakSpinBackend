@@ -63,6 +63,8 @@ export interface PeaksState {
   lastPairAt: number;
   /** vrijeme dodato kartama sa satom (ms); undo ga vraća bez diranja pomagala +vrijeme */
   clockMs: number;
+  /** `at` zadnjeg poteza (boss A11 lavina: poslije `boss.avalancheSec` bez poteza karta iz špila ide sama) */
+  lastMoveAt: number;
 
   streak: number;
   maxStreak: number;
@@ -161,6 +163,8 @@ export type PeaksEvent =
   | { type: 'secondPileMerged'; cards: CardId[] }
   | { type: 'boosterUsed'; booster: Booster }
   | { type: 'deckPeeked'; cards: CardId[] }
+  /** boss lavina: karta iz špila je sama otišla na odlagalište (u trenutku `at`) */
+  | { type: 'avalanche'; card: CardId; deckLeft: number; at: number }
   | { type: 'timeAdded'; addedMs: number; timeLimitMs: number }
   | { type: 'undone' }
   | { type: 'bonusApplied'; time: number; deck: number }

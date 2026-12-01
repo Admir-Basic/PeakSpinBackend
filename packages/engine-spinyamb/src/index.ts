@@ -9,7 +9,7 @@ export * from './rules';
 export * from './engine';
 export * from './sync';
 
-export const SPINYAMB_ENGINE_VERSION = 2; // 2: eliminacija u multiplayeru (akcija eliminate)
+export const SPINYAMB_ENGINE_VERSION = 3; // 2: eliminacija u multiplayeru (akcija eliminate), 3: boosteri (A10) i boss obavezna kombinacija (A11)
 
 export const SpinYambEngine: GameEngine<SpinYambRules, SpinYambSetup, SpinYambState, SpinYambAction, SpinYambEvent, SpinYambResult> = {
   gameId: 'spinyamb',

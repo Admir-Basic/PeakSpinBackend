@@ -1,7 +1,7 @@
 import type { ActionResult } from '@peakspin/engine-core';
 import { createRng } from '@peakspin/rng';
 import type { SpiderRules } from '@peakspin/rules-schema';
-import type { CardId, SpiderAction, SpiderEndReason, SpiderEvent, SpiderRejectionCode, SpiderResult, SpiderSnapshot, SpiderState } from './types';
+import type { CardId, SpiderAction, SpiderBooster, SpiderEndReason, SpiderEvent, SpiderRejectionCode, SpiderResult, SpiderSnapshot, SpiderState } from './types';
 
 type Result = ActionResult<SpiderState, SpiderEvent>;
 
@@ -55,14 +55,28 @@ export function dealSpider(rules: SpiderRules, seed: string): SpiderState {
     score: 0,
     moves: 0,
     undosUsed: 0,
+    boostersUsed: { addTime: 0, undo: 0 },
+    movesSinceDeal: 0,
     history: [],
     bonus: { time: 0, moves: 0 },
   };
 }
 
-const draft = (s: SpiderState): SpiderState => ({ ...s, cols: s.cols.map((c) => [...c]), hidden: [...s.hidden], stock: [...s.stock], runSuits: [...s.runSuits], history: [...s.history] });
-const snap = (s: SpiderState): SpiderSnapshot => ({ cols: s.cols, hidden: s.hidden, stock: s.stock, runs: s.runs, runSuits: s.runSuits, score: s.score, moves: s.moves });
+const draft = (s: SpiderState): SpiderState => ({
+  ...s,
+  cols: s.cols.map((c) => [...c]),
+  hidden: [...s.hidden],
+  stock: [...s.stock],
+  runSuits: [...s.runSuits],
+  history: [...s.history],
+  boostersUsed: { ...s.boostersUsed },
+});
+const snap = (s: SpiderState): SpiderSnapshot => ({ cols: s.cols, hidden: s.hidden, stock: s.stock, runs: s.runs, runSuits: s.runSuits, score: s.score, moves: s.moves, movesSinceDeal: s.movesSinceDeal });
 const undosLeft = (s: SpiderState) => s.rules.play.undos - s.undosUsed;
+/** boosteri iste vrste koji se još smiju potrošiti u partiji */
+const boosterLeft = (s: SpiderState, b: SpiderBooster) => (s.rules.boosters.enabled ? Math.max(0, s.rules.boosters.maxPerMatch[b] - s.boostersUsed[b]) : 0);
+/** koliko stanja se pamti za vraćanje: obični undo-i + druga šansa */
+const historyKeep = (s: SpiderState) => Math.max(0, undosLeft(s)) + boosterLeft(s, 'undo');
 
 export function buildSpiderResult(s: SpiderState): SpiderResult | null {
   if (s.status !== 'ended' || !s.endReason) return null;
@@ -157,9 +171,23 @@ function afterMove(s: SpiderState, events: SpiderEvent[]) {
 
 /** Snimak za undo pravi se od stanja PRIJE poteza (njegovi nizovi se ne mijenjaju; nacrt `s` ima svoje kopije). */
 function remember(s: SpiderState, before: SpiderState) {
-  if (s.rules.play.undos <= 0) return;
+  const keep = historyKeep(s);
+  if (keep <= 0) return;
   s.history.push(snap(before));
-  if (s.history.length > undosLeft(s)) s.history.shift();
+  if (s.history.length > keep) s.history.shift();
+}
+
+/** Po jedna karta iz špila na svaku kolonu (ručno ili boss "pauk žuri"). */
+function dealRow(s: SpiderState, events: SpiderEvent[], auto: boolean) {
+  const cards: CardId[] = [];
+  for (let i = 0; i < 10; i++) {
+    const card = s.stock.pop()!;
+    s.cols[i]!.push(card);
+    cards.push(card);
+  }
+  s.movesSinceDeal = 0;
+  events.push({ type: 'dealt', cards, stockLeft: s.stock.length, ...(auto ? { auto: true } : {}) });
+  settle(s, Array.from({ length: 10 }, (_, i) => i), events);
 }
 
 export function applySpiderAction(state: SpiderState, action: SpiderAction): Result {
@@ -204,6 +232,9 @@ export function applySpiderAction(state: SpiderState, action: SpiderAction): Res
       s.moves += 1;
       events.push({ type: 'moved', from: action.from, to: action.to, cards });
       settle(s, [action.from, action.to], events);
+      s.movesSinceDeal += 1;
+      const n = s.rules.boss.autoDealMoves;
+      if (n > 0 && s.movesSinceDeal >= n && s.runs < 8 && canDeal(s) === null) dealRow(s, events, true);
       afterMove(s, events);
       return { ok: true, state: s, events };
     }
@@ -212,23 +243,35 @@ export function applySpiderAction(state: SpiderState, action: SpiderAction): Res
       const why = canDeal(s);
       if (why) return reject(state, why);
       remember(s, state);
-      const cards: CardId[] = [];
-      for (let i = 0; i < 10; i++) {
-        const card = s.stock.pop()!;
-        s.cols[i]!.push(card);
-        cards.push(card);
-      }
       s.moves += 1;
-      events.push({ type: 'dealt', cards, stockLeft: s.stock.length });
-      settle(s, Array.from({ length: 10 }, (_, i) => i), events);
+      dealRow(s, events, false);
       afterMove(s, events);
+      return { ok: true, state: s, events };
+    }
+
+    case 'useBooster': {
+      const b = action.booster;
+      if (!s.rules.boosters.enabled || (b !== 'addTime' && b !== 'undo')) return reject(state, 'BOOSTER_DISABLED');
+      if (boosterLeft(state, b) === 0) return reject(state, 'BOOSTER_LIMIT');
+      if (b === 'undo') {
+        const last = s.history.pop();
+        if (!last) return reject(state, 'NOTHING_TO_UNDO');
+        Object.assign(s, { ...last, cols: last.cols.map((c) => [...c]), hidden: [...last.hidden], stock: [...last.stock], runSuits: [...last.runSuits], movesSinceDeal: last.movesSinceDeal ?? 0 });
+        s.boostersUsed.undo += 1;
+        events.push({ type: 'boosterUsed', booster: b }, { type: 'undone', undosLeft: Math.max(0, undosLeft(s)) });
+      } else {
+        const addedMs = s.rules.boosters.addTimeSec * 1000;
+        s.timeLimitMs += addedMs;
+        s.boostersUsed.addTime += 1;
+        events.push({ type: 'boosterUsed', booster: b }, { type: 'timeAdded', addedMs, timeLimitMs: s.timeLimitMs });
+      }
       return { ok: true, state: s, events };
     }
 
     case 'undo': {
       const last = s.history.pop();
       if (!last || undosLeft(s) <= 0) return reject(state, 'NO_UNDO');
-      Object.assign(s, { ...last, cols: last.cols.map((c) => [...c]), hidden: [...last.hidden], stock: [...last.stock], runSuits: [...last.runSuits] });
+      Object.assign(s, { ...last, cols: last.cols.map((c) => [...c]), hidden: [...last.hidden], stock: [...last.stock], runSuits: [...last.runSuits], movesSinceDeal: last.movesSinceDeal ?? 0 });
       s.undosUsed += 1;
       events.push({ type: 'undone', undosLeft: undosLeft(s) });
       return { ok: true, state: s, events };

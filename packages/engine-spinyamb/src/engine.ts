@@ -5,6 +5,8 @@ import {
   holdCheck,
   matchesCombination,
   noOptionsLeft,
+  rollLimit,
+  roundGoalMet,
   pickPoints,
   reelOutcome,
   timeBonus,
@@ -40,6 +42,7 @@ function draft(s: SpinYambState): SpinYambState {
     usedCombos: [...s.usedCombos],
     rounds: [...s.rounds],
     currentPicks: [...s.currentPicks],
+    boostersUsed: { ...s.boostersUsed },
   };
 }
 
@@ -70,13 +73,14 @@ function startTimer(s: SpinYambState, at: number, events: SpinYambEvent[]) {
 function resetTurn(s: SpinYambState) {
   s.held = s.held.map(() => false);
   s.rollsThisTurn = 0;
+  s.extraRolls = 0;
   s.holdUsedThisTurn = false;
   s.phase = 'awaitingSpin';
 }
 
 function endRound(s: SpinYambState, reason: RoundEndReason, events: SpinYambEvent[]) {
   const r = s.rules.rounds;
-  const goalReached = s.roundScore >= s.roundGoal;
+  const goalReached = roundGoalMet(s);
   const bonus = goalReached ? timeBonus(s) : 0;
   const deadline = timerDeadline(s);
   const endMs = deadline === null ? s.nowMs : Math.min(s.nowMs, deadline);
@@ -154,7 +158,7 @@ export function applySpinYambAction(state: SpinYambState, action: SpinYambAction
 
     case 'spin': {
       if (s.phase === 'roundOver') return reject(state, 'ROUND_OVER');
-      if (s.rollsThisTurn >= s.rules.rolls.maxRolls) return reject(state, 'NO_ROLLS_LEFT');
+      if (s.rollsThisTurn >= rollLimit(s)) return reject(state, 'NO_ROLLS_LEFT');
       if (s.phase === 'rolled' && s.held.every(Boolean)) return reject(state, 'ALL_HELD');
       if (s.roundTimerStartMs === null) startTimer(s, action.at, events);
 
@@ -173,9 +177,27 @@ export function applySpinYambAction(state: SpinYambState, action: SpinYambAction
       return { ok: true, state: s, events };
     }
 
+    case 'useBooster': {
+      const b = action.booster;
+      if (!s.rules.boosters.enabled || (b !== 'addTime' && b !== 'undo')) return reject(state, 'BOOSTER_DISABLED');
+      if (s.phase === 'roundOver') return reject(state, 'ROUND_OVER');
+      if (!(s.rules.boosters.maxPerMatch[b] > s.boostersUsed[b])) return reject(state, 'BOOSTER_LIMIT');
+      s.boostersUsed[b] += 1;
+      events.push({ type: 'boosterUsed', booster: b });
+      if (b === 'addTime') {
+        const addedMs = s.rules.boosters.addTimeSec * 1000;
+        s.addedMs += addedMs;
+        events.push({ type: 'timeAdded', addedMs, deadlineMs: timerDeadline(s) });
+      } else {
+        s.extraRolls += 1;
+        events.push({ type: 'extraRoll', maxRolls: rollLimit(s) });
+      }
+      return { ok: true, state: s, events };
+    }
+
     case 'toggleHold': {
       if (s.phase !== 'rolled') return reject(state, 'NOT_ROLLED');
-      if (s.rollsThisTurn >= s.rules.rolls.maxRolls) return reject(state, 'NO_ROLLS_LEFT');
+      if (s.rollsThisTurn >= rollLimit(s)) return reject(state, 'NO_ROLLS_LEFT');
       const err = holdCheck(s, action.reel);
       if (err) return reject(state, err);
       s.held[action.reel] = !s.held[action.reel];
@@ -210,7 +232,7 @@ export function applySpinYambAction(state: SpinYambState, action: SpinYambAction
       }
       resetTurn(s);
 
-      if (s.rules.rounds.goalEndsRound && s.roundScore >= s.roundGoal) endRound(s, 'goalReached', events);
+      if (s.rules.rounds.goalEndsRound && roundGoalMet(s)) endRound(s, 'goalReached', events);
       else if (s.rules.rounds.noOptionsEndsRound && noOptionsLeft(s)) endRound(s, 'noOptions', events);
       return { ok: true, state: s, events };
     }
@@ -221,6 +243,7 @@ export function applySpinYambAction(state: SpinYambState, action: SpinYambAction
       s.roundGoal = roundGoal(s.rules, s.round);
       s.roundStartMs = action.at;
       s.roundTimerStartMs = null;
+      s.addedMs = 0;
       s.roundScore = 0;
       s.usedCombos = [];
       s.currentPicks = [];
@@ -240,7 +263,7 @@ export function spinYambLegalActions(state: SpinYambState): SpinYambAction[] {
   const at = state.nowMs;
   if (state.phase === 'roundOver') return [{ type: 'nextRound', at }];
   const actions: SpinYambAction[] = [];
-  const rollsLeft = state.rollsThisTurn < state.rules.rolls.maxRolls;
+  const rollsLeft = state.rollsThisTurn < rollLimit(state);
   if (rollsLeft && !(state.phase === 'rolled' && state.held.every(Boolean))) actions.push({ type: 'spin', at });
   if (state.phase === 'rolled') {
     if (rollsLeft) for (let i = 0; i < state.rules.reels.count; i++) if (holdCheck(state, i) === null) actions.push({ type: 'toggleHold', at, reel: i });

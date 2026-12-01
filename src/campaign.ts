@@ -9,6 +9,8 @@ import {
   chapterComplete,
   findCampaignLevel,
   mergeRules,
+  withBoosters,
+  countBoosters,
   FreeCellRulesSchema,
   KockiceRulesSchema,
   PeaksRulesSchema,
@@ -140,6 +142,8 @@ export class CampaignService {
     const engine = campaignEngine(game);
     const merged = RULES_SCHEMA[engine].safeParse(mergeRules(this.baseRules(engine, input.ruleSetId, input.rulesVersion), level.rules));
     if (!merged.success) throw new CampaignError('UNKNOWN_RULES', `Pravila nivoa ${levelId} nisu ispravna`);
+    // boosteri (PLAN A10) rade i u kampanji
+    const rules = withBoosters(merged.data as { boosters: { enabled: boolean; maxPerMatch: Record<string, number> } }, 'campaign') as typeof merged.data;
     let layout: PeaksLayout | undefined;
     if (level.layoutId) {
       try {
@@ -151,7 +155,7 @@ export class CampaignService {
     }
     let result: AnyResult;
     try {
-      result = replayGame(engine, merged.data, input.seed, input.actions, layout);
+      result = replayGame(engine, rules, input.seed, input.actions, layout);
     } catch (e) {
       if (e instanceof ReplayError) throw new CampaignError(e.code, e.message);
       throw e;
@@ -216,6 +220,8 @@ export class CampaignService {
     }
     // potrošene pomoći: otisak partije (fiksni seed se ponavlja, replay ne)
     if (this.rewards && input.hintsUsed) wallet = (await this.rewards.spendHints(playerId, `campaign:${ref}:${hashJson(input.actions)}`, input.hintsUsed)) ?? wallet;
+    // potrošeni boosteri se broje iz replaya (PLAN A10)
+    if (this.rewards) wallet = (await this.rewards.spendBoosters(playerId, `campaign:${ref}:${hashJson(input.actions)}`, countBoosters(input.actions))) ?? wallet;
     // energija (PLAN A9.1): pređen nivo vrati ⚡ skinutu na početku (karta je za taj nivo, jednom)
     let energyRefunded = false;
     if (this.energy && input.energyTickets?.length && won) {

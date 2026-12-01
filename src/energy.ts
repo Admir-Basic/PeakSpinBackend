@@ -1,10 +1,10 @@
-import { SHOP_COIN_ITEM_IDS, energyChange, type ShopCoinItemId } from '@peakspin/rules-schema';
+import { SHOP_COIN_ITEM_IDS, boostersTotal, energyChange, type ShopCoinItemId } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { TokenService } from './auth/tokens';
 import { Prisma, type Db } from './db';
-import { currentRewardRules, walletOf, type Wallet } from './rewards';
+import { boosterIncrement, currentRewardRules, walletOf, type Wallet } from './rewards';
 
 /**
  * Energija ⚡ i prodavnica za coinse (PLAN A9.1, A9.2). Server je jedini koji mijenja energiju; svaka promjena ide
@@ -135,12 +135,12 @@ export class EnergyService {
       const now = Date.now();
       const cur = energyChange(p.energy, p.energyAt.getTime(), now, 0, E).energy;
       const add = it.refill ? Math.max(0, E.energyMax - cur) : it.energy;
-      if (it.refill && add === 0 && it.hints === 0 && !it.unlimitedMinutes && !it.nameChanges) throw new EnergyError('ENERGY_FULL');
+      if (it.refill && add === 0 && it.hints === 0 && !it.unlimitedMinutes && !it.nameChanges && boostersTotal(it.boosters ?? {}) === 0) throw new EnergyError('ENERGY_FULL');
       const c = energyChange(p.energy, p.energyAt.getTime(), now, add, E);
-      await tx.rewardLedger.create({ data: { playerId, source: 'shop', sourceId: requestId, coins: -it.coins, xp: 0, hints: it.hints, energy: c.applied, reason: `shop:${item}` } });
+      await tx.rewardLedger.create({ data: { playerId, source: 'shop', sourceId: requestId, coins: -it.coins, xp: 0, hints: it.hints, energy: c.applied, ...(boostersTotal(it.boosters ?? {}) > 0 ? { boosters: it.boosters } : {}), reason: `shop:${item}` } });
       return tx.player.update({
         where: { id: playerId },
-        data: { coins: { decrement: it.coins }, hints: { increment: it.hints }, ...(it.nameChanges ? { nameChanges: { increment: it.nameChanges } } : {}), energy: c.energy, energyAt: new Date(c.at), ...(it.unlimitedMinutes ? { energyUnlimitedUntil: extendUnlimited(p.energyUnlimitedUntil, now, it.unlimitedMinutes) } : {}) },
+        data: { coins: { decrement: it.coins }, hints: { increment: it.hints }, ...boosterIncrement(it.boosters), ...(it.nameChanges ? { nameChanges: { increment: it.nameChanges } } : {}), energy: c.energy, energyAt: new Date(c.at), ...(it.unlimitedMinutes ? { energyUnlimitedUntil: extendUnlimited(p.energyUnlimitedUntil, now, it.unlimitedMinutes) } : {}) },
       });
     });
     return { bought: r !== null, wallet: await this.wallet(playerId) };

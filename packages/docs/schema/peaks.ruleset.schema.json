@@ -738,6 +738,51 @@
             "limitSec"
           ]
         },
+        "boss": {
+          "default": {
+            "avalancheSec": 0,
+            "fog": false
+          },
+          "title": "Boss",
+          "label": {
+            "bs": "Boss",
+            "en": "Boss"
+          },
+          "type": "object",
+          "properties": {
+            "avalancheSec": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 120,
+              "title": "Boss: avalanche",
+              "label": {
+                "bs": "Boss: lavina",
+                "en": "Boss: avalanche"
+              },
+              "help": {
+                "bs": "TriPeaks, Golf i Piramida: ako ovoliko sekundi nema poteza, karta iz špila sama ode na odlagalište i prekine niz. 0 = isključeno.",
+                "en": "TriPeaks, Golf and Pyramid: if no move is made for this many seconds, a stock card goes to the pile by itself and breaks the streak. 0 = off."
+              },
+              "unit": "s"
+            },
+            "fog": {
+              "type": "boolean",
+              "title": "Boss: fog",
+              "label": {
+                "bs": "Boss: magla",
+                "en": "Boss: fog"
+              },
+              "help": {
+                "bs": "Mahjong, Golf i Piramida: vide se samo slobodne karte / pločice, ostale su okrenute.",
+                "en": "Mahjong, Golf and Pyramid: only free cards / tiles are shown, the rest are face down."
+              }
+            }
+          },
+          "required": [
+            "avalancheSec",
+            "fog"
+          ]
+        },
         "obstacles": {
           "default": {
             "bombEndsGame": false,

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FREECELL_DEFAULT_RULES, FREECELL_MULTIPLAYER_RULES, FreeCellRulesSchema, type FreeCellRules } from '@peakspin/rules-schema';
+import { FREECELL_DEFAULT_RULES, FREECELL_MULTIPLAYER_RULES, FreeCellRulesSchema, withBoosters, type FreeCellRules } from '@peakspin/rules-schema';
 import { FreeCellEngine, checkMove, isSafeHome, legalMoves, makeCard, maxMovable, runLength, type FreeCellAction, type FreeCellEvent, type FreeCellState } from '@peakspin/engine-freecell';
 import { playFreeCell } from '@peakspin/bots';
 
@@ -132,4 +132,34 @@ test('freecell emptyColumn king: u praznu kolonu samo K, prazne kolone ne poveć
   // 4 slobodne ćelije, 1 prazna kolona: klasično (4+1)×2 = 10, sa king pravilom 5
   assert.equal(maxMovable(s, false), 5);
   assert.equal(maxMovable({ ...s, rules: FREECELL_DEFAULT_RULES }, false), 10);
+});
+
+test('freecell boosteri (A10): samo kad su uključeni, +vrijeme, druga šansa i kad su undo-i potrošeni, limit po partiji', () => {
+  const cols = [[C(9, 0)], [C(10, 1), C(8, 2)], [C(13, 3)], [C(12, 1)]];
+  const off = table(cols, { rules: FREECELL_MULTIPLAYER_RULES });
+  assert.equal(reject(off, { type: 'useBooster', at: 5, booster: 'addTime' }), 'BOOSTER_DISABLED');
+  const s = table(cols, { rules: withBoosters(FREECELL_MULTIPLAYER_RULES) });
+  const t = act(s, { type: 'useBooster', at: 5, booster: 'addTime' });
+  assert.equal(t.s.timeLimitMs, s.timeLimitMs + 15_000);
+  assert.equal(reject(t.s, { type: 'useBooster', at: 6, booster: 'addTime' }), 'BOOSTER_LIMIT');
+  // bez običnih undo-a (utrka) druga šansa ipak vrati potez
+  const m = act(t.s, { type: 'move', at: 10, from: { kind: 'col', i: 1 }, to: { kind: 'col', i: 0 } });
+  assert.equal(reject(m.s, { type: 'undo', at: 20 }), 'NO_UNDO');
+  const u = act(m.s, { type: 'useBooster', at: 20, booster: 'undo' });
+  assert.deepEqual(u.s.cols, s.cols);
+  assert.equal(u.s.undosUsed, 0);
+  assert.deepEqual(u.s.boostersUsed, { addTime: 1, undo: 1 });
+  assert.equal(reject(u.s, { type: 'useBooster', at: 30, booster: 'undo' }), 'BOOSTER_LIMIT');
+});
+
+test('freecell boss (A11): zadnja ćelija je zaključana dok N karata ne ode u kuće', () => {
+  const rules: FreeCellRules = { ...FREECELL_DEFAULT_RULES, play: { ...FREECELL_DEFAULT_RULES.play, autoFoundation: false }, boss: { lockedCellUntilHome: 1 } };
+  assert.ok(FreeCellRulesSchema.safeParse(rules).success);
+  const s = table([[C(9, 0)], [C(10, 1), C(5, 2)], [C(13, 3)], [C(12, 1), C(1, 0)]], { rules, cells: [C(4, 3), C(6, 3), C(7, 3), null] });
+  assert.equal(reject(s, { type: 'move', at: 5, from: { kind: 'col', i: 1 }, to: { kind: 'cell', i: 3 } }), 'CELL_LOCKED');
+  assert.ok(legalMoves(s).every((m) => !(m.to.kind === 'cell' && m.to.i === 3)));
+  // A♠ ide u kuću → ćelija se otvara
+  const h = act(s, { type: 'move', at: 10, from: { kind: 'col', i: 3 }, to: { kind: 'home' } });
+  assert.equal(has(h.ev, 'cellUnlocked').length, 1);
+  act(h.s, { type: 'move', at: 20, from: { kind: 'col', i: 1 }, to: { kind: 'cell', i: 3 } });
 });

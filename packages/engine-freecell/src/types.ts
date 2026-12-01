@@ -47,16 +47,22 @@ export interface FreeCellState {
   /** `at` zadnje karte u kuću, -1 = još nema */
   lastHomeAt: number;
   undosUsed: number;
-  /** stanja prije zadnjih poteza (za undo, najviše onoliko koliko je undo-a ostalo) */
+  /** potrošeni boosteri u partiji (PLAN A10) */
+  boostersUsed: { addTime: number; undo: number };
+  /** stanja prije zadnjih poteza (za undo, najviše onoliko koliko je undo-a i boostera ostalo) */
   history: FreeCellSnapshot[];
   bonus: { time: number; moves: number };
 }
+
+export type FreeCellBooster = 'addTime' | 'undo';
 
 export type FreeCellAction =
   | { type: 'start'; at: 0 }
   /** karta (ili niz od `count` karata sa vrha kolone) sa `from` na `to` */
   | { type: 'move'; at: number; from: Loc; to: Loc; count?: number }
   | { type: 'undo'; at: number }
+  /** booster (PLAN A10): +vrijeme ili druga šansa (undo i kad su obični potrošeni) */
+  | { type: 'useBooster'; at: number; booster: FreeCellBooster }
   | { type: 'tick'; at: number }
   | { type: 'forfeit'; at: number }
   | { type: 'raceEnd'; at: number };
@@ -72,7 +78,10 @@ export type FreeCellRejectionCode =
   | 'NOT_A_SEQUENCE' // karte nisu niz naizmjeničnih boja u opadajućem redu
   | 'TOO_MANY' //      niz je duži nego što slobodne ćelije i prazne kolone dozvoljavaju
   | 'NO_UNDO' //       undo-i su potrošeni ili isključeni
-  | 'NOTHING_TO_UNDO';
+  | 'NOTHING_TO_UNDO'
+  | 'CELL_LOCKED' //   boss: zadnja ćelija je zaključana
+  | 'BOOSTER_DISABLED'
+  | 'BOOSTER_LIMIT';
 
 export type FreeCellRejection = ActionRejection<FreeCellRejectionCode>;
 
@@ -83,6 +92,10 @@ export type FreeCellEvent =
   | { type: 'homed'; card: CardId; from: Loc; auto: boolean; combo: number; multiplier: number; points: number }
   | { type: 'comboBroken'; combo: number }
   | { type: 'undone'; undosLeft: number }
+  | { type: 'boosterUsed'; booster: FreeCellBooster }
+  | { type: 'timeAdded'; addedMs: number; timeLimitMs: number }
+  /** boss: zaključana ćelija se otvorila */
+  | { type: 'cellUnlocked'; cell: number }
   | { type: 'bonusApplied'; time: number; moves: number }
   | { type: 'ended'; reason: FreeCellEndReason; result: FreeCellResult };
 

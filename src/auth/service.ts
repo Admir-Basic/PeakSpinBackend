@@ -1,3 +1,4 @@
+import { startBoosters } from '../rewards';
 import type { Db } from '../db';
 import { currentRewardRules, walletOf, type Wallet } from '../rewards';
 import type { IdTokenVerifier } from './idtoken';
@@ -78,7 +79,7 @@ export class AuthService {
   ) {}
 
   async createGuest(deviceName?: string): Promise<Session> {
-    const p = await this.db.player.create({ data: { hints: currentRewardRules().hintsStart, energy: currentRewardRules().economy.energyMax } });
+    const p = await this.db.player.create({ data: { hints: currentRewardRules().hintsStart, energy: currentRewardRules().economy.energyMax, ...startBoosters() } });
     return this.issue(p.id, deviceName);
   }
 
@@ -178,7 +179,7 @@ export class AuthService {
     }
     let playerId = currentPlayerId;
     if (playerId && !(await this.db.player.findUnique({ where: { id: playerId } }))) playerId = null;
-    if (!playerId) playerId = (await this.db.player.create({ data: { hints: currentRewardRules().hintsStart, energy: currentRewardRules().economy.energyMax } })).id;
+    if (!playerId) playerId = (await this.db.player.create({ data: { hints: currentRewardRules().hintsStart, energy: currentRewardRules().economy.energyMax, ...startBoosters() } })).id;
     await this.db.identity.create({ data: { playerId, provider, subject, email } });
     return this.issue(playerId, deviceName);
   }

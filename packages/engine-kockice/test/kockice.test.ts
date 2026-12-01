@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { KOCKICE_DEFAULT_RULES, KockiceRulesSchema, type KockiceRules } from '@peakspin/rules-schema';
+import { KOCKICE_DEFAULT_RULES, KockiceRulesSchema, withBoosters, type KockiceRules } from '@peakspin/rules-schema';
 import { KockiceEngine, bestKeep, rollDice, scoreKeep, type KockiceAction, type KockiceEvent, type KockiceState } from '@peakspin/engine-kockice';
 import { playKockice } from '@peakspin/bots';
 
@@ -98,4 +98,41 @@ test('kockice: bot igra cijelu partiju ispravnim potezima, deterministički', ()
   let s = KockiceEngine.createGame({ rules: KOCKICE_DEFAULT_RULES, seed: 'bot-seed', setup: {} });
   for (const x of a.actions) s = act(s, x).s;
   assert.deepEqual(KockiceEngine.getResult(s), a.result);
+});
+
+test('kockice boosteri (A10): druga šansa poništi pad i baca drugačije kocke, +vrijeme, limit', () => {
+  let seed = '';
+  for (let i = 0; i < 500 && !seed; i++) if (![1, 5].includes(rollDice(`b${i}`, 1, 2, 1, 6)[0]!)) seed = `b${i}`;
+  const rules = withBoosters(KOCKICE_DEFAULT_RULES);
+  let s = KockiceEngine.createGame({ rules, seed, setup: {} });
+  s = { ...act(s, { type: 'start', at: 0 }).s, phase: 'rolled', rollInTurn: 1, dice: [1, 1, 1, 5, 5, 3], turnPoints: 0 };
+  const before = s;
+  const r = act(s, { type: 'roll', at: 10, keep: [0, 1, 2, 3, 4] });
+  assert.ok(has(r.ev, 'busted'));
+  const c = act(r.s, { type: 'useBooster', at: 11, booster: 'undo' });
+  assert.ok(has(c.ev, 'secondChance'));
+  assert.equal(c.s.turn, 1);
+  assert.equal(c.s.busts, 0);
+  assert.deepEqual(c.s.dice, before.dice);
+  assert.equal(reject(c.s, { type: 'useBooster', at: 12, booster: 'undo' }), 'BOOSTER_LIMIT');
+  // ponovno bacanje ide iz drugog toka (chance), pa nije isti pad
+  const again = act(c.s, { type: 'roll', at: 20, keep: [0, 1, 2, 3, 4] });
+  assert.equal(again.s.chances, 1);
+  assert.deepEqual(has(again.ev, 'rolled')?.dice, rollDice(seed, 1, 2, 1, 6, 1));
+  const t = act(again.s, { type: 'useBooster', at: 21, booster: 'addTime' });
+  assert.equal(t.s.timeLimitMs, before.timeLimitMs + 15_000);
+  // bez pada nema druge šanse; bez uključenih boostera ništa
+  assert.equal(reject(rolled([1, 2, 3, 4, 6, 6], {}, rules), { type: 'useBooster', at: 5, booster: 'undo' }), 'NO_BUST');
+  assert.equal(reject(rolled([1, 2, 3, 4, 6, 6]), { type: 'useBooster', at: 5, booster: 'addTime' }), 'BOOSTER_DISABLED');
+});
+
+test('kockice boss (A11): zabranjena trojka, jedinice i petice i dalje boduju same', () => {
+  const s = { ...S, noTriples: true };
+  assert.equal(scoreKeep([2, 2, 2], S), 200);
+  assert.equal(scoreKeep([2, 2, 2], s), null);
+  assert.equal(scoreKeep([1, 1, 1], s), 300);
+  assert.equal(scoreKeep([5, 5, 5, 5], s), 200);
+  assert.equal(scoreKeep([1, 2, 3, 4, 5, 6], s), S.straight);
+  assert.equal(bestKeep([3, 3, 3, 4, 6, 2], s), null);
+  assert.ok(KockiceRulesSchema.safeParse({ ...KOCKICE_DEFAULT_RULES, scoring: s }).success);
 });

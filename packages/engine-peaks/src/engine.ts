@@ -250,7 +250,50 @@ function removeMahjong(s: PeaksState, before: PeaksState, tileIds: [TileId, Tile
   afterMove(s, events, before, cards);
 }
 
+/**
+ * Boss lavina (A11): karte iz špila koje su same otišle prije ove akcije. Računa se samo iz `lastMoveAt` i `at`,
+ * pa je isto i kad partija ima tick akcije i kad ih replay nema.
+ */
+function avalanches(state: PeaksState, upTo: number, events: PeaksEvent[]): PeaksState {
+  const t = state.rules.boss.avalancheSec * 1000;
+  if (t <= 0 || variantOf(state) === 'mahjong') return state;
+  let s: PeaksState | null = null;
+  for (;;) {
+    const cur = s ?? state;
+    const due = cur.lastMoveAt + t;
+    if (cur.status !== 'playing' || cur.deck.length === 0 || due > upTo || due >= cur.timeLimitMs) break;
+    s ??= draft(state);
+    s.nowMs = due;
+    s.lastMoveAt = due;
+    s.undoSnapshot = null;
+    if (s.piles.second) {
+      events.push({ type: 'secondPileMerged', cards: s.piles.second });
+      s.piles.main.push(...s.piles.second);
+      s.piles.second = null;
+    }
+    const card = s.deck.pop()!;
+    s.piles.main.push(card);
+    s.wildTop = false;
+    events.push({ type: 'avalanche', card, deckLeft: s.deck.length, at: due });
+    breakStreak(s, events);
+    if (noMovesLeft(s)) finish(s, 'noMoves', events);
+  }
+  return s ?? state;
+}
+
 export function applyPeaksAction(state: PeaksState, action: PeaksAction): Result {
+  if (action.type === 'start' || state.status !== 'playing' || action.at < state.nowMs) return applyMove(state, action);
+  const pre: PeaksEvent[] = [];
+  const cur = avalanches(state, action.at, pre);
+  if (cur.status !== 'playing') return { ok: true, state: cur, events: pre };
+  const r = applyMove(cur, action);
+  if (!r.ok) return cur === state ? r : { ...r, state };
+  // svaki potez (i vraćanje) pomjera lavinu
+  if (r.state.moves !== cur.moves && r.state.lastMoveAt !== action.at) r.state.lastMoveAt = action.at;
+  return pre.length ? { ...r, events: [...pre, ...r.events] } : r;
+}
+
+function applyMove(state: PeaksState, action: PeaksAction): Result {
   const events: PeaksEvent[] = [];
 
   if (action.type === 'start') {

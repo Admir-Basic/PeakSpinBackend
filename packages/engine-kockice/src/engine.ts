@@ -2,7 +2,7 @@ import type { ActionResult } from '@peakspin/engine-core';
 import { createRng } from '@peakspin/rng';
 import type { KockiceRules } from '@peakspin/rules-schema';
 import { bestKeep, hasScoring, scoreKeep } from './scoring';
-import type { KockiceAction, KockiceEndReason, KockiceEvent, KockiceRejectionCode, KockiceResult, KockiceState } from './types';
+import type { KockiceAction, KockiceBooster, KockiceSnapshot, KockiceEndReason, KockiceEvent, KockiceRejectionCode, KockiceResult, KockiceState } from './types';
 
 type Result = ActionResult<KockiceState, KockiceEvent>;
 
@@ -28,20 +28,39 @@ export function createKockice(rules: KockiceRules, seed: string): KockiceState {
     hotDice: 0,
     bestTurn: 0,
     bonus: 0,
+    boostersUsed: { addTime: 0, undo: 0 },
+    chances: 0,
+    bustUndo: null,
   };
 }
+
+const snapshot = (s: KockiceState): KockiceSnapshot => ({
+  turn: s.turn,
+  phase: s.phase,
+  rollInTurn: s.rollInTurn,
+  dice: s.dice,
+  kept: s.kept,
+  turnPoints: s.turnPoints,
+  total: s.total,
+  turns: s.turns,
+  busts: s.busts,
+  hotDice: s.hotDice,
+  bestTurn: s.bestTurn,
+});
+const boosterLeft = (s: KockiceState, b: KockiceBooster) => (s.rules.boosters.enabled ? Math.max(0, s.rules.boosters.maxPerMatch[b] - s.boostersUsed[b]) : 0);
 
 /**
  * Kocke bacanja: zavise samo od seeda, poteza i rednog broja bacanja u potezu (ne od toga koliko kocki se baca),
  * pa isti izbori daju iste brojeve kod svih igrača u utrci.
  */
-export function rollDice(seed: string, turn: number, roll: number, count: number, diceCount: number): number[] {
-  const rng = createRng(seed, 'kockice', turn, roll);
+export function rollDice(seed: string, turn: number, roll: number, count: number, diceCount: number, chance = 0): number[] {
+  // poslije druge šanse (booster) kocke su drugačije; bez nje isti tok kao prije
+  const rng = chance > 0 ? createRng(seed, 'kockice', turn, roll, 'chance', chance) : createRng(seed, 'kockice', turn, roll);
   const all = Array.from({ length: diceCount }, () => rng.int(1, 6));
   return all.slice(0, count);
 }
 
-const draft = (s: KockiceState): KockiceState => ({ ...s, dice: [...s.dice], kept: [...s.kept], turns: [...s.turns] });
+const draft = (s: KockiceState): KockiceState => ({ ...s, dice: [...s.dice], kept: [...s.kept], turns: [...s.turns], boostersUsed: { ...s.boostersUsed } });
 
 export function buildKockiceResult(s: KockiceState): KockiceResult | null {
   if (s.status !== 'ended' || !s.endReason) return null;
@@ -126,7 +145,28 @@ export function applyKockiceAction(state: KockiceState, action: KockiceAction): 
       finish(s, 'raceEnded', events);
       return { ok: true, state: s, events };
 
+    case 'useBooster': {
+      const b = action.booster;
+      if (!s.rules.boosters.enabled || (b !== 'addTime' && b !== 'undo')) return reject(state, 'BOOSTER_DISABLED');
+      if (boosterLeft(state, b) === 0) return reject(state, 'BOOSTER_LIMIT');
+      if (b === 'undo') {
+        if (!s.bustUndo) return reject(state, 'NO_BUST');
+        Object.assign(s, s.bustUndo, { dice: [...s.bustUndo.dice], kept: [...s.bustUndo.kept], turns: [...s.bustUndo.turns] });
+        s.bustUndo = null;
+        s.chances += 1;
+        s.boostersUsed.undo += 1;
+        events.push({ type: 'boosterUsed', booster: b }, { type: 'secondChance', turn: s.turn, turnPoints: s.turnPoints });
+      } else {
+        const addedMs = s.rules.boosters.addTimeSec * 1000;
+        s.timeLimitMs += addedMs;
+        s.boostersUsed.addTime += 1;
+        events.push({ type: 'boosterUsed', booster: b }, { type: 'timeAdded', addedMs, timeLimitMs: s.timeLimitMs });
+      }
+      return { ok: true, state: s, events };
+    }
+
     case 'roll': {
+      s.bustUndo = null;
       let keptPoints = 0;
       if (s.phase === 'rolled') {
         if (action.keep.length === 0) return reject(state, 'MUST_KEEP');
@@ -144,7 +184,7 @@ export function applyKockiceAction(state: KockiceState, action: KockiceAction): 
         events.push({ type: 'hotDice', turnPoints: s.turnPoints });
       }
       s.rollInTurn += 1;
-      s.dice = rollDice(s.seed, s.turn, s.rollInTurn, diceCount - s.kept.length, diceCount);
+      s.dice = rollDice(s.seed, s.turn, s.rollInTurn, diceCount - s.kept.length, diceCount, s.chances);
       s.phase = 'rolled';
       events.push({ type: 'rolled', turn: s.turn, roll: s.rollInTurn, dice: [...s.dice], keptPoints, turnPoints: s.turnPoints });
       if (!hasScoring(s.dice, s.rules.scoring)) {
@@ -153,12 +193,15 @@ export function applyKockiceAction(state: KockiceState, action: KockiceAction): 
         s.busts += 1;
         events.push({ type: 'busted', turn: s.turn, lost, dice: [...s.dice] });
         endTurn(s, 0, true, events);
+        // druga šansa (booster) vraća stanje prije ovog bacanja, dok partija traje
+        if (s.status === 'playing' && boosterLeft(s, 'undo') > 0) s.bustUndo = snapshot(state);
       }
       return { ok: true, state: s, events };
     }
 
     case 'bank': {
       if (s.phase !== 'rolled') return reject(state, 'NOTHING_ROLLED');
+      s.bustUndo = null;
       if (action.keep.length === 0) return reject(state, 'MUST_KEEP');
       const k = keepPoints(s, action.keep);
       if (!k.ok) return reject(state, k.code);

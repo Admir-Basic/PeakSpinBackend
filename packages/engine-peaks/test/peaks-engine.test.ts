@@ -175,3 +175,28 @@ test('odustajanje i kraj utrke', () => {
   assert.equal(act(s, { type: 'forfeit', at: 5 }).s.endReason, 'forfeit');
   assert.equal(act(s, { type: 'raceEnd', at: 5 }).s.endReason, 'raceEnded');
 });
+
+test('boss lavina (A11): poslije N s bez poteza karta iz špila ide sama; isto sa i bez tick akcija', () => {
+  const rules: PeaksRules = { ...PEAKS_DEFAULT_RULES, boss: { avalancheSec: 10, fog: false } };
+  const tiles = [tile('a', 0, 0), tile('b', 3, 0)];
+  const s = table(tiles, { a: c(6), b: c(12) }, { main: [c(1)], deck: [c(9, 3), c(9, 2), c(3, 1)], rules });
+  // 25 s bez poteza: lavine u 10 s i 20 s, pa tek onda dodir na a (6 ne ide na 9 → pogrešan dodir)
+  const r = act(s, { type: 'tick', at: 25_000 });
+  const av = r.ev.filter((e) => e.type === 'avalanche');
+  assert.equal(av.length, 2);
+  assert.deepEqual(av.map((e) => (e.type === 'avalanche' ? e.at : 0)), [10_000, 20_000]);
+  assert.deepEqual(r.s.piles.main, [c(1), c(3, 1), c(9, 2)]);
+  assert.equal(r.s.moves, 0);
+  // bez ticka: ista lavina stigne uz sljedeću akciju
+  const direct = act(s, { type: 'playTile', at: 25_000, tileId: 'a' });
+  const viaTick = act(r.s, { type: 'playTile', at: 25_000, tileId: 'a' });
+  assert.deepEqual(direct.s.piles, viaTick.s.piles);
+  assert.equal(direct.s.score, viaTick.s.score);
+  // potez pomjera lavinu
+  const m = act(s, { type: 'draw', at: 8_000 });
+  assert.equal(act(m.s, { type: 'tick', at: 17_000 }).ev.some((e) => e.type === 'avalanche'), false);
+  assert.equal(act(m.s, { type: 'tick', at: 18_000 }).ev.some((e) => e.type === 'avalanche'), true);
+  // bez boss pravila nema lavine
+  const off = table(tiles, { a: c(6), b: c(12) }, { main: [c(1)] });
+  assert.equal(act(off, { type: 'tick', at: 60_000 }).ev.length, 0);
+});

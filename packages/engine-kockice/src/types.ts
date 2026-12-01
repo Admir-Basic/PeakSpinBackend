@@ -46,7 +46,18 @@ export interface KockiceState {
   hotDice: number;
   bestTurn: number;
   bonus: number;
+  /** potrošeni boosteri u partiji (PLAN A10) */
+  boostersUsed: { addTime: number; undo: number };
+  /** koliko puta je iskorištena druga šansa: ulazi u seed bacanja poslije nje (0 = isto kao bez boostera) */
+  chances: number;
+  /** stanje prije bacanja koje je donijelo pad (druga šansa ga vraća); null kad zadnja akcija nije bila pad */
+  bustUndo: KockiceSnapshot | null;
 }
+
+/** Dio stanja koji druga šansa vraća. */
+export type KockiceSnapshot = Pick<KockiceState, 'turn' | 'phase' | 'rollInTurn' | 'dice' | 'kept' | 'turnPoints' | 'total' | 'turns' | 'busts' | 'hotDice' | 'bestTurn'>;
+
+export type KockiceBooster = 'addTime' | 'undo';
 
 export type KockiceAction =
   | { type: 'start'; at: 0 }
@@ -54,6 +65,8 @@ export type KockiceAction =
   | { type: 'roll'; at: number; keep: number[] }
   /** izdvoji `keep` i upiši bodove poteza */
   | { type: 'bank'; at: number; keep: number[] }
+  /** booster (PLAN A10): +vrijeme ili druga šansa (poništi pad, kocke se bacaju ponovo) */
+  | { type: 'useBooster'; at: number; booster: KockiceBooster }
   | { type: 'tick'; at: number }
   | { type: 'forfeit'; at: number }
   /** utrka firstTarget: neko drugi je dostigao cilj */
@@ -68,7 +81,10 @@ export type KockiceRejectionCode =
   | 'BAD_KEEP' //        indeks ne postoji ili se ponavlja
   | 'NOT_SCORING' //     izdvojena kocka ne boduje
   | 'NOTHING_ROLLED' //  upis prije bacanja
-  | 'BELOW_OPENING'; //  prvi upis manji od turns.openingMin
+  | 'BELOW_OPENING' //   prvi upis manji od turns.openingMin
+  | 'BOOSTER_DISABLED'
+  | 'BOOSTER_LIMIT'
+  | 'NO_BUST'; //        druga šansa samo odmah poslije pada
 
 export type KockiceRejection = ActionRejection<KockiceRejectionCode>;
 
@@ -79,6 +95,10 @@ export type KockiceEvent =
   | { type: 'busted'; turn: number; lost: number; dice: number[] }
   | { type: 'banked'; turn: number; points: number; total: number }
   | { type: 'turnStarted'; turn: number }
+  | { type: 'boosterUsed'; booster: KockiceBooster }
+  | { type: 'timeAdded'; addedMs: number; timeLimitMs: number }
+  /** druga šansa: pad je poništen, potez se nastavlja (kocke se bacaju ponovo) */
+  | { type: 'secondChance'; turn: number; turnPoints: number }
   | { type: 'targetReached'; total: number; bonus: number }
   | { type: 'ended'; reason: KockiceEndReason; result: KockiceResult };
 

@@ -133,7 +133,7 @@ export class DailyService {
       layoutId: t.layoutId,
       layoutVersion: layout?.version,
       actions: input.actions,
-    });
+    }, undefined, 'challenge'); // izazov dana: pravila brze igre, ali bez boostera
     if (r.board !== board) throw new SoloError('INVALID_REPLAY', 'drugi način igre');
 
     await this.db.dailyAttempt.update({ where: { playerId_board_day: { playerId, board, day: t.day } }, data: { score: r.score, finishedAt: new Date() } });

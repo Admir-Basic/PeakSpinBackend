@@ -163,6 +163,31 @@ export const PeaksRulesSchema = z.object({
     .default({ pairPoints: 1000, specialPairPoints: 2000, comboWindowSec: 6, shuffles: 2, shufflePenalty: 2000, limitSec: 360, pairTimeBonusSec: 0 })
     .meta(m('Mahjong', 'Mahjong')),
 
+  /** boss nivo (PLAN A11): zadano isključeno, kampanja ga uključi kroz pravila nivoa */
+  boss: z
+    .object({
+      avalancheSec: z
+        .number()
+        .int()
+        .min(0)
+        .max(120)
+        .meta(
+          m('Boss: lavina', 'Boss: avalanche', {
+            unit: 's',
+            helpBs: 'TriPeaks, Golf i Piramida: ako ovoliko sekundi nema poteza, karta iz špila sama ode na odlagalište i prekine niz. 0 = isključeno.',
+            helpEn: 'TriPeaks, Golf and Pyramid: if no move is made for this many seconds, a stock card goes to the pile by itself and breaks the streak. 0 = off.',
+          }),
+        ),
+      fog: z.boolean().meta(
+        m('Boss: magla', 'Boss: fog', {
+          helpBs: 'Mahjong, Golf i Piramida: vide se samo slobodne karte / pločice, ostale su okrenute.',
+          helpEn: 'Mahjong, Golf and Pyramid: only free cards / tiles are shown, the rest are face down.',
+        }),
+      ),
+    })
+    .default({ avalancheSec: 0, fog: false })
+    .meta(m('Boss', 'Boss')),
+
   /** prepreke i specijalne karte iz rasporeda (PLAN A1.11); važi za TriPeaks, Golf i Piramidu */
   obstacles: z
     .object({

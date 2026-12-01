@@ -55,6 +55,7 @@ export function deal(rules: PeaksRules, seed: string, layout: PeaksLayout): Peak
     shufflesUsed: 0,
     lastPairAt: -1,
     clockMs: 0,
+    lastMoveAt: 0,
     streak: 0,
     maxStreak: 0,
     score: 0,

@@ -48,6 +48,14 @@ export const RewardRulesSchema = z.object({
     .max(100)
     .default(5)
     .meta(m('Pomoći na početku (novi igrač)', 'Starting hints (new player)', { unit: 'count', helpBs: 'Pomoć "pokaži potez" se troši; ovoliko dobija svaki novi nalog.', helpEn: 'The "show a move" hint is consumable; every new account gets this many.' })),
+  /** PLAN A10: boosteri na početku, od svake vrste (⏱, ↶, 🃏) */
+  boostersStart: z
+    .number()
+    .int()
+    .min(0)
+    .max(20)
+    .default(2)
+    .meta(m('Boosteri na početku (novi igrač, od svake vrste)', 'Starting boosters (new player, of each kind)', { unit: 'count' })),
   campaignThreeStarsHints: z
     .number()
     .int()
@@ -94,6 +102,7 @@ export const DEFAULT_REWARD_RULES: RewardRules = {
   raceWin: { coinsByPlayers: [40, 60, 60, 80, 80], xp: 25 },
   campaignFirstStar: { coins: 50, xp: 20 },
   hintsStart: 5,
+  boostersStart: 2,
   campaignThreeStarsHints: 1,
   offlineDailyCapCoins: 300,
   xpPerLevel: 100,

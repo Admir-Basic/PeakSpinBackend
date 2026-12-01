@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { m } from './meta';
-import { RoomRulesSchema, ruleSetSchema } from './common';
+import { GameBoostersSchema, RoomRulesSchema, ruleSetSchema } from './common';
 
 const points = (bs: string, en: string) => z.number().int().min(0).max(1_000_000).meta(m(bs, en, { unit: 'pts' }));
 const mult = (bs: string, en: string) => z.number().int().min(1).max(100).meta(m(bs, en, { unit: 'x' }));
@@ -22,6 +22,16 @@ export const KockiceRulesSchema = z
       six: mult('Šest istih (× tri iste)', 'Six of a kind (× three)'),
       straight: points('Skala 1–6', 'Straight 1–6'),
       threePairs: points('Tri para', 'Three pairs'),
+      /** boss nivo (PLAN A11): zabranjena trojka */
+      noTriples: z
+        .boolean()
+        .default(false)
+        .meta(
+          m('Boss: zabranjena trojka', 'Boss: no three of a kind', {
+            helpBs: 'Tri i više istih ne boduju kao kombinacija (jedinice i petice i dalje boduju same).',
+            helpEn: 'Three or more of a kind score nothing as a combination (ones and fives still score alone).',
+          }),
+        ),
     }),
 
     turns: z.object({
@@ -48,6 +58,8 @@ export const KockiceRulesSchema = z
     time: z.object({
       limitSec: z.number().int().min(30).max(3600).meta(m('Trajanje partije', 'Time limit', { unit: 's', lockedInRanked: true })),
     }),
+
+    boosters: GameBoostersSchema,
 
     race: z.object({
       endMode: z.enum(['timer', 'firstTarget']).meta(

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SPIDER_DEFAULT_RULES, SPIDER_MULTIPLAYER_RULES, SpiderRulesSchema, type SpiderRules } from '@peakspin/rules-schema';
+import { SPIDER_DEFAULT_RULES, SPIDER_MULTIPLAYER_RULES, SpiderRulesSchema, withBoosters, type SpiderRules } from '@peakspin/rules-schema';
 import { SpiderEngine, checkMove, runLength, type SpiderAction, type SpiderEvent, type SpiderState } from '@peakspin/engine-spider';
 import { playSpider } from '@peakspin/bots';
 
@@ -86,4 +86,34 @@ test('spider: bot igra ispravnim potezima, replay daje isto stanje', () => {
   let s = SpiderEngine.createGame({ rules: { ...SPIDER_DEFAULT_RULES, deal: { ...SPIDER_DEFAULT_RULES.deal, suits: 1 } }, seed: 'bot', setup: {} });
   for (const a of run.actions) s = act(s, a).s;
   assert.deepEqual(SpiderEngine.getResult(s), run.result);
+});
+
+test('spider boosteri (A10): druga šansa i bez običnih undo-a, +vrijeme, limit', () => {
+  const one = { ...SPIDER_MULTIPLAYER_RULES, deal: { ...SPIDER_MULTIPLAYER_RULES.deal, suits: 1 as const } };
+  const s = table([[C(5)], [C(4)]], { rules: withBoosters(one) });
+  const m = act(s, { type: 'move', at: 10, from: 1, to: 0 });
+  assert.equal(reject(m.s, { type: 'undo', at: 20 }), 'NO_UNDO');
+  const u = act(m.s, { type: 'useBooster', at: 20, booster: 'undo' });
+  assert.deepEqual(u.s.cols, s.cols);
+  assert.equal(reject(u.s, { type: 'useBooster', at: 30, booster: 'undo' }), 'BOOSTER_LIMIT');
+  const t = act(u.s, { type: 'useBooster', at: 30, booster: 'addTime' });
+  assert.equal(t.s.timeLimitMs, s.timeLimitMs + 15_000);
+  assert.equal(reject(table([[C(5)], [C(4)]], { rules: one }), { type: 'useBooster', at: 5, booster: 'addTime' }), 'BOOSTER_DISABLED');
+});
+
+test('spider boss (A11): poslije N poteza bez dijeljenja špil sam podijeli', () => {
+  const rules: SpiderRules = { ...SPIDER_DEFAULT_RULES, deal: { ...SPIDER_DEFAULT_RULES.deal, suits: 1 }, boss: { autoDealMoves: 2 } };
+  assert.ok(SpiderRulesSchema.safeParse(rules).success);
+  const stock = Array.from({ length: 10 }, (_, i) => C(2, 2 + (i % 4)));
+  const s = table([[C(6)], [C(9, 1), C(5)], [C(9, 2), C(4)]], { rules, stock });
+  const a = act(s, { type: 'move', at: 10, from: 1, to: 0 });
+  assert.equal(a.s.stock.length, 10);
+  const b = act(a.s, { type: 'move', at: 20, from: 2, to: 0 });
+  assert.equal(has(b.ev, 'dealt')?.auto, true);
+  assert.equal(b.s.stock.length, 0);
+  assert.equal(b.s.movesSinceDeal, 0);
+  // undo vraća i potez i samo dijeljenje
+  const u = act(b.s, { type: 'undo', at: 30 });
+  assert.equal(u.s.stock.length, 10);
+  assert.equal(u.s.movesSinceDeal, 1);
 });

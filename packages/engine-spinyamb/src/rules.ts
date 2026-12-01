@@ -26,6 +26,9 @@ export function newGame(rules: SpinYambRules, seed: string, setup: SpinYambSetup
     reelSpinCount: Array(n).fill(0),
     usedCombos: [],
     holdTurnsInRow: 0,
+    boostersUsed: { addTime: 0, undo: 0 },
+    extraRolls: 0,
+    addedMs: 0,
     holdLocked: false,
     roundScore: 0,
     totalScore: 0,
@@ -96,9 +99,18 @@ export function pickPoints(rules: SpinYambRules, combo: Combination, roll: numbe
   return { penaltyPercent, points: Math.round((combo.points * (100 - penaltyPercent)) / 100) };
 }
 
+/** Vrtnje u ovom potezu: pravilo + booster "+1 vrtnja". */
+export const rollLimit = (state: Pick<SpinYambState, 'rules' | 'extraRolls'>) => state.rules.rolls.maxRolls + (state.extraRolls ?? 0);
+
+/** Cilj runde važi: dovoljno bodova i (boss A11) upisana obavezna kombinacija. */
+export function roundGoalMet(state: Pick<SpinYambState, 'rules' | 'roundScore' | 'roundGoal' | 'usedCombos'>): boolean {
+  const req = state.rules.boss?.requiredCombo;
+  return state.roundScore >= state.roundGoal && (!req || state.usedCombos.includes(req));
+}
+
 /** Rok tajmera runde (ms od starta meča) ili null ako tajmer još nije krenuo. */
 export function timerDeadline(state: SpinYambState): number | null {
-  return state.roundTimerStartMs === null ? null : state.roundTimerStartMs + state.rules.timer.roundSec * 1000;
+  return state.roundTimerStartMs === null ? null : state.roundTimerStartMs + state.rules.timer.roundSec * 1000 + (state.addedMs ?? 0);
 }
 
 /** Bonus za preostale pune sekunde runde (daje se kad je cilj dostignut). */
@@ -112,7 +124,7 @@ export function timeBonus(state: SpinYambState): number {
 export function noOptionsLeft(state: SpinYambState): boolean {
   const enabled = state.rules.combinations.filter((c) => c.enabled);
   if (enabled.every((c) => state.usedCombos.includes(c.id))) return true;
-  return state.rollsThisTurn >= state.rules.rolls.maxRolls && availableCombinations(state).length === 0;
+  return state.rollsThisTurn >= rollLimit(state) && availableCombinations(state).length === 0;
 }
 
 /** Hold: može li se rolna zadržati/otpustiti. Vraća kod greške ili null. */

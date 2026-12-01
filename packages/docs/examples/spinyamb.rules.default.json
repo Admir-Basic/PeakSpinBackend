@@ -249,6 +249,17 @@
     ],
     "elimination": false
   },
+  "boosters": {
+    "enabled": false,
+    "maxPerMatch": {
+      "addTime": 1,
+      "undo": 1
+    },
+    "addTimeSec": 15
+  },
+  "boss": {
+    "requiredCombo": ""
+  },
   "room": {
     "minPlayers": 2,
     "maxPlayers": 6,

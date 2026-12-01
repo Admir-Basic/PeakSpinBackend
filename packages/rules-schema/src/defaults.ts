@@ -2,12 +2,15 @@
  * Default pravila (Pravilnik v1, 2026-11-24).
  * Ugrađena su u aplikaciju kao rezerva kad nema keširanih pravila sa servera.
  */
-import type { RoomRules } from './common';
+import type { GameBoosters, RoomRules } from './common';
 import type { PeaksRules } from './peaks';
 import type { SpinYambRules } from './spinyamb';
 import type { FreeCellRules } from './freecell';
 import type { KockiceRules } from './kockice';
 import type { SpiderRules } from './spider';
+
+/** boosteri za FreeCell, Spider, Kockice i Spin Yamb (PLAN A10): isključeni dok ih ne uključi `withBoosters` */
+export const DEFAULT_GAME_BOOSTERS: GameBoosters = { enabled: false, maxPerMatch: { addTime: 1, undo: 1 }, addTimeSec: 15 };
 
 export const DEFAULT_ROOM: RoomRules = {
   minPlayers: 2,
@@ -34,6 +37,7 @@ export const PEAKS_DEFAULT_RULES: PeaksRules = {
   pyramid: { kingAlone: true, pairWithPile: true, redeals: 1 },
   mahjong: { pairPoints: 1000, specialPairPoints: 2000, comboWindowSec: 6, shuffles: 2, shufflePenalty: 2000, limitSec: 360, pairTimeBonusSec: 0 },
   obstacles: { bombEndsGame: false, bombPenalty: 3000, goldPoints: 2000, clockSec: 10, wildCountsForStreak: true },
+  boss: { avalancheSec: 0, fog: false },
   room: DEFAULT_ROOM,
 };
 
@@ -90,6 +94,8 @@ export const SPINYAMB_DEFAULT_RULES: SpinYambRules = {
   },
   timer: { roundSec: 30, startsOn: 'firstSpin', timeBonusPerSecond: 10_000 },
   sync: { countdownSec: 3, intermissionSec: 10, startWhenAllReady: true, placementPointsEnabled: false, placementPoints: [6, 4, 3, 2, 1, 0], elimination: false },
+  boosters: DEFAULT_GAME_BOOSTERS,
+  boss: { requiredCombo: '' },
   room: DEFAULT_ROOM,
 };
 
@@ -108,6 +114,8 @@ export const FREECELL_DEFAULT_RULES: FreeCellRules = {
   play: { autoFoundation: true, fromFoundation: false, buildBy: 'alternate', emptyColumn: 'any', undos: 3 },
   scoring: { foundationPoints: 1000, comboWindowSec: 5, comboCap: 5, timeBonusPerSecond: 200, movesPar: 100, moveBonus: 300 },
   time: { limitSec: 480 },
+  boosters: DEFAULT_GAME_BOOSTERS,
+  boss: { lockedCellUntilHome: 0 },
   race: { endMode: 'timer' },
   room: DEFAULT_ROOM,
 };
@@ -118,10 +126,11 @@ export const FREECELL_MULTIPLAYER_RULES: FreeCellRules = { ...FREECELL_DEFAULT_R
 /** Kockice (PLAN A6): 6 kocki, 10 poteza, cilj 10.000. Isto i za utrku i turnir (nema pomagala). */
 export const KOCKICE_DEFAULT_RULES: KockiceRules = {
   dice: { count: 6 },
-  scoring: { single1: 100, single5: 50, triple1: 1000, tripleFace: 100, four: 2, five: 4, six: 8, straight: 1500, threePairs: 750 },
+  scoring: { single1: 100, single5: 50, triple1: 1000, tripleFace: 100, four: 2, five: 4, six: 8, straight: 1500, threePairs: 750, noTriples: false },
   turns: { count: 10, openingMin: 0 },
   target: { points: 10_000, bonusPerTurnLeft: 500 },
   time: { limitSec: 300 },
+  boosters: DEFAULT_GAME_BOOSTERS,
   race: { endMode: 'timer' },
   room: DEFAULT_ROOM,
 };
@@ -132,6 +141,8 @@ export const SPIDER_DEFAULT_RULES: SpiderRules = {
   play: { undos: 3 },
   scoring: { runPoints: 5000, revealPoints: 300, timeBonusPerSecond: 100, movesPar: 250, moveBonus: 100 },
   time: { limitSec: 900 },
+  boosters: DEFAULT_GAME_BOOSTERS,
+  boss: { autoDealMoves: 0 },
   race: { endMode: 'timer' },
   room: DEFAULT_ROOM,
 };

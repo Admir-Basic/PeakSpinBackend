@@ -26,6 +26,29 @@ export const GAME_MODES: Record<GameId, readonly GameMode[]> = {
 /** Modovi u kojima se dijele globalne nagrade i rejting: samo uz serversku validaciju. */
 export const RANKED_MODES: readonly GameMode[] = ['tournament'];
 
+/**
+ * Boosteri (PLAN A10) u igrama osim Peaksa: +vrijeme i druga šansa. Zadano isključeni; uključuje ih
+ * `withBoosters` samo za brzu igru i kampanju (utrka, turnir i izazov dana ih nemaju).
+ */
+export const GameBoostersSchema = z
+  .object({
+    enabled: z.boolean().meta(
+      m('Boosteri dozvoljeni', 'Boosters allowed', {
+        lockedInRanked: true,
+        helpBs: 'Brza igra i kampanja ih uključuju same; ovdje se mijenja samo koliko ih ide po partiji.',
+        helpEn: 'Quick play and campaign turn them on; here you only set how many per game.',
+      }),
+    ),
+    maxPerMatch: z.object({
+      addTime: z.number().int().min(0).max(10).meta(m('+ vrijeme po partiji', 'Add-time per game', { unit: 'count' })),
+      undo: z.number().int().min(0).max(10).meta(m('Druga šansa po partiji', 'Second chance per game', { unit: 'count' })),
+    }),
+    addTimeSec: z.number().int().min(1).max(120).meta(m('+ vrijeme (booster)', 'Add-time booster', { unit: 's' })),
+  })
+  .default({ enabled: false, maxPerMatch: { addTime: 1, undo: 1 }, addTimeSec: 15 })
+  .meta(m('Boosteri', 'Boosters'));
+export type GameBoosters = z.infer<typeof GameBoostersSchema>;
+
 export const RoomRulesSchema = z.object({
   minPlayers: z.number().int().min(2).max(6).meta(m('Min. igrača u sobi', 'Min players per room', { unit: 'players' })),
   maxPlayers: z.number().int().min(2).max(6).meta(m('Max. igrača u sobi', 'Max players per room', { unit: 'players' })),

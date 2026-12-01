@@ -85,9 +85,17 @@ export interface SpinYambState {
   rounds: RoundSummary[]; //        završene runde
   currentPicks: PickRecord[];
   allGoalsBonus: number;
+  /** potrošeni boosteri u partiji (PLAN A10) */
+  boostersUsed: { addTime: number; undo: number };
+  /** dodatne vrtnje u ovom potezu (booster "druga šansa" = +1 vrtnja) */
+  extraRolls: number;
+  /** dodano vrijeme runde (booster +vrijeme), ms */
+  addedMs: number;
 }
 
 // ─────────────────────────── Akcije ───────────────────────────
+
+export type SpinYambBooster = 'addTime' | 'undo';
 
 export type SpinYambAction =
   | { type: 'start'; at: 0 }
@@ -96,6 +104,8 @@ export type SpinYambAction =
   | { type: 'pick'; at: number; comboId: string }
   /** sljedeća runda; u multiplayeru je šalje server/host svima u isto vrijeme */
   | { type: 'nextRound'; at: number }
+  /** booster (PLAN A10): +vrijeme rundi ili +1 vrtnja u potezu */
+  | { type: 'useBooster'; at: number; booster: SpinYambBooster }
   | { type: 'tick'; at: number }
   | { type: 'forfeit'; at: number }
   /** eliminacija u multiplayeru (sync.elimination): šalje je samo host, između rundi, igraču sa najmanje bodova */
@@ -119,6 +129,8 @@ export type SpinYambRejectionCode =
   | 'COMBO_DISABLED'
   | 'COMBO_USED'
   | 'COMBO_NOT_MATCHED'
+  | 'BOOSTER_DISABLED'
+  | 'BOOSTER_LIMIT'
   | 'ROUND_NOT_OVER';
 
 export type SpinYambRejection = ActionRejection<SpinYambRejectionCode>;
@@ -132,6 +144,11 @@ export type SpinYambEvent =
   | { type: 'spun'; roll: number; reels: ReelValue[]; spunReels: number[] }
   | { type: 'holdChanged'; reel: number; held: boolean }
   | { type: 'holdLocked' }
+  | { type: 'boosterUsed'; booster: SpinYambBooster }
+  /** booster +vrijeme: novi rok runde (null dok tajmer nije krenuo) */
+  | { type: 'timeAdded'; addedMs: number; deadlineMs: number | null }
+  /** booster +1 vrtnja: koliko vrtnji ima ovaj potez */
+  | { type: 'extraRoll'; maxRolls: number }
   | { type: 'picked'; pick: PickRecord; roundScore: number; goalPercent: number }
   | { type: 'goalReached'; round: number; timeBonus: number }
   | { type: 'roundEnded'; summary: RoundSummary }

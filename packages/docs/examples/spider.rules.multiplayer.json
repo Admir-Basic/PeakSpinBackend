@@ -16,6 +16,17 @@
   "time": {
     "limitSec": 900
   },
+  "boosters": {
+    "enabled": false,
+    "maxPerMatch": {
+      "addTime": 1,
+      "undo": 1
+    },
+    "addTimeSec": 15
+  },
+  "boss": {
+    "autoDealMoves": 0
+  },
   "race": {
     "endMode": "timer"
   },

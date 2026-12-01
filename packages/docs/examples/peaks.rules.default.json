@@ -79,6 +79,10 @@
     "limitSec": 360,
     "pairTimeBonusSec": 0
   },
+  "boss": {
+    "avalancheSec": 0,
+    "fog": false
+  },
   "obstacles": {
     "bombEndsGame": false,
     "bombPenalty": 3000,

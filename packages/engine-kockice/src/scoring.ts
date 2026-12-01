@@ -22,7 +22,12 @@ export function scoreKeep(dice: readonly number[], s: Scoring): number | null {
   let points = 0;
   for (let f = 1; f <= 6; f++) {
     const n = c[f]!;
-    if (n >= 3) {
+    if (n >= 3 && s.noTriples) {
+      // boss: tri iste ne boduju kao kombinacija; jedinice i petice i dalje boduju same
+      if (f === 1) points += n * s.single1;
+      else if (f === 5) points += n * s.single5;
+      else return null;
+    } else if (n >= 3) {
       const base = f === 1 ? s.triple1 : f * s.tripleFace;
       points += base * (n === 3 ? 1 : n === 4 ? s.four : n === 5 ? s.five : s.six);
     } else if (f === 1) points += n * s.single1;

@@ -21,6 +21,17 @@
   "time": {
     "limitSec": 480
   },
+  "boosters": {
+    "enabled": false,
+    "maxPerMatch": {
+      "addTime": 1,
+      "undo": 1
+    },
+    "addTimeSec": 15
+  },
+  "boss": {
+    "lockedCellUntilHome": 0
+  },
   "race": {
     "endMode": "timer"
   },

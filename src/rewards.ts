@@ -1,4 +1,4 @@
-import { BoardIdSchema, DEFAULT_REWARD_RULES, RewardRulesSchema, energyNow, levelFromXp, type BoardId, type RewardRules } from '@peakspin/rules-schema';
+import { BoardIdSchema, DEFAULT_REWARD_RULES, RewardRulesSchema, boostersTotal, energyNow, levelFromXp, type BoardId, type RewardRules, type WalletBooster } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { displayName, type TokenService } from './auth/tokens';
@@ -12,6 +12,7 @@ export type RewardSource =
   | 'campaign-chapter'
   | 'campaign-3star'
   | 'hint-spend'
+  | 'booster-spend'
   | 'race'
   | 'mission'
   | 'achievement'
@@ -39,7 +40,22 @@ export interface RewardItem {
   xp: number;
   /** pomoći "pokaži potez" (PLAN A8.6) */
   hints?: number;
+  /** boosteri (PLAN A10) */
+  boosters?: Partial<Record<WalletBooster, number>>;
   reason: string;
+}
+
+/** Boosteri u novčaniku (PLAN A10). */
+export type WalletBoosters = Record<WalletBooster, number>;
+const BOOST_COLUMN = { addTime: 'boostAddTime', undo: 'boostUndo', wildToPile: 'boostWild' } as const;
+/** Prisma `increment` za kolone boostera (prazno kad nema ničega). */
+export function boosterIncrement(b: Partial<Record<WalletBooster, number>> | undefined, sign = 1): Record<string, { increment: number }> {
+  const out: Record<string, { increment: number }> = {};
+  for (const [k, col] of Object.entries(BOOST_COLUMN)) {
+    const n = (b?.[k as WalletBooster] ?? 0) * sign;
+    if (n) out[col] = { increment: n };
+  }
+  return out;
 }
 
 export interface Wallet {
@@ -59,6 +75,8 @@ export interface Wallet {
   noAds: boolean;
   /** promjene nadimka koje igrač ima (prva besplatna) */
   nameChanges: number;
+  /** boosteri (PLAN A10) */
+  boosters: WalletBoosters;
   level: number;
   xpIntoLevel: number;
   xpForNext: number;
@@ -67,9 +85,14 @@ export interface Wallet {
 /** Pravila nagrada koja trenutno važe (admin ih mijenja; RewardService ih drži ažurnim). */
 let current: RewardRules = DEFAULT_REWARD_RULES;
 export const currentRewardRules = () => current;
+/** boosteri novog igrača (PLAN A10): `boostersStart` od svake vrste */
+export const startBoosters = () => {
+  const n = current.boostersStart;
+  return { boostAddTime: n, boostUndo: n, boostWild: n };
+};
 
 export const walletOf = (
-  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean; nameChanges?: number },
+  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean; nameChanges?: number; boostAddTime?: number; boostUndo?: number; boostWild?: number },
   rules: RewardRules = current,
 ): Wallet => {
   const now = Date.now();
@@ -86,6 +109,7 @@ export const walletOf = (
     energyUnlimitedMs: until ? until - now : null,
     noAds: p.noAds ?? false,
     nameChanges: p.nameChanges ?? 1,
+    boosters: { addTime: p.boostAddTime ?? 0, undo: p.boostUndo ?? 0, wildToPile: p.boostWild ?? 0 },
     ...levelFromXp(p.xp, rules.xpPerLevel),
   };
 };
@@ -143,7 +167,10 @@ export class RewardService {
     let coins = items.reduce((n, i) => n + i.coins, 0);
     const xp = items.reduce((n, i) => n + i.xp, 0);
     const hints = items.reduce((n, i) => n + (i.hints ?? 0), 0);
-    const reasons = items.filter((i) => i.coins || i.xp || i.hints).map((i) => i.reason);
+    const boosters: WalletBoosters = { addTime: 0, undo: 0, wildToPile: 0 };
+    for (const i of items) for (const k of Object.keys(boosters) as WalletBooster[]) boosters[k] += i.boosters?.[k] ?? 0;
+    const hasBoosters = boostersTotal(boosters) > 0;
+    const reasons = items.filter((i) => i.coins || i.xp || i.hints || (i.boosters && boostersTotal(i.boosters) > 0)).map((i) => i.reason);
     try {
       const player = await this.db.$transaction(async (tx) => {
         if (CAPPED.includes(source) && coins > 0) {
@@ -151,8 +178,8 @@ export class RewardService {
           const today = await tx.rewardLedger.aggregate({ where: { playerId, source: { in: CAPPED }, createdAt: { gte: dayStart } }, _sum: { coins: true } });
           coins = Math.max(0, Math.min(coins, this.rules.offlineDailyCapCoins - (today._sum.coins ?? 0)));
         }
-        await tx.rewardLedger.create({ data: { playerId, source, sourceId, coins, xp, hints, reason: reasons.join(',') || 'none' } });
-        return tx.player.update({ where: { id: playerId }, data: { coins: { increment: coins }, xp: { increment: xp }, hints: { increment: hints } } });
+        await tx.rewardLedger.create({ data: { playerId, source, sourceId, coins, xp, hints, ...(hasBoosters ? { boosters } : {}), reason: reasons.join(',') || 'none' } });
+        return tx.player.update({ where: { id: playerId }, data: { coins: { increment: coins }, xp: { increment: xp }, hints: { increment: hints }, ...boosterIncrement(boosters) } });
       });
       if (xp > 0) await this.xpListener?.addPoints(playerId, xp).catch((e) => console.error('[league]', e));
       return { granted: { coins, xp, hints, reasons }, wallet: walletOf(player, this.rules) };
@@ -177,6 +204,31 @@ export class RewardService {
         const take = Math.min(used, p.hints);
         await tx.rewardLedger.create({ data: { playerId, source: 'hint-spend', sourceId, coins: 0, xp: 0, hints: -take, reason: 'hints' } });
         return tx.player.update({ where: { id: playerId }, data: { hints: { decrement: take } } });
+      });
+      return walletOf(player, this.rules);
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') return null;
+      throw e;
+    }
+  }
+
+  /**
+   * Potrošeni boosteri (PLAN A10): server ih izbroji u replayu (`countBoosters`) i oduzme (nikad ispod 0).
+   * `sourceId` je otisak partije, pa ponovno slanje istog rezultata ne troši dvaput.
+   */
+  async spendBoosters(playerId: string, sourceId: string, used: Partial<Record<WalletBooster, number>>): Promise<Wallet | null> {
+    if (boostersTotal(used) <= 0) return null;
+    try {
+      const player = await this.db.$transaction(async (tx) => {
+        const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
+        const have: WalletBoosters = { addTime: p.boostAddTime, undo: p.boostUndo, wildToPile: p.boostWild };
+        const take: WalletBoosters = { addTime: 0, undo: 0, wildToPile: 0 };
+        for (const k of Object.keys(take) as WalletBooster[]) take[k] = Math.min(used[k] ?? 0, have[k]);
+        const neg = Object.fromEntries(Object.entries(take).map(([k, v]) => [k, -v]));
+        // manjak (telefon je imao boostere koje server još nije upisao) ostaje zabilježen u razlogu
+        const short = boostersTotal(used) - boostersTotal(take);
+        await tx.rewardLedger.create({ data: { playerId, source: 'booster-spend', sourceId, coins: 0, xp: 0, hints: 0, boosters: neg, reason: short > 0 ? `boosters,short:${short}` : 'boosters' } });
+        return tx.player.update({ where: { id: playerId }, data: boosterIncrement(take, -1) });
       });
       return walletOf(player, this.rules);
     } catch (e) {

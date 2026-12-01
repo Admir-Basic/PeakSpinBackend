@@ -8,7 +8,7 @@ export * from './types';
 export * from './rules';
 export { applyFreeCellAction, checkMove, freeCellLegalActions, legalMoves } from './engine';
 
-export const FREECELL_ENGINE_VERSION = 2; // 2: buildBy (isti znak) i emptyColumn (samo K)
+export const FREECELL_ENGINE_VERSION = 3; // 2: buildBy (isti znak) i emptyColumn (samo K), 3: boosteri (A10) i boss zaključana ćelija (A11)
 
 export const FreeCellEngine: GameEngine<FreeCellRules, FreeCellSetup, FreeCellState, FreeCellAction, FreeCellEvent, FreeCellResult> = {
   gameId: 'freecell',

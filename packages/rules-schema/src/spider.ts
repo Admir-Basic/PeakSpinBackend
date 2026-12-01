@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { m } from './meta';
-import { RoomRulesSchema, ruleSetSchema } from './common';
+import { GameBoostersSchema, RoomRulesSchema, ruleSetSchema } from './common';
 
 const points = (bs: string, en: string) => z.number().int().min(0).max(1_000_000).meta(m(bs, en, { unit: 'pts' }));
 
@@ -39,6 +39,27 @@ export const SpiderRulesSchema = z
     time: z.object({
       limitSec: z.number().int().min(60).max(3600).meta(m('Trajanje partije', 'Time limit', { unit: 's', lockedInRanked: true })),
     }),
+
+    boosters: GameBoostersSchema,
+
+    /** boss nivo (PLAN A11): zadano isključeno, kampanja ga uključi kroz pravila nivoa */
+    boss: z
+      .object({
+        autoDealMoves: z
+          .number()
+          .int()
+          .min(0)
+          .max(200)
+          .meta(
+            m('Boss: pauk žuri', 'Boss: hasty spider', {
+              unit: 'count',
+              helpBs: 'Poslije ovoliko poteza bez dijeljenja špil sam podijeli (ako smije). 0 = isključeno.',
+              helpEn: 'After this many moves without a deal the stock deals by itself (when allowed). 0 = off.',
+            }),
+          ),
+      })
+      .default({ autoDealMoves: 0 })
+      .meta(m('Boss', 'Boss')),
 
     race: z.object({
       endMode: z.enum(['timer', 'firstSolve']).meta(

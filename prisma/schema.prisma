@@ -35,6 +35,10 @@ model Player {
   noAds       Boolean  @default(false)
   /// promjene nadimka koje igrač ima (prva besplatna; dalje kupovina "Promjena imena" u prodavnici)
   nameChanges Int      @default(1)
+  /// PLAN A10: boosteri (potrošni; ledger kao pomoć): ⏱ +vrijeme, ↶ druga šansa, 🃏 džoker
+  boostAddTime Int     @default(0)
+  boostUndo    Int     @default(0)
+  boostWild    Int     @default(0)
   /// medalja koju igrač bira da se prikazuje (id dostignuća); null = najbolja koju ima
   featuredMedal String?
   /// liga: 0 Bronza … 4 Dijamant (mijenja se na kraju sedmice)
@@ -293,6 +297,8 @@ model RewardLedger {
   hints     Int      @default(0)
   /// energija: + povrat, kupovina; − potrošeno (PLAN A9)
   energy    Int      @default(0)
+  /// boosteri (PLAN A10): { addTime, undo, wildToPile }, + dobijeni, − potrošeni; null = bez boostera
+  boosters  Json?
   reason    String
   createdAt DateTime @default(now())
 

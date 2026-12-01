@@ -6,7 +6,7 @@ import type { SpiderAction, SpiderEvent, SpiderResult, SpiderSetup, SpiderState 
 export * from './types';
 export { applySpiderAction, buildSpiderResult, canDeal, checkMove, dealSpider, fitsOn, legalMoves, rankOf, runLength, spiderLegalActions } from './engine';
 
-export const SPIDER_ENGINE_VERSION = 1;
+export const SPIDER_ENGINE_VERSION = 2; // 2: boosteri (A10) i boss pauk žuri (A11)
 
 export const SpiderEngine: GameEngine<SpiderRules, SpiderSetup, SpiderState, SpiderAction, SpiderEvent, SpiderResult> = {
   gameId: 'spider',

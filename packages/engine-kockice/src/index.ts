@@ -7,7 +7,7 @@ export * from './types';
 export * from './scoring';
 export { applyKockiceAction, buildKockiceResult, createKockice, kockiceLegalActions, rollDice } from './engine';
 
-export const KOCKICE_ENGINE_VERSION = 1;
+export const KOCKICE_ENGINE_VERSION = 2; // 2: boosteri (A10) i boss zabranjena trojka (A11)
 
 export const KockiceEngine: GameEngine<KockiceRules, KockiceSetup, KockiceState, KockiceAction, KockiceEvent, KockiceResult> = {
   gameId: 'kockice',

@@ -14,6 +14,11 @@ const count = (min: number, max: number, bs: string, en: string, help?: [string,
     .max(max)
     .meta(m(bs, en, { unit: 'count', ...(help ? { helpBs: help[0], helpEn: help[1] } : {}) }));
 
+const NO_BOOSTERS = { addTime: 0, undo: 0, wildToPile: 0 };
+const boosterPack = (coins: number, b: Partial<typeof NO_BOOSTERS>) => ({ coins, energy: 0, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 0, boosters: { ...NO_BOOSTERS, ...b } });
+/** paketi boostera za coinse (PLAN A10) */
+export const DEFAULT_SHOP_BOOSTERS = { boostTime: boosterPack(150, { addTime: 3 }), boostUndo: boosterPack(200, { undo: 3 }), boostWild: boosterPack(250, { wildToPile: 3 }) };
+
 /** Stavka prodavnice; labele nose naziv stavke, jer dashboard ugniježđene objekte crta bez podnaslova. */
 const shopItem = (bs: string, en: string) =>
   z
@@ -27,6 +32,14 @@ const shopItem = (bs: string, en: string) =>
       unlimitedMinutes: count(0, 24 * 60, `${bs}: neograničena ⚡ (minuta)`, `${en}: unlimited ⚡ (minutes)`).default(0),
       /** promjene nadimka (2026-11-30); dodano poslije: default 0 */
       nameChanges: count(0, 10, `${bs}: promjena imena`, `${en}: name changes`).default(0),
+      /** boosteri (PLAN A10); dodano poslije: default 0 */
+      boosters: z
+        .object({
+          addTime: count(0, 99, `${bs}: daje ⏱ +vrijeme`, `${en}: gives ⏱ add time`),
+          undo: count(0, 99, `${bs}: daje ↶ drugu šansu`, `${en}: gives ↶ second chance`),
+          wildToPile: count(0, 99, `${bs}: daje 🃏 džoker`, `${en}: gives 🃏 joker`),
+        })
+        .default({ addTime: 0, undo: 0, wildToPile: 0 }),
     })
     .meta(m(bs, en));
 export const ShopCoinItemSchema = shopItem('Stavka prodavnice', 'Shop item');
@@ -83,10 +96,10 @@ export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
 export const UNLIMITED_FOREVER_UNTIL = Date.UTC(9999, 11, 31);
 export const isUnlimitedForever = (msLeft: number | null) => msLeft !== null && msLeft > 10 * 365 * 24 * 3600_000;
 
-export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
+export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, boostersPerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
 
 /** Stavke prodavnice za coinse (id je stabilan: aplikacija i server ga koriste). */
-export const SHOP_COIN_ITEM_IDS = ['energy1', 'energyRefill', 'hints3', 'unlimited1h', 'nameChange'] as const;
+export const SHOP_COIN_ITEM_IDS = ['energy1', 'energyRefill', 'hints3', 'unlimited1h', 'nameChange', 'boostTime', 'boostUndo', 'boostWild'] as const;
 export type ShopCoinItemId = (typeof SHOP_COIN_ITEM_IDS)[number];
 
 export const EconomyRulesSchema = z
@@ -111,8 +124,12 @@ export const EconomyRulesSchema = z
         energy1: shopItem('Prodavnica paket ⚡', 'Shop ⚡ pack'),
         energyRefill: shopItem('Prodavnica dopuna ⚡', 'Shop energy refill'),
         hints3: shopItem('Prodavnica paket 💡', 'Shop hint pack'),
-        unlimited1h: shopItem('Prodavnica neograničena ⚡', 'Shop unlimited ⚡').default({ coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60, nameChanges: 0 }),
-        nameChange: shopItem('Prodavnica promjena imena', 'Shop name change').default({ coins: 1500, energy: 0, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 1 }),
+        unlimited1h: shopItem('Prodavnica neograničena ⚡', 'Shop unlimited ⚡').default({ coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60, nameChanges: 0, boosters: NO_BOOSTERS }),
+        nameChange: shopItem('Prodavnica promjena imena', 'Shop name change').default({ coins: 1500, energy: 0, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 1, boosters: NO_BOOSTERS }),
+        /** boosteri (PLAN A10): po 3 za coinse */
+        boostTime: shopItem('Prodavnica 3 × ⏱', 'Shop 3 × ⏱').default(DEFAULT_SHOP_BOOSTERS.boostTime),
+        boostUndo: shopItem('Prodavnica 3 × ↶', 'Shop 3 × ↶').default(DEFAULT_SHOP_BOOSTERS.boostUndo),
+        boostWild: shopItem('Prodavnica 3 × 🃏', 'Shop 3 × 🃏').default(DEFAULT_SHOP_BOOSTERS.boostWild),
       })
       .meta(m('Prodavnica za coinse', 'Coin shop')),
     /** PLAN A9.3: reklame (AdMob); nagradu za nagrađenu reklamu upisuje server (SSV) */
@@ -127,6 +144,8 @@ export const EconomyRulesSchema = z
           'Na ekranu rezultata solo partije ili nivoa kampanje; udvostruči coinse te partije (zadnjih 15 min).',
           'On the result screen of a solo game or campaign level; doubles the coins of that game (last 15 min).',
         ]),
+        /** dodano poslije (boosteri, PLAN A10): default za stara snimljena pravila */
+        boostersPerDay: count(0, 50, 'Reklama za +1 booster: puta dnevno', 'Ad for +1 booster: times per day').default(3),
         interstitialEveryGames: count(1, 50, 'Međureklama: najviše jedna na ovoliko završenih partija', 'Interstitial: at most one per this many finished games'),
         interstitialMinSeconds: count(0, 3600, 'Međureklama: najmanje sekundi između dvije', 'Interstitial: minimum seconds between two'),
         interstitialGraceGames: count(0, 100, 'Međureklama: ne u prvih ovoliko partija novog igrača', 'Interstitial: not in the first games of a new player'),
@@ -170,11 +189,12 @@ export const DEFAULT_ECONOMY_RULES: EconomyRules = {
   onlineCost: 5,
   onlineWinnerRefund: true,
   shop: {
-    energy1: { coins: 80, energy: 5, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 0 },
-    energyRefill: { coins: 300, energy: 0, hints: 0, refill: true, unlimitedMinutes: 0, nameChanges: 0 },
-    hints3: { coins: 250, energy: 0, hints: 3, refill: false, unlimitedMinutes: 0, nameChanges: 0 },
-    unlimited1h: { coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60, nameChanges: 0 },
-    nameChange: { coins: 1500, energy: 0, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 1 },
+    energy1: { coins: 80, energy: 5, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 0, boosters: NO_BOOSTERS },
+    energyRefill: { coins: 300, energy: 0, hints: 0, refill: true, unlimitedMinutes: 0, nameChanges: 0, boosters: NO_BOOSTERS },
+    hints3: { coins: 250, energy: 0, hints: 3, refill: false, unlimitedMinutes: 0, nameChanges: 0, boosters: NO_BOOSTERS },
+    unlimited1h: { coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60, nameChanges: 0, boosters: NO_BOOSTERS },
+    nameChange: { coins: 1500, energy: 0, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 1, boosters: NO_BOOSTERS },
+    ...DEFAULT_SHOP_BOOSTERS,
   },
   ads: DEFAULT_ADS,
   store: DEFAULT_STORE_PRODUCTS,

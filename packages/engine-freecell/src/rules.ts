@@ -34,6 +34,7 @@ export function dealFreeCell(rules: FreeCellRules, seed: string): FreeCellState 
     maxCombo: 0,
     lastHomeAt: -1,
     undosUsed: 0,
+    boostersUsed: { addTime: 0, undo: 0 },
     history: [],
     bonus: { time: 0, moves: 0 },
   };
@@ -58,9 +59,18 @@ export function runLength(col: readonly CardId[], buildBy: 'alternate' | 'suit' 
   return n;
 }
 
+/** Boss (PLAN A11): zadnja ćelija je zaključana dok `boss.lockedCellUntilHome` karata ne ode u kuće. */
+export function cellLocked(s: Pick<FreeCellState, 'cells' | 'home'> & { rules?: { boss?: { lockedCellUntilHome: number } } }, i: number): boolean {
+  const need = s.rules?.boss?.lockedCellUntilHome ?? 0;
+  return need > 0 && i === s.cells.length - 1 && s.home.reduce((a, b) => a + b, 0) < need;
+}
+
 /** Najduži niz koji se može prenijeti: (slobodne ćelije + 1) × 2^(prazne kolone), bez prazne kolone-odredišta. */
-export function maxMovable(s: Pick<FreeCellState, 'cols' | 'cells'> & { rules?: { play: { emptyColumn?: 'any' | 'king' } } }, toEmptyCol: boolean): number {
-  const freeCells = s.cells.filter((c) => c === null).length;
+export function maxMovable(
+  s: Pick<FreeCellState, 'cols' | 'cells'> & { home?: number[]; rules?: { play: { emptyColumn?: 'any' | 'king' }; boss?: { lockedCellUntilHome: number } } },
+  toEmptyCol: boolean,
+): number {
+  const freeCells = s.cells.filter((c, i) => c === null && !(s.home && cellLocked({ cells: s.cells, home: s.home, rules: s.rules }, i))).length;
   // emptyColumn = king: prazna kolona prima samo K, pa ne služi kao privremeno mjesto za niz
   const emptyCols = s.rules?.play.emptyColumn === 'king' ? 0 : s.cols.filter((c) => c.length === 0).length - (toEmptyCol ? 1 : 0);
   return (freeCells + 1) * 2 ** Math.max(0, emptyCols);

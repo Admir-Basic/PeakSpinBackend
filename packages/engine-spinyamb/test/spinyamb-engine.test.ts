@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SPINYAMB_DEFAULT_RULES as R, SPINYAMB_MULTIPLAYER_RULES as MP, type SpinYambRules } from '@peakspin/rules-schema';
+import { SPINYAMB_DEFAULT_RULES as R, SPINYAMB_MULTIPLAYER_RULES as MP, SpinYambRulesSchema, withBoosters, type SpinYambRules } from '@peakspin/rules-schema';
 import {
   SpinYambEngine,
   isRoundFinishedForAll,
@@ -239,4 +239,31 @@ test('konačni poredak: po ukupnim bodovima ili po bodovima za plasman', () => {
   const r = raceRanking(byPlace, ps);
   assert.equal(r[0]!.playerId, 'a');
   assert.equal(r[0]!.totalPlacementPoints, 10);
+});
+
+test('boosteri (A10): +1 vrtnja u potezu, +vrijeme rundi, samo kad su uključeni, limit', () => {
+  assert.equal(code(rolled(start(), YAMB), { type: 'useBooster', at: 1500, booster: 'undo' }), 'BOOSTER_DISABLED');
+  let s = start(withBoosters(R));
+  for (let i = 1; i <= 3; i++) s = act(s, { type: 'spin', at: i * 100 }).s;
+  if (s.phase !== 'rolled') return;
+  assert.equal(code(s, { type: 'spin', at: 500 }), 'NO_ROLLS_LEFT');
+  const x = act(s, { type: 'useBooster', at: 500, booster: 'undo' });
+  assert.equal(has(x.ev, 'extraRoll').maxRolls, 4);
+  const sp = act(x.s, { type: 'spin', at: 600 });
+  assert.equal(sp.s.rollsThisTurn, 4);
+  assert.equal(code(sp.s, { type: 'useBooster', at: 700, booster: 'undo' }), 'BOOSTER_LIMIT');
+  const before = sp.s.roundTimerStartMs! + R.timer.roundSec * 1000;
+  const t = act(sp.s, { type: 'useBooster', at: 700, booster: 'addTime' });
+  assert.equal(has(t.ev, 'timeAdded').deadlineMs, before + 15_000);
+});
+
+test('boss (A11): cilj runde važi tek uz obaveznu kombinaciju', () => {
+  const rules: SpinYambRules = { ...R, rounds: { ...R.rounds, goalBase: 100_000 }, boss: { requiredCombo: 'chance' } };
+  assert.ok(SpinYambRulesSchema.safeParse(rules).success);
+  assert.equal(SpinYambRulesSchema.safeParse({ ...rules, boss: { requiredCombo: 'nema' } }).success, false);
+  const a = act(rolled(start(rules), YAMB), { type: 'pick', at: 1500, comboId: 'yamb' });
+  assert.equal(a.s.phase, 'awaitingSpin'); // bodova dosta, ali nema obavezne kombinacije
+  const b = act(rolled(a.s, ['s1', 's2', 's3', 's4', 's5'], 1, 2000), { type: 'pick', at: 2000, comboId: 'chance' });
+  assert.equal(b.s.phase, 'roundOver');
+  assert.equal(b.s.rounds[0]!.goalReached, true);
 });

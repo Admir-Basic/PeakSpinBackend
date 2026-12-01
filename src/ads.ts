@@ -1,10 +1,10 @@
-import { energyChange } from '@peakspin/rules-schema';
+import { energyChange, type WalletBooster } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { createPublicKey, randomUUID, verify, type KeyObject } from 'node:crypto';
 import { z } from 'zod';
 import type { TokenService } from './auth/tokens';
 import { Prisma, type Db } from './db';
-import { currentRewardRules, walletOf, type Wallet } from './rewards';
+import { boosterIncrement, currentRewardRules, walletOf, type Wallet } from './rewards';
 
 /**
  * Nagrađene reklame (PLAN A9.3). Nagradu upisuje samo server: AdMob poslije odgledane reklame pozove
@@ -14,7 +14,9 @@ import { currentRewardRules, walletOf, type Wallet } from './rewards';
  * Vrste (`custom_data`): `energy` (+`ads.energyAmount` ⚡), `hints` (+1 💡), `coins2x` (udvostruči coinse zadnje solo / kampanjske
  * partije u 15 min; jednom po partiji).
  */
-export const AD_KINDS = ['energy', 'hints', 'coins2x'] as const;
+export const AD_KINDS = ['energy', 'hints', 'coins2x', 'boostTime', 'boostUndo', 'boostWild'] as const;
+/** reklama za booster (PLAN A10): +1 izabrani booster; sve tri vrste dijele `ads.boostersPerDay` */
+const BOOST_AD: Partial<Record<AdKind, WalletBooster>> = { boostTime: 'addTime', boostUndo: 'undo', boostWild: 'wildToPile' };
 export type AdKind = (typeof AD_KINDS)[number];
 
 type Tx = Prisma.TransactionClient;
@@ -77,12 +79,14 @@ export class AdService {
 
   private limit(kind: AdKind) {
     const A = econ().ads;
+    if (BOOST_AD[kind]) return A.boostersPerDay;
     return kind === 'energy' ? A.energyPerDay : kind === 'hints' ? A.hintsPerDay : A.coinsDoublePerDay;
   }
 
   private async usedToday(tx: Tx | Db, playerId: string, kind: AdKind) {
     const since = dayStart();
     if (kind === 'coins2x') return tx.rewardLedger.count({ where: { playerId, source: 'ad-double', createdAt: { gte: since } } });
+    if (BOOST_AD[kind]) return tx.rewardLedger.count({ where: { playerId, source: 'ad', reason: { in: ['ad:boostTime', 'ad:boostUndo', 'ad:boostWild'] }, createdAt: { gte: since } } });
     return tx.rewardLedger.count({ where: { playerId, source: 'ad', reason: `ad:${kind}`, createdAt: { gte: since } } });
   }
 
@@ -110,6 +114,12 @@ export class AdService {
             const c = energyChange(p.energy, p.energyAt.getTime(), Date.now(), econ().ads.energyAmount, econ());
             await tx.rewardLedger.create({ data: { playerId, source: 'ad', sourceId: transactionId, coins: 0, xp: 0, hints: 0, energy: c.applied, reason: 'ad:energy' } });
             await tx.player.update({ where: { id: playerId }, data: { energy: c.energy, energyAt: new Date(c.at) } });
+            return true;
+          }
+          const boost = BOOST_AD[kind];
+          if (boost) {
+            await tx.rewardLedger.create({ data: { playerId, source: 'ad', sourceId: transactionId, coins: 0, xp: 0, hints: 0, energy: 0, boosters: { [boost]: 1 }, reason: `ad:${kind}` } });
+            await tx.player.update({ where: { id: playerId }, data: boosterIncrement({ [boost]: 1 }) });
             return true;
           }
           if (kind === 'hints') {

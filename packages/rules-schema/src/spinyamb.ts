@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { LocalizedTextSchema, m } from './meta';
-import { RoomRulesSchema, ruleSetSchema } from './common';
+import { GameBoostersSchema, RoomRulesSchema, ruleSetSchema } from './common';
 
 export const SymbolIdSchema = z.string().regex(/^[a-z0-9_]+$/);
 export type SymbolId = z.infer<typeof SymbolIdSchema>;
@@ -133,6 +133,24 @@ export const SpinYambRulesSchema = z
         ),
     }),
 
+    boosters: GameBoostersSchema,
+
+    /** boss nivo (PLAN A11): zadano isključeno, kampanja ga uključi kroz pravila nivoa */
+    boss: z
+      .object({
+        requiredCombo: z
+          .string()
+          .max(40)
+          .meta(
+            m('Boss: obavezna kombinacija', 'Boss: required combination', {
+              helpBs: 'Id kombinacije koja mora biti upisana u rundi da bi cilj runde važio. Prazno = isključeno.',
+              helpEn: 'Id of the combination that must be scored in a round for the round goal to count. Empty = off.',
+            }),
+          ),
+      })
+      .default({ requiredCombo: '' })
+      .meta(m('Boss', 'Boss')),
+
     room: RoomRulesSchema,
   })
   .superRefine((r, ctx) => {
@@ -145,6 +163,7 @@ export const SpinYambRulesSchema = z
     if (r.rounds.goalIncreasePercent.length !== r.rounds.count) issue(['rounds', 'goalIncreasePercent'], 'Dužina mora biti jednaka broju rundi');
     if (r.hold.maxHeldReels > r.reels.count) issue(['hold', 'maxHeldReels'], 'Ne može biti više od broja rolni');
     if (r.room.minPlayers > r.room.maxPlayers) issue(['room', 'minPlayers'], 'minPlayers > maxPlayers');
+    if (r.boss.requiredCombo && !r.combinations.some((c) => c.id === r.boss.requiredCombo && c.enabled)) issue(['boss', 'requiredCombo'], 'Nepoznata ili isključena kombinacija');
     if (r.sync.placementPoints.length !== r.room.maxPlayers) issue(['sync', 'placementPoints'], 'Dužina mora biti jednaka room.maxPlayers');
 
     const comboIds = new Set<string>();

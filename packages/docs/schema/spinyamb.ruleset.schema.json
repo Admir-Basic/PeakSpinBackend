@@ -750,6 +750,113 @@
             "placementPoints"
           ]
         },
+        "boosters": {
+          "default": {
+            "enabled": false,
+            "maxPerMatch": {
+              "addTime": 1,
+              "undo": 1
+            },
+            "addTimeSec": 15
+          },
+          "title": "Boosters",
+          "label": {
+            "bs": "Boosteri",
+            "en": "Boosters"
+          },
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "title": "Boosters allowed",
+              "label": {
+                "bs": "Boosteri dozvoljeni",
+                "en": "Boosters allowed"
+              },
+              "help": {
+                "bs": "Brza igra i kampanja ih uključuju same; ovdje se mijenja samo koliko ih ide po partiji.",
+                "en": "Quick play and campaign turn them on; here you only set how many per game."
+              },
+              "lockedInRanked": true
+            },
+            "maxPerMatch": {
+              "type": "object",
+              "properties": {
+                "addTime": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10,
+                  "title": "Add-time per game",
+                  "label": {
+                    "bs": "+ vrijeme po partiji",
+                    "en": "Add-time per game"
+                  },
+                  "unit": "count"
+                },
+                "undo": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10,
+                  "title": "Second chance per game",
+                  "label": {
+                    "bs": "Druga šansa po partiji",
+                    "en": "Second chance per game"
+                  },
+                  "unit": "count"
+                }
+              },
+              "required": [
+                "addTime",
+                "undo"
+              ]
+            },
+            "addTimeSec": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120,
+              "title": "Add-time booster",
+              "label": {
+                "bs": "+ vrijeme (booster)",
+                "en": "Add-time booster"
+              },
+              "unit": "s"
+            }
+          },
+          "required": [
+            "enabled",
+            "maxPerMatch",
+            "addTimeSec"
+          ]
+        },
+        "boss": {
+          "default": {
+            "requiredCombo": ""
+          },
+          "title": "Boss",
+          "label": {
+            "bs": "Boss",
+            "en": "Boss"
+          },
+          "type": "object",
+          "properties": {
+            "requiredCombo": {
+              "type": "string",
+              "maxLength": 40,
+              "title": "Boss: required combination",
+              "label": {
+                "bs": "Boss: obavezna kombinacija",
+                "en": "Boss: required combination"
+              },
+              "help": {
+                "bs": "Id kombinacije koja mora biti upisana u rundi da bi cilj runde važio. Prazno = isključeno.",
+                "en": "Id of the combination that must be scored in a round for the round goal to count. Empty = off."
+              }
+            }
+          },
+          "required": [
+            "requiredCombo"
+          ]
+        },
         "room": {
           "type": "object",
           "properties": {

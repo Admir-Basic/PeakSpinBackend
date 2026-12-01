@@ -17,6 +17,9 @@ import {
   SpinYambPlayModeSchema,
   spinYambBoard,
   withSpinYambMode,
+  withBoosters,
+  countBoosters,
+  boostersTotal,
   difficultyBoard,
   withFreeCellDifficulty,
   withSpiderDifficulty,
@@ -107,16 +110,19 @@ export class SoloService {
   private rules(gameId: 'spider', id: string, v: number, mode?: GameMode): SpiderRules;
   private rules(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider', id: string, version: number, mode: GameMode = 'quick'): PeaksRules | SpinYambRules | FreeCellRules | KockiceRules | SpiderRules {
     // 'builtin' = ugrađena pravila (isto u aplikaciji); FreeCell turnir ih ima bez undo
-    if (id === 'builtin') return builtinRules(gameId, mode);
+    // boosteri (PLAN A10) samo u brzoj igri; izazov dana i turnir ih nemaju (`withBoosters` ih za druge modove ne uključuje)
+    if (id === 'builtin') return withBoosters(builtinRules(gameId, mode), mode);
+    let r: PeaksRules | SpinYambRules | FreeCellRules | KockiceRules | SpiderRules;
     try {
       const rs = this.content.getRuleSet(id, version);
       if (rs.game !== gameId) throw new Error();
-      if (gameId === 'kockice') return KockiceRulesSchema.parse(rs.rules);
-      if (gameId === 'spider') return SpiderRulesSchema.parse(rs.rules);
-      return gameId === 'peaks' ? PeaksRulesSchema.parse(rs.rules) : gameId === 'freecell' ? FreeCellRulesSchema.parse(rs.rules) : SpinYambRulesSchema.parse(rs.rules);
+      if (gameId === 'kockice') r = KockiceRulesSchema.parse(rs.rules);
+      else if (gameId === 'spider') r = SpiderRulesSchema.parse(rs.rules);
+      else r = gameId === 'peaks' ? PeaksRulesSchema.parse(rs.rules) : gameId === 'freecell' ? FreeCellRulesSchema.parse(rs.rules) : SpinYambRulesSchema.parse(rs.rules);
     } catch {
       throw new SoloError('UNKNOWN_RULES', `Nema pravila ${id} v${version}`);
     }
+    return withBoosters(r, mode);
   }
 
   /** Ponovo odigra partiju; vraća bodove i činjenice za nagrade i misije. `layout` = snimak (turnir). */
@@ -230,7 +236,9 @@ export class SoloService {
     const { granted, wallet } = await this.rewards.grant(playerId, ranked ? 'solo' : 'offline', `${input.gameId}:${input.seed}`, this.rewards.gameItems(input.gameId, r));
     await this.activity?.played(playerId, { game: board, mode: ranked ? 'solo' : 'offline', won: wonOf(r), score: r.score, ref: `solo:${input.gameId}:${input.seed}:${hashJson(input.actions)}` });
     let leaderboard = false;
-    if (ranked && !suspicious) {
+    // partija sa boosterom ne ide na rang listu (kao ni partija sa pomoći)
+    const boostersUsed = countBoosters(input.actions);
+    if (ranked && !suspicious && boostersTotal(boostersUsed) === 0) {
       try {
         await this.db.scoreEntry.create({ data: { playerId, gameId: board, score: r.score, seed: input.seed } });
         leaderboard = true;
@@ -243,7 +251,8 @@ export class SoloService {
     if (this.progress && (granted.coins > 0 || granted.xp > 0)) completed = await this.progress.record(playerId, r);
     // pomoć je potrošna (PLAN A8.6); partija sa pomoći nikad nema kartu, pa ne ide na rang listu
     const spent = input.hintsUsed ? await this.rewards.spendHints(playerId, `solo:${input.gameId}:${input.seed}:${hashJson(input.actions)}`, input.hintsUsed) : null;
-    const after = completed.length ? walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } })) : (spent ?? wallet);
+    const spentBoosters = await this.rewards.spendBoosters(playerId, `solo:${input.gameId}:${input.seed}:${hashJson(input.actions)}`, boostersUsed);
+    const after = completed.length || (spent && spentBoosters) ? walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } })) : (spentBoosters ?? spent ?? wallet);
     return { score: r.score, granted, wallet: after, leaderboard, completed };
   }
 }
