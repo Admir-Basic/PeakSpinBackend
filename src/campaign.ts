@@ -196,10 +196,11 @@ export class CampaignService {
     let granted: Granted | undefined;
     let wallet: Wallet | undefined;
     let chapterDone: string | null = null;
+    let chapterFinished = false;
     if (this.rewards) {
       const facts = missionFacts(engine, result);
       const add = (g: { granted: Granted; wallet: Wallet }) => {
-        granted = granted ? { coins: granted.coins + g.granted.coins, xp: granted.xp + g.granted.xp, hints: granted.hints + g.granted.hints, reasons: [...granted.reasons, ...g.granted.reasons] } : g.granted;
+        granted = granted ? { coins: granted.coins + g.granted.coins, xp: granted.xp + g.granted.xp, hints: granted.hints + g.granted.hints, reasons: [...granted.reasons, ...g.granted.reasons], ...(granted.themes || g.granted.themes ? { themes: [...(granted.themes ?? []), ...(g.granted.themes ?? [])] } : {}) } : g.granted;
         wallet = g.wallet;
       };
       add(await this.rewards.grant(playerId, 'campaign', `${ref}:${input.seed}`, this.rewards.gameItems(engine, facts)));
@@ -213,11 +214,21 @@ export class CampaignService {
         const rows = await this.db.campaignProgress.findMany({ where: { playerId, game, levelId: { in: chapter.levels.map((l) => l.id) } } });
         const map = Object.fromEntries(rows.map((r) => [r.levelId, { levelId: r.levelId, levelVersion: r.levelVersion, stars: r.stars, bestScore: r.bestScore, won: r.cleared }]));
         if (chapterComplete(chapter, map)) {
+          chapterFinished = true;
           const r = chapter.reward;
-          const g = await this.rewards.grant(playerId, 'campaign-chapter', `${campaign.id}:${chapter.id}`, [{ coins: r.coins, xp: r.xp, hints: r.hints, reason: 'chapter' }]);
+          const g = await this.rewards.grant(playerId, 'campaign-chapter', `${campaign.id}:${chapter.id}`, [{ coins: r.coins, xp: r.xp, hints: r.hints, ...(r.theme ? { themes: [r.theme] } : {}), reason: 'chapter' }]);
           if (g.granted.reasons.includes('chapter')) chapterDone = chapter.id;
           add(g);
         }
+      }
+    }
+    // završeno poglavlje: proba teme poglavlja (PLAN A12.3), jednom po temi (i za poglavlje završeno prije ove mogućnosti)
+    let themeTrial: { theme: string; ms: number } | null = null;
+    if (chapterFinished && chapter.theme && this.energy) {
+      const tr = await this.energy.trialTheme(playerId, chapter.theme);
+      if (tr) {
+        themeTrial = { theme: tr.theme, ms: tr.ms };
+        wallet = tr.wallet;
       }
     }
     // potrošene pomoći: otisak partije (fiksni seed se ponavlja, replay ne)
@@ -240,7 +251,7 @@ export class CampaignService {
     if (this.missions && (fresh || newStars > 0 || chaptersCompleted || perfectLevels))
       completed = await this.missions.record(playerId, { ...missionFacts(engine, result), newStars, chaptersCompleted, perfectLevels, countsAsGame: fresh });
     if (completed.length) wallet = walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } }));
-    return { game, levelId: level.id, progress: toRow(row), score, stars, cleared, won, passed: won, improved: better, granted, wallet, completed, chapterCompleted: chapterDone, energyRefunded };
+    return { game, levelId: level.id, progress: toRow(row), score, stars, cleared, won, passed: won, improved: better, granted, wallet, completed, chapterCompleted: chapterDone, themeTrial, energyRefunded };
   }
 
   /** Napredak igrača; bez `game` samo Peaks i Mahjong (stara aplikacija), `all` = sve igre. */

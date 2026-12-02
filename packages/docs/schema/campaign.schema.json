@@ -710,6 +710,18 @@
                       "text"
                     ]
                   }
+                },
+                "boss": {
+                  "title": "Boss level",
+                  "label": {
+                    "bs": "Boss nivo",
+                    "en": "Boss level"
+                  },
+                  "help": {
+                    "bs": "Pravilo bossa ide u izmjenu pravila (npr. boss.avalancheSec, scoring.noTriples).",
+                    "en": "The boss rule goes into the rules override (e.g. boss.avalancheSec, scoring.noTriples)."
+                  },
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -760,8 +772,40 @@
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 9007199254740991
+              },
+              "theme": {
+                "title": "Theme (reward)",
+                "label": {
+                  "bs": "Tema (nagrada)",
+                  "en": "Theme (reward)"
+                },
+                "help": {
+                  "bs": "Završeno poglavlje daje ovu temu zauvijek (npr. zadnje poglavlje kampanje).",
+                  "en": "Finishing the chapter gives this theme for good (e.g. the last chapter of a campaign)."
+                },
+                "type": "string",
+                "enum": [
+                  "classic",
+                  "ice"
+                ]
               }
             }
+          },
+          "theme": {
+            "title": "Chapter theme",
+            "label": {
+              "bs": "Tema poglavlja",
+              "en": "Chapter theme"
+            },
+            "help": {
+              "bs": "Poglavlje se igra u ovoj temi (karte i sto); igrač je vidi i prije kupovine.",
+              "en": "The chapter is played in this theme (cards and table); players see it before buying."
+            },
+            "type": "string",
+            "enum": [
+              "classic",
+              "ice"
+            ]
           }
         },
         "required": [

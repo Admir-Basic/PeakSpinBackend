@@ -42,6 +42,8 @@ model Player {
   /// PLAN A12: kupljene teme (izgled igre; osnovna `classic` se ne upisuje) i izabrana tema
   themes       String[] @default([])
   theme        String   @default("classic")
+  /// PLAN A12.3: proba teme poslije završenog poglavlja { tema: kraj probe (ms) }; istekla ostaje upisana, pa svaka tema jednom
+  themeTrials  Json     @default("{}")
   /// medalja koju igrač bira da se prikazuje (id dostignuća); null = najbolja koju ima
   featuredMedal String?
   /// liga: 0 Bronza … 4 Dijamant (mijenja se na kraju sedmice)

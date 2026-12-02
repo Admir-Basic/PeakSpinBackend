@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { TokenService } from './auth/tokens';
 import { Prisma, type Db } from './db';
-import { boosterIncrement, currentRewardRules, walletOf, type Wallet } from './rewards';
+import { boosterIncrement, currentRewardRules, hasTheme, themeTrialsOf, walletOf, type Wallet } from './rewards';
 
 /**
  * Energija ⚡ i prodavnica za coinse (PLAN A9.1, A9.2). Server je jedini koji mijenja energiju; svaka promjena ide
@@ -83,11 +83,27 @@ export class EnergyService {
     return { bought: r !== null, wallet: await this.wallet(playerId) };
   }
 
-  /** Izabrana tema (pamti se na nalogu, pa ostaje i na drugom telefonu); samo besplatna ili kupljena. */
+  /** Izabrana tema (pamti se na nalogu, pa ostaje i na drugom telefonu); besplatna, kupljena ili na probi. */
   async setTheme(playerId: string, theme: ThemeId): Promise<Wallet> {
     const p = await this.db.player.findUniqueOrThrow({ where: { id: playerId } });
-    if (!THEMES[theme].free && !p.themes.includes(theme)) throw new EnergyError('NOT_OWNED');
+    if (!hasTheme(p, theme)) throw new EnergyError('NOT_OWNED');
     return walletOf(await this.db.player.update({ where: { id: playerId }, data: { theme } }));
+  }
+
+  /**
+   * Proba teme poslije završenog poglavlja (PLAN A12.3): `economy.themeTrialHours` sati, jednom po temi.
+   * Ne mijenja izabranu temu (igrač je uključi sam). null = nema probe (besplatna, kupljena, već probana ili isključeno).
+   */
+  async trialTheme(playerId: string, theme: ThemeId): Promise<{ theme: ThemeId; ms: number; wallet: Wallet } | null> {
+    const hours = econ().themeTrialHours;
+    if (hours <= 0 || THEMES[theme].free) return null;
+    const r = await this.run(async (tx) => {
+      const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
+      const trials = themeTrialsOf(p.themeTrials);
+      if (p.themes.includes(theme) || theme in trials) return null;
+      return tx.player.update({ where: { id: playerId }, data: { themeTrials: { ...trials, [theme]: Date.now() + hours * 3_600_000 } } });
+    });
+    return r ? { theme, ms: hours * 3_600_000, wallet: walletOf(r) } : null;
   }
 
   private async wallet(playerId: string): Promise<Wallet> {

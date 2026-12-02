@@ -98,7 +98,7 @@ export class SeasonService {
       for (const r of qualified) {
         const prize = seasonPrize(this.rules.prizes, r.rank);
         if (!prize) break;
-        await this.rewards.grant(r.playerId, 'season-prize', id, [{ coins: prize.coins, xp: prize.xp, reason: `season:${season.id}:${gameId}:${r.rank}` }]);
+        await this.rewards.grant(r.playerId, 'season-prize', id, [{ coins: prize.coins, xp: prize.xp, ...(prize.theme ? { themes: [prize.theme] } : {}), reason: `season:${season.id}:${gameId}:${r.rank}` }]);
       }
     }
   }

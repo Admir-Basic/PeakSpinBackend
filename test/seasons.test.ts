@@ -88,3 +88,26 @@ test('sezona: HTTP ruta i admin pravila (verzije)', async () => {
   assert.equal(ok.version, 1);
   assert.equal(server.seasons.current.countBest, 5);
 });
+
+test('sezona: mjesto može dati temu (PLAN A12), jednom, i igrač koji je ima ne dobija ništa više', async () => {
+  const prizes = [{ upToRank: 1, coins: 100, xp: 0, theme: 'ice' as const }, { upToRank: 2, coins: 50, xp: 0 }];
+  assert.equal((await server.seasons.update({ ...DEFAULT_SEASON_RULES, prizes })).ok, true);
+  const mar = (d: number) => new Date(Date.UTC(2027, 2, d, 10));
+  const [w, r, o] = [await mk('Mar_1'), await mk('Mar_2'), await mk('Mar_3')];
+  await server.db.player.update({ where: { id: o.id }, data: { themes: ['ice'] } });
+  for (let i = 0; i < 3; i++) await add(w.id, 900, mar(1 + i), 'freecell');
+  for (let i = 0; i < 3; i++) await add(r.id, 500, mar(1 + i), 'freecell');
+  // isti rezultat u Kockicama: o je 1. i tamo, ali temu već ima
+  for (let i = 0; i < 3; i++) await add(o.id, 900, mar(1 + i), 'kockice');
+  await server.seasons.settle(seasonOf(mar(15)), new Date(Date.UTC(2027, 3, 2)));
+  const p = async (id: string) => server.db.player.findUniqueOrThrow({ where: { id } });
+  assert.deepEqual((await p(w.id)).themes, ['ice'], '1. mjesto dobije temu');
+  assert.deepEqual((await p(r.id)).themes, [], '2. mjesto bez teme');
+  assert.deepEqual((await p(o.id)).themes, ['ice'], 'nema duple teme');
+  const ledger = await server.db.rewardLedger.findFirstOrThrow({ where: { playerId: w.id, source: 'season-prize' } });
+  assert.match(ledger.reason, /theme:ice/);
+  // drugi obračun ništa ne mijenja
+  await server.seasons.settle(seasonOf(mar(15)), new Date(Date.UTC(2027, 3, 3)));
+  assert.deepEqual((await p(w.id)).themes, ['ice']);
+  await server.seasons.update(DEFAULT_SEASON_RULES);
+});

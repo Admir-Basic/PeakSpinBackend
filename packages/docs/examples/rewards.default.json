@@ -62,6 +62,7 @@
     "xp": 20
   },
   "hintsStart": 5,
+  "boostersStart": 2,
   "campaignThreeStarsHints": 1,
   "offlineDailyCapCoins": 300,
   "xpPerLevel": 100,
@@ -79,7 +80,12 @@
         "hints": 0,
         "refill": false,
         "unlimitedMinutes": 0,
-        "nameChanges": 0
+        "nameChanges": 0,
+        "boosters": {
+          "addTime": 0,
+          "undo": 0,
+          "wildToPile": 0
+        }
       },
       "energyRefill": {
         "coins": 300,
@@ -87,7 +93,12 @@
         "hints": 0,
         "refill": true,
         "unlimitedMinutes": 0,
-        "nameChanges": 0
+        "nameChanges": 0,
+        "boosters": {
+          "addTime": 0,
+          "undo": 0,
+          "wildToPile": 0
+        }
       },
       "hints3": {
         "coins": 250,
@@ -95,7 +106,12 @@
         "hints": 3,
         "refill": false,
         "unlimitedMinutes": 0,
-        "nameChanges": 0
+        "nameChanges": 0,
+        "boosters": {
+          "addTime": 0,
+          "undo": 0,
+          "wildToPile": 0
+        }
       },
       "unlimited1h": {
         "coins": 600,
@@ -103,7 +119,12 @@
         "hints": 0,
         "refill": false,
         "unlimitedMinutes": 60,
-        "nameChanges": 0
+        "nameChanges": 0,
+        "boosters": {
+          "addTime": 0,
+          "undo": 0,
+          "wildToPile": 0
+        }
       },
       "nameChange": {
         "coins": 1500,
@@ -111,7 +132,51 @@
         "hints": 0,
         "refill": false,
         "unlimitedMinutes": 0,
-        "nameChanges": 1
+        "nameChanges": 1,
+        "boosters": {
+          "addTime": 0,
+          "undo": 0,
+          "wildToPile": 0
+        }
+      },
+      "boostTime": {
+        "coins": 150,
+        "energy": 0,
+        "hints": 0,
+        "refill": false,
+        "unlimitedMinutes": 0,
+        "nameChanges": 0,
+        "boosters": {
+          "addTime": 3,
+          "undo": 0,
+          "wildToPile": 0
+        }
+      },
+      "boostUndo": {
+        "coins": 200,
+        "energy": 0,
+        "hints": 0,
+        "refill": false,
+        "unlimitedMinutes": 0,
+        "nameChanges": 0,
+        "boosters": {
+          "addTime": 0,
+          "undo": 3,
+          "wildToPile": 0
+        }
+      },
+      "boostWild": {
+        "coins": 250,
+        "energy": 0,
+        "hints": 0,
+        "refill": false,
+        "unlimitedMinutes": 0,
+        "nameChanges": 0,
+        "boosters": {
+          "addTime": 0,
+          "undo": 0,
+          "wildToPile": 3
+        }
       }
     },
     "ads": {
@@ -120,6 +185,7 @@
       "energyPerDay": 5,
       "hintsPerDay": 3,
       "coinsDoublePerDay": 3,
+      "boostersPerDay": 3,
       "interstitialEveryGames": 3,
       "interstitialMinSeconds": 180,
       "interstitialGraceGames": 5
@@ -133,7 +199,8 @@
         "noAds": false,
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
-        "oncePerAccount": false
+        "oncePerAccount": false,
+        "themes": []
       },
       "energy30": {
         "productId": "peakspin_energy_150",
@@ -143,7 +210,8 @@
         "noAds": false,
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
-        "oncePerAccount": false
+        "oncePerAccount": false,
+        "themes": []
       },
       "hints5": {
         "productId": "peakspin_hints_5",
@@ -153,7 +221,8 @@
         "noAds": false,
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
-        "oncePerAccount": false
+        "oncePerAccount": false,
+        "themes": []
       },
       "hints15": {
         "productId": "peakspin_hints_15",
@@ -163,7 +232,8 @@
         "noAds": false,
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
-        "oncePerAccount": false
+        "oncePerAccount": false,
+        "themes": []
       },
       "hints40": {
         "productId": "peakspin_hints_40",
@@ -173,7 +243,8 @@
         "noAds": false,
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
-        "oncePerAccount": false
+        "oncePerAccount": false,
+        "themes": []
       },
       "noAds": {
         "productId": "peakspin_no_ads",
@@ -183,7 +254,8 @@
         "noAds": true,
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
-        "oncePerAccount": true
+        "oncePerAccount": true,
+        "themes": []
       },
       "starter": {
         "productId": "peakspin_starter",
@@ -193,7 +265,8 @@
         "noAds": true,
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
-        "oncePerAccount": true
+        "oncePerAccount": true,
+        "themes": []
       },
       "unlimited1h": {
         "productId": "peakspin_unlimited_1h",
@@ -203,7 +276,8 @@
         "noAds": false,
         "unlimitedMinutes": 60,
         "unlimitedForever": false,
-        "oncePerAccount": false
+        "oncePerAccount": false,
+        "themes": []
       },
       "unlimited1d": {
         "productId": "peakspin_unlimited_1d",
@@ -213,7 +287,8 @@
         "noAds": false,
         "unlimitedMinutes": 1440,
         "unlimitedForever": false,
-        "oncePerAccount": false
+        "oncePerAccount": false,
+        "themes": []
       },
       "unlimited30d": {
         "productId": "peakspin_unlimited_30d",
@@ -223,7 +298,8 @@
         "noAds": false,
         "unlimitedMinutes": 43200,
         "unlimitedForever": false,
-        "oncePerAccount": false
+        "oncePerAccount": false,
+        "themes": []
       },
       "unlimitedForever": {
         "productId": "peakspin_unlimited_forever",
@@ -233,7 +309,8 @@
         "noAds": false,
         "unlimitedMinutes": 0,
         "unlimitedForever": true,
-        "oncePerAccount": true
+        "oncePerAccount": true,
+        "themes": []
       },
       "coinsSmall": {
         "productId": "peakspin_coins_1000",
@@ -243,7 +320,8 @@
         "noAds": false,
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
-        "oncePerAccount": false
+        "oncePerAccount": false,
+        "themes": []
       },
       "coinsMedium": {
         "productId": "peakspin_coins_3000",
@@ -253,7 +331,8 @@
         "noAds": false,
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
-        "oncePerAccount": false
+        "oncePerAccount": false,
+        "themes": []
       },
       "coinsLarge": {
         "productId": "peakspin_coins_10000",
@@ -263,8 +342,26 @@
         "noAds": false,
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
-        "oncePerAccount": false
+        "oncePerAccount": false,
+        "themes": []
+      },
+      "themeIce": {
+        "productId": "peakspin_theme_ice",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "ice"
+        ]
       }
-    }
+    },
+    "themes": {
+      "ice": 4000
+    },
+    "themeTrialHours": 24
   }
 }

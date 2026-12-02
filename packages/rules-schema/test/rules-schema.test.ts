@@ -154,3 +154,13 @@ test('Spin Yamb način: Sprint završava rundu na cilju, Klasik ide do kraja vre
   assert.equal(spinYambBoard('classic'), 'spinyamb-classic');
   assert.ok(BoardIdSchema.safeParse('spinyamb-classic').success);
 });
+
+test('teme kao nagrada (PLAN A12): mjesto u sezoni i poglavlje mogu dati temu, stara pravila bez nje prolaze', async () => {
+  const { SeasonRulesSchema, DEFAULT_SEASON_RULES, CampaignRewardSchema } = await import('@peakspin/rules-schema');
+  const withTheme = { ...DEFAULT_SEASON_RULES, prizes: [{ upToRank: 1, coins: 1000, xp: 200, theme: 'ice' }, ...DEFAULT_SEASON_RULES.prizes.slice(1)] };
+  assert.equal(SeasonRulesSchema.parse(withTheme).prizes[0]!.theme, 'ice');
+  assert.equal(SeasonRulesSchema.parse(DEFAULT_SEASON_RULES).prizes[0]!.theme, undefined);
+  assert.ok(!SeasonRulesSchema.safeParse({ ...withTheme, prizes: [{ upToRank: 1, coins: 0, xp: 0, theme: 'nema-je' }] }).success);
+  assert.equal(CampaignRewardSchema.parse({ coins: 10, theme: 'ice' }).theme, 'ice');
+  assert.deepEqual(CampaignRewardSchema.parse({ coins: 10 }), { coins: 10, xp: 0, hints: 0 });
+});

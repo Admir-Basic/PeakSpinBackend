@@ -198,3 +198,72 @@ test('pomoć je potrošna (PLAN A8.6): početnih 5, troši se uz rezultat (jedno
   assert.equal(s.body.wallet.hints, 0);
   assert.equal(await me(), 0);
 });
+
+test('proba teme (PLAN A12.3): završeno poglavlje sa temom daje probu 24 h, jednom; istekla proba vrati osnovnu temu', async () => {
+  // admin doda poglavlje u Ledenoj temi sa jednim nivoom
+  const cur = (await call('GET', '/admin/campaigns/freecell-luka', undefined, undefined, true)).body.current;
+  const next = structuredClone(cur.campaign as Campaign);
+  next.chapters.push({ id: 'ledeno-pogl', name: { bs: 'Led', en: 'Ice' }, starsToUnlock: 0, theme: 'ice', levels: [{ id: 'fc-led-1', version: 1, name: { bs: 'Led 1', en: 'Ice 1' }, seed: 'campaign-fc-led-1', goals: [{ metric: 'solved', op: 'gte', value: 1 }] }], reward: { coins: 0, xp: 0, hints: 0 } });
+  assert.equal((await call('PUT', '/admin/campaigns/freecell-luka', next, undefined, true)).status, 200);
+  assert.equal((await call('POST', '/admin/campaigns/freecell-luka/publish', {}, undefined, true)).status, 200);
+  const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
+  const level = (content.campaigns.find((c: any) => c.game === 'freecell') as Campaign).chapters.at(-1)!.levels[0]!;
+  const rules = content.rules.freecell.campaign;
+  const run = playFreeCell(mergeRules(FREECELL_DEFAULT_RULES, level.rules), level.seed!);
+  assert.equal(run.result.solved, true);
+  const body = { game: 'freecell', levelId: level.id, levelVersion: level.version, ruleSetId: rules.id, rulesVersion: rules.version, seed: level.seed, actions: run.actions };
+
+  const g = (await call('POST', '/auth/guest', {})).body;
+  // bez probe tema se ne može izabrati
+  assert.equal((await call('POST', '/me/theme', { theme: 'ice' }, g.accessToken)).body.error, 'NOT_OWNED');
+  const r = await call('POST', '/campaign/results', body, g.accessToken);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.deepEqual(r.body.themeTrial, { theme: 'ice', ms: 24 * 3_600_000 });
+  assert.ok(r.body.wallet.themeTrialMs.ice > 23.9 * 3_600_000, 'novčanik nosi preostalo vrijeme probe');
+  assert.equal(r.body.wallet.theme, 'classic', 'proba ne mijenja izabranu temu sama');
+  const set = await call('POST', '/me/theme', { theme: 'ice' }, g.accessToken);
+  assert.equal(set.status, 200);
+  assert.equal(set.body.wallet.theme, 'ice');
+  assert.deepEqual(set.body.wallet.themes, [], 'proba nije kupovina');
+  // isto poglavlje (ili ista tema drugdje) ne daje probu drugi put
+  assert.equal((await call('POST', '/campaign/results', body, g.accessToken)).body.themeTrial, null);
+
+  // proba istekla: izabrana tema se crta kao osnovna, ne može se ponovo izabrati, ostaje upisana kao iskorištena
+  await server.db.player.update({ where: { id: g.player.id }, data: { themeTrials: { ice: Date.now() - 1000 } } });
+  const me = (await call('GET', '/me', undefined, g.accessToken)).body.wallet;
+  assert.equal(me.theme, 'classic');
+  assert.equal(me.themeTrialMs.ice, 0);
+  assert.equal((await call('POST', '/me/theme', { theme: 'ice' }, g.accessToken)).body.error, 'NOT_OWNED');
+
+  // igrač koji temu već ima ne dobije probu
+  const g2 = (await call('POST', '/auth/guest', {})).body;
+  await server.db.player.update({ where: { id: g2.player.id }, data: { themes: ['ice'] } });
+  assert.equal((await call('POST', '/campaign/results', body, g2.accessToken)).body.themeTrial, null);
+});
+
+test('poglavlje daje temu (PLAN A12): završeno poglavlje sa reward.theme upiše temu zauvijek, jednom', async () => {
+  const cur = (await call('GET', '/admin/campaigns/freecell-luka', undefined, undefined, true)).body.current;
+  const next = structuredClone(cur.campaign as Campaign);
+  next.chapters.push({ id: 'finale-pogl', name: { bs: 'Finale', en: 'Finale' }, starsToUnlock: 0, levels: [{ id: 'fc-fin-1', version: 1, name: { bs: 'F 1', en: 'F 1' }, seed: 'campaign-fc-fin-1', goals: [{ metric: 'solved', op: 'gte', value: 1 }] }], reward: { coins: 50, xp: 0, hints: 0, theme: 'ice' } });
+  assert.equal((await call('PUT', '/admin/campaigns/freecell-luka', next, undefined, true)).status, 200);
+  assert.equal((await call('POST', '/admin/campaigns/freecell-luka/publish', {}, undefined, true)).status, 200);
+  const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
+  const chapter = (content.campaigns.find((c: any) => c.game === 'freecell') as Campaign).chapters.at(-1)!;
+  assert.equal(chapter.reward.theme, 'ice', '/content šalje temu nagrade');
+  const level = chapter.levels[0]!;
+  const rules = content.rules.freecell.campaign;
+  const run = playFreeCell(mergeRules(FREECELL_DEFAULT_RULES, level.rules), level.seed!);
+  const body = { game: 'freecell', levelId: level.id, levelVersion: level.version, ruleSetId: rules.id, rulesVersion: rules.version, seed: level.seed, actions: run.actions };
+
+  const g = (await call('POST', '/auth/guest', {})).body;
+  const r = await call('POST', '/campaign/results', body, g.accessToken);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.chapterCompleted, 'finale-pogl');
+  assert.deepEqual(r.body.granted.themes, ['ice']);
+  assert.deepEqual(r.body.wallet.themes, ['ice']);
+  assert.equal(r.body.themeTrial, null, 'osvojena tema ne treba probu');
+  // ponovo: ništa novo
+  const again = await call('POST', '/campaign/results', body, g.accessToken);
+  assert.equal(again.body.granted.themes, undefined);
+  assert.deepEqual(again.body.wallet.themes, ['ice']);
+});

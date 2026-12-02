@@ -74,6 +74,18 @@
               "en": "XP"
             },
             "unit": "count"
+          },
+          "theme": {
+            "title": "Theme (reward)",
+            "label": {
+              "bs": "Tema (nagrada)",
+              "en": "Theme (reward)"
+            },
+            "type": "string",
+            "enum": [
+              "classic",
+              "ice"
+            ]
           }
         },
         "required": [

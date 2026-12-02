@@ -138,6 +138,11 @@ export const CampaignRewardSchema = z.object({
   coins: z.number().int().min(0).default(0).meta(m('Coinsi', 'Coins')),
   xp: z.number().int().min(0).default(0).meta(m('XP', 'XP')),
   hints: z.number().int().min(0).default(0).meta(m('Pomoći', 'Hints')),
+  /** PLAN A12: tema koju poglavlje daje (npr. finale kampanje); igrač koji je već ima ne dobija ništa više */
+  theme: z
+    .enum(THEME_IDS)
+    .optional()
+    .meta(m('Tema (nagrada)', 'Theme (reward)', { helpBs: 'Završeno poglavlje daje ovu temu zauvijek (npr. zadnje poglavlje kampanje).', helpEn: 'Finishing the chapter gives this theme for good (e.g. the last chapter of a campaign).' })),
 });
 
 export const CampaignChapterSchema = z.object({

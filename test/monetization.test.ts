@@ -191,3 +191,40 @@ test('paketi coinsa: kupovina doda coinse, povrat skine (ne ispod 0)', async () 
   await hook('REFUND', E.store.coinsMedium.productId, 'c-1');
   assert.equal(await coins(), 0, 'povrat skine koliko ima');
 });
+
+test('paket teme (A12): kupovina da temu i izabere je, jednom po nalogu; povrat je skine osim ako je kupljena i za coinse', async () => {
+  const g = await guest();
+  const hook = (type: string, product: string, tx: string) =>
+    call('POST', '/iap/webhook', { api_version: '1.0', event: { type, app_user_id: g.id, product_id: product, transaction_id: tx } }, undefined, { authorization: 'test-webhook' });
+  const pid = E.store.themeIce.productId;
+  assert.equal((await hook('NON_RENEWING_PURCHASE', pid, 't-1')).body.done, 'granted');
+  let me = (await call('GET', '/me', undefined, g.token)).body;
+  assert.deepEqual(me.wallet.themes, ['ice']);
+  assert.equal(me.wallet.theme, 'ice');
+  assert.deepEqual((await call('GET', '/iap/status', undefined, g.token)).body.owned, ['themeIce']);
+  assert.equal((await hook('NON_RENEWING_PURCHASE', pid, 't-2')).body.done, 'ignored', 'jednom po nalogu');
+  // povrat: tema nestane, izabrana se vrati na osnovnu
+  assert.equal((await hook('REFUND', pid, 't-1')).body.done, 'refunded');
+  me = (await call('GET', '/me', undefined, g.token)).body;
+  assert.deepEqual(me.wallet.themes, []);
+  assert.equal(me.wallet.theme, 'classic');
+
+  // kupljena i za coinse: povrat store kupovine je ne skida
+  const h = await guest();
+  await server.db.player.update({ where: { id: h.id }, data: { coins: 5000 } });
+  assert.equal((await call('POST', '/shop/theme', { theme: 'ice', requestId: 'req-theme-iap-1' }, h.token)).status, 200);
+  const hook2 = (type: string, tx: string) => call('POST', '/iap/webhook', { api_version: '1.0', event: { type, app_user_id: h.id, product_id: pid, transaction_id: tx } }, undefined, { authorization: 'test-webhook' });
+  assert.equal((await hook2('NON_RENEWING_PURCHASE', 't-3')).body.done, 'granted');
+  await hook2('REFUND', 't-3');
+  me = (await call('GET', '/me', undefined, h.token)).body;
+  assert.deepEqual(me.wallet.themes, ['ice']);
+  assert.equal(me.wallet.theme, 'ice');
+
+  // osvojena (nagrada, npr. sezona) pa kupljena u storu: povrat je ne skida
+  const k = await guest();
+  await server.rewards.grant(k.id, 'season-prize', '2027-01:peaks', [{ coins: 0, xp: 0, themes: ['ice'], reason: 'season:test' }]);
+  const hook3 = (type: string, tx: string) => call('POST', '/iap/webhook', { api_version: '1.0', event: { type, app_user_id: k.id, product_id: pid, transaction_id: tx } }, undefined, { authorization: 'test-webhook' });
+  assert.equal((await hook3('NON_RENEWING_PURCHASE', 't-4')).body.done, 'granted');
+  await hook3('REFUND', 't-4');
+  assert.deepEqual((await call('GET', '/me', undefined, k.token)).body.wallet.themes, ['ice']);
+});

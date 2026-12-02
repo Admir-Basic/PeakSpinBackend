@@ -27,6 +27,7 @@ import { SeasonService, seasonRoutes } from './seasons';
 import { defaultConfig, type ServerConfig } from './config';
 import { createPrisma, type Db } from './db';
 import { ContactService, contactAdminRoutes, contactRoutes, createContactNotifier, type ContactNotifier } from './contact';
+import { themeAssetRoutes } from './theme-assets';
 import { ContentError, ContentStore, RuleSetInputSchema } from './content';
 import { RaceRoom, setRaceRoomDeps } from './RaceRoom';
 import { VoiceService } from './voice';
@@ -51,7 +52,7 @@ const LanUploadSchema = z.object({
  */
 export async function createServer(
   over: Partial<ServerConfig> = {},
-  deps: { db?: Db; mailer?: Mailer; contactNotifier?: ContactNotifier; verifiers?: { google: IdTokenVerifier; apple: IdTokenVerifier }; admobKeys?: KeyProvider } = {},
+  deps: { db?: Db; mailer?: Mailer; contactNotifier?: ContactNotifier; verifiers?: { google: IdTokenVerifier; apple: IdTokenVerifier }; admobKeys?: KeyProvider; themeAssetsDir?: string } = {},
 ) {
   const config = defaultConfig(over);
   const db = deps.db ?? createPrisma(config.databaseUrl);
@@ -89,6 +90,8 @@ export async function createServer(
     providers: { email: true, google: config.googleClientIds.length > 0, apple: config.appleClientIds.length > 0 },
   }));
 
+  // slike tema koje aplikacija preuzima (PLAN A12.4)
+  await themeAssetRoutes(http, deps.themeAssetsDir);
   await authRoutes(http, auth, tokens);
   const campaign = new CampaignService(db, content, rewards, progress, energy);
   campaign.activity = activity;

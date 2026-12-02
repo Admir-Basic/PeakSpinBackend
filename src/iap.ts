@@ -5,7 +5,7 @@ import { z } from 'zod';
 import type { TokenService } from './auth/tokens';
 import { Prisma, type Db } from './db';
 import { extendUnlimited } from './energy';
-import { currentRewardRules, walletOf, type Wallet } from './rewards';
+import { currentRewardRules, hasTheme, walletOf, type Wallet } from './rewards';
 
 /**
  * Kupovine u storu (PLAN A9.4) preko RevenueCata. Aplikacija kupuje preko RevenueCat SDK-a sa `appUserID` = id igrača,
@@ -56,6 +56,8 @@ export class IapService {
         const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
         const now = Date.now();
         const c = energyChange(p.energy, p.energyAt.getTime(), now, product.energy, econ());
+        // teme (PLAN A12): dodaj nove; paket jedne nove teme je odmah i izabrana (kao kupovina za coinse)
+        const newThemes = product.themes.filter((t) => !p.themes.includes(t));
         await tx.rewardLedger.create({ data: { playerId, source: 'iap', sourceId: transactionId, coins: product.coins, xp: 0, hints: product.hints, energy: c.applied, reason: `iap:${key}` } });
         await tx.player.update({
           where: { id: playerId },
@@ -65,6 +67,7 @@ export class IapService {
             energy: c.energy,
             energyAt: new Date(c.at),
             ...(product.noAds ? { noAds: true } : {}),
+            ...(newThemes.length ? { themes: { push: newThemes }, ...(newThemes.length === 1 ? { theme: newThemes[0] } : {}) } : {}),
             ...(product.unlimitedForever
               ? { energyUnlimitedUntil: new Date(UNLIMITED_FOREVER_UNTIL) }
               : product.unlimitedMinutes
@@ -111,7 +114,16 @@ export class IapService {
         let until = p.energyUnlimitedUntil;
         if (product?.unlimitedForever && !STORE_PRODUCT_KEYS.some((k) => keys.has(k) && econ().store[k].unlimitedForever)) until = null;
         else if (product?.unlimitedMinutes && until && until.getTime() < UNLIMITED_FOREVER_UNTIL) until = until.getTime() - product.unlimitedMinutes * 60_000 > now ? new Date(until.getTime() - product.unlimitedMinutes * 60_000) : null;
-        await tx.player.update({ where: { id: playerId }, data: { coins: { decrement: coins }, hints: { decrement: hints }, energy: c.energy, energyAt: new Date(c.at), noAds, energyUnlimitedUntil: until } });
+        // teme: vraćena tema ostaje samo ako je kupljena i za coinse ili je daje druga nevraćena kupovina
+        let themes = p.themes;
+        if (product?.themes.length) {
+          // kupljena za coinse (`shop:theme:<id>`) ili osvojena (nagrada: `theme:<id>` u razlogu) ostaje
+          const coinBought = new Set((await tx.rewardLedger.findMany({ where: { playerId, source: { not: 'iap' }, reason: { contains: 'theme:' } }, select: { reason: true } })).flatMap((r) => [...r.reason.matchAll(/theme:([a-z0-9-]+)/g)].map((x) => x[1]!)));
+          const stillGiven = new Set(STORE_PRODUCT_KEYS.filter((k) => keys.has(k)).flatMap((k) => econ().store[k].themes as string[]));
+          themes = p.themes.filter((t) => !(product.themes as string[]).includes(t) || coinBought.has(t) || stillGiven.has(t));
+        }
+        const theme = hasTheme({ themes, themeTrials: p.themeTrials }, p.theme) ? p.theme : 'classic';
+        await tx.player.update({ where: { id: playerId }, data: { coins: { decrement: coins }, hints: { decrement: hints }, energy: c.energy, energyAt: new Date(c.at), noAds, energyUnlimitedUntil: until, themes, theme } });
         await tx.purchase.updateMany({ where: { transactionId, refundedAt: null }, data: { refundedAt: new Date() } });
       });
       return true;

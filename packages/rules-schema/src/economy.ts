@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { THEME_IDS, type ThemeId } from './cosmetics';
 import { m } from './meta';
 
 /**
@@ -63,14 +64,20 @@ const storeProduct = (bs: string, en: string) =>
       /** neograničena energija zauvijek (umjesto minuta); dodano poslije: default false */
       unlimitedForever: z.boolean().meta(m(`${bs}: neograničena ⚡ zauvijek`, `${en}: unlimited ⚡ forever`)).default(false),
       oncePerAccount: z.boolean().meta(m(`${bs}: samo jednom po nalogu`, `${en}: once per account`)),
+      /** teme (izgled igre, PLAN A12): paket teme za pravi novac; dodano poslije: default [] */
+      themes: z
+        .array(z.enum(THEME_IDS))
+        .max(20)
+        .meta(m(`${bs}: daje teme`, `${en}: gives themes`))
+        .default([]),
     })
     .meta(m(bs, en));
 export const StoreProductSchema = storeProduct('Proizvod', 'Product');
 export type StoreProduct = z.infer<typeof StoreProductSchema>;
-export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h', 'unlimited1d', 'unlimited30d', 'unlimitedForever', 'coinsSmall', 'coinsMedium', 'coinsLarge'] as const;
+export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h', 'unlimited1d', 'unlimited30d', 'unlimitedForever', 'coinsSmall', 'coinsMedium', 'coinsLarge', 'themeIce'] as const;
 export type StoreProductKey = (typeof STORE_PRODUCT_KEYS)[number];
 
-const product = (productId: string, p: Partial<StoreProduct>): StoreProduct => ({ productId, coins: 0, energy: 0, hints: 0, noAds: false, unlimitedMinutes: 0, unlimitedForever: false, oncePerAccount: false, ...p });
+const product = (productId: string, p: Partial<StoreProduct>): StoreProduct => ({ productId, coins: 0, energy: 0, hints: 0, noAds: false, unlimitedMinutes: 0, unlimitedForever: false, oncePerAccount: false, themes: [], ...p });
 /** id-jevi proizvoda moraju biti isti u Play Console / App Store Connect i RevenueCatu */
 export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   // energija je ×5 (2026-11-28): manji paket 50 ⚡, veći 150 ⚡ (ključevi energy10 / energy30 ostaju)
@@ -90,6 +97,8 @@ export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   coinsSmall: product('peakspin_coins_1000', { coins: 1000 }),
   coinsMedium: product('peakspin_coins_3000', { coins: 3000 }),
   coinsLarge: product('peakspin_coins_10000', { coins: 10000 }),
+  // teme za pravi novac (PLAN A12): ista tema se može kupiti i za coinse (`economy.themes`)
+  themeIce: product('peakspin_theme_ice', { themes: ['ice'], oncePerAccount: true }),
 };
 
 /** "Zauvijek" se upiše kao datum daleko u budućnosti; sve preko 10 godina telefon prikazuje kao zauvijek. */
@@ -173,6 +182,7 @@ export const EconomyRulesSchema = z
         coinsSmall: storeProduct('Store mali paket 🪙', 'Store small 🪙 pack').default(DEFAULT_STORE_PRODUCTS.coinsSmall),
         coinsMedium: storeProduct('Store srednji paket 🪙', 'Store medium 🪙 pack').default(DEFAULT_STORE_PRODUCTS.coinsMedium),
         coinsLarge: storeProduct('Store veliki paket 🪙', 'Store large 🪙 pack').default(DEFAULT_STORE_PRODUCTS.coinsLarge),
+        themeIce: storeProduct('Store tema Ledena', 'Store Frost theme').default(DEFAULT_STORE_PRODUCTS.themeIce),
       })
       .meta(m('Proizvodi u storu', 'Store products'))
       .default(DEFAULT_STORE_PRODUCTS),
@@ -183,6 +193,11 @@ export const EconomyRulesSchema = z
       })
       .meta(m('Teme (izgled igre)', 'Themes (game look)'))
       .default(DEFAULT_THEME_PRICES),
+    /** PLAN A12.3: završeno poglavlje daje probu teme poglavlja (jednom po temi); dodano poslije, pa default */
+    themeTrialHours: count(0, 168, 'Proba teme poslije poglavlja (sati, 0 = bez)', 'Theme trial after a chapter (hours, 0 = off)', [
+      'Igrač koji završi poglavlje dobije temu tog poglavlja na probu (svaku temu jednom).',
+      'A player who finishes a chapter gets that chapter theme on trial (each theme once).',
+    ]).default(24),
   })
   .meta(m('Energija i prodavnica', 'Energy and shop'));
 export type EconomyRules = z.infer<typeof EconomyRulesSchema>;
@@ -209,6 +224,7 @@ export const DEFAULT_ECONOMY_RULES: EconomyRules = {
   ads: DEFAULT_ADS,
   store: DEFAULT_STORE_PRODUCTS,
   themes: DEFAULT_THEME_PRICES,
+  themeTrialHours: 24,
 };
 
 export interface EnergyState {
@@ -247,6 +263,11 @@ export function energyChange(stored: number, at: number, now: number, delta: num
   const applied = energy - cur.energy;
   const next = energyNow(energy, cur.at, now, rules);
   return { energy, at: next.at, applied, state: next };
+}
+
+/** Store paket koji daje samo ovu temu (dugme za pravi novac u Izgledu); null = tema nema svoj paket. */
+export function themeStoreKey(rules: Pick<EconomyRules, 'store'>, theme: ThemeId): StoreProductKey | null {
+  return STORE_PRODUCT_KEYS.find((k) => rules.store[k].themes.length === 1 && rules.store[k].themes[0] === theme) ?? null;
 }
 
 /** Proizvod iz kataloga po id-u u storu (null = nepoznat proizvod). */

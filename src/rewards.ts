@@ -1,4 +1,4 @@
-import { BoardIdSchema, DEFAULT_REWARD_RULES, RewardRulesSchema, boostersTotal, energyNow, levelFromXp, type BoardId, type RewardRules, type WalletBooster } from '@peakspin/rules-schema';
+import { BoardIdSchema, DEFAULT_REWARD_RULES, RewardRulesSchema, THEMES, boostersTotal, energyNow, isThemeId, levelFromXp, type BoardId, type RewardRules, type WalletBooster } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { displayName, type TokenService } from './auth/tokens';
@@ -30,6 +30,8 @@ export interface Granted {
   xp: number;
   hints: number;
   reasons: string[];
+  /** teme koje je igrač ovim dobio (PLAN A12; nema ih kad je već ima) */
+  themes?: string[];
 }
 
 /** Ko još treba znati za XP (lige). */
@@ -43,6 +45,8 @@ export interface RewardItem {
   hints?: number;
   /** boosteri (PLAN A10) */
   boosters?: Partial<Record<WalletBooster, number>>;
+  /** teme (PLAN A12): nagrada poglavlja, mjesto u sezoni; u ledgeru kao `theme:<id>` u razlogu (povrat kupovine je ne skida) */
+  themes?: string[];
   reason: string;
 }
 
@@ -81,6 +85,8 @@ export interface Wallet {
   /** izgled igre (PLAN A12): kupljene teme i izabrana */
   themes: string[];
   theme: string;
+  /** proba teme (PLAN A12.3): ms do kraja po temi; 0 = proba je bila i istekla (svaka tema jednom) */
+  themeTrialMs: Record<string, number>;
   level: number;
   xpIntoLevel: number;
   xpForNext: number;
@@ -95,8 +101,20 @@ export const startBoosters = () => {
   return { boostAddTime: n, boostUndo: n, boostWild: n };
 };
 
+/** probe tema iz baze ({ tema: kraj u ms }; PLAN A12.3) */
+export function themeTrialsOf(j: unknown): Record<string, number> {
+  if (!j || typeof j !== 'object' || Array.isArray(j)) return {};
+  return Object.fromEntries(Object.entries(j as Record<string, unknown>).filter((e): e is [string, number] => typeof e[1] === 'number'));
+}
+
+/** Da li igrač može koristiti temu: besplatna, kupljena ili proba koja još traje. */
+export function hasTheme(p: { themes: string[]; themeTrials?: unknown }, theme: string, now = Date.now()): boolean {
+  if (isThemeId(theme) && THEMES[theme].free) return true;
+  return p.themes.includes(theme) || (themeTrialsOf(p.themeTrials)[theme] ?? 0) > now;
+}
+
 export const walletOf = (
-  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean; nameChanges?: number; boostAddTime?: number; boostUndo?: number; boostWild?: number; themes?: string[]; theme?: string },
+  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean; nameChanges?: number; boostAddTime?: number; boostUndo?: number; boostWild?: number; themes?: string[]; theme?: string; themeTrials?: unknown },
   rules: RewardRules = current,
 ): Wallet => {
   const now = Date.now();
@@ -115,7 +133,9 @@ export const walletOf = (
     nameChanges: p.nameChanges ?? 1,
     boosters: { addTime: p.boostAddTime ?? 0, undo: p.boostUndo ?? 0, wildToPile: p.boostWild ?? 0 },
     themes: p.themes ?? [],
-    theme: p.theme ?? 'classic',
+    // izabrana tema čija je proba istekla (a nije kupljena) crta se kao osnovna
+    theme: p.theme && hasTheme({ themes: p.themes ?? [], themeTrials: p.themeTrials }, p.theme, now) ? p.theme : 'classic',
+    themeTrialMs: Object.fromEntries(Object.entries(themeTrialsOf(p.themeTrials)).map(([t, until]) => [t, Math.max(0, until - now)])),
     ...levelFromXp(p.xp, rules.xpPerLevel),
   };
 };
@@ -176,19 +196,25 @@ export class RewardService {
     const boosters: WalletBoosters = { addTime: 0, undo: 0, wildToPile: 0 };
     for (const i of items) for (const k of Object.keys(boosters) as WalletBooster[]) boosters[k] += i.boosters?.[k] ?? 0;
     const hasBoosters = boostersTotal(boosters) > 0;
-    const reasons = items.filter((i) => i.coins || i.xp || i.hints || (i.boosters && boostersTotal(i.boosters) > 0)).map((i) => i.reason);
+    const reasons = items.filter((i) => i.coins || i.xp || i.hints || (i.boosters && boostersTotal(i.boosters) > 0) || i.themes?.length).map((i) => i.reason);
+    const wantThemes = [...new Set(items.flatMap((i) => i.themes ?? []))].filter((t) => !(isThemeId(t) && THEMES[t].free));
+    let themes: string[] = [];
     try {
       const player = await this.db.$transaction(async (tx) => {
+        if (wantThemes.length) {
+          const p = await tx.player.findUniqueOrThrow({ where: { id: playerId }, select: { themes: true } });
+          themes = wantThemes.filter((t) => !p.themes.includes(t));
+        }
         if (CAPPED.includes(source) && coins > 0) {
           const dayStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()));
           const today = await tx.rewardLedger.aggregate({ where: { playerId, source: { in: CAPPED }, createdAt: { gte: dayStart } }, _sum: { coins: true } });
           coins = Math.max(0, Math.min(coins, this.rules.offlineDailyCapCoins - (today._sum.coins ?? 0)));
         }
-        await tx.rewardLedger.create({ data: { playerId, source, sourceId, coins, xp, hints, ...(hasBoosters ? { boosters } : {}), reason: reasons.join(',') || 'none' } });
-        return tx.player.update({ where: { id: playerId }, data: { coins: { increment: coins }, xp: { increment: xp }, hints: { increment: hints }, ...boosterIncrement(boosters) } });
+        await tx.rewardLedger.create({ data: { playerId, source, sourceId, coins, xp, hints, ...(hasBoosters ? { boosters } : {}), reason: [...reasons, ...themes.map((t) => `theme:${t}`)].join(',') || 'none' } });
+        return tx.player.update({ where: { id: playerId }, data: { coins: { increment: coins }, xp: { increment: xp }, hints: { increment: hints }, ...boosterIncrement(boosters), ...(themes.length ? { themes: { push: themes } } : {}) } });
       });
       if (xp > 0) await this.xpListener?.addPoints(playerId, xp).catch((e) => console.error('[league]', e));
-      return { granted: { coins, xp, hints, reasons }, wallet: walletOf(player, this.rules) };
+      return { granted: { coins, xp, hints, reasons, ...(themes.length ? { themes } : {}) }, wallet: walletOf(player, this.rules) };
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
         const p = await this.db.player.findUniqueOrThrow({ where: { id: playerId } });

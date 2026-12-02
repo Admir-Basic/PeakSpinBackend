@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_ECONOMY_RULES as E, DEFAULT_REWARD_RULES, EconomyRulesSchema, RewardRulesSchema, energyChange, energyNow } from '../src/index';
+import { DEFAULT_ECONOMY_RULES as E, DEFAULT_ECONOMY_RULES, DEFAULT_REWARD_RULES, EconomyRulesSchema, RewardRulesSchema, energyChange, energyNow, storeProductById, themeStoreKey } from '../src/index';
 
 const MIN = 60_000;
 
@@ -63,4 +63,22 @@ test('katalog storea i međureklame (PLAN A9.3, A9.4)', async () => {
   assert.equal(parsed.store.starter.oncePerAccount, true);
   assert.equal(parsed.shop.unlimited1h.unlimitedMinutes, 60);
   assert.equal(parsed.shop.energy1.unlimitedMinutes, 0);
+});
+
+test('store paket teme (A12): stari katalog bez tema dobije [], themeStoreKey nađe paket teme', () => {
+  const { themeIce: _t, ...oldStore } = DEFAULT_ECONOMY_RULES.store;
+  const old = { ...DEFAULT_ECONOMY_RULES, store: Object.fromEntries(Object.entries(oldStore).map(([k, v]) => { const { themes: _x, ...rest } = v; return [k, rest]; })) };
+  const parsed = EconomyRulesSchema.parse(old);
+  assert.deepEqual(parsed.store.coinsSmall.themes, []);
+  assert.deepEqual(parsed.store.themeIce.themes, ['ice']);
+  assert.equal(themeStoreKey(parsed, 'ice'), 'themeIce');
+  assert.equal(themeStoreKey(parsed, 'classic'), null);
+  assert.equal(storeProductById(parsed, 'peakspin_theme_ice')?.key, 'themeIce');
+});
+
+test('proba teme (A12.3): stara pravila bez themeTrialHours dobiju 24 h, 0 isključuje', () => {
+  const { themeTrialHours: _h, ...old } = DEFAULT_ECONOMY_RULES;
+  assert.equal(EconomyRulesSchema.parse(old).themeTrialHours, 24);
+  assert.equal(EconomyRulesSchema.parse({ ...DEFAULT_ECONOMY_RULES, themeTrialHours: 0 }).themeTrialHours, 0);
+  assert.throws(() => EconomyRulesSchema.parse({ ...DEFAULT_ECONOMY_RULES, themeTrialHours: 200 }));
 });
