@@ -74,7 +74,7 @@ const storeProduct = (bs: string, en: string) =>
     .meta(m(bs, en));
 export const StoreProductSchema = storeProduct('Proizvod', 'Product');
 export type StoreProduct = z.infer<typeof StoreProductSchema>;
-export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h', 'unlimited1d', 'unlimited30d', 'unlimitedForever', 'coinsSmall', 'coinsMedium', 'coinsLarge', 'themeIce', 'themeForge', 'themeSpring', 'themeSailor', 'themeForest', 'themeGold', 'themeClock', 'themeStorm', 'themeDesert', 'themeFire', 'themeFestival', 'themeRoyal', 'themeAutumn', 'themeNight'] as const;
+export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h', 'unlimited1d', 'unlimited30d', 'unlimitedForever', 'coinsSmall', 'coinsMedium', 'coinsLarge', 'themeIce', 'themeForge', 'themeSpring', 'themeSailor', 'themeForest', 'themeGold', 'themeClock', 'themeStorm', 'themeDesert', 'themeFire', 'themeFestival', 'themeRoyal', 'themeAutumn', 'themeNight', 'themePackSeasons', 'themePackJourney', 'themePackSplendor', 'themePackAll'] as const;
 export type StoreProductKey = (typeof STORE_PRODUCT_KEYS)[number];
 
 const product = (productId: string, p: Partial<StoreProduct>): StoreProduct => ({ productId, coins: 0, energy: 0, hints: 0, noAds: false, unlimitedMinutes: 0, unlimitedForever: false, oncePerAccount: false, themes: [], ...p });
@@ -114,6 +114,11 @@ export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   themeRoyal: product('peakspin_theme_royal', { themes: ['royal'], oncePerAccount: true }),
   themeAutumn: product('peakspin_theme_autumn', { themes: ['autumn'], oncePerAccount: true }),
   themeNight: product('peakspin_theme_night', { themes: ['night'], oncePerAccount: true }),
+  // paketi više tema (PLAN A12.5): jedna kupovina, sve teme iz paketa (koje igrač već ima ostaju kakve jesu)
+  themePackSeasons: product('peakspin_theme_pack_seasons', { themes: ['spring', 'autumn', 'ice', 'storm'], oncePerAccount: true }),
+  themePackJourney: product('peakspin_theme_pack_journey', { themes: ['sailor', 'forest', 'desert', 'clock'], oncePerAccount: true }),
+  themePackSplendor: product('peakspin_theme_pack_splendor', { themes: ['gold', 'royal', 'festival', 'fire'], oncePerAccount: true }),
+  themePackAll: product('peakspin_theme_pack_all', { themes: ['ice', 'forge', 'spring', 'sailor', 'forest', 'gold', 'clock', 'storm', 'desert', 'fire', 'festival', 'royal', 'autumn', 'night'], oncePerAccount: true }),
 };
 
 /** "Zauvijek" se upiše kao datum daleko u budućnosti; sve preko 10 godina telefon prikazuje kao zauvijek. */
@@ -211,6 +216,10 @@ export const EconomyRulesSchema = z
         themeRoyal: storeProduct('Store tema Kraljevska', 'Store Royal theme').default(DEFAULT_STORE_PRODUCTS.themeRoyal),
         themeAutumn: storeProduct('Store tema Jesenja', 'Store Autumn theme').default(DEFAULT_STORE_PRODUCTS.themeAutumn),
         themeNight: storeProduct('Store tema Noćna', 'Store Night theme').default(DEFAULT_STORE_PRODUCTS.themeNight),
+        themePackSeasons: storeProduct('Store paket tema Godišnja doba', 'Store theme pack Seasons').default(DEFAULT_STORE_PRODUCTS.themePackSeasons),
+        themePackJourney: storeProduct('Store paket tema Putovanje', 'Store theme pack Journey').default(DEFAULT_STORE_PRODUCTS.themePackJourney),
+        themePackSplendor: storeProduct('Store paket tema Sjaj', 'Store theme pack Splendor').default(DEFAULT_STORE_PRODUCTS.themePackSplendor),
+        themePackAll: storeProduct('Store paket Sve teme', 'Store pack All themes').default(DEFAULT_STORE_PRODUCTS.themePackAll),
       })
       .meta(m('Proizvodi u storu', 'Store products'))
       .default(DEFAULT_STORE_PRODUCTS),
@@ -311,6 +320,10 @@ export function energyChange(stored: number, at: number, now: number, delta: num
 export function themeStoreKey(rules: Pick<EconomyRules, 'store'>, theme: ThemeId): StoreProductKey | null {
   return STORE_PRODUCT_KEYS.find((k) => rules.store[k].themes.length === 1 && rules.store[k].themes[0] === theme) ?? null;
 }
+
+/** Paketi više tema u storu (PLAN A12.5), redom kako ih aplikacija pokazuje. */
+export const THEME_PACK_KEYS = ['themePackSeasons', 'themePackJourney', 'themePackSplendor', 'themePackAll'] as const satisfies readonly StoreProductKey[];
+export type ThemePackKey = (typeof THEME_PACK_KEYS)[number];
 
 /** Proizvod iz kataloga po id-u u storu (null = nepoznat proizvod). */
 export function storeProductById(rules: Pick<EconomyRules, 'store'>, productId: string): { key: StoreProductKey; product: StoreProduct } | null {

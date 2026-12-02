@@ -1070,6 +1070,80 @@
             "themes": [
               "night"
             ]
+          },
+          "themePackSeasons": {
+            "productId": "peakspin_theme_pack_seasons",
+            "coins": 0,
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "unlimitedForever": false,
+            "oncePerAccount": true,
+            "themes": [
+              "spring",
+              "autumn",
+              "ice",
+              "storm"
+            ]
+          },
+          "themePackJourney": {
+            "productId": "peakspin_theme_pack_journey",
+            "coins": 0,
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "unlimitedForever": false,
+            "oncePerAccount": true,
+            "themes": [
+              "sailor",
+              "forest",
+              "desert",
+              "clock"
+            ]
+          },
+          "themePackSplendor": {
+            "productId": "peakspin_theme_pack_splendor",
+            "coins": 0,
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "unlimitedForever": false,
+            "oncePerAccount": true,
+            "themes": [
+              "gold",
+              "royal",
+              "festival",
+              "fire"
+            ]
+          },
+          "themePackAll": {
+            "productId": "peakspin_theme_pack_all",
+            "coins": 0,
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "unlimitedForever": false,
+            "oncePerAccount": true,
+            "themes": [
+              "ice",
+              "forge",
+              "spring",
+              "sailor",
+              "forest",
+              "gold",
+              "clock",
+              "storm",
+              "desert",
+              "fire",
+              "festival",
+              "royal",
+              "autumn",
+              "night"
+            ]
           }
         },
         "themes": {
@@ -2754,6 +2828,80 @@
               "unlimitedForever": false,
               "oncePerAccount": true,
               "themes": [
+                "night"
+              ]
+            },
+            "themePackSeasons": {
+              "productId": "peakspin_theme_pack_seasons",
+              "coins": 0,
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "unlimitedForever": false,
+              "oncePerAccount": true,
+              "themes": [
+                "spring",
+                "autumn",
+                "ice",
+                "storm"
+              ]
+            },
+            "themePackJourney": {
+              "productId": "peakspin_theme_pack_journey",
+              "coins": 0,
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "unlimitedForever": false,
+              "oncePerAccount": true,
+              "themes": [
+                "sailor",
+                "forest",
+                "desert",
+                "clock"
+              ]
+            },
+            "themePackSplendor": {
+              "productId": "peakspin_theme_pack_splendor",
+              "coins": 0,
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "unlimitedForever": false,
+              "oncePerAccount": true,
+              "themes": [
+                "gold",
+                "royal",
+                "festival",
+                "fire"
+              ]
+            },
+            "themePackAll": {
+              "productId": "peakspin_theme_pack_all",
+              "coins": 0,
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "unlimitedForever": false,
+              "oncePerAccount": true,
+              "themes": [
+                "ice",
+                "forge",
+                "spring",
+                "sailor",
+                "forest",
+                "gold",
+                "clock",
+                "storm",
+                "desert",
+                "fire",
+                "festival",
+                "royal",
+                "autumn",
                 "night"
               ]
             }
@@ -6590,6 +6738,592 @@
               "label": {
                 "bs": "Store tema Noćna",
                 "en": "Store Night theme"
+              }
+            },
+            "themePackSeasons": {
+              "default": {
+                "productId": "peakspin_theme_pack_seasons",
+                "coins": 0,
+                "energy": 0,
+                "hints": 0,
+                "noAds": false,
+                "unlimitedMinutes": 0,
+                "unlimitedForever": false,
+                "oncePerAccount": true,
+                "themes": [
+                  "spring",
+                  "autumn",
+                  "ice",
+                  "storm"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store theme pack Seasons: store product id",
+                  "label": {
+                    "bs": "Store paket tema Godišnja doba: id proizvoda u storu",
+                    "en": "Store theme pack Seasons: store product id"
+                  }
+                },
+                "coins": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "title": "Store theme pack Seasons: gives 🪙",
+                  "label": {
+                    "bs": "Store paket tema Godišnja doba: daje 🪙",
+                    "en": "Store theme pack Seasons: gives 🪙"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store theme pack Seasons: gives ⚡",
+                  "label": {
+                    "bs": "Store paket tema Godišnja doba: daje ⚡",
+                    "en": "Store theme pack Seasons: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store theme pack Seasons: gives 💡",
+                  "label": {
+                    "bs": "Store paket tema Godišnja doba: daje 💡",
+                    "en": "Store theme pack Seasons: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store theme pack Seasons: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store paket tema Godišnja doba: ukida međureklame (trajno)",
+                    "en": "Store theme pack Seasons: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 527040,
+                  "title": "Store theme pack Seasons: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store paket tema Godišnja doba: neograničena ⚡ (minuta)",
+                    "en": "Store theme pack Seasons: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "unlimitedForever": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store theme pack Seasons: unlimited ⚡ forever",
+                  "label": {
+                    "bs": "Store paket tema Godišnja doba: neograničena ⚡ zauvijek",
+                    "en": "Store theme pack Seasons: unlimited ⚡ forever"
+                  }
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store theme pack Seasons: once per account",
+                  "label": {
+                    "bs": "Store paket tema Godišnja doba: samo jednom po nalogu",
+                    "en": "Store theme pack Seasons: once per account"
+                  }
+                },
+                "themes": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest",
+                      "gold",
+                      "clock",
+                      "storm",
+                      "desert",
+                      "fire",
+                      "festival",
+                      "royal",
+                      "autumn",
+                      "night"
+                    ]
+                  },
+                  "title": "Store theme pack Seasons: gives themes",
+                  "label": {
+                    "bs": "Store paket tema Godišnja doba: daje teme",
+                    "en": "Store theme pack Seasons: gives themes"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store theme pack Seasons",
+              "label": {
+                "bs": "Store paket tema Godišnja doba",
+                "en": "Store theme pack Seasons"
+              }
+            },
+            "themePackJourney": {
+              "default": {
+                "productId": "peakspin_theme_pack_journey",
+                "coins": 0,
+                "energy": 0,
+                "hints": 0,
+                "noAds": false,
+                "unlimitedMinutes": 0,
+                "unlimitedForever": false,
+                "oncePerAccount": true,
+                "themes": [
+                  "sailor",
+                  "forest",
+                  "desert",
+                  "clock"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store theme pack Journey: store product id",
+                  "label": {
+                    "bs": "Store paket tema Putovanje: id proizvoda u storu",
+                    "en": "Store theme pack Journey: store product id"
+                  }
+                },
+                "coins": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "title": "Store theme pack Journey: gives 🪙",
+                  "label": {
+                    "bs": "Store paket tema Putovanje: daje 🪙",
+                    "en": "Store theme pack Journey: gives 🪙"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store theme pack Journey: gives ⚡",
+                  "label": {
+                    "bs": "Store paket tema Putovanje: daje ⚡",
+                    "en": "Store theme pack Journey: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store theme pack Journey: gives 💡",
+                  "label": {
+                    "bs": "Store paket tema Putovanje: daje 💡",
+                    "en": "Store theme pack Journey: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store theme pack Journey: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store paket tema Putovanje: ukida međureklame (trajno)",
+                    "en": "Store theme pack Journey: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 527040,
+                  "title": "Store theme pack Journey: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store paket tema Putovanje: neograničena ⚡ (minuta)",
+                    "en": "Store theme pack Journey: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "unlimitedForever": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store theme pack Journey: unlimited ⚡ forever",
+                  "label": {
+                    "bs": "Store paket tema Putovanje: neograničena ⚡ zauvijek",
+                    "en": "Store theme pack Journey: unlimited ⚡ forever"
+                  }
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store theme pack Journey: once per account",
+                  "label": {
+                    "bs": "Store paket tema Putovanje: samo jednom po nalogu",
+                    "en": "Store theme pack Journey: once per account"
+                  }
+                },
+                "themes": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest",
+                      "gold",
+                      "clock",
+                      "storm",
+                      "desert",
+                      "fire",
+                      "festival",
+                      "royal",
+                      "autumn",
+                      "night"
+                    ]
+                  },
+                  "title": "Store theme pack Journey: gives themes",
+                  "label": {
+                    "bs": "Store paket tema Putovanje: daje teme",
+                    "en": "Store theme pack Journey: gives themes"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store theme pack Journey",
+              "label": {
+                "bs": "Store paket tema Putovanje",
+                "en": "Store theme pack Journey"
+              }
+            },
+            "themePackSplendor": {
+              "default": {
+                "productId": "peakspin_theme_pack_splendor",
+                "coins": 0,
+                "energy": 0,
+                "hints": 0,
+                "noAds": false,
+                "unlimitedMinutes": 0,
+                "unlimitedForever": false,
+                "oncePerAccount": true,
+                "themes": [
+                  "gold",
+                  "royal",
+                  "festival",
+                  "fire"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store theme pack Splendor: store product id",
+                  "label": {
+                    "bs": "Store paket tema Sjaj: id proizvoda u storu",
+                    "en": "Store theme pack Splendor: store product id"
+                  }
+                },
+                "coins": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "title": "Store theme pack Splendor: gives 🪙",
+                  "label": {
+                    "bs": "Store paket tema Sjaj: daje 🪙",
+                    "en": "Store theme pack Splendor: gives 🪙"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store theme pack Splendor: gives ⚡",
+                  "label": {
+                    "bs": "Store paket tema Sjaj: daje ⚡",
+                    "en": "Store theme pack Splendor: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store theme pack Splendor: gives 💡",
+                  "label": {
+                    "bs": "Store paket tema Sjaj: daje 💡",
+                    "en": "Store theme pack Splendor: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store theme pack Splendor: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store paket tema Sjaj: ukida međureklame (trajno)",
+                    "en": "Store theme pack Splendor: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 527040,
+                  "title": "Store theme pack Splendor: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store paket tema Sjaj: neograničena ⚡ (minuta)",
+                    "en": "Store theme pack Splendor: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "unlimitedForever": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store theme pack Splendor: unlimited ⚡ forever",
+                  "label": {
+                    "bs": "Store paket tema Sjaj: neograničena ⚡ zauvijek",
+                    "en": "Store theme pack Splendor: unlimited ⚡ forever"
+                  }
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store theme pack Splendor: once per account",
+                  "label": {
+                    "bs": "Store paket tema Sjaj: samo jednom po nalogu",
+                    "en": "Store theme pack Splendor: once per account"
+                  }
+                },
+                "themes": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest",
+                      "gold",
+                      "clock",
+                      "storm",
+                      "desert",
+                      "fire",
+                      "festival",
+                      "royal",
+                      "autumn",
+                      "night"
+                    ]
+                  },
+                  "title": "Store theme pack Splendor: gives themes",
+                  "label": {
+                    "bs": "Store paket tema Sjaj: daje teme",
+                    "en": "Store theme pack Splendor: gives themes"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store theme pack Splendor",
+              "label": {
+                "bs": "Store paket tema Sjaj",
+                "en": "Store theme pack Splendor"
+              }
+            },
+            "themePackAll": {
+              "default": {
+                "productId": "peakspin_theme_pack_all",
+                "coins": 0,
+                "energy": 0,
+                "hints": 0,
+                "noAds": false,
+                "unlimitedMinutes": 0,
+                "unlimitedForever": false,
+                "oncePerAccount": true,
+                "themes": [
+                  "ice",
+                  "forge",
+                  "spring",
+                  "sailor",
+                  "forest",
+                  "gold",
+                  "clock",
+                  "storm",
+                  "desert",
+                  "fire",
+                  "festival",
+                  "royal",
+                  "autumn",
+                  "night"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store pack All themes: store product id",
+                  "label": {
+                    "bs": "Store paket Sve teme: id proizvoda u storu",
+                    "en": "Store pack All themes: store product id"
+                  }
+                },
+                "coins": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "title": "Store pack All themes: gives 🪙",
+                  "label": {
+                    "bs": "Store paket Sve teme: daje 🪙",
+                    "en": "Store pack All themes: gives 🪙"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store pack All themes: gives ⚡",
+                  "label": {
+                    "bs": "Store paket Sve teme: daje ⚡",
+                    "en": "Store pack All themes: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store pack All themes: gives 💡",
+                  "label": {
+                    "bs": "Store paket Sve teme: daje 💡",
+                    "en": "Store pack All themes: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store pack All themes: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store paket Sve teme: ukida međureklame (trajno)",
+                    "en": "Store pack All themes: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 527040,
+                  "title": "Store pack All themes: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store paket Sve teme: neograničena ⚡ (minuta)",
+                    "en": "Store pack All themes: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "unlimitedForever": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store pack All themes: unlimited ⚡ forever",
+                  "label": {
+                    "bs": "Store paket Sve teme: neograničena ⚡ zauvijek",
+                    "en": "Store pack All themes: unlimited ⚡ forever"
+                  }
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store pack All themes: once per account",
+                  "label": {
+                    "bs": "Store paket Sve teme: samo jednom po nalogu",
+                    "en": "Store pack All themes: once per account"
+                  }
+                },
+                "themes": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest",
+                      "gold",
+                      "clock",
+                      "storm",
+                      "desert",
+                      "fire",
+                      "festival",
+                      "royal",
+                      "autumn",
+                      "night"
+                    ]
+                  },
+                  "title": "Store pack All themes: gives themes",
+                  "label": {
+                    "bs": "Store paket Sve teme: daje teme",
+                    "en": "Store pack All themes: gives themes"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store pack All themes",
+              "label": {
+                "bs": "Store paket Sve teme",
+                "en": "Store pack All themes"
               }
             }
           },

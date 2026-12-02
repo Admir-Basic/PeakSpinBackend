@@ -526,6 +526,80 @@
         "themes": [
           "night"
         ]
+      },
+      "themePackSeasons": {
+        "productId": "peakspin_theme_pack_seasons",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "spring",
+          "autumn",
+          "ice",
+          "storm"
+        ]
+      },
+      "themePackJourney": {
+        "productId": "peakspin_theme_pack_journey",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "sailor",
+          "forest",
+          "desert",
+          "clock"
+        ]
+      },
+      "themePackSplendor": {
+        "productId": "peakspin_theme_pack_splendor",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "gold",
+          "royal",
+          "festival",
+          "fire"
+        ]
+      },
+      "themePackAll": {
+        "productId": "peakspin_theme_pack_all",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "ice",
+          "forge",
+          "spring",
+          "sailor",
+          "forest",
+          "gold",
+          "clock",
+          "storm",
+          "desert",
+          "fire",
+          "festival",
+          "royal",
+          "autumn",
+          "night"
+        ]
       }
     },
     "themes": {

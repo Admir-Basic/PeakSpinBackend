@@ -228,3 +228,21 @@ test('paket teme (A12): kupovina da temu i izabere je, jednom po nalogu; povrat 
   await hook3('REFUND', 't-4');
   assert.deepEqual((await call('GET', '/me', undefined, k.token)).body.wallet.themes, ['ice']);
 });
+
+test('paket više tema (A12.5): da sve teme iz paketa, izabrana ostaje; povrat skine samo teme koje nije dobio drugačije', async () => {
+  const g = await guest();
+  await server.db.player.update({ where: { id: g.id }, data: { coins: 10_000 } });
+  // jednu temu iz paketa već ima (kupljena za coinse)
+  assert.equal((await call('POST', '/shop/theme', { theme: 'autumn', requestId: 'req-pack-1' }, g.token)).status, 200);
+  const hook = (type: string, tx: string) =>
+    call('POST', '/iap/webhook', { api_version: '1.0', event: { type, app_user_id: g.id, product_id: E.store.themePackSeasons.productId, transaction_id: tx } }, undefined, { authorization: 'test-webhook' });
+  assert.equal((await hook('NON_RENEWING_PURCHASE', 'p-1')).body.done, 'granted');
+  let me = (await call('GET', '/me', undefined, g.token)).body;
+  assert.deepEqual([...me.wallet.themes].sort(), ['autumn', 'ice', 'spring', 'storm']);
+  assert.equal(me.wallet.theme, 'autumn', 'više novih tema: izabrana ostaje');
+  assert.equal((await hook('NON_RENEWING_PURCHASE', 'p-2')).body.done, 'ignored', 'jednom po nalogu');
+  // povrat: kupljena za coinse ostaje
+  assert.equal((await hook('REFUND', 'p-1')).body.done, 'refunded');
+  me = (await call('GET', '/me', undefined, g.token)).body;
+  assert.deepEqual(me.wallet.themes, ['autumn']);
+});
