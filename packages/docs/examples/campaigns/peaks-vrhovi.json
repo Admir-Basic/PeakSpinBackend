@@ -1,7 +1,7 @@
 {
   "id": "peaks-vrhovi",
   "game": "peaks",
-  "version": 4,
+  "version": 5,
   "name": {
     "bs": "Vrhovi koji spavaju",
     "en": "Sleeping Peaks"
@@ -1052,7 +1052,8 @@
         "coins": 220,
         "xp": 110,
         "hints": 3
-      }
+      },
+      "theme": "ice"
     },
     {
       "id": "zlatni-rudnik",

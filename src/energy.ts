@@ -1,4 +1,4 @@
-import { SHOP_COIN_ITEM_IDS, boostersTotal, energyChange, type ShopCoinItemId } from '@peakspin/rules-schema';
+import { SHOP_COIN_ITEM_IDS, THEMES, THEME_IDS, boostersTotal, energyChange, type ShopCoinItemId, type ThemeId } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -15,7 +15,7 @@ import { boosterIncrement, currentRewardRules, walletOf, type Wallet } from './r
  */
 export class EnergyError extends Error {
   constructor(
-    readonly code: 'NO_ENERGY' | 'NOT_ENOUGH_COINS' | 'ENERGY_FULL' | 'UNKNOWN_ITEM',
+    readonly code: 'NO_ENERGY' | 'NOT_ENOUGH_COINS' | 'ENERGY_FULL' | 'UNKNOWN_ITEM' | 'NOT_OWNED' | 'ALREADY_OWNED',
     message = code,
   ) {
     super(message);
@@ -64,6 +64,30 @@ export class EnergyService {
       if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') return null;
       throw e;
     }
+  }
+
+  /**
+   * Kupovina teme za coinse (PLAN A12). Jednom po nalogu; `requestId` kao kod prodavnice (dvostruki dodir = jedna kupovina).
+   * Kupljena tema postaje i izabrana.
+   */
+  async buyTheme(playerId: string, theme: ThemeId, requestId: string): Promise<{ bought: boolean; wallet: Wallet }> {
+    const price = (econ().themes as Record<string, number>)[theme] ?? 0;
+    if (THEMES[theme].free || price <= 0) throw new EnergyError('UNKNOWN_ITEM');
+    const r = await this.run(async (tx) => {
+      const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
+      if (p.themes.includes(theme)) throw new EnergyError('ALREADY_OWNED');
+      if (p.coins < price) throw new EnergyError('NOT_ENOUGH_COINS');
+      await tx.rewardLedger.create({ data: { playerId, source: 'shop', sourceId: requestId, coins: -price, xp: 0, hints: 0, energy: 0, reason: `shop:theme:${theme}` } });
+      return tx.player.update({ where: { id: playerId }, data: { coins: { decrement: price }, themes: { push: theme }, theme } });
+    });
+    return { bought: r !== null, wallet: await this.wallet(playerId) };
+  }
+
+  /** Izabrana tema (pamti se na nalogu, pa ostaje i na drugom telefonu); samo besplatna ili kupljena. */
+  async setTheme(playerId: string, theme: ThemeId): Promise<Wallet> {
+    const p = await this.db.player.findUniqueOrThrow({ where: { id: playerId } });
+    if (!THEMES[theme].free && !p.themes.includes(theme)) throw new EnergyError('NOT_OWNED');
+    return walletOf(await this.db.player.update({ where: { id: playerId }, data: { theme } }));
   }
 
   private async wallet(playerId: string): Promise<Wallet> {
@@ -173,6 +197,32 @@ export async function energyRoutes(app: FastifyInstance, energy: EnergyService, 
   });
 
   const Buy = z.object({ item: z.enum(SHOP_COIN_ITEM_IDS), requestId: z.string().min(8).max(64) });
+  const ThemeBody = z.object({ theme: z.enum(THEME_IDS), requestId: z.string().min(8).max(64).optional() });
+  /** kupovina teme za coinse (PLAN A12) */
+  app.post('/shop/theme', async (req, reply) => {
+    const id = await playerOf(req.headers.authorization);
+    if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    const b = ThemeBody.safeParse(req.body);
+    if (!b.success || !b.data.requestId) return reply.code(400).send({ error: 'BAD_REQUEST' });
+    try {
+      return await energy.buyTheme(id, b.data.theme, b.data.requestId);
+    } catch (e) {
+      return fail(reply, e);
+    }
+  });
+  /** izabrana tema (PLAN A12) */
+  app.post('/me/theme', async (req, reply) => {
+    const id = await playerOf(req.headers.authorization);
+    if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    const b = ThemeBody.safeParse(req.body);
+    if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST' });
+    try {
+      return { wallet: await energy.setTheme(id, b.data.theme) };
+    } catch (e) {
+      return fail(reply, e);
+    }
+  });
+
   app.post('/shop/buy', async (req, reply) => {
     const id = await playerOf(req.headers.authorization);
     if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });

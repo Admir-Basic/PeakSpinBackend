@@ -1352,10 +1352,13 @@ const BOSS_RULES: Record<Campaign['game'], Record<string, unknown>> = {
   spinyamb: { boss: { requiredCombo: 'full_house' } },
 };
 
+/** tema poglavlja (PLAN A12.3, kampanja kao izlog): poglavlje se igra u kupovnoj temi */
+const CHAPTER_THEMES: Record<string, CampaignChapter['theme']> = { 'ledeno-jezero': 'ice', inje: 'ice' };
+
 function withBoss(c: Campaign): Campaign {
   return {
     ...c,
-    chapters: c.chapters.map((ch, ci) =>
+    chapters: c.chapters.map((ch) => (CHAPTER_THEMES[ch.id] ? { ...ch, theme: CHAPTER_THEMES[ch.id] } : ch)).map((ch, ci) =>
       ci === 0
         ? ch
         : {
@@ -1376,8 +1379,8 @@ function withBoss(c: Campaign): Campaign {
 
 // ─────────────────────────── upis ───────────────────────────
 
-// verzija +2: zadnji upis (2026-12-01, mješoviti ciljevi) je bio +1, a boss nivoi su nova verzija kampanje
-const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb].map((c) => withGoals(withBoss({ ...c, version: c.version + 2 })));
+// verzija +3: +1 mješoviti ciljevi, +2 boss nivoi, +3 teme poglavlja (PLAN A12.3)
+const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb].map((c) => withGoals(withBoss({ ...c, version: c.version + 3 })));
 for (const c of campaigns) {
   const p = CampaignSchema.safeParse(c);
   if (!p.success) throw new Error(`${c.id}: ${JSON.stringify(p.error.issues.slice(0, 5))}`);

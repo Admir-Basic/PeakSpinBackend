@@ -78,6 +78,9 @@ export interface Wallet {
   nameChanges: number;
   /** boosteri (PLAN A10) */
   boosters: WalletBoosters;
+  /** izgled igre (PLAN A12): kupljene teme i izabrana */
+  themes: string[];
+  theme: string;
   level: number;
   xpIntoLevel: number;
   xpForNext: number;
@@ -93,7 +96,7 @@ export const startBoosters = () => {
 };
 
 export const walletOf = (
-  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean; nameChanges?: number; boostAddTime?: number; boostUndo?: number; boostWild?: number },
+  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean; nameChanges?: number; boostAddTime?: number; boostUndo?: number; boostWild?: number; themes?: string[]; theme?: string },
   rules: RewardRules = current,
 ): Wallet => {
   const now = Date.now();
@@ -111,6 +114,8 @@ export const walletOf = (
     noAds: p.noAds ?? false,
     nameChanges: p.nameChanges ?? 1,
     boosters: { addTime: p.boostAddTime ?? 0, undo: p.boostUndo ?? 0, wildToPile: p.boostWild ?? 0 },
+    themes: p.themes ?? [],
+    theme: p.theme ?? 'classic',
     ...levelFromXp(p.xp, rules.xpPerLevel),
   };
 };

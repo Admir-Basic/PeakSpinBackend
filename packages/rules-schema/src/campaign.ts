@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { LocalizedTextSchema, m, type LocalizedText } from './meta';
+import { THEME_IDS } from './cosmetics';
 import type { PeaksLayout } from './peaks-layout';
 
 /**
@@ -149,6 +150,8 @@ export const CampaignChapterSchema = z.object({
   levels: z.array(CampaignLevelSchema).min(1).max(60),
   /** jednom, kad su pređeni svi nivoi poglavlja */
   reward: CampaignRewardSchema.default({ coins: 0, xp: 0, hints: 0 }),
+  /** izgled poglavlja (PLAN A12.3): kupovna tema u kojoj se poglavlje igra, kao izlog prodavnice */
+  theme: z.enum(THEME_IDS).optional().meta(m('Tema poglavlja', 'Chapter theme', { helpBs: 'Poglavlje se igra u ovoj temi (karte i sto); igrač je vidi i prije kupovine.', helpEn: 'The chapter is played in this theme (cards and table); players see it before buying.' })),
 });
 export type CampaignChapter = z.infer<typeof CampaignChapterSchema>;
 

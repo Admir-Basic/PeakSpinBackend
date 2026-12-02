@@ -96,6 +96,9 @@ export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
 export const UNLIMITED_FOREVER_UNTIL = Date.UTC(9999, 11, 31);
 export const isUnlimitedForever = (msLeft: number | null) => msLeft !== null && msLeft > 10 * 365 * 24 * 3600_000;
 
+/** cijene tema u coinsima (PLAN A12) */
+export const DEFAULT_THEME_PRICES = { ice: 4000 };
+
 export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, boostersPerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
 
 /** Stavke prodavnice za coinse (id je stabilan: aplikacija i server ga koriste). */
@@ -173,6 +176,13 @@ export const EconomyRulesSchema = z
       })
       .meta(m('Proizvodi u storu', 'Store products'))
       .default(DEFAULT_STORE_PRODUCTS),
+    /** PLAN A12: cijene tema (izgled igre) u coinsima; 0 = ne prodaje se */
+    themes: z
+      .object({
+        ice: count(0, 100_000, 'Tema Ledena: cijena (coinsi)', 'Frost theme: price (coins)'),
+      })
+      .meta(m('Teme (izgled igre)', 'Themes (game look)'))
+      .default(DEFAULT_THEME_PRICES),
   })
   .meta(m('Energija i prodavnica', 'Energy and shop'));
 export type EconomyRules = z.infer<typeof EconomyRulesSchema>;
@@ -198,6 +208,7 @@ export const DEFAULT_ECONOMY_RULES: EconomyRules = {
   },
   ads: DEFAULT_ADS,
   store: DEFAULT_STORE_PRODUCTS,
+  themes: DEFAULT_THEME_PRICES,
 };
 
 export interface EnergyState {

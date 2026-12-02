@@ -62,3 +62,22 @@ test('boosteri (A10): početni, potrošnja iz replaya, bez rang liste, prodavnic
   const dr = await call('POST', '/daily/results', { token: d.token, actions: withTimeBooster(daily.actions) }, token);
   assert.equal(dr.status, 422, JSON.stringify(dr.body));
 });
+
+test('teme (A12): izbor samo besplatne ili kupljene, kupovina za coinse jednom', async () => {
+  const g = (await call('POST', '/auth/guest', {})).body;
+  const token = g.accessToken as string;
+  const me = (await call('GET', '/me', undefined, token)).body;
+  assert.equal(me.wallet.theme, 'classic');
+  assert.deepEqual(me.wallet.themes, []);
+  assert.equal((await call('POST', '/me/theme', { theme: 'ice' }, token)).body.error, 'NOT_OWNED');
+  assert.equal((await call('POST', '/shop/theme', { theme: 'ice', requestId: 'req-theme-1' }, token)).body.error, 'NOT_ENOUGH_COINS');
+  await server.db.player.update({ where: { id: me.player?.id ?? me.id }, data: { coins: 5000 } });
+  const buy = await call('POST', '/shop/theme', { theme: 'ice', requestId: 'req-theme-2' }, token);
+  assert.equal(buy.status, 200, JSON.stringify(buy.body));
+  assert.deepEqual(buy.body.wallet.themes, ['ice']);
+  assert.equal(buy.body.wallet.theme, 'ice');
+  assert.equal(buy.body.wallet.coins, 5000 - R.economy.themes.ice);
+  assert.equal((await call('POST', '/shop/theme', { theme: 'ice', requestId: 'req-theme-3' }, token)).body.error, 'ALREADY_OWNED');
+  assert.equal((await call('POST', '/me/theme', { theme: 'classic' }, token)).body.wallet.theme, 'classic');
+  assert.equal((await call('POST', '/me/theme', { theme: 'ice' }, token)).body.wallet.theme, 'ice');
+});
