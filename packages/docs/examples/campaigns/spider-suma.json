@@ -1,7 +1,7 @@
 {
   "id": "spider-suma",
   "game": "spider",
-  "version": 6,
+  "version": 7,
   "name": {
     "bs": "Mostovi Mračne šume",
     "en": "Bridges of the Dark Forest"
@@ -687,7 +687,8 @@
         "coins": 300,
         "xp": 150,
         "hints": 3
-      }
+      },
+      "theme": "forest"
     },
     {
       "id": "tamni-gaj",
@@ -2039,7 +2040,8 @@
         "coins": 450,
         "xp": 220,
         "hints": 5
-      }
+      },
+      "theme": "forest"
     },
     {
       "id": "kraljica-sume",

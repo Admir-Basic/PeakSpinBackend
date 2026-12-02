@@ -84,7 +84,11 @@
             "type": "string",
             "enum": [
               "classic",
-              "ice"
+              "ice",
+              "forge",
+              "spring",
+              "sailor",
+              "forest"
             ]
           }
         },

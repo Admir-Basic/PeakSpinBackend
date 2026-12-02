@@ -1,7 +1,7 @@
 {
   "id": "spinyamb-festival",
   "game": "spinyamb",
-  "version": 6,
+  "version": 7,
   "name": {
     "bs": "Festival zmajeva",
     "en": "Kite Festival"
@@ -856,7 +856,8 @@
         "coins": 250,
         "xp": 120,
         "hints": 3
-      }
+      },
+      "theme": "spring"
     },
     {
       "id": "kisa",

@@ -82,3 +82,14 @@ test('proba teme (A12.3): stara pravila bez themeTrialHours dobiju 24 h, 0 isklj
   assert.equal(EconomyRulesSchema.parse({ ...DEFAULT_ECONOMY_RULES, themeTrialHours: 0 }).themeTrialHours, 0);
   assert.throws(() => EconomyRulesSchema.parse({ ...DEFAULT_ECONOMY_RULES, themeTrialHours: 200 }));
 });
+
+test('teme talasa 1 (PLAN A12.6): svaka kupovna tema ima cijenu i store paket; stara pravila samo sa Ledenom dobiju zadane cijene', async () => {
+  const { THEMES, THEME_IDS } = await import('../src/cosmetics');
+  for (const id of THEME_IDS) {
+    if (THEMES[id].free) continue;
+    assert.ok((DEFAULT_ECONOMY_RULES.themes as Record<string, number>)[id]! > 0, `cijena ${id}`);
+    assert.ok(themeStoreKey(DEFAULT_ECONOMY_RULES, id), `store paket ${id}`);
+  }
+  const parsed = EconomyRulesSchema.parse({ ...DEFAULT_ECONOMY_RULES, themes: { ice: 5000 } });
+  assert.deepEqual(parsed.themes, { ice: 5000, forge: 3500, spring: 3500, sailor: 4000, forest: 4000 });
+});

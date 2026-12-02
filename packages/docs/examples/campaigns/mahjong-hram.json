@@ -1,7 +1,7 @@
 {
   "id": "mahjong-hram",
   "game": "mahjong",
-  "version": 5,
+  "version": 6,
   "name": {
     "bs": "Hram na brdu",
     "en": "Temple on the Hill"
@@ -598,7 +598,8 @@
         "coins": 250,
         "xp": 120,
         "hints": 3
-      }
+      },
+      "theme": "spring"
     },
     {
       "id": "inje",
@@ -2041,7 +2042,8 @@
         "coins": 380,
         "xp": 200,
         "hints": 4
-      }
+      },
+      "theme": "forest"
     },
     {
       "id": "zmajeva-vatra",

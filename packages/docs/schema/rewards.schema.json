@@ -901,10 +901,66 @@
             "themes": [
               "ice"
             ]
+          },
+          "themeForge": {
+            "productId": "peakspin_theme_forge",
+            "coins": 0,
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "unlimitedForever": false,
+            "oncePerAccount": true,
+            "themes": [
+              "forge"
+            ]
+          },
+          "themeSpring": {
+            "productId": "peakspin_theme_spring",
+            "coins": 0,
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "unlimitedForever": false,
+            "oncePerAccount": true,
+            "themes": [
+              "spring"
+            ]
+          },
+          "themeSailor": {
+            "productId": "peakspin_theme_sailor",
+            "coins": 0,
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "unlimitedForever": false,
+            "oncePerAccount": true,
+            "themes": [
+              "sailor"
+            ]
+          },
+          "themeForest": {
+            "productId": "peakspin_theme_forest",
+            "coins": 0,
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "unlimitedForever": false,
+            "oncePerAccount": true,
+            "themes": [
+              "forest"
+            ]
           }
         },
         "themes": {
-          "ice": 4000
+          "ice": 4000,
+          "forge": 3500,
+          "spring": 3500,
+          "sailor": 4000,
+          "forest": 4000
         },
         "themeTrialHours": 24
       },
@@ -2405,6 +2461,58 @@
               "themes": [
                 "ice"
               ]
+            },
+            "themeForge": {
+              "productId": "peakspin_theme_forge",
+              "coins": 0,
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "unlimitedForever": false,
+              "oncePerAccount": true,
+              "themes": [
+                "forge"
+              ]
+            },
+            "themeSpring": {
+              "productId": "peakspin_theme_spring",
+              "coins": 0,
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "unlimitedForever": false,
+              "oncePerAccount": true,
+              "themes": [
+                "spring"
+              ]
+            },
+            "themeSailor": {
+              "productId": "peakspin_theme_sailor",
+              "coins": 0,
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "unlimitedForever": false,
+              "oncePerAccount": true,
+              "themes": [
+                "sailor"
+              ]
+            },
+            "themeForest": {
+              "productId": "peakspin_theme_forest",
+              "coins": 0,
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "unlimitedForever": false,
+              "oncePerAccount": true,
+              "themes": [
+                "forest"
+              ]
             }
           },
           "type": "object",
@@ -2500,7 +2608,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store small ⚡ pack: gives themes",
@@ -2615,7 +2727,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store large ⚡ pack: gives themes",
@@ -2730,7 +2846,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store 5 💡: gives themes",
@@ -2845,7 +2965,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store 15 💡: gives themes",
@@ -2960,7 +3084,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store 40 💡: gives themes",
@@ -3075,7 +3203,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store No ads: gives themes",
@@ -3190,7 +3322,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store starter pack: gives themes",
@@ -3305,7 +3441,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store unlimited ⚡ 1 hour: gives themes",
@@ -3431,7 +3571,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store unlimited ⚡ 1 day: gives themes",
@@ -3557,7 +3701,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store unlimited ⚡ 30 days: gives themes",
@@ -3683,7 +3831,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store unlimited ⚡ forever: gives themes",
@@ -3809,7 +3961,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store small 🪙 pack: gives themes",
@@ -3935,7 +4091,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store medium 🪙 pack: gives themes",
@@ -4061,7 +4221,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store large 🪙 pack: gives themes",
@@ -4189,7 +4353,11 @@
                     "type": "string",
                     "enum": [
                       "classic",
-                      "ice"
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
                     ]
                   },
                   "title": "Store Frost theme: gives themes",
@@ -4212,6 +4380,534 @@
                 "bs": "Store tema Ledena",
                 "en": "Store Frost theme"
               }
+            },
+            "themeForge": {
+              "default": {
+                "productId": "peakspin_theme_forge",
+                "coins": 0,
+                "energy": 0,
+                "hints": 0,
+                "noAds": false,
+                "unlimitedMinutes": 0,
+                "unlimitedForever": false,
+                "oncePerAccount": true,
+                "themes": [
+                  "forge"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store Forge theme: store product id",
+                  "label": {
+                    "bs": "Store tema Kovačnica: id proizvoda u storu",
+                    "en": "Store Forge theme: store product id"
+                  }
+                },
+                "coins": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "title": "Store Forge theme: gives 🪙",
+                  "label": {
+                    "bs": "Store tema Kovačnica: daje 🪙",
+                    "en": "Store Forge theme: gives 🪙"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Forge theme: gives ⚡",
+                  "label": {
+                    "bs": "Store tema Kovačnica: daje ⚡",
+                    "en": "Store Forge theme: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Forge theme: gives 💡",
+                  "label": {
+                    "bs": "Store tema Kovačnica: daje 💡",
+                    "en": "Store Forge theme: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store Forge theme: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store tema Kovačnica: ukida međureklame (trajno)",
+                    "en": "Store Forge theme: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 527040,
+                  "title": "Store Forge theme: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store tema Kovačnica: neograničena ⚡ (minuta)",
+                    "en": "Store Forge theme: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "unlimitedForever": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Forge theme: unlimited ⚡ forever",
+                  "label": {
+                    "bs": "Store tema Kovačnica: neograničena ⚡ zauvijek",
+                    "en": "Store Forge theme: unlimited ⚡ forever"
+                  }
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store Forge theme: once per account",
+                  "label": {
+                    "bs": "Store tema Kovačnica: samo jednom po nalogu",
+                    "en": "Store Forge theme: once per account"
+                  }
+                },
+                "themes": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
+                    ]
+                  },
+                  "title": "Store Forge theme: gives themes",
+                  "label": {
+                    "bs": "Store tema Kovačnica: daje teme",
+                    "en": "Store Forge theme: gives themes"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store Forge theme",
+              "label": {
+                "bs": "Store tema Kovačnica",
+                "en": "Store Forge theme"
+              }
+            },
+            "themeSpring": {
+              "default": {
+                "productId": "peakspin_theme_spring",
+                "coins": 0,
+                "energy": 0,
+                "hints": 0,
+                "noAds": false,
+                "unlimitedMinutes": 0,
+                "unlimitedForever": false,
+                "oncePerAccount": true,
+                "themes": [
+                  "spring"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store Spring theme: store product id",
+                  "label": {
+                    "bs": "Store tema Proljetna: id proizvoda u storu",
+                    "en": "Store Spring theme: store product id"
+                  }
+                },
+                "coins": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "title": "Store Spring theme: gives 🪙",
+                  "label": {
+                    "bs": "Store tema Proljetna: daje 🪙",
+                    "en": "Store Spring theme: gives 🪙"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Spring theme: gives ⚡",
+                  "label": {
+                    "bs": "Store tema Proljetna: daje ⚡",
+                    "en": "Store Spring theme: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Spring theme: gives 💡",
+                  "label": {
+                    "bs": "Store tema Proljetna: daje 💡",
+                    "en": "Store Spring theme: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store Spring theme: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store tema Proljetna: ukida međureklame (trajno)",
+                    "en": "Store Spring theme: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 527040,
+                  "title": "Store Spring theme: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store tema Proljetna: neograničena ⚡ (minuta)",
+                    "en": "Store Spring theme: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "unlimitedForever": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Spring theme: unlimited ⚡ forever",
+                  "label": {
+                    "bs": "Store tema Proljetna: neograničena ⚡ zauvijek",
+                    "en": "Store Spring theme: unlimited ⚡ forever"
+                  }
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store Spring theme: once per account",
+                  "label": {
+                    "bs": "Store tema Proljetna: samo jednom po nalogu",
+                    "en": "Store Spring theme: once per account"
+                  }
+                },
+                "themes": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
+                    ]
+                  },
+                  "title": "Store Spring theme: gives themes",
+                  "label": {
+                    "bs": "Store tema Proljetna: daje teme",
+                    "en": "Store Spring theme: gives themes"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store Spring theme",
+              "label": {
+                "bs": "Store tema Proljetna",
+                "en": "Store Spring theme"
+              }
+            },
+            "themeSailor": {
+              "default": {
+                "productId": "peakspin_theme_sailor",
+                "coins": 0,
+                "energy": 0,
+                "hints": 0,
+                "noAds": false,
+                "unlimitedMinutes": 0,
+                "unlimitedForever": false,
+                "oncePerAccount": true,
+                "themes": [
+                  "sailor"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store Sailor theme: store product id",
+                  "label": {
+                    "bs": "Store tema Mornarska: id proizvoda u storu",
+                    "en": "Store Sailor theme: store product id"
+                  }
+                },
+                "coins": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "title": "Store Sailor theme: gives 🪙",
+                  "label": {
+                    "bs": "Store tema Mornarska: daje 🪙",
+                    "en": "Store Sailor theme: gives 🪙"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Sailor theme: gives ⚡",
+                  "label": {
+                    "bs": "Store tema Mornarska: daje ⚡",
+                    "en": "Store Sailor theme: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Sailor theme: gives 💡",
+                  "label": {
+                    "bs": "Store tema Mornarska: daje 💡",
+                    "en": "Store Sailor theme: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store Sailor theme: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store tema Mornarska: ukida međureklame (trajno)",
+                    "en": "Store Sailor theme: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 527040,
+                  "title": "Store Sailor theme: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store tema Mornarska: neograničena ⚡ (minuta)",
+                    "en": "Store Sailor theme: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "unlimitedForever": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Sailor theme: unlimited ⚡ forever",
+                  "label": {
+                    "bs": "Store tema Mornarska: neograničena ⚡ zauvijek",
+                    "en": "Store Sailor theme: unlimited ⚡ forever"
+                  }
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store Sailor theme: once per account",
+                  "label": {
+                    "bs": "Store tema Mornarska: samo jednom po nalogu",
+                    "en": "Store Sailor theme: once per account"
+                  }
+                },
+                "themes": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
+                    ]
+                  },
+                  "title": "Store Sailor theme: gives themes",
+                  "label": {
+                    "bs": "Store tema Mornarska: daje teme",
+                    "en": "Store Sailor theme: gives themes"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store Sailor theme",
+              "label": {
+                "bs": "Store tema Mornarska",
+                "en": "Store Sailor theme"
+              }
+            },
+            "themeForest": {
+              "default": {
+                "productId": "peakspin_theme_forest",
+                "coins": 0,
+                "energy": 0,
+                "hints": 0,
+                "noAds": false,
+                "unlimitedMinutes": 0,
+                "unlimitedForever": false,
+                "oncePerAccount": true,
+                "themes": [
+                  "forest"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store Forest theme: store product id",
+                  "label": {
+                    "bs": "Store tema Šumska: id proizvoda u storu",
+                    "en": "Store Forest theme: store product id"
+                  }
+                },
+                "coins": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "title": "Store Forest theme: gives 🪙",
+                  "label": {
+                    "bs": "Store tema Šumska: daje 🪙",
+                    "en": "Store Forest theme: gives 🪙"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Forest theme: gives ⚡",
+                  "label": {
+                    "bs": "Store tema Šumska: daje ⚡",
+                    "en": "Store Forest theme: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Forest theme: gives 💡",
+                  "label": {
+                    "bs": "Store tema Šumska: daje 💡",
+                    "en": "Store Forest theme: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store Forest theme: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store tema Šumska: ukida međureklame (trajno)",
+                    "en": "Store Forest theme: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 527040,
+                  "title": "Store Forest theme: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store tema Šumska: neograničena ⚡ (minuta)",
+                    "en": "Store Forest theme: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "unlimitedForever": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Forest theme: unlimited ⚡ forever",
+                  "label": {
+                    "bs": "Store tema Šumska: neograničena ⚡ zauvijek",
+                    "en": "Store Forest theme: unlimited ⚡ forever"
+                  }
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store Forest theme: once per account",
+                  "label": {
+                    "bs": "Store tema Šumska: samo jednom po nalogu",
+                    "en": "Store Forest theme: once per account"
+                  }
+                },
+                "themes": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest"
+                    ]
+                  },
+                  "title": "Store Forest theme: gives themes",
+                  "label": {
+                    "bs": "Store tema Šumska: daje teme",
+                    "en": "Store Forest theme: gives themes"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store Forest theme",
+              "label": {
+                "bs": "Store tema Šumska",
+                "en": "Store Forest theme"
+              }
             }
           },
           "required": [
@@ -4232,7 +4928,11 @@
         },
         "themes": {
           "default": {
-            "ice": 4000
+            "ice": 4000,
+            "forge": 3500,
+            "spring": 3500,
+            "sailor": 4000,
+            "forest": 4000
           },
           "type": "object",
           "properties": {
@@ -4244,6 +4944,54 @@
               "label": {
                 "bs": "Tema Ledena: cijena (coinsi)",
                 "en": "Frost theme: price (coins)"
+              },
+              "unit": "count"
+            },
+            "forge": {
+              "default": 3500,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000,
+              "title": "Forge theme: price (coins)",
+              "label": {
+                "bs": "Tema Kovačnica: cijena (coinsi)",
+                "en": "Forge theme: price (coins)"
+              },
+              "unit": "count"
+            },
+            "spring": {
+              "default": 3500,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000,
+              "title": "Spring theme: price (coins)",
+              "label": {
+                "bs": "Tema Proljetna: cijena (coinsi)",
+                "en": "Spring theme: price (coins)"
+              },
+              "unit": "count"
+            },
+            "sailor": {
+              "default": 4000,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000,
+              "title": "Sailor theme: price (coins)",
+              "label": {
+                "bs": "Tema Mornarska: cijena (coinsi)",
+                "en": "Sailor theme: price (coins)"
+              },
+              "unit": "count"
+            },
+            "forest": {
+              "default": 4000,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000,
+              "title": "Forest theme: price (coins)",
+              "label": {
+                "bs": "Tema Šumska: cijena (coinsi)",
+                "en": "Forest theme: price (coins)"
               },
               "unit": "count"
             }

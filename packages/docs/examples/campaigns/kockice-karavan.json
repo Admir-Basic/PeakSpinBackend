@@ -1,7 +1,7 @@
 {
   "id": "kockice-karavan",
   "game": "kockice",
-  "version": 6,
+  "version": 7,
   "name": {
     "bs": "Karavan na putu",
     "en": "Caravan on the Road"
@@ -643,7 +643,8 @@
         "coins": 250,
         "xp": 120,
         "hints": 3
-      }
+      },
+      "theme": "forge"
     },
     {
       "id": "planinski-prolaz",

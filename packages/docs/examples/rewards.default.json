@@ -357,10 +357,66 @@
         "themes": [
           "ice"
         ]
+      },
+      "themeForge": {
+        "productId": "peakspin_theme_forge",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "forge"
+        ]
+      },
+      "themeSpring": {
+        "productId": "peakspin_theme_spring",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "spring"
+        ]
+      },
+      "themeSailor": {
+        "productId": "peakspin_theme_sailor",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "sailor"
+        ]
+      },
+      "themeForest": {
+        "productId": "peakspin_theme_forest",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "forest"
+        ]
       }
     },
     "themes": {
-      "ice": 4000
+      "ice": 4000,
+      "forge": 3500,
+      "spring": 3500,
+      "sailor": 4000,
+      "forest": 4000
     },
     "themeTrialHours": 24
   }

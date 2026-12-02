@@ -1,7 +1,7 @@
 {
   "id": "peaks-vrhovi",
   "game": "peaks",
-  "version": 5,
+  "version": 6,
   "name": {
     "bs": "Vrhovi koji spavaju",
     "en": "Sleeping Peaks"
@@ -677,7 +677,8 @@
         "coins": 200,
         "xp": 100,
         "hints": 2
-      }
+      },
+      "theme": "forge"
     },
     {
       "id": "ledeno-jezero",
@@ -1803,7 +1804,8 @@
         "coins": 300,
         "xp": 140,
         "hints": 3
-      }
+      },
+      "theme": "spring"
     },
     {
       "id": "sahat-kula",
