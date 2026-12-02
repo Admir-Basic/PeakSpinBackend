@@ -249,6 +249,11 @@ export function campaignStars(level: Pick<CampaignLevel, 'goals'>, facts: Record
   return Math.min(3, level.goals.filter((g) => goalMet(g, facts)).length) as 0 | 1 | 2 | 3;
 }
 
+/** Ispunjeni ciljevi za zvjezdice kao bitovi (1 = prvi, 2 = drugi, 4 = treći); aplikacija ih označi ✓. */
+export function campaignGoalsMask(level: Pick<CampaignLevel, 'goals'>, facts: Record<string, number>): number {
+  return level.goals.reduce((m, g, i) => (i < 3 && goalMet(g, facts) ? m | (1 << i) : m), 0);
+}
+
 /**
  * Obrnut cilj (crveno u aplikaciji): traži ono što je inače loše, npr. ostavi karte na stolu,
  * napravi pogrešne dodire, najviše N bodova, ne očisti sto.
@@ -360,6 +365,8 @@ export interface CampaignLevelProgress {
   bestScore: number;
   /** nivo je bar jednom pobijeđen (od 2026-12-01; stari zapis bez polja: pređen = bar 1★) */
   won?: boolean;
+  /** ispunjeni ciljevi za zvjezdice, bitovi iz svih partija ove verzije nivoa (`campaignGoalsMask`; od 2026-12-02) */
+  goals?: number;
 }
 export type CampaignProgressMap = Readonly<Record<string, CampaignLevelProgress | undefined>>;
 

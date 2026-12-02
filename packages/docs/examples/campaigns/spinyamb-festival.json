@@ -1,7 +1,7 @@
 {
   "id": "spinyamb-festival",
   "game": "spinyamb",
-  "version": 8,
+  "version": 10,
   "name": {
     "bs": "Festival zmajeva",
     "en": "Kite Festival"
@@ -78,12 +78,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 890000
+              "value": 695000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1045000
+              "value": 815000
             }
           ]
         },
@@ -116,17 +116,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 755000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 2
+              "value": 540000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1120000
+              "value": 665000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 795000
             }
           ]
         },
@@ -165,12 +165,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1200000
+              "value": 995000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1095000
             }
           ],
           "story": [
@@ -212,17 +212,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 995000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 2
+              "value": 825000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1335000
+              "value": 905000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1035000
             }
           ]
         },
@@ -262,12 +262,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1465000
+              "value": 1250000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1345000
             }
           ]
         },
@@ -302,17 +302,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1310000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 2
+              "value": 1030000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1695000
+              "value": 1180000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1380000
             }
           ]
         }
@@ -391,17 +391,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 690000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 2
+              "value": 515000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1010000
+              "value": 610000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 730000
             }
           ]
         },
@@ -435,19 +435,19 @@
           ],
           "goals": [
             {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 725000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 835000
+            },
+            {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1065000
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1235000
             }
           ]
         },
@@ -483,17 +483,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 790000
+              "value": 625000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 945000
+              "value": 740000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1200000
+              "value": 835000
             }
           ]
         },
@@ -530,17 +530,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1010000
+              "value": 795000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1130000
+              "value": 935000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 1060000
             }
           ]
         },
@@ -578,17 +578,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 965000
+              "value": 800000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1140000
+              "value": 905000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1390000
+              "value": 1025000
             }
           ]
         },
@@ -625,17 +625,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 770000
+              "value": 585000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 940000
+              "value": 710000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 855000
             }
           ],
           "story": [
@@ -681,17 +681,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1000000
+              "value": 775000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1125000
+              "value": 940000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1345000
+              "value": 1070000
             }
           ]
         },
@@ -729,17 +729,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 975000
+              "value": 785000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1145000
+              "value": 920000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 2
+              "value": 1080000
             }
           ]
         },
@@ -777,17 +777,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 795000
+              "value": 605000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 980000
+              "value": 745000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1195000
+              "value": 900000
             }
           ]
         },
@@ -828,17 +828,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 950000
+              "value": 825000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1095000
+              "value": 925000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1295000
+              "value": 1040000
             }
           ],
           "story": [
@@ -924,24 +924,24 @@
             {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 2
+              "value": 1
             }
           ],
           "goals": [
             {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 888000
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1057000
-            },
-            {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 3
+              "value": 2
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 863000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1021000
             }
           ]
         },
@@ -974,24 +974,24 @@
             {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 2
+              "value": 1
             }
           ],
           "goals": [
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1163000
+              "value": 1029000
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1372000
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1567000
+              "value": 1304000
             }
           ]
         },
@@ -1024,24 +1024,24 @@
             {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 2
+              "value": 1
             }
           ],
           "goals": [
             {
               "metric": "goalsReached",
               "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1139000
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
               "value": 3
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1373000
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1611000
             }
           ]
         },
@@ -1075,24 +1075,24 @@
             {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 2
+              "value": 1
             }
           ],
           "goals": [
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1414000
+              "value": 1189000
+            },
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1640000
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1930000
+              "value": 1575000
             }
           ]
         },
@@ -1127,24 +1127,24 @@
             {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 2
+              "value": 1
             }
           ],
           "goals": [
             {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1486000
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1694000
-            },
-            {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 3
+              "value": 2
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1433000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1623000
             }
           ]
         },
@@ -1187,7 +1187,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1058000
+              "value": 871000
             },
             {
               "metric": "goalsReached",
@@ -1197,7 +1197,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1507000
+              "value": 1197000
             }
           ],
           "story": [
@@ -1254,12 +1254,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1486000
+              "value": 1279000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 3
+              "value": 1417000
             }
           ]
         },
@@ -1304,7 +1304,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1288000
+              "value": 1106000
             },
             {
               "metric": "goalsReached",
@@ -1314,7 +1314,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1753000
+              "value": 1455000
             }
           ]
         },
@@ -1357,19 +1357,19 @@
           ],
           "goals": [
             {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1105000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1251000
+            },
+            {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1442000
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1783000
             }
           ]
         },
@@ -1417,17 +1417,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1266000
+              "value": 1051000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1391000
+              "value": 1245000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1655000
+              "value": 1361000
             }
           ],
           "story": [
@@ -1518,7 +1518,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1160000
+              "value": 1040000
             },
             {
               "metric": "goalsReached",
@@ -1528,7 +1528,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1890000
+              "value": 1700000
             }
           ]
         },
@@ -1559,10 +1559,15 @@
             {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 3
+              "value": 2
             }
           ],
           "goals": [
+            {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 3
+            },
             {
               "metric": "totalScore",
               "op": "gte",
@@ -1571,12 +1576,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1680000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 4
+              "value": 1660000
             }
           ]
         },
@@ -1615,17 +1615,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1545000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
+              "value": 1370000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1940000
+              "value": 1545000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1660000
             }
           ]
         },
@@ -1670,12 +1670,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2095000
+              "value": 1915000
             },
             {
-              "metric": "goalsReached",
+              "metric": "totalScore",
               "op": "gte",
-              "value": 4
+              "value": 2085000
             }
           ]
         },
@@ -1715,17 +1715,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1885000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
+              "value": 1745000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2320000
+              "value": 1895000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2030000
             }
           ]
         },
@@ -1760,24 +1760,24 @@
             {
               "metric": "goalsReached",
               "op": "gte",
-              "value": 2
+              "value": 1
             }
           ],
           "goals": [
             {
+              "metric": "goalsReached",
+              "op": "gte",
+              "value": 2
+            },
+            {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1215000
+              "value": 1225000
             },
             {
               "metric": "totalScore",
               "op": "gte",
               "value": 1400000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
             }
           ],
           "story": [
@@ -1832,17 +1832,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2153000
+              "value": 2013000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2363000
+              "value": 2168000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2598000
+              "value": 2356000
             }
           ]
         },
@@ -1897,12 +1897,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2188000
+              "value": 2013000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2449000
+              "value": 2188000
             }
           ]
         },
@@ -1952,17 +1952,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1951000
-            },
-            {
-              "metric": "goalsReached",
-              "op": "gte",
-              "value": 3
+              "value": 1790000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2532000
+              "value": 1978000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 2213000
             }
           ]
         },
@@ -2015,17 +2015,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1980000
+              "value": 1793000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2153000
+              "value": 2017000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2485000
+              "value": 2179000
             }
           ],
           "story": [
@@ -2043,7 +2043,8 @@
         "coins": 320,
         "xp": 160,
         "hints": 3
-      }
+      },
+      "theme": "festival"
     },
     {
       "id": "stari-majstori",
@@ -2115,12 +2116,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 820000
+              "value": 750000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1005000
+              "value": 825000
             }
           ]
         },
@@ -2154,7 +2155,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 990000
+              "value": 925000
             },
             {
               "metric": "goalsReached",
@@ -2164,7 +2165,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1345000
+              "value": 1145000
             }
           ]
         },
@@ -2204,12 +2205,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1125000
+              "value": 1030000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1315000
+              "value": 1160000
             }
           ]
         },
@@ -2244,7 +2245,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1275000
+              "value": 1150000
             },
             {
               "metric": "goalsReached",
@@ -2254,7 +2255,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1625000
+              "value": 1455000
             }
           ]
         },
@@ -2288,19 +2289,19 @@
           ],
           "goals": [
             {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1180000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1325000
+            },
+            {
               "metric": "goalsReached",
               "op": "gte",
               "value": 2
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1425000
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1610000
             }
           ]
         },
@@ -2337,17 +2338,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 755000
+              "value": 665000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 880000
+              "value": 800000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1090000
+              "value": 910000
             }
           ],
           "story": [
@@ -2395,19 +2396,19 @@
           ],
           "goals": [
             {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1315000
+            },
+            {
+              "metric": "totalScore",
+              "op": "gte",
+              "value": 1525000
+            },
+            {
               "metric": "goalsReached",
               "op": "gte",
               "value": 3
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 1665000
-            },
-            {
-              "metric": "totalScore",
-              "op": "gte",
-              "value": 2003000
             }
           ]
         },
@@ -2451,7 +2452,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1530000
+              "value": 1445000
             },
             {
               "metric": "goalsReached",
@@ -2461,7 +2462,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1950000
+              "value": 1715000
             }
           ]
         },
@@ -2512,12 +2513,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1481000
+              "value": 1332000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1796000
+              "value": 1550000
             }
           ]
         },
@@ -2571,17 +2572,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1972000
+              "value": 1867000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2207000
+              "value": 2072000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2483000
+              "value": 2260000
             }
           ],
           "story": [
@@ -2670,17 +2671,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 620000
+              "value": 565000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 735000
+              "value": 660000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 890000
+              "value": 765000
             }
           ]
         },
@@ -2716,12 +2717,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 770000
+              "value": 720000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 870000
+              "value": 800000
             },
             {
               "metric": "goalsReached",
@@ -2762,17 +2763,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 705000
+              "value": 625000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 810000
+              "value": 760000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1020000
+              "value": 870000
             }
           ]
         },
@@ -2809,12 +2810,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 875000
+              "value": 820000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1015000
+              "value": 935000
             },
             {
               "metric": "goalsReached",
@@ -2857,17 +2858,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 845000
+              "value": 790000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 965000
+              "value": 900000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1180000
+              "value": 1035000
             }
           ]
         },
@@ -2906,17 +2907,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 565000
+              "value": 520000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 660000
+              "value": 610000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 800000
+              "value": 720000
             }
           ],
           "story": [
@@ -2968,7 +2969,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1159000
+              "value": 1112000
             },
             {
               "metric": "goalsReached",
@@ -2978,7 +2979,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1507000
+              "value": 1389000
             }
           ]
         },
@@ -3024,12 +3025,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1085000
+              "value": 1040000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1220000
+              "value": 1165000
             },
             {
               "metric": "goalsReached",
@@ -3079,7 +3080,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1269000
+              "value": 1195000
             },
             {
               "metric": "goalsReached",
@@ -3089,7 +3090,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1608000
+              "value": 1514000
             }
           ]
         },
@@ -3145,17 +3146,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1547000
+              "value": 1482000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1691000
+              "value": 1645000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2007000
+              "value": 1810000
             }
           ],
           "story": [
@@ -3173,7 +3174,8 @@
         "coins": 400,
         "xp": 200,
         "hints": 4
-      }
+      },
+      "theme": "fire"
     },
     {
       "id": "veliki-festival",
@@ -3251,12 +3253,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1470000
+              "value": 1400000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1709000
+              "value": 1601000
             }
           ]
         },
@@ -3299,7 +3301,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1540000
+              "value": 1470000
             },
             {
               "metric": "goalsReached",
@@ -3309,7 +3311,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2025000
+              "value": 1890000
             }
           ]
         },
@@ -3360,12 +3362,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1468000
+              "value": 1415000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1750000
+              "value": 1580000
             }
           ]
         },
@@ -3415,7 +3417,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1681000
+              "value": 1648000
             },
             {
               "metric": "goalsReached",
@@ -3425,7 +3427,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2049000
+              "value": 1911000
             }
           ]
         },
@@ -3480,12 +3482,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2154000
+              "value": 2088000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2387000
+              "value": 2261000
             }
           ]
         },
@@ -3528,7 +3530,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1450000
+              "value": 1405000
             },
             {
               "metric": "goalsReached",
@@ -3538,7 +3540,7 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1960000
+              "value": 1815000
             }
           ]
         },
@@ -3580,17 +3582,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 720000
+              "value": 685000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 830000
+              "value": 815000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1040000
+              "value": 915000
             }
           ]
         },
@@ -3640,17 +3642,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2001000
+              "value": 1955000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2180000
+              "value": 2146000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2493000
+              "value": 2368000
             }
           ]
         },
@@ -3701,12 +3703,12 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1725000
+              "value": 1693000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1878000
+              "value": 1827000
             },
             {
               "metric": "goalsReached",
@@ -3767,17 +3769,17 @@
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1686000
+              "value": 1643000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 1833000
+              "value": 1802000
             },
             {
               "metric": "totalScore",
               "op": "gte",
-              "value": 2084000
+              "value": 1978000
             }
           ],
           "story": [
@@ -3794,8 +3796,10 @@
       "reward": {
         "coins": 550,
         "xp": 260,
-        "hints": 5
-      }
+        "hints": 5,
+        "theme": "night"
+      },
+      "theme": "festival"
     }
   ]
 }

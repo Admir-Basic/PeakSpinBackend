@@ -1,7 +1,7 @@
 {
   "id": "peaks-vrhovi",
   "game": "peaks",
-  "version": 7,
+  "version": 9,
   "name": {
     "bs": "Vrhovi koji spavaju",
     "en": "Sleeping Peaks"
@@ -56,17 +56,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 104500
+              "value": 65000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 15
+              "value": 7
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 45000
+              "value": 30000
             }
           ]
         },
@@ -78,21 +78,28 @@
             "en": "Prototype level 2"
           },
           "layoutId": "proto-2",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 1
+            }
+          ],
           "goals": [
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 10
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 106000
+              "value": 61000
             },
             {
               "metric": "deckLeft",
               "op": "gte",
-              "value": 10
+              "value": 4
             }
           ]
         },
@@ -108,17 +115,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 25000
+              "value": 15000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 13
+              "value": 6
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 148500
+              "value": 97500
             }
           ]
         },
@@ -134,17 +141,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 35000
+              "value": 20000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 3
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 93000
+              "value": 62000
             }
           ]
         },
@@ -160,17 +167,83 @@
             {
               "metric": "deckLeft",
               "op": "gte",
-              "value": 7
+              "value": 2
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 76000
+              "value": 45500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 12
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "c-tp-tri-vrha",
+          "version": 2,
+          "name": {
+            "bs": "Tri vrha",
+            "en": "Three Peaks"
+          },
+          "layoutId": "c-tp-tri-vrha",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 40000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 27
+            }
+          ]
+        },
+        {
+          "id": "c-tp-cetiri",
+          "version": 2,
+          "name": {
+            "bs": "Četiri vrha",
+            "en": "Four Peaks"
+          },
+          "layoutId": "c-tp-cetiri",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 46500
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 30
             }
           ]
         },
@@ -184,104 +257,19 @@
           "layoutId": "c-tp-stit",
           "goals": [
             {
-              "metric": "score",
-              "op": "gte",
-              "value": 56000
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 9
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 40000
-            }
-          ]
-        },
-        {
-          "id": "c-tp-cetiri",
-          "version": 2,
-          "name": {
-            "bs": "Četiri vrha",
-            "en": "Four Peaks"
-          },
-          "layoutId": "c-tp-cetiri",
-          "goals": [
-            {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 29
+              "value": 22
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 92500
+              "value": 45000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 15
-            }
-          ]
-        },
-        {
-          "id": "c-tp-tri-vrha",
-          "version": 2,
-          "name": {
-            "bs": "Tri vrha",
-            "en": "Three Peaks"
-          },
-          "layoutId": "c-tp-tri-vrha",
-          "goals": [
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 27
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 79500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 13
-            }
-          ]
-        },
-        {
-          "id": "c-tp-blizanci",
-          "version": 2,
-          "name": {
-            "bs": "Blizanci",
-            "en": "Twins"
-          },
-          "layoutId": "c-tp-blizanci",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 1
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 54500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 10
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 25000
+              "value": 5
             }
           ]
         },
@@ -297,6 +285,39 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
+              "value": 8
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 41500
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 29
+            }
+          ]
+        },
+        {
+          "id": "c-tp-blizanci",
+          "version": 2,
+          "name": {
+            "bs": "Blizanci",
+            "en": "Twins"
+          },
+          "layoutId": "c-tp-blizanci",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
               "value": 4
             }
           ],
@@ -304,17 +325,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 71500
+              "value": 36000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 12
+              "value": 5
             },
             {
-              "metric": "tilesCleared",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 33
+              "value": 15000
             }
           ]
         }
@@ -374,17 +395,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 54000
+              "value": 33000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 55000
+              "value": 40000
             }
           ]
         },
@@ -400,43 +421,50 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 50500
+              "value": 31500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 45000
-            }
-          ]
-        },
-        {
-          "id": "pk-kljuc-2",
-          "version": 2,
-          "name": {
-            "bs": "Kovačev ključ",
-            "en": "Smith's Key"
-          },
-          "layoutId": "pk-kljuc-2",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 59500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 10
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
               "value": 30000
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-4",
+          "version": 2,
+          "name": {
+            "bs": "Dva ključa",
+            "en": "Two Keys"
+          },
+          "layoutId": "pk-kljuc-4",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 39500
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 20000
             }
           ]
         },
@@ -452,14 +480,14 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 1
+              "value": 3
             }
           ],
           "goals": [
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 3
             },
             {
               "metric": "wrongTaps",
@@ -469,33 +497,40 @@
             {
               "metric": "deckLeft",
               "op": "gte",
-              "value": 8
+              "value": 3
             }
           ]
         },
         {
-          "id": "pk-kljuc-4",
+          "id": "pk-kljuc-2",
           "version": 2,
           "name": {
-            "bs": "Dva ključa",
-            "en": "Two Keys"
+            "bs": "Kovačev ključ",
+            "en": "Smith's Key"
           },
-          "layoutId": "pk-kljuc-4",
+          "layoutId": "pk-kljuc-2",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 1
+            }
+          ],
           "goals": [
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 20000
+              "value": 15000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 11
+              "value": 5
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 119000
+              "value": 66500
             }
           ]
         },
@@ -511,17 +546,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 25000
+              "value": 10000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 103500
+              "value": 60000
             }
           ],
           "story": [
@@ -545,50 +580,50 @@
             {
               "metric": "deckLeft",
               "op": "gte",
-              "value": 7
+              "value": 2
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 62500
+              "value": 41500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 10
+              "value": 4
             }
           ]
         },
         {
-          "id": "pk-kljuc-7",
+          "id": "pk-kljuc-10",
           "version": 2,
           "name": {
-            "bs": "Greben lanaca",
-            "en": "Ridge of Chains"
+            "bs": "Kruna od gvožđa",
+            "en": "Iron Crown"
           },
-          "layoutId": "pk-kljuc-7",
+          "layoutId": "pk-kljuc-10",
           "win": [
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 3
+              "value": 6
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 65000
+              "value": 36500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 11
+              "value": 5
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 36
+              "value": 31
             }
           ]
         },
@@ -611,28 +646,28 @@
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 19
+              "value": 17
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 27000
+              "value": 16000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 3
             }
           ]
         },
         {
-          "id": "pk-kljuc-10",
+          "id": "pk-kljuc-7",
           "version": 3,
           "name": {
-            "bs": "Kruna od gvožđa",
-            "en": "Iron Crown"
+            "bs": "Greben lanaca",
+            "en": "Ridge of Chains"
           },
-          "layoutId": "pk-kljuc-10",
+          "layoutId": "pk-kljuc-7",
           "rules": {
             "boss": {
               "avalancheSec": 15
@@ -642,24 +677,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 2
+              "value": 8
             }
           ],
           "goals": [
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 30
+              "value": 26
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 76500
+              "value": 57500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 13
+              "value": 7
             }
           ],
           "story": [
@@ -729,17 +764,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 53000
+              "value": 33500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 55000
+              "value": 35000
             }
           ]
         },
@@ -755,57 +790,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 1
+              "value": 2
             }
           ],
           "goals": [
             {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 26
-            },
-            {
               "metric": "score",
               "op": "gte",
-              "value": 74000
+              "value": 39500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 14
-            }
-          ]
-        },
-        {
-          "id": "pk-led-5",
-          "version": 2,
-          "name": {
-            "bs": "Četiri sante",
-            "en": "Four Floes"
-          },
-          "layoutId": "pk-led-5",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 1
-            }
-          ],
-          "goals": [
+              "value": 5
+            },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 28
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 83500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 14
+              "value": 27
             }
           ]
         },
@@ -821,14 +823,47 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 1
+              "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 20
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 36500
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "pk-led-5",
+          "version": 2,
+          "name": {
+            "bs": "Četiri sante",
+            "en": "Four Floes"
+          },
+          "layoutId": "pk-led-5",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 3
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 40500
+              "value": 47500
             },
             {
               "metric": "wrongTaps",
@@ -836,9 +871,9 @@
               "value": 2
             },
             {
-              "metric": "timeLeftMs",
+              "metric": "tilesCleared",
               "op": "gte",
-              "value": 40000
+              "value": 29
             }
           ]
         },
@@ -854,24 +889,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 3
+              "value": 5
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 49500
+              "value": 35500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 5
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 29
+              "value": 27
             }
           ]
         },
@@ -887,17 +922,17 @@
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 3
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 72500
+              "value": 49000
             },
             {
               "metric": "deckLeft",
               "op": "gte",
-              "value": 17
+              "value": 10
             }
           ],
           "story": [
@@ -910,28 +945,35 @@
           ]
         },
         {
-          "id": "pk-led-6",
+          "id": "pk-led-7",
           "version": 2,
           "name": {
-            "bs": "Smrznuta brava",
-            "en": "Frozen Lock"
+            "bs": "Ledeni greben",
+            "en": "Icy Ridge"
           },
-          "layoutId": "pk-led-6",
+          "layoutId": "pk-led-7",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 10
+            }
+          ],
           "goals": [
             {
-              "metric": "timeLeftMs",
+              "metric": "score",
               "op": "gte",
-              "value": 25000
+              "value": 46500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 6
             },
             {
-              "metric": "score",
+              "metric": "tilesCleared",
               "op": "gte",
-              "value": 89500
+              "value": 31
             }
           ]
         },
@@ -947,35 +989,35 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 1
+              "value": 3
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 15500
+              "value": 12000
             },
             {
-              "metric": "maxStreak",
+              "metric": "score",
               "op": "gte",
-              "value": 4
+              "value": 15000
             },
             {
-              "metric": "tilesCleared",
+              "metric": "score",
               "op": "gte",
-              "value": 20
+              "value": 17500
             }
           ]
         },
         {
-          "id": "pk-led-7",
+          "id": "pk-led-9",
           "version": 2,
           "name": {
-            "bs": "Ledeni greben",
-            "en": "Icy Ridge"
+            "bs": "Kristalna kruna",
+            "en": "Crystal Crown"
           },
-          "layoutId": "pk-led-7",
+          "layoutId": "pk-led-9",
           "win": [
             {
               "metric": "tilesLeft",
@@ -987,28 +1029,28 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 69500
+              "value": 51000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 12
+              "value": 6
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 35
+              "value": 30
             }
           ]
         },
         {
-          "id": "pk-led-9",
+          "id": "pk-led-6",
           "version": 3,
           "name": {
-            "bs": "Kristalna kruna",
-            "en": "Crystal Crown"
+            "bs": "Smrznuta brava",
+            "en": "Frozen Lock"
           },
-          "layoutId": "pk-led-9",
+          "layoutId": "pk-led-6",
           "rules": {
             "boss": {
               "avalancheSec": 15
@@ -1018,24 +1060,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 4
+              "value": 1
             }
           ],
           "goals": [
             {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 20
+            },
+            {
               "metric": "score",
               "op": "gte",
-              "value": 67500
+              "value": 37000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 11
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 34
+              "value": 5
             }
           ],
           "story": [
@@ -1105,17 +1147,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 35000
+              "value": 25000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 96500
+              "value": 72000
             }
           ]
         },
@@ -1131,17 +1173,50 @@
             {
               "metric": "deckLeft",
               "op": "gte",
-              "value": 6
+              "value": 3
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 79000
+              "value": 58000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 11
+              "value": 6
+            }
+          ]
+        },
+        {
+          "id": "pk-zlato-3",
+          "version": 2,
+          "name": {
+            "bs": "Tri žile",
+            "en": "Three Veins"
+          },
+          "layoutId": "pk-zlato-3",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 26
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 69500
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 7
             }
           ]
         },
@@ -1155,35 +1230,9 @@
           "layoutId": "pk-zlato-4",
           "goals": [
             {
-              "metric": "score",
-              "op": "gte",
-              "value": 59500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 8
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 45000
-            }
-          ]
-        },
-        {
-          "id": "pk-zlato-3",
-          "version": 2,
-          "name": {
-            "bs": "Tri žile",
-            "en": "Three Veins"
-          },
-          "layoutId": "pk-zlato-3",
-          "goals": [
-            {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 27
+              "value": 22
             },
             {
               "metric": "wrongTaps",
@@ -1193,7 +1242,7 @@
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 14
+              "value": 6
             }
           ]
         },
@@ -1205,21 +1254,28 @@
             "en": "Four Shafts"
           },
           "layoutId": "pk-zlato-5",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 30
+              "value": 28
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 107500
+              "value": 81500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 16
+              "value": 8
             }
           ]
         },
@@ -1235,17 +1291,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 66500
+              "value": 47500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 5
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 45000
+              "value": 30000
             }
           ],
           "story": [
@@ -1269,57 +1325,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 2
+              "value": 3
             }
           ],
           "goals": [
             {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 17
+            },
+            {
               "metric": "score",
               "op": "gte",
-              "value": 21500
+              "value": 21000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 4
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 20
-            }
-          ]
-        },
-        {
-          "id": "pk-zlato-9",
-          "version": 2,
-          "name": {
-            "bs": "Zlatna kruna",
-            "en": "Golden Crown"
-          },
-          "layoutId": "pk-zlato-9",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 4
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 66000
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 11
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 33
+              "value": 3
             }
           ]
         },
@@ -1334,25 +1357,58 @@
           "win": [
             {
               "metric": "tilesLeft",
-              "op": "eq",
-              "value": 2
+              "op": "lte",
+              "value": 4
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 56500
+              "value": 47000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 6
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 29
+              "value": 27
+            }
+          ]
+        },
+        {
+          "id": "pk-zlato-9",
+          "version": 2,
+          "name": {
+            "bs": "Zlatna kruna",
+            "en": "Golden Crown"
+          },
+          "layoutId": "pk-zlato-9",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "eq",
+              "value": 4
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 47000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 30
             }
           ]
         },
@@ -1373,24 +1429,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 3
+              "value": 6
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 80500
+              "value": 62000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 12
+              "value": 6
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 36
+              "value": 33
             }
           ],
           "story": [
@@ -1460,118 +1516,19 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 5
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 51000
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
               "value": 8
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 33
-            }
-          ]
-        },
-        {
-          "id": "c-golf-stepenice",
-          "version": 2,
-          "name": {
-            "bs": "Stepenice",
-            "en": "Stairs"
-          },
-          "layoutId": "c-golf-stepenice",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 10
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 36000
+              "value": 40500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 30
-            }
-          ]
-        },
-        {
-          "id": "c-golf-livada",
-          "version": 2,
-          "name": {
-            "bs": "Livada",
-            "en": "Meadow"
-          },
-          "layoutId": "c-golf-livada",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 1
-            }
-          ],
-          "goals": [
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 15000
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 7
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 67500
-            }
-          ]
-        },
-        {
-          "id": "c-golf-brdo",
-          "version": 2,
-          "name": {
-            "bs": "Brdo",
-            "en": "The Hill"
-          },
-          "layoutId": "c-golf-brdo",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 3
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 38500
-            },
-            {
-              "metric": "wrongTaps",
-              "op": "gte",
-              "value": 2
+              "value": 5
             },
             {
               "metric": "tilesCleared",
@@ -1592,24 +1549,123 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 4
+              "value": 8
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 45500
+              "value": 33500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 31
+              "value": 29
+            }
+          ]
+        },
+        {
+          "id": "c-golf-stepenice",
+          "version": 2,
+          "name": {
+            "bs": "Stepenice",
+            "en": "Stairs"
+          },
+          "layoutId": "c-golf-stepenice",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 12
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 28000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 25
+            }
+          ]
+        },
+        {
+          "id": "c-golf-brdo",
+          "version": 2,
+          "name": {
+            "bs": "Brdo",
+            "en": "The Hill"
+          },
+          "layoutId": "c-golf-brdo",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 5
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 32500
+            },
+            {
+              "metric": "wrongTaps",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 27
+            }
+          ]
+        },
+        {
+          "id": "c-golf-livada",
+          "version": 2,
+          "name": {
+            "bs": "Livada",
+            "en": "Meadow"
+          },
+          "layoutId": "c-golf-livada",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 36000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 27
             }
           ]
         },
@@ -1625,24 +1681,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 5
+              "value": 8
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 41000
+              "value": 33500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 31
+              "value": 27
             }
           ],
           "story": [
@@ -1666,24 +1722,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 5
+              "value": 8
             }
           ],
           "goals": [
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 27
+              "value": 24
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 59500
+              "value": 47000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 10
+              "value": 5
             }
           ]
         },
@@ -1699,24 +1755,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 3
+              "value": 5
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 68500
+              "value": 57500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 6
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 35
+              "value": 33
             }
           ]
         },
@@ -1739,17 +1795,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 42000
+              "value": 30500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 32
+              "value": 26
             }
           ]
         },
@@ -1777,17 +1833,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 31500
+              "value": 22000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 31
+              "value": 25
             }
           ],
           "story": [
@@ -1857,17 +1913,50 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 64500
+              "value": 49000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 75000
+              "value": 65000
+            }
+          ]
+        },
+        {
+          "id": "pk-sat-1",
+          "version": 2,
+          "name": {
+            "bs": "Tik-tak",
+            "en": "Tick-Tock"
+          },
+          "layoutId": "pk-sat-1",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 48000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 45000
             }
           ]
         },
@@ -1883,50 +1972,57 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
+              "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 44000
+            },
+            {
+              "metric": "deckLeft",
+              "op": "gte",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "id": "pk-sat-5",
+          "version": 2,
+          "name": {
+            "bs": "Četiri kazaljke",
+            "en": "Four Hands"
+          },
+          "layoutId": "pk-sat-5",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
               "value": 1
             }
           ],
           "goals": [
             {
-              "metric": "score",
-              "op": "gte",
-              "value": 43500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 7
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 50000
-            }
-          ]
-        },
-        {
-          "id": "pk-sat-1",
-          "version": 2,
-          "name": {
-            "bs": "Tik-tak",
-            "en": "Tick-Tock"
-          },
-          "layoutId": "pk-sat-1",
-          "goals": [
+              "value": 55000
+            },
             {
-              "metric": "maxStreak",
+              "metric": "wrongTaps",
               "op": "gte",
-              "value": 8
+              "value": 2
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 88500
-            },
-            {
-              "metric": "deckLeft",
-              "op": "gte",
-              "value": 10
+              "value": 108000
             }
           ]
         },
@@ -1942,50 +2038,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 2
+              "value": 4
             }
           ],
           "goals": [
             {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 26
-            },
-            {
-              "metric": "wrongTaps",
-              "op": "gte",
-              "value": 2
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 8
-            }
-          ]
-        },
-        {
-          "id": "pk-sat-5",
-          "version": 2,
-          "name": {
-            "bs": "Četiri kazaljke",
-            "en": "Four Hands"
-          },
-          "layoutId": "pk-sat-5",
-          "goals": [
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 60000
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 11
-            },
-            {
               "metric": "score",
               "op": "gte",
-              "value": 153000
+              "value": 33000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 28
             }
           ]
         },
@@ -2001,24 +2071,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 1
+              "value": 2
             }
           ],
           "goals": [
             {
-              "metric": "deckLeft",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "score",
               "op": "gte",
-              "value": 76000
+              "value": 43000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 13
+              "value": 6
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 27
             }
           ],
           "story": [
@@ -2031,35 +2101,35 @@
           ]
         },
         {
-          "id": "pk-sat-8",
+          "id": "pk-sat-7",
           "version": 2,
           "name": {
-            "bs": "Osam sati",
-            "en": "Eight Hours"
+            "bs": "Smrznuto vrijeme",
+            "en": "Frozen Time"
           },
-          "layoutId": "pk-sat-8",
+          "layoutId": "pk-sat-7",
           "win": [
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 10
+              "value": 3
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 56000
+              "value": 37500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 5
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 34
+              "value": 28
             }
           ]
         },
@@ -2075,57 +2145,57 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 5
+              "value": 8
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 80000
+              "value": 59500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 12
+              "value": 7
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 35
+              "value": 32
             }
           ]
         },
         {
-          "id": "pk-sat-7",
+          "id": "pk-sat-8",
           "version": 2,
           "name": {
-            "bs": "Smrznuto vrijeme",
-            "en": "Frozen Time"
+            "bs": "Osam sati",
+            "en": "Eight Hours"
           },
-          "layoutId": "pk-sat-7",
+          "layoutId": "pk-sat-8",
           "win": [
             {
               "metric": "tilesLeft",
-              "op": "eq",
-              "value": 2
+              "op": "lte",
+              "value": 12
             }
           ],
           "goals": [
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 27
+              "value": 24
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 63000
+              "value": 57000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 12
+              "value": 6
             }
           ]
         },
@@ -2153,17 +2223,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 43000
+              "value": 35500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 32
+              "value": 27
             }
           ],
           "story": [
@@ -2233,38 +2303,12 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 53500
+              "value": 46500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 55000
-            }
-          ]
-        },
-        {
-          "id": "pk-lokot-4",
-          "version": 2,
-          "name": {
-            "bs": "Tri brave",
-            "en": "Three Locks"
-          },
-          "layoutId": "pk-lokot-4",
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 49500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -2283,14 +2327,40 @@
           "layoutId": "pk-lokot-2",
           "goals": [
             {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 26
+            },
+            {
               "metric": "score",
               "op": "gte",
-              "value": 61500
+              "value": 65500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 11
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "pk-lokot-4",
+          "version": 2,
+          "name": {
+            "bs": "Tri brave",
+            "en": "Three Locks"
+          },
+          "layoutId": "pk-lokot-4",
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 38000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -2311,14 +2381,14 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 10
+              "value": 12
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 35000
+              "value": 28500
             },
             {
               "metric": "wrongTaps",
@@ -2328,7 +2398,7 @@
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 29
+              "value": 26
             }
           ]
         },
@@ -2344,24 +2414,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 6
+              "value": 8
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 43500
+              "value": 38500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 32
+              "value": 30
             }
           ]
         },
@@ -2377,24 +2447,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 5
+              "value": 8
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 50000
+              "value": 42500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 5
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 33
+              "value": 30
             }
           ],
           "story": [
@@ -2418,17 +2488,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 30000
+              "value": 25000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 10
+              "value": 6
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 110500
+              "value": 87000
             }
           ]
         },
@@ -2444,19 +2514,19 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 1
+              "value": 2
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 21000
+              "value": 19000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "tilesCleared",
@@ -2484,17 +2554,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 75000
+              "value": 62000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 12
+              "value": 7
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 33
+              "value": 31
             }
           ]
         },
@@ -2522,17 +2592,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 38000
+              "value": 27500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 4
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 31
+              "value": 26
             }
           ],
           "story": [
@@ -2550,7 +2620,8 @@
         "coins": 350,
         "xp": 160,
         "hints": 4
-      }
+      },
+      "theme": "royal"
     },
     {
       "id": "kamena-piramida",
@@ -2601,52 +2672,19 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 5
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 34500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 4
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 26
-            }
-          ]
-        },
-        {
-          "id": "c-pyr-mala",
-          "version": 2,
-          "name": {
-            "bs": "Mala piramida",
-            "en": "Small Pyramid"
-          },
-          "layoutId": "c-pyr-mala",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 2
+              "value": 8
             }
           ],
           "goals": [
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 12
+              "value": 18
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 23000
+              "value": 36000
             },
             {
               "metric": "maxStreak",
@@ -2667,57 +2705,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 4
+              "value": 5
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 18000
+              "value": 16000
             },
             {
-              "metric": "maxStreak",
+              "metric": "score",
               "op": "gte",
-              "value": 3
+              "value": 19000
             },
             {
-              "metric": "tilesCleared",
+              "metric": "score",
               "op": "gte",
-              "value": 14
-            }
-          ]
-        },
-        {
-          "id": "c-pyr-krnja",
-          "version": 2,
-          "name": {
-            "bs": "Krnja piramida",
-            "en": "Truncated"
-          },
-          "layoutId": "c-pyr-krnja",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 2
-            }
-          ],
-          "goals": [
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 21
-            },
-            {
-              "metric": "wrongTaps",
-              "op": "gte",
-              "value": 2
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 5
+              "value": 23000
             }
           ]
         },
@@ -2733,24 +2738,90 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
+              "value": 4
+            }
+          ],
+          "goals": [
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 15
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 27500
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
               "value": 3
+            }
+          ]
+        },
+        {
+          "id": "c-pyr-krnja",
+          "version": 2,
+          "name": {
+            "bs": "Krnja piramida",
+            "en": "Truncated"
+          },
+          "layoutId": "c-pyr-krnja",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 3
+            }
+          ],
+          "goals": [
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 19
+            },
+            {
+              "metric": "wrongTaps",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "c-pyr-mala",
+          "version": 2,
+          "name": {
+            "bs": "Mala piramida",
+            "en": "Small Pyramid"
+          },
+          "layoutId": "c-pyr-mala",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 2
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 26000
+              "value": 18500
             },
             {
-              "metric": "maxStreak",
+              "metric": "score",
               "op": "gte",
-              "value": 3
+              "value": 21000
             },
             {
-              "metric": "tilesCleared",
+              "metric": "score",
               "op": "gte",
-              "value": 20
+              "value": 25000
             }
           ]
         },
@@ -2766,17 +2837,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 47000
+              "value": 37500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 55000
+              "value": 35000
             }
           ],
           "story": [
@@ -2805,38 +2876,10 @@
           ],
           "goals": [
             {
-              "metric": "score",
-              "op": "gte",
-              "value": 33000
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 4
-            },
-            {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 23
-            }
-          ]
-        },
-        {
-          "id": "pk-pir-10",
-          "version": 2,
-          "name": {
-            "bs": "Hram sunca",
-            "en": "Sun Temple"
-          },
-          "layoutId": "pk-pir-10",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 12
-            }
-          ],
-          "goals": [
+              "value": 16
+            },
             {
               "metric": "score",
               "op": "gte",
@@ -2845,12 +2888,40 @@
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 5
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "pk-pir-9",
+          "version": 2,
+          "name": {
+            "bs": "Dvorci u pijesku",
+            "en": "Castles in the Sand"
+          },
+          "layoutId": "pk-pir-9",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 20000
             },
             {
-              "metric": "tilesCleared",
+              "metric": "maxStreak",
               "op": "gte",
-              "value": 28
+              "value": 4
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 79000
             }
           ]
         },
@@ -2871,30 +2942,30 @@
           ],
           "goals": [
             {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 7
+            },
+            {
               "metric": "score",
               "op": "gte",
-              "value": 20500
+              "value": 26500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 4
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 25
+              "value": 3
             }
           ]
         },
         {
-          "id": "pk-pir-9",
+          "id": "pk-pir-10",
           "version": 3,
           "name": {
-            "bs": "Dvorci u pijesku",
-            "en": "Castles in the Sand"
+            "bs": "Hram sunca",
+            "en": "Sun Temple"
           },
-          "layoutId": "pk-pir-9",
+          "layoutId": "pk-pir-10",
           "rules": {
             "boss": {
               "avalancheSec": 15
@@ -2904,24 +2975,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 1
+              "value": 12
             }
           ],
           "goals": [
             {
-              "metric": "deckLeft",
-              "op": "gte",
-              "value": 2
-            },
-            {
               "metric": "score",
               "op": "gte",
-              "value": 71500
+              "value": 29500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 3
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 24
             }
           ],
           "story": [
@@ -2996,12 +3067,12 @@
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 5
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 92500
+              "value": 75000
             }
           ]
         },
@@ -3022,45 +3093,12 @@
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 11
+              "value": 7
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 108000
-            }
-          ]
-        },
-        {
-          "id": "pk-bomba-4",
-          "version": 2,
-          "name": {
-            "bs": "Barutna piramida",
-            "en": "Powder Pyramid"
-          },
-          "layoutId": "pk-bomba-4",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 5
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 34500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 4
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 25
+              "value": 92000
             }
           ]
         },
@@ -3081,9 +3119,42 @@
           ],
           "goals": [
             {
+              "metric": "deckLeft",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 45500
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "pk-bomba-5",
+          "version": 2,
+          "name": {
+            "bs": "Vatromet",
+            "en": "Fireworks"
+          },
+          "layoutId": "pk-bomba-5",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 26
+              "value": 29
             },
             {
               "metric": "wrongTaps",
@@ -3098,28 +3169,76 @@
           ]
         },
         {
-          "id": "pk-bomba-5",
+          "id": "pk-bomba-4",
           "version": 2,
           "name": {
-            "bs": "Vatromet",
-            "en": "Fireworks"
+            "bs": "Barutna piramida",
+            "en": "Powder Pyramid"
           },
-          "layoutId": "pk-bomba-5",
-          "goals": [
+          "layoutId": "pk-bomba-4",
+          "win": [
             {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 29
-            },
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 6
+            }
+          ],
+          "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 94500
+              "value": 32000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 16
+              "value": 3
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 24
+            }
+          ]
+        },
+        {
+          "id": "pk-bomba-9",
+          "version": 2,
+          "name": {
+            "bs": "Opsada dvoraca",
+            "en": "Siege of Castles"
+          },
+          "layoutId": "pk-bomba-9",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 24
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 57000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što znaš, zajedno! Polako, gledaj cijeli sto prije prvog poteza.",
+                "en": "Now everything you know, together! Easy does it, look at the whole table before your first move."
+              }
             }
           ]
         },
@@ -3140,60 +3259,19 @@
           ],
           "goals": [
             {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 27
-            },
-            {
               "metric": "score",
               "op": "gte",
-              "value": 64500
+              "value": 44000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 13
-            }
-          ],
-          "story": [
-            {
-              "text": {
-                "bs": "Sad sve što znaš, zajedno! Polako, gledaj cijeli sto prije prvog poteza.",
-                "en": "Now everything you know, together! Easy does it, look at the whole table before your first move."
-              }
-            }
-          ]
-        },
-        {
-          "id": "pk-bomba-8",
-          "version": 2,
-          "name": {
-            "bs": "Plamena kruna",
-            "en": "Flaming Crown"
-          },
-          "layoutId": "pk-bomba-8",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 4
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 63500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 11
+              "value": 6
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 33
+              "value": 29
             }
           ]
         },
@@ -3209,19 +3287,19 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 1
+              "value": 2
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 17500
+              "value": 16000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "tilesCleared",
@@ -3231,35 +3309,35 @@
           ]
         },
         {
-          "id": "pk-bomba-9",
+          "id": "pk-bomba-8",
           "version": 2,
           "name": {
-            "bs": "Opsada dvoraca",
-            "en": "Siege of Castles"
+            "bs": "Plamena kruna",
+            "en": "Flaming Crown"
           },
-          "layoutId": "pk-bomba-9",
+          "layoutId": "pk-bomba-8",
           "win": [
             {
               "metric": "tilesLeft",
               "op": "eq",
-              "value": 2
+              "value": 4
             }
           ],
           "goals": [
             {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 26
-            },
-            {
               "metric": "score",
               "op": "gte",
-              "value": 62000
+              "value": 53500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 7
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 32
             }
           ]
         },
@@ -3287,17 +3365,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 40500
+              "value": 31500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 5
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 31
+              "value": 28
             }
           ],
           "story": [
@@ -3315,7 +3393,8 @@
         "coins": 420,
         "xp": 200,
         "hints": 4
-      }
+      },
+      "theme": "fire"
     },
     {
       "id": "sajam-cuda",
@@ -3366,17 +3445,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 65000
+              "value": 57500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 6
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 60000
+              "value": 55000
             }
           ]
         },
@@ -3392,17 +3471,50 @@
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 6
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 88000
+              "value": 77500
             },
             {
               "metric": "deckLeft",
               "op": "gte",
-              "value": 17
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": "pk-dzoker-3",
+          "version": 2,
+          "name": {
+            "bs": "Džoker u piramidi",
+            "en": "Joker in the Pyramid"
+          },
+          "layoutId": "pk-dzoker-3",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 3
+            }
+          ],
+          "goals": [
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 16
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 31000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 3
             }
           ]
         },
@@ -3425,40 +3537,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 60000
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 9
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 35
-            }
-          ]
-        },
-        {
-          "id": "pk-dzoker-3",
-          "version": 2,
-          "name": {
-            "bs": "Džoker u piramidi",
-            "en": "Joker in the Pyramid"
-          },
-          "layoutId": "pk-dzoker-3",
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 3
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 28000
+              "value": 54000
             },
             {
               "metric": "wrongTaps",
@@ -3468,7 +3547,7 @@
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 20
+              "value": 34
             }
           ]
         },
@@ -3484,24 +3563,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 1
+              "value": 2
             }
           ],
           "goals": [
             {
               "metric": "deckLeft",
               "op": "gte",
-              "value": 2
+              "value": 1
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 58500
+              "value": 53500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 10
+              "value": 6
             }
           ]
         },
@@ -3515,19 +3594,19 @@
           "layoutId": "obst-bombs",
           "goals": [
             {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 27
+            },
+            {
               "metric": "score",
               "op": "gte",
-              "value": 63500
+              "value": 75000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 10
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 35000
+              "value": 8
             }
           ],
           "story": [
@@ -3551,24 +3630,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 5
+              "value": 6
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 34500
+              "value": 30500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 26
+              "value": 24
             }
           ]
         },
@@ -3584,17 +3663,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 63000
+              "value": 58000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 6
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 50000
+              "value": 45000
             }
           ]
         },
@@ -3617,17 +3696,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 71000
+              "value": 66500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 11
+              "value": 7
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 34
+              "value": 33
             }
           ]
         },
@@ -3655,17 +3734,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 46000
+              "value": 41500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 6
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 33
+              "value": 30
             }
           ],
           "story": [
@@ -3683,7 +3762,8 @@
         "coins": 450,
         "xp": 220,
         "hints": 5
-      }
+      },
+      "theme": "festival"
     },
     {
       "id": "krov-svijeta",
@@ -3732,17 +3812,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 52500
+              "value": 46500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
+              "value": 5
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 45000
+              "value": 40000
             }
           ]
         },
@@ -3763,169 +3843,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 52000
+              "value": 47500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 6
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
               "value": 25000
-            }
-          ]
-        },
-        {
-          "id": "c-krov-vjetar",
-          "version": 2,
-          "name": {
-            "bs": "Vjetar",
-            "en": "The Wind"
-          },
-          "layoutId": "c-krov-vjetar",
-          "rules": {
-            "time": {
-              "limitSec": 100
-            }
-          },
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 4
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 72500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 12
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 36
-            }
-          ]
-        },
-        {
-          "id": "c-krov-uspon",
-          "version": 2,
-          "name": {
-            "bs": "Strmi uspon",
-            "en": "Steep Climb"
-          },
-          "layoutId": "c-krov-uspon",
-          "rules": {
-            "time": {
-              "limitSec": 100
-            }
-          },
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 10
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 34500
-            },
-            {
-              "metric": "wrongTaps",
-              "op": "gte",
-              "value": 2
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 30
-            }
-          ]
-        },
-        {
-          "id": "c-krov-zubi",
-          "version": 2,
-          "name": {
-            "bs": "Ledeni zupci",
-            "en": "Icy Teeth"
-          },
-          "layoutId": "c-krov-zubi",
-          "rules": {
-            "time": {
-              "limitSec": 100
-            }
-          },
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 6
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 41000
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 7
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 29
-            }
-          ]
-        },
-        {
-          "id": "c-krov-glecer",
-          "version": 2,
-          "name": {
-            "bs": "Glečer",
-            "en": "Glacier"
-          },
-          "layoutId": "c-krov-glecer",
-          "rules": {
-            "time": {
-              "limitSec": 100
-            }
-          },
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
-              "value": 10
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 52500
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 9
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 34
             }
           ]
         },
@@ -3953,12 +3881,164 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 71000
+              "value": 69000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 12
+              "value": 8
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 32
+            }
+          ]
+        },
+        {
+          "id": "c-krov-vjetar",
+          "version": 2,
+          "name": {
+            "bs": "Vjetar",
+            "en": "The Wind"
+          },
+          "layoutId": "c-krov-vjetar",
+          "rules": {
+            "time": {
+              "limitSec": 100
+            }
+          },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 5
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 68000
+            },
+            {
+              "metric": "wrongTaps",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 35
+            }
+          ]
+        },
+        {
+          "id": "c-krov-zubi",
+          "version": 2,
+          "name": {
+            "bs": "Ledeni zupci",
+            "en": "Icy Teeth"
+          },
+          "layoutId": "c-krov-zubi",
+          "rules": {
+            "time": {
+              "limitSec": 100
+            }
+          },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 6
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 39000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 29
+            }
+          ]
+        },
+        {
+          "id": "c-krov-uspon",
+          "version": 2,
+          "name": {
+            "bs": "Strmi uspon",
+            "en": "Steep Climb"
+          },
+          "layoutId": "c-krov-uspon",
+          "rules": {
+            "time": {
+              "limitSec": 100
+            }
+          },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 10
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 32000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 28
+            }
+          ]
+        },
+        {
+          "id": "c-krov-glecer",
+          "version": 2,
+          "name": {
+            "bs": "Glečer",
+            "en": "Glacier"
+          },
+          "layoutId": "c-krov-glecer",
+          "rules": {
+            "time": {
+              "limitSec": 100
+            }
+          },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 10
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 46500
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 6
             },
             {
               "metric": "tilesCleared",
@@ -3991,17 +4071,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 32500
+              "value": 30500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 5
+              "value": 4
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 28
+              "value": 27
             }
           ]
         },
@@ -4029,17 +4109,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 29000
+              "value": 27500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 5
+              "value": 3
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 28
+              "value": 25
             }
           ]
         },
@@ -4070,17 +4150,17 @@
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 9
+              "value": 8
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 24000
+              "value": 22500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 5
+              "value": 4
             }
           ],
           "story": [
@@ -4097,8 +4177,10 @@
       "reward": {
         "coins": 600,
         "xp": 300,
-        "hints": 6
-      }
+        "hints": 6,
+        "theme": "night"
+      },
+      "theme": "night"
     }
   ]
 }

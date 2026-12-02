@@ -1,7 +1,7 @@
 {
   "id": "mahjong-hram",
   "game": "mahjong",
-  "version": 7,
+  "version": 9,
   "name": {
     "bs": "Hram na brdu",
     "en": "Temple on the Hill"
@@ -56,17 +56,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 153000
+              "value": 130000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 160000
+              "value": 145000
             }
           ]
         },
@@ -82,17 +82,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 55000
+              "value": 40000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 192000
+              "value": 150000
             }
           ]
         },
@@ -108,17 +108,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 130000
+              "value": 120000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 191000
+              "value": 160000
             }
           ]
         },
@@ -134,17 +134,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 165000
+              "value": 155000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 3
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 194000
+              "value": 157000
             }
           ]
         },
@@ -160,17 +160,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 153000
+              "value": 132000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 135000
+              "value": 125000
             }
           ]
         },
@@ -184,19 +184,19 @@
           "layoutId": "c-mj-kapija",
           "goals": [
             {
+              "metric": "score",
+              "op": "gte",
+              "value": 152000
+            },
+            {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 5
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 245000
-            },
-            {
-              "metric": "wrongTaps",
-              "op": "lte",
-              "value": 0
+              "value": 240000
             }
           ]
         },
@@ -212,17 +212,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 157000
+              "value": 140000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 185000
+              "value": 170000
             }
           ]
         },
@@ -238,17 +238,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 151000
+              "value": 134000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 155000
+              "value": 140000
             }
           ]
         }
@@ -308,17 +308,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 155000
+              "value": 142000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 160000
             }
           ]
         },
@@ -334,17 +334,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 151000
+              "value": 136000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 125000
+              "value": 110000
             }
           ]
         },
@@ -360,17 +360,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 158000
+              "value": 143000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 190000
+              "value": 175000
             }
           ],
           "story": [
@@ -394,7 +394,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 150000
+              "value": 140000
             },
             {
               "metric": "wrongTaps",
@@ -404,7 +404,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 189000
+              "value": 158000
             }
           ]
         },
@@ -420,17 +420,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 150000
+              "value": 140000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 188000
+              "value": 158000
             }
           ]
         },
@@ -446,17 +446,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 65000
+              "value": 55000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 196000
+              "value": 156000
             }
           ],
           "story": [
@@ -480,17 +480,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 146000
+              "value": 127000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 55000
+              "value": 40000
             }
           ]
         },
@@ -506,17 +506,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 146000
+              "value": 126000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 55000
+              "value": 45000
             }
           ]
         },
@@ -539,17 +539,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 146000
+              "value": 124000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 164000
+              "value": 140000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 192000
+              "value": 157000
             }
           ]
         },
@@ -568,19 +568,19 @@
           },
           "goals": [
             {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 116
+            },
+            {
               "metric": "score",
               "op": "gte",
-              "value": 137000
+              "value": 133000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 8
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 30000
+              "value": 5
             }
           ],
           "story": [
@@ -650,17 +650,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 153000
+              "value": 138000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 175000
+              "value": 165000
             }
           ]
         },
@@ -676,17 +676,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 149000
+              "value": 132000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 125000
+              "value": 115000
             }
           ]
         },
@@ -702,17 +702,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 147000
+              "value": 133000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 105000
+              "value": 95000
             }
           ]
         },
@@ -728,7 +728,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 147000
+              "value": 129000
             },
             {
               "metric": "wrongTaps",
@@ -738,7 +738,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 80000
+              "value": 65000
             }
           ]
         },
@@ -754,17 +754,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 144000
+              "value": 130000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 95000
+              "value": 80000
             }
           ]
         },
@@ -780,17 +780,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 30000
+              "value": 20000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 192000
+              "value": 152000
             }
           ],
           "story": [
@@ -814,17 +814,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 60000
+              "value": 50000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 188000
+              "value": 157000
             }
           ]
         },
@@ -838,19 +838,19 @@
           "layoutId": "mj-led-9",
           "goals": [
             {
-              "metric": "timeLeftMs",
+              "metric": "score",
               "op": "gte",
-              "value": 15000
+              "value": 121000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
-              "metric": "score",
+              "metric": "timeLeftMs",
               "op": "gte",
-              "value": 187000
+              "value": 20000
             }
           ]
         },
@@ -873,17 +873,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 140000
+              "value": 123000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 158000
+              "value": 137000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 183000
+              "value": 152000
             }
           ]
         },
@@ -900,21 +900,28 @@
               "fog": true
             }
           },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 2
+            }
+          ],
           "goals": [
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 122
+              "value": 118
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 162000
+              "value": 138000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 10
+              "value": 5
             }
           ],
           "story": [
@@ -984,17 +991,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 240000
+              "value": 230000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 3
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 192000
+              "value": 176000
             }
           ]
         },
@@ -1010,17 +1017,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 158000
+              "value": 150000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
+              "value": 170000
             }
           ]
         },
@@ -1036,17 +1043,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 158000
+              "value": 148000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 150000
+              "value": 135000
             }
           ]
         },
@@ -1062,7 +1069,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 161000
+              "value": 146000
             },
             {
               "metric": "wrongTaps",
@@ -1072,7 +1079,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 155000
+              "value": 145000
             }
           ]
         },
@@ -1088,17 +1095,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 162000
+              "value": 153000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
+              "value": 175000
             }
           ]
         },
@@ -1114,17 +1121,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 161000
+              "value": 152000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 160000
             }
           ],
           "story": [
@@ -1148,17 +1155,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 156000
+              "value": 146000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 125000
+              "value": 115000
             }
           ]
         },
@@ -1174,17 +1181,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 150000
+              "value": 145000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 196000
+              "value": 171000
             }
           ]
         },
@@ -1207,17 +1214,17 @@
             {
               "metric": "score",
               "op": "gte",
+              "value": 149000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
               "value": 158000
             },
             {
               "metric": "score",
               "op": "gte",
               "value": 171000
-            },
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 195000
             }
           ]
         },
@@ -1238,17 +1245,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 175000
+              "value": 165000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 198000
+              "value": 178000
             }
           ],
           "story": [
@@ -1323,17 +1330,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 120000
+              "value": 115000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 167000
+              "value": 145000
             }
           ]
         },
@@ -1354,17 +1361,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 80000
+              "value": 70000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 170000
+              "value": 149000
             }
           ]
         },
@@ -1385,17 +1392,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 45000
+              "value": 40000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 172000
+              "value": 150000
             }
           ]
         },
@@ -1416,7 +1423,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 131000
+              "value": 120000
             },
             {
               "metric": "wrongTaps",
@@ -1426,7 +1433,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 45000
+              "value": 40000
             }
           ]
         },
@@ -1447,17 +1454,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 140000
+              "value": 128000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 85000
+              "value": 80000
             }
           ]
         },
@@ -1478,17 +1485,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 127000
+              "value": 116000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 45000
+              "value": 35000
             }
           ],
           "story": [
@@ -1517,17 +1524,55 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 133000
+              "value": 125000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 30000
+              "value": 20000
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-6",
+          "version": 2,
+          "name": {
+            "bs": "Zvono podneva",
+            "en": "Noon Bell"
+          },
+          "layoutId": "mj-sat-6",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            }
+          },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 4
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 113000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 110
             }
           ]
         },
@@ -1544,82 +1589,10 @@
               "limitSec": 300
             }
           },
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 123000
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 7
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 20000
-            }
-          ]
-        },
-        {
-          "id": "mj-sat-10",
-          "version": 2,
-          "name": {
-            "bs": "Ponoćni zvonik",
-            "en": "Midnight Bell Tower"
-          },
-          "layoutId": "mj-sat-10",
-          "rules": {
-            "mahjong": {
-              "limitSec": 300
-            }
-          },
           "win": [
             {
               "metric": "tilesLeft",
               "op": "eq",
-              "value": 6
-            }
-          ],
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 127000
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 7
-            },
-            {
-              "metric": "tilesCleared",
-              "op": "gte",
-              "value": 116
-            }
-          ]
-        },
-        {
-          "id": "mj-sat-6",
-          "version": 3,
-          "name": {
-            "bs": "Zvono podneva",
-            "en": "Noon Bell"
-          },
-          "layoutId": "mj-sat-6",
-          "rules": {
-            "mahjong": {
-              "limitSec": 300
-            },
-            "boss": {
-              "fog": true
-            }
-          },
-          "win": [
-            {
-              "metric": "tilesLeft",
-              "op": "lte",
               "value": 2
             }
           ],
@@ -1632,12 +1605,53 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 141000
+              "value": 129000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 6
+            }
+          ]
+        },
+        {
+          "id": "mj-sat-10",
+          "version": 3,
+          "name": {
+            "bs": "Ponoćni zvonik",
+            "en": "Midnight Bell Tower"
+          },
+          "layoutId": "mj-sat-10",
+          "rules": {
+            "mahjong": {
+              "limitSec": 300
+            },
+            "boss": {
+              "fog": true
+            }
+          },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 10
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 118000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 112
             }
           ],
           "story": [
@@ -1712,17 +1726,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 151000
+              "value": 142000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 135000
+              "value": 130000
             }
           ]
         },
@@ -1743,17 +1757,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 152000
+              "value": 145000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 150000
+              "value": 145000
             }
           ]
         },
@@ -1779,12 +1793,12 @@
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 187000
+              "value": 171000
             }
           ]
         },
@@ -1805,7 +1819,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 110000
+              "value": 105000
             },
             {
               "metric": "wrongTaps",
@@ -1815,7 +1829,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 193000
+              "value": 166000
             }
           ]
         },
@@ -1836,17 +1850,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 150000
+              "value": 145000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 189000
+              "value": 170000
             }
           ]
         },
@@ -1865,19 +1879,19 @@
           },
           "goals": [
             {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 52
+            },
+            {
               "metric": "score",
               "op": "gte",
-              "value": 154000
+              "value": 166000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 205000
+              "value": 5
             }
           ],
           "story": [
@@ -1904,19 +1918,19 @@
           },
           "goals": [
             {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 60
+            },
+            {
               "metric": "score",
               "op": "gte",
-              "value": 148000
+              "value": 156000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 170000
+              "value": 5
             }
           ]
         },
@@ -1937,17 +1951,17 @@
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 80
+              "value": 74
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 155000
+              "value": 134000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 5
             }
           ]
         },
@@ -1975,17 +1989,17 @@
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 72
+              "value": 64
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 133000
+              "value": 103000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 9
+              "value": 5
             }
           ]
         },
@@ -2009,24 +2023,24 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 10
+              "value": 12
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 98000
+              "value": 83000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 30000
+              "value": 25000
             }
           ],
           "story": [
@@ -2096,17 +2110,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 150000
+              "value": 144000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 175000
+              "value": 170000
             }
           ]
         },
@@ -2122,17 +2136,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 146000
+              "value": 138000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 95000
+              "value": 90000
             }
           ]
         },
@@ -2148,17 +2162,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 144000
+              "value": 136000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 80000
+              "value": 75000
             }
           ]
         },
@@ -2174,7 +2188,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 157000
+              "value": 149000
             },
             {
               "metric": "wrongTaps",
@@ -2184,7 +2198,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 190000
+              "value": 185000
             }
           ]
         },
@@ -2200,17 +2214,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 150000
+              "value": 145000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 192000
+              "value": 176000
             }
           ]
         },
@@ -2231,12 +2245,12 @@
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 5
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 192000
+              "value": 174000
             }
           ],
           "story": [
@@ -2260,17 +2274,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 40000
+              "value": 35000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 5
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 191000
+              "value": 176000
             }
           ]
         },
@@ -2286,17 +2300,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 138000
+              "value": 131000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 5
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 45000
+              "value": 40000
             }
           ]
         },
@@ -2324,17 +2338,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 140000
+              "value": 132000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 162000
+              "value": 155000
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 187000
+              "value": 177000
             }
           ]
         },
@@ -2358,12 +2372,12 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 147000
+              "value": 139000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 5
             },
             {
               "metric": "timeLeftMs",
@@ -2386,7 +2400,8 @@
         "coins": 420,
         "xp": 220,
         "hints": 5
-      }
+      },
+      "theme": "fire"
     },
     {
       "id": "hram-neba",
@@ -2436,17 +2451,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 114000
+              "value": 108000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 65000
+              "value": 60000
             }
           ]
         },
@@ -2468,12 +2483,12 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 117000
+              "value": 114000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -2500,12 +2515,12 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 119000
+              "value": 114000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 4
             },
             {
               "metric": "timeLeftMs",
@@ -2532,7 +2547,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 118000
+              "value": 112000
             },
             {
               "metric": "wrongTaps",
@@ -2542,39 +2557,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 40000
-            }
-          ]
-        },
-        {
-          "id": "mj-nebo-7",
-          "version": 2,
-          "name": {
-            "bs": "Nebeski labud",
-            "en": "Heavenly Swan"
-          },
-          "layoutId": "mj-nebo-7",
-          "rules": {
-            "mahjong": {
-              "limitSec": 280,
-              "shuffles": 1
-            }
-          },
-          "goals": [
-            {
-              "metric": "score",
-              "op": "gte",
-              "value": 113000
-            },
-            {
-              "metric": "maxStreak",
-              "op": "gte",
-              "value": 7
-            },
-            {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 20000
+              "value": 35000
             }
           ]
         },
@@ -2596,24 +2579,56 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 8
+              "value": 10
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 111000
+              "value": 104000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 5
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 104
+              "value": 102
+            }
+          ]
+        },
+        {
+          "id": "mj-nebo-7",
+          "version": 2,
+          "name": {
+            "bs": "Nebeski labud",
+            "en": "Heavenly Swan"
+          },
+          "layoutId": "mj-nebo-7",
+          "rules": {
+            "mahjong": {
+              "limitSec": 280,
+              "shuffles": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 107000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 20000
             }
           ]
         },
@@ -2642,17 +2657,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 109000
+              "value": 105000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 5
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 102
+              "value": 100
             }
           ]
         },
@@ -2681,17 +2696,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 113000
+              "value": 108000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 5
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 106
+              "value": 104
             }
           ]
         },
@@ -2720,17 +2735,17 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 110000
+              "value": 108000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 5
             },
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 104
+              "value": 102
             }
           ]
         },
@@ -2762,12 +2777,12 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 110000
+              "value": 107000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 7
+              "value": 5
             },
             {
               "metric": "tilesCleared",
@@ -2789,8 +2804,10 @@
       "reward": {
         "coins": 600,
         "xp": 300,
-        "hints": 6
-      }
+        "hints": 6,
+        "theme": "night"
+      },
+      "theme": "night"
     }
   ]
 }

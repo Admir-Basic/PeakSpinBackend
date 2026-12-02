@@ -1,7 +1,7 @@
 {
   "id": "spider-suma",
   "game": "spider",
-  "version": 8,
+  "version": 10,
   "name": {
     "bs": "Mostovi Mračne šume",
     "en": "Bridges of the Dark Forest"
@@ -61,7 +61,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 140000
+              "value": 80000
             },
             {
               "metric": "undosUsed",
@@ -71,7 +71,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 360000
+              "value": 220000
             }
           ]
         },
@@ -92,17 +92,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 140000
+              "value": 80000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 270000
+              "value": 160000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 410000
+              "value": 250000
             }
           ]
         },
@@ -123,7 +123,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 140000
+              "value": 80000
             },
             {
               "metric": "undosUsed",
@@ -133,7 +133,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 360000
+              "value": 220000
             }
           ]
         },
@@ -154,17 +154,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 140000
+              "value": 80000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 270000
+              "value": 170000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 410000
+              "value": 250000
             }
           ],
           "story": [
@@ -193,7 +193,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 140000
+              "value": 80000
             },
             {
               "metric": "undosUsed",
@@ -203,7 +203,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 360000
+              "value": 230000
             }
           ]
         },
@@ -224,17 +224,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 140000
+              "value": 90000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 270000
+              "value": 170000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 410000
+              "value": 260000
             }
           ]
         }
@@ -747,17 +747,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 140000
+              "value": 100000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 270000
+              "value": 190000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 410000
+              "value": 290000
             }
           ]
         },
@@ -781,17 +781,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 140000
+              "value": 100000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 270000
+              "value": 200000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 410000
+              "value": 290000
             }
           ]
         },
@@ -815,17 +815,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 140000
+              "value": 100000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 270000
+              "value": 200000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 410000
+              "value": 300000
             }
           ]
         },
@@ -849,17 +849,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 140000
+              "value": 100000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 270000
+              "value": 200000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 410000
+              "value": 300000
             }
           ]
         },
@@ -883,17 +883,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 140000
+              "value": 100000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 270000
+              "value": 200000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 410000
+              "value": 300000
             }
           ]
         },
@@ -1127,7 +1127,8 @@
         "coins": 340,
         "xp": 170,
         "hints": 3
-      }
+      },
+      "theme": "night"
     },
     {
       "id": "suton",
@@ -1186,17 +1187,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 90000
+              "value": 70000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
+              "value": 140000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 270000
+              "value": 210000
             }
           ]
         },
@@ -1220,7 +1221,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 90000
+              "value": 70000
             },
             {
               "metric": "undosUsed",
@@ -1230,7 +1231,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 240000
+              "value": 190000
             }
           ]
         },
@@ -1254,17 +1255,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 90000
+              "value": 70000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
+              "value": 140000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 270000
+              "value": 220000
             }
           ]
         },
@@ -1288,7 +1289,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 90000
+              "value": 70000
             },
             {
               "metric": "undosUsed",
@@ -1298,7 +1299,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 240000
+              "value": 190000
             }
           ]
         },
@@ -1322,17 +1323,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 90000
+              "value": 70000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 180000
+              "value": 150000
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 270000
+              "value": 220000
             }
           ]
         },
@@ -1581,7 +1582,8 @@
         "coins": 380,
         "xp": 190,
         "hints": 4
-      }
+      },
+      "theme": "autumn"
     },
     {
       "id": "srce-sume",
@@ -2529,8 +2531,10 @@
       "reward": {
         "coins": 600,
         "xp": 300,
-        "hints": 6
-      }
+        "hints": 6,
+        "theme": "night"
+      },
+      "theme": "royal"
     }
   ]
 }

@@ -1309,7 +1309,10 @@ const TWIST_WIN_GAMES = new Set(['peaks', 'mahjong', 'kockice']);
 function levelGoals(c: Campaign, l: CampaignLevel, ci: number, li: number): Pick<CampaignLevel, 'win' | 'goals'> {
   // boss nivo nema obrnut cilj (dosta mu je njegovo pravilo)
   const twist: GoalMixOptions['twist'] = ci === 0 || l.boss ? undefined : li === 3 ? 'star' : li === 8 && TWIST_WIN_GAMES.has(c.game) ? 'win' : undefined;
-  const opts: GoalMixOptions = { pick: ci * 7 + li, twist };
+  // mjesto nivoa u kampanji (0 = prvi, 1 = zadnji): ciljevi rastu od laganih ka težim (2026-12-02)
+  const all = c.chapters.flatMap((ch) => ch.levels);
+  const level = all.length > 1 ? all.findIndex((x) => x.id === l.id) / (all.length - 1) : 0;
+  const opts: GoalMixOptions = { pick: ci * 7 + li, twist, level };
   const cal = `cal2-${l.id}`;
   let sug: { win?: CampaignGoal[]; goals: CampaignGoal[]; summary: string[] };
   if (c.game === 'peaks' || c.game === 'mahjong') {
@@ -1382,12 +1385,33 @@ const CHAPTER_THEMES: Record<string, CampaignChapter['theme']> = {
   'kamena-piramida': 'desert',
   pustinja: 'desert',
   'planinski-prolaz': 'ice',
+  // talas 3 (2026-12-02): Vatrena, Festival, Kraljevska, Jesenja, Noćna
+  'kraljevska-riznica': 'royal',
+  'kraljica-sume': 'royal',
+  barutana: 'fire',
+  'zmajeva-vatra': 'fire',
+  'brza-runda': 'fire',
+  'sajam-cuda': 'festival',
+  sajam: 'festival',
+  'dugin-zmaj': 'festival',
+  'veliki-festival': 'festival',
+  suton: 'autumn',
+  'krov-svijeta': 'night',
+  'hram-neba': 'night',
+  'tamni-gaj': 'night',
+  'kraj-puta': 'night',
 };
+
+/** Noćna tema se osvaja završenom kampanjom bilo koje igre: nagrada zadnjeg poglavlja (PLAN A12.6, talas 3) */
+const FINALE_THEME: NonNullable<CampaignChapter['reward']['theme']> = 'night';
 
 function withBoss(c: Campaign): Campaign {
   return {
     ...c,
-    chapters: c.chapters.map((ch) => (CHAPTER_THEMES[ch.id] ? { ...ch, theme: CHAPTER_THEMES[ch.id] } : ch)).map((ch, ci) =>
+    chapters: c.chapters
+      .map((ch) => (CHAPTER_THEMES[ch.id] ? { ...ch, theme: CHAPTER_THEMES[ch.id] } : ch))
+      .map((ch, ci, all) => (ci === all.length - 1 ? { ...ch, reward: { ...ch.reward, theme: FINALE_THEME } } : ch))
+      .map((ch, ci) =>
       ci === 0
         ? ch
         : {
@@ -1409,7 +1433,7 @@ function withBoss(c: Campaign): Campaign {
 // ─────────────────────────── upis ───────────────────────────
 
 // verzija +5: +1 mješoviti ciljevi, +2 boss nivoi, +3 teme poglavlja (PLAN A12.3), +4 talas 1 tema, +5 talas 2 tema (A12.6)
-const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb].map((c) => withGoals(withBoss({ ...c, version: c.version + 5 })));
+const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb].map((c) => withGoals(withBoss({ ...c, version: c.version + 7 })));
 for (const c of campaigns) {
   const p = CampaignSchema.safeParse(c);
   if (!p.success) throw new Error(`${c.id}: ${JSON.stringify(p.error.issues.slice(0, 5))}`);

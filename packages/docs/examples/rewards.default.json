@@ -461,6 +461,71 @@
         "themes": [
           "desert"
         ]
+      },
+      "themeFire": {
+        "productId": "peakspin_theme_fire",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "fire"
+        ]
+      },
+      "themeFestival": {
+        "productId": "peakspin_theme_festival",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "festival"
+        ]
+      },
+      "themeRoyal": {
+        "productId": "peakspin_theme_royal",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "royal"
+        ]
+      },
+      "themeAutumn": {
+        "productId": "peakspin_theme_autumn",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "autumn"
+        ]
+      },
+      "themeNight": {
+        "productId": "peakspin_theme_night",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "night"
+        ]
       }
     },
     "themes": {
@@ -472,7 +537,12 @@
       "gold": 4500,
       "clock": 4000,
       "storm": 4000,
-      "desert": 4000
+      "desert": 4000,
+      "fire": 4000,
+      "festival": 4500,
+      "royal": 4500,
+      "autumn": 3500,
+      "night": 6000
     },
     "themeTrialHours": 24
   }

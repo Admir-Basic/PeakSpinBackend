@@ -1,7 +1,7 @@
 {
   "id": "kockice-karavan",
   "game": "kockice",
-  "version": 8,
+  "version": 10,
   "name": {
     "bs": "Karavan na putu",
     "en": "Caravan on the Road"
@@ -60,17 +60,17 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 3
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 6
+              "value": 8
             },
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1900
+              "value": 1050
             }
           ]
         },
@@ -88,19 +88,19 @@
           },
           "goals": [
             {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 9
+            },
+            {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1050
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
+              "value": 2
             }
           ]
         },
@@ -125,12 +125,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1550
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 0
+              "value": 2
             }
           ],
           "story": [
@@ -158,17 +158,17 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
+              "value": 3
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 7
+              "value": 9
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1050
             }
           ]
         },
@@ -188,7 +188,7 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 3
             },
             {
               "metric": "turnsPlayed",
@@ -198,7 +198,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 2000
+              "value": 1100
             }
           ]
         },
@@ -214,23 +214,7 @@
               "points": 7000
             }
           },
-          "goals": [
-            {
-              "metric": "bestTurn",
-              "op": "gte",
-              "value": 1050
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 1
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
-            }
-          ]
+          "goals": []
         }
       ],
       "reward": {
@@ -295,17 +279,17 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
+              "value": 4
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 6
+              "value": 9
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1050
             }
           ]
         },
@@ -328,17 +312,17 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 3
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
             },
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 2000
+              "value": 1150
             }
           ]
         },
@@ -359,19 +343,19 @@
           },
           "goals": [
             {
+              "metric": "turnsPlayed",
+              "op": "lte",
+              "value": 9
+            },
+            {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1050
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
+              "value": 2
             }
           ]
         },
@@ -404,7 +388,7 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             }
           ]
         },
@@ -423,23 +407,7 @@
               "points": 6000
             }
           },
-          "goals": [
-            {
-              "metric": "bestTurn",
-              "op": "gte",
-              "value": 1050
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 2
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
-            }
-          ]
+          "goals": []
         },
         {
           "id": "kk-krcma-6",
@@ -456,23 +424,7 @@
               "points": 6500
             }
           },
-          "goals": [
-            {
-              "metric": "bestTurn",
-              "op": "gte",
-              "value": 1050
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 2
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
-            }
-          ],
+          "goals": [],
           "story": [
             {
               "text": {
@@ -497,23 +449,7 @@
               "points": 7000
             }
           },
-          "goals": [
-            {
-              "metric": "bestTurn",
-              "op": "gte",
-              "value": 1100
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 2
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
-            }
-          ]
+          "goals": []
         },
         {
           "id": "kk-krcma-8",
@@ -530,23 +466,7 @@
               "points": 7500
             }
           },
-          "goals": [
-            {
-              "metric": "bestTurn",
-              "op": "gte",
-              "value": 1050
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 2
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
-            }
-          ]
+          "goals": []
         },
         {
           "id": "kk-krcma-9",
@@ -579,17 +499,17 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1050
+              "value": 800
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 3
             },
             {
               "metric": "total",
               "op": "gte",
-              "value": 6250
+              "value": 4250
             }
           ]
         },
@@ -611,23 +531,7 @@
               "noTriples": true
             }
           },
-          "goals": [
-            {
-              "metric": "bestTurn",
-              "op": "gte",
-              "value": 650
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 4
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
-            }
-          ],
+          "goals": [],
           "story": [
             {
               "text": {
@@ -707,12 +611,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1200
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 0
+              "value": 1
             }
           ]
         },
@@ -735,17 +639,17 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
+              "value": 3
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 6
+              "value": 7
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1100
             }
           ]
         },
@@ -778,7 +682,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 2000
+              "value": 1100
             }
           ]
         },
@@ -801,7 +705,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1000
+              "value": 600
             },
             {
               "metric": "busts",
@@ -834,7 +738,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 950
+              "value": 600
             },
             {
               "metric": "busts",
@@ -871,14 +775,14 @@
               "value": 2
             },
             {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 5
+              "value": 7
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1200
             }
           ],
           "story": [
@@ -910,12 +814,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1000
+              "value": 650
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "hotDice",
@@ -944,12 +848,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1000
+              "value": 700
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "hotDice",
@@ -990,12 +894,12 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1100
+              "value": 850
             },
             {
               "metric": "hotDice",
@@ -1027,12 +931,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 550
+              "value": 500
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 3
+              "value": 4
             },
             {
               "metric": "hotDice",
@@ -1114,12 +1018,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 700
+              "value": 500
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 3
             },
             {
               "metric": "hotDice",
@@ -1152,12 +1056,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 900
+              "value": 600
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             }
           ]
         },
@@ -1180,12 +1084,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 600
+              "value": 500
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 3
             },
             {
               "metric": "hotDice",
@@ -1213,7 +1117,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 650
+              "value": 500
             },
             {
               "metric": "busts",
@@ -1246,12 +1150,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 600
+              "value": 500
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 3
             },
             {
               "metric": "hotDice",
@@ -1282,7 +1186,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 650
+              "value": 500
             },
             {
               "metric": "busts",
@@ -1326,12 +1230,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 600
+              "value": 450
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "hotDice",
@@ -1363,12 +1267,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 650
+              "value": 500
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 3
             },
             {
               "metric": "hotDice",
@@ -1411,17 +1315,17 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 700
+              "value": 600
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 3
+              "value": 4
             },
             {
               "metric": "total",
               "op": "gte",
-              "value": 4000
+              "value": 2750
             }
           ]
         },
@@ -1447,23 +1351,7 @@
               "noTriples": true
             }
           },
-          "goals": [
-            {
-              "metric": "bestTurn",
-              "op": "gte",
-              "value": 500
-            },
-            {
-              "metric": "busts",
-              "op": "lte",
-              "value": 4
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
-            }
-          ],
+          "goals": [],
           "story": [
             {
               "text": {
@@ -1539,17 +1427,17 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 3
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
             },
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 3050
+              "value": 1800
             }
           ]
         },
@@ -1573,12 +1461,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1150
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "hotDice",
@@ -1612,12 +1500,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1750
+              "value": 1100
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 0
+              "value": 1
             }
           ]
         },
@@ -1641,7 +1529,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1100
+              "value": 1000
             },
             {
               "metric": "busts",
@@ -1675,12 +1563,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1250
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "hotDice",
@@ -1712,7 +1600,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1100
+              "value": 1000
             },
             {
               "metric": "busts",
@@ -1757,12 +1645,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1050
+              "value": 900
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "hotDice",
@@ -1795,12 +1683,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1100
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "hotDice",
@@ -1849,7 +1737,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1750
+              "value": 1400
             },
             {
               "metric": "hotDice",
@@ -1883,12 +1771,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 600
+              "value": 500
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 4
+              "value": 5
             },
             {
               "metric": "hotDice",
@@ -1911,7 +1799,8 @@
         "coins": 360,
         "xp": 180,
         "hints": 4
-      }
+      },
+      "theme": "festival"
     },
     {
       "id": "brzi-pazar",
@@ -1972,14 +1861,14 @@
               "value": 2
             },
             {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
-            },
-            {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 6
+              "value": 8
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1700
             }
           ]
         },
@@ -2007,12 +1896,12 @@
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
             },
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 2000
+              "value": 1650
             }
           ]
         },
@@ -2035,12 +1924,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1050
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "hotDice",
@@ -2078,7 +1967,7 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 0
+              "value": 1
             }
           ]
         },
@@ -2101,17 +1990,17 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
-            },
-            {
-              "metric": "hotDice",
-              "op": "gte",
-              "value": 1
+              "value": 3
             },
             {
               "metric": "turnsPlayed",
               "op": "lte",
-              "value": 8
+              "value": 9
+            },
+            {
+              "metric": "bestTurn",
+              "op": "gte",
+              "value": 1650
             }
           ]
         },
@@ -2137,7 +2026,7 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 3
             },
             {
               "metric": "turnsPlayed",
@@ -2147,7 +2036,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 2000
+              "value": 1550
             }
           ],
           "story": [
@@ -2222,7 +2111,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1000
+              "value": 850
             },
             {
               "metric": "busts",
@@ -2269,17 +2158,17 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1200
+              "value": 1050
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "total",
               "op": "gte",
-              "value": 6750
+              "value": 6000
             }
           ]
         },
@@ -2309,12 +2198,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 600
+              "value": 550
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 3
+              "value": 4
             },
             {
               "metric": "hotDice",
@@ -2390,12 +2279,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1000
+              "value": 900
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "hotDice",
@@ -2428,12 +2317,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1050
+              "value": 1000
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "hotDice",
@@ -2465,12 +2354,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 650
+              "value": 600
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 3
             },
             {
               "metric": "hotDice",
@@ -2499,7 +2388,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1000
+              "value": 900
             },
             {
               "metric": "busts",
@@ -2539,7 +2428,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1100
+              "value": 1050
             },
             {
               "metric": "busts",
@@ -2573,12 +2462,12 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1000
+              "value": 950
             },
             {
               "metric": "busts",
               "op": "lte",
-              "value": 1
+              "value": 2
             },
             {
               "metric": "hotDice",
@@ -2611,7 +2500,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1050
+              "value": 950
             },
             {
               "metric": "busts",
@@ -2648,7 +2537,7 @@
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 650
+              "value": 600
             },
             {
               "metric": "busts",
@@ -2697,12 +2586,12 @@
             {
               "metric": "busts",
               "op": "lte",
-              "value": 2
+              "value": 3
             },
             {
               "metric": "bestTurn",
               "op": "gte",
-              "value": 1150
+              "value": 1100
             },
             {
               "metric": "hotDice",
@@ -2761,8 +2650,10 @@
       "reward": {
         "coins": 550,
         "xp": 260,
-        "hints": 5
-      }
+        "hints": 5,
+        "theme": "night"
+      },
+      "theme": "night"
     }
   ]
 }

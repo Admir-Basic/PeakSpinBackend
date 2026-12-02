@@ -1,7 +1,7 @@
 {
   "id": "freecell-luka",
   "game": "freecell",
-  "version": 9,
+  "version": 11,
   "name": {
     "bs": "Luka prije oluje",
     "en": "Harbour Before the Storm"
@@ -54,19 +54,19 @@
           "seed": "campaign-fc-luka-1",
           "goals": [
             {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 50000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 75
-            },
-            {
-              "metric": "undosUsed",
-              "op": "lte",
-              "value": 0
+              "value": 100
             }
           ]
         },
@@ -82,17 +82,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 50000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 100
             }
           ]
         },
@@ -106,19 +106,19 @@
           "seed": "campaign-fc-luka-3",
           "goals": [
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 155
-            },
-            {
-              "metric": "undosUsed",
-              "op": "lte",
-              "value": 0
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 240000
+              "value": 20000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 145
             }
           ],
           "story": [
@@ -142,17 +142,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 20000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 3
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 70
+              "value": 110
             }
           ]
         },
@@ -166,19 +166,19 @@
           "seed": "campaign-fc-luka-5",
           "goals": [
             {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 60000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 75
-            },
-            {
-              "metric": "undosUsed",
-              "op": "lte",
-              "value": 0
+              "value": 95
             }
           ]
         },
@@ -199,17 +199,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 60000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 95
+              "value": 150
             }
           ],
           "story": [
@@ -282,17 +282,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 20000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 3
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 45
+              "value": 70
             }
           ]
         },
@@ -311,19 +311,19 @@
           },
           "goals": [
             {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 60000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 70
-            },
-            {
-              "metric": "undosUsed",
-              "op": "lte",
-              "value": 0
+              "value": 85
             }
           ]
         },
@@ -344,17 +344,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 70000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 65
+              "value": 95
             }
           ]
         },
@@ -373,9 +373,9 @@
           },
           "goals": [
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 115
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 30000
             },
             {
               "metric": "undosUsed",
@@ -383,9 +383,9 @@
               "value": 2
             },
             {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 240000
+              "metric": "moves",
+              "op": "lte",
+              "value": 105
             }
           ]
         },
@@ -406,17 +406,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 30000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 90
+              "value": 135
             }
           ]
         },
@@ -435,19 +435,19 @@
           },
           "goals": [
             {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 70000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 75
-            },
-            {
-              "metric": "undosUsed",
-              "op": "lte",
-              "value": 0
+              "value": 90
             }
           ],
           "story": [
@@ -476,17 +476,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 70000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 75
+              "value": 110
             }
           ]
         },
@@ -505,19 +505,19 @@
           },
           "goals": [
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 135
-            },
-            {
-              "metric": "undosUsed",
-              "op": "lte",
-              "value": 0
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 240000
+              "value": 30000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 115
             }
           ]
         },
@@ -538,17 +538,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 30000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 115
             }
           ]
         },
@@ -570,19 +570,19 @@
           },
           "goals": [
             {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 80000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 105
-            },
-            {
-              "metric": "undosUsed",
-              "op": "lte",
-              "value": 0
+              "value": 125
             }
           ],
           "story": [
@@ -657,17 +657,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 30000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 90
             }
           ]
         },
@@ -688,17 +688,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 30000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 65
+              "value": 95
             }
           ]
         },
@@ -719,17 +719,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 80000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 75
+              "value": 105
             }
           ]
         },
@@ -750,17 +750,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 80000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 110
             }
           ]
         },
@@ -781,17 +781,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 40000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 85
+              "value": 120
             }
           ]
         },
@@ -813,17 +813,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 40000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 50
+              "value": 70
             }
           ],
           "story": [
@@ -853,17 +853,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 90000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 65
+              "value": 90
             }
           ]
         },
@@ -885,17 +885,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 90000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 65
+              "value": 85
             }
           ]
         },
@@ -917,17 +917,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 40000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 70
+              "value": 95
             }
           ]
         },
@@ -952,17 +952,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 40000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 75
+              "value": 100
             }
           ],
           "story": [
@@ -1037,17 +1037,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 90000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 75
+              "value": 95
             }
           ]
         },
@@ -1066,19 +1066,19 @@
           },
           "goals": [
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 135
-            },
-            {
-              "metric": "undosUsed",
-              "op": "lte",
-              "value": 0
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 240000
+              "value": 40000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 105
             }
           ]
         },
@@ -1099,17 +1099,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 50000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 85
+              "value": 110
             }
           ]
         },
@@ -1130,7 +1130,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 50000
             },
             {
               "metric": "undosUsed",
@@ -1161,17 +1161,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 95
+              "value": 120
             }
           ]
         },
@@ -1196,17 +1196,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 50000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 55
+              "value": 70
             }
           ],
           "story": [
@@ -1239,17 +1239,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 50000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 70
+              "value": 85
             }
           ]
         },
@@ -1274,17 +1274,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 100000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 95
             }
           ]
         },
@@ -1309,17 +1309,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 110000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 100
             }
           ]
         },
@@ -1432,12 +1432,12 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 50000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 45
+              "value": 60
             },
             {
               "metric": "undosUsed",
@@ -1463,17 +1463,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 110000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 45
+              "value": 50
             }
           ]
         },
@@ -1492,19 +1492,19 @@
           },
           "goals": [
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 85
-            },
-            {
-              "metric": "undosUsed",
-              "op": "lte",
-              "value": 0
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 240000
+              "value": 60000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 60
             }
           ]
         },
@@ -1525,7 +1525,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 60000
             },
             {
               "metric": "undosUsed",
@@ -1535,7 +1535,7 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 50
+              "value": 60
             }
           ]
         },
@@ -1556,12 +1556,12 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 60000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 105
             },
             {
               "metric": "undosUsed",
@@ -1591,17 +1591,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 120000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 40
+              "value": 45
             }
           ],
           "story": [
@@ -1632,19 +1632,19 @@
           },
           "goals": [
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 75
-            },
-            {
-              "metric": "undosUsed",
-              "op": "lte",
-              "value": 0
-            },
-            {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 240000
+              "value": 60000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 50
             }
           ]
         },
@@ -1669,17 +1669,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 60000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 45
+              "value": 50
             }
           ]
         },
@@ -1704,12 +1704,12 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 60000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 55
+              "value": 70
             },
             {
               "metric": "undosUsed",
@@ -1827,17 +1827,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 60000
+              "value": 40000
             },
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 6
+              "value": 4
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 65
+              "value": 75
             }
           ]
         },
@@ -1858,12 +1858,12 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 60000
+              "value": 40000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 85
+              "value": 100
             },
             {
               "metric": "undosUsed",
@@ -1889,17 +1889,17 @@
             {
               "metric": "maxCombo",
               "op": "gte",
-              "value": 4
+              "value": 3
             },
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 110000
+              "value": 80000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 70
+              "value": 80
             }
           ]
         },
@@ -1918,9 +1918,9 @@
           },
           "goals": [
             {
-              "metric": "moves",
-              "op": "lte",
-              "value": 130
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 40000
             },
             {
               "metric": "undosUsed",
@@ -1928,9 +1928,9 @@
               "value": 2
             },
             {
-              "metric": "timeLeftMs",
-              "op": "gte",
-              "value": 150000
+              "metric": "moves",
+              "op": "lte",
+              "value": 85
             }
           ]
         },
@@ -1951,7 +1951,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 60000
+              "value": 40000
             },
             {
               "metric": "maxCombo",
@@ -1961,7 +1961,7 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 95
             }
           ]
         },
@@ -1993,12 +1993,12 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 110000
+              "value": 80000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 65
+              "value": 75
             }
           ],
           "story": [
@@ -2038,12 +2038,12 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 110000
+              "value": 80000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 90
             }
           ]
         },
@@ -2070,7 +2070,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 60000
+              "value": 40000
             },
             {
               "metric": "maxCombo",
@@ -2080,7 +2080,7 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 85
+              "value": 95
             }
           ]
         },
@@ -2107,7 +2107,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 60000
+              "value": 40000
             },
             {
               "metric": "maxCombo",
@@ -2117,7 +2117,7 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 90
+              "value": 100
             }
           ]
         },
@@ -2152,12 +2152,12 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 110000
+              "value": 90000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 90
+              "value": 100
             }
           ],
           "story": [
@@ -2230,7 +2230,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 70000
             },
             {
               "metric": "maxCombo",
@@ -2266,7 +2266,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 70000
             },
             {
               "metric": "maxCombo",
@@ -2307,12 +2307,12 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 140000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 45
+              "value": 50
             }
           ]
         },
@@ -2343,12 +2343,12 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 140000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 45
+              "value": 50
             }
           ]
         },
@@ -2376,7 +2376,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 70000
+              "value": 60000
             },
             {
               "metric": "maxCombo",
@@ -2386,7 +2386,7 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 60
+              "value": 65
             }
           ]
         },
@@ -2414,7 +2414,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 70000
+              "value": 60000
             },
             {
               "metric": "maxCombo",
@@ -2424,7 +2424,7 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 75
+              "value": 80
             }
           ]
         },
@@ -2457,12 +2457,12 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 130000
+              "value": 110000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 105
+              "value": 110
             }
           ]
         },
@@ -2491,12 +2491,12 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 170000
+              "value": 150000
             },
             {
               "metric": "moves",
               "op": "lte",
-              "value": 75
+              "value": 80
             }
           ]
         },
@@ -2520,7 +2520,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 100000
+              "value": 80000
             },
             {
               "metric": "maxCombo",
@@ -2530,7 +2530,7 @@
             {
               "metric": "moves",
               "op": "lte",
-              "value": 80
+              "value": 85
             }
           ]
         },
@@ -2584,7 +2584,8 @@
       "reward": {
         "coins": 550,
         "xp": 260,
-        "hints": 5
+        "hints": 5,
+        "theme": "night"
       },
       "theme": "storm"
     }

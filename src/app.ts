@@ -95,6 +95,8 @@ export async function createServer(
   await authRoutes(http, auth, tokens);
   const campaign = new CampaignService(db, content, rewards, progress, energy);
   campaign.activity = activity;
+  // stari zapisi napretka: koji ciljevi su ispunjeni (jednom, u pozadini)
+  void campaign.backfillGoals().then((n) => n && http.log.info(`kampanja: ispunjeni ciljevi dopunjeni za ${n} zapisa`)).catch(() => {});
   await activityRoutes(http, activity, tokens);
   await campaignRoutes(http, campaign, tokens);
   await energyRoutes(http, energy, tokens);

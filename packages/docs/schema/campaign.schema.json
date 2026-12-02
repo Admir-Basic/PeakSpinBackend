@@ -794,7 +794,12 @@
                   "gold",
                   "clock",
                   "storm",
-                  "desert"
+                  "desert",
+                  "fire",
+                  "festival",
+                  "royal",
+                  "autumn",
+                  "night"
                 ]
               }
             }
@@ -820,7 +825,12 @@
               "gold",
               "clock",
               "storm",
-              "desert"
+              "desert",
+              "fire",
+              "festival",
+              "royal",
+              "autumn",
+              "night"
             ]
           }
         },

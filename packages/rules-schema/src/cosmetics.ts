@@ -4,11 +4,11 @@ import type { LocalizedText } from './meta';
  * Izgled igre (PLAN A12): tema = dizajn karata (i pločica) + sto. Samo kozmetika: ne mijenja pravila,
  * pa važi svuda (i rangirano). Katalog je ovdje da ga dijele aplikacija, server (kupovina) i dashboard.
  */
-export const THEME_IDS = ['classic', 'ice', 'forge', 'spring', 'sailor', 'forest', 'gold', 'clock', 'storm', 'desert'] as const;
+export const THEME_IDS = ['classic', 'ice', 'forge', 'spring', 'sailor', 'forest', 'gold', 'clock', 'storm', 'desert', 'fire', 'festival', 'royal', 'autumn', 'night'] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 
 /** čestice na stolu (PLAN A12.6): snijeg, varnice, latice, mjehurići, krijesnice, zlatni odsjaji, zupčanici, kiša (i munja), pijesak */
-export type ThemeParticles = 'snow' | 'sparks' | 'petals' | 'bubbles' | 'fireflies' | 'glints' | 'gears' | 'rain' | 'sand';
+export type ThemeParticles = 'snow' | 'sparks' | 'petals' | 'bubbles' | 'fireflies' | 'glints' | 'gears' | 'rain' | 'sand' | 'embers' | 'confetti' | 'twinkle' | 'leaves' | 'stars';
 
 /** kocke u Kockicama (PLAN A12.6): tijelo, obrub, tačkice, tačkice na 1 i 4, tijelo izdvojene kocke */
 export interface ThemeDice {
@@ -129,6 +129,53 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
     table: { top: '#c98f4a', bottom: '#5a3214', glow: '#ffe0a055', particles: 'sand' },
     dice: { body: '#f3e2c0', edge: '#c08a4a', pip: '#1f4e5a', pipRed: '#1fa898', sel: '#fbefd6' },
     reel: { bg: '#5e3816', border: '#40c9b8' },
+    free: false,
+  },
+  // PLAN A12.6, talas 3 (Admir odobrio 2026-12-02): sve se preuzimaju sa servera
+  fire: {
+    id: 'fire',
+    name: { bs: 'Vatrena', en: 'Fire' },
+    cardSkin: 'fire',
+    table: { top: '#5a1f12', bottom: '#160604', glow: '#ff7a2a44', particles: 'embers' },
+    dice: { body: '#2a1410', edge: '#ff7a2a', pip: '#ffd9a8', pipRed: '#ff5a2a', sel: '#40201a' },
+    reel: { bg: '#2a0e08', border: '#ff7a2a' },
+    free: false,
+  },
+  festival: {
+    id: 'festival',
+    name: { bs: 'Festival', en: 'Festival' },
+    cardSkin: 'festival',
+    table: { top: '#4b2a8a', bottom: '#140a30', glow: '#ff6fb540', particles: 'confetti' },
+    dice: { body: '#ffffff', edge: '#7b3fc4', pip: '#3b2a7a', pipRed: '#e0306a', sel: '#fff0f8' },
+    reel: { bg: '#2a1660', border: '#ffc23a' },
+    free: false,
+  },
+  royal: {
+    id: 'royal',
+    name: { bs: 'Kraljevska', en: 'Royal' },
+    cardSkin: 'royal',
+    table: { top: '#8a1c2c', bottom: '#2a060c', glow: '#ffd27a40', particles: 'twinkle' },
+    dice: { body: '#fffaf2', edge: '#e0b23c', pip: '#3a1f5c', pipRed: '#b0203a', sel: '#f6ecff' },
+    reel: { bg: '#2a1040', border: '#e0b23c' },
+    free: false,
+  },
+  autumn: {
+    id: 'autumn',
+    name: { bs: 'Jesenja', en: 'Autumn' },
+    cardSkin: 'autumn',
+    table: { top: '#6a4024', bottom: '#1e1008', glow: '#ffa64d38', particles: 'leaves' },
+    dice: { body: '#f6e6cc', edge: '#a8642a', pip: '#4a3220', pipRed: '#c2451e', sel: '#fff1dc' },
+    reel: { bg: '#3a1f0f', border: '#e8a23a' },
+    free: false,
+  },
+  // Noćna se osvaja završenom kampanjom bilo koje igre (nagrada zadnjeg poglavlja), ili kupuje
+  night: {
+    id: 'night',
+    name: { bs: 'Noćna', en: 'Night' },
+    cardSkin: 'night',
+    table: { top: '#16224a', bottom: '#03050f', glow: '#5fe0b833', particles: 'stars' },
+    dice: { body: '#1c2a5a', edge: '#f5d76e', pip: '#f6f7ff', pipRed: '#ff7a90', sel: '#2c3c7a' },
+    reel: { bg: '#0c1434', border: '#7fd8ff' },
     free: false,
   },
 };

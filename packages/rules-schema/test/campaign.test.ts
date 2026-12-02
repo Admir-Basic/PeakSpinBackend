@@ -18,6 +18,7 @@ import {
   campaignFromLayouts,
   campaignLevelUnlocked,
   campaignLevelPassed,
+  campaignGoalsMask,
   campaignStars,
   campaignWon,
   goalText,
@@ -74,6 +75,10 @@ test('kampanje: pobjeda otvara sljedeći nivo, svaki cilj daje ★ i bez pobjede
   assert.equal(campaignWon('freecell', level, { ...facts, solved: 0 }), false);
   assert.equal(campaignStars(level, { ...facts, solved: 0, moves: 90 }), 3);
   assert.equal(campaignStars(level, {}), 0);
+  // ispunjeni ciljevi kao bitovi (aplikacija ih označi ✓)
+  assert.equal(campaignGoalsMask(level, {}), 0);
+  assert.equal(campaignGoalsMask(level, { ...facts, moves: 90 }), 7);
+  assert.equal(campaignGoalsMask(level, facts).toString(2).split('1').length - 1, campaignStars(level, facts));
   // prelazak = pobjeda (i sa 0★); stari zapis bez `won`: bar 1★
   assert.equal(campaignLevelPassed({ levelId: 'x', levelVersion: 1, stars: 0, bestScore: 0, won: true }), true);
   assert.equal(campaignLevelPassed({ levelId: 'x', levelVersion: 1, stars: 3, bestScore: 0, won: false }), false);

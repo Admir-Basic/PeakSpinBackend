@@ -217,6 +217,8 @@ model CampaignProgress {
   levelVersion  Int      @map("layoutVersion")
   bestScore     Int
   stars         Int
+  /// ispunjeni ciljevi za zvjezdice kao bitovi (1 = prvi cilj, 2 = drugi, 4 = treći), zbir svih partija ove verzije nivoa
+  goalsMet      Int      @default(0)
   cleared       Boolean
   /// RuleSet (id, verzija) sa kojim je odigran najbolji rezultat
   ruleSetId     String

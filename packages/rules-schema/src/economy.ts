@@ -74,7 +74,7 @@ const storeProduct = (bs: string, en: string) =>
     .meta(m(bs, en));
 export const StoreProductSchema = storeProduct('Proizvod', 'Product');
 export type StoreProduct = z.infer<typeof StoreProductSchema>;
-export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h', 'unlimited1d', 'unlimited30d', 'unlimitedForever', 'coinsSmall', 'coinsMedium', 'coinsLarge', 'themeIce', 'themeForge', 'themeSpring', 'themeSailor', 'themeForest', 'themeGold', 'themeClock', 'themeStorm', 'themeDesert'] as const;
+export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h', 'unlimited1d', 'unlimited30d', 'unlimitedForever', 'coinsSmall', 'coinsMedium', 'coinsLarge', 'themeIce', 'themeForge', 'themeSpring', 'themeSailor', 'themeForest', 'themeGold', 'themeClock', 'themeStorm', 'themeDesert', 'themeFire', 'themeFestival', 'themeRoyal', 'themeAutumn', 'themeNight'] as const;
 export type StoreProductKey = (typeof STORE_PRODUCT_KEYS)[number];
 
 const product = (productId: string, p: Partial<StoreProduct>): StoreProduct => ({ productId, coins: 0, energy: 0, hints: 0, noAds: false, unlimitedMinutes: 0, unlimitedForever: false, oncePerAccount: false, themes: [], ...p });
@@ -109,6 +109,11 @@ export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   themeClock: product('peakspin_theme_clock', { themes: ['clock'], oncePerAccount: true }),
   themeStorm: product('peakspin_theme_storm', { themes: ['storm'], oncePerAccount: true }),
   themeDesert: product('peakspin_theme_desert', { themes: ['desert'], oncePerAccount: true }),
+  themeFire: product('peakspin_theme_fire', { themes: ['fire'], oncePerAccount: true }),
+  themeFestival: product('peakspin_theme_festival', { themes: ['festival'], oncePerAccount: true }),
+  themeRoyal: product('peakspin_theme_royal', { themes: ['royal'], oncePerAccount: true }),
+  themeAutumn: product('peakspin_theme_autumn', { themes: ['autumn'], oncePerAccount: true }),
+  themeNight: product('peakspin_theme_night', { themes: ['night'], oncePerAccount: true }),
 };
 
 /** "Zauvijek" se upiše kao datum daleko u budućnosti; sve preko 10 godina telefon prikazuje kao zauvijek. */
@@ -116,7 +121,7 @@ export const UNLIMITED_FOREVER_UNTIL = Date.UTC(9999, 11, 31);
 export const isUnlimitedForever = (msLeft: number | null) => msLeft !== null && msLeft > 10 * 365 * 24 * 3600_000;
 
 /** cijene tema u coinsima (PLAN A12) */
-export const DEFAULT_THEME_PRICES = { ice: 4000, forge: 3500, spring: 3500, sailor: 4000, forest: 4000, gold: 4500, clock: 4000, storm: 4000, desert: 4000 };
+export const DEFAULT_THEME_PRICES = { ice: 4000, forge: 3500, spring: 3500, sailor: 4000, forest: 4000, gold: 4500, clock: 4000, storm: 4000, desert: 4000, fire: 4000, festival: 4500, royal: 4500, autumn: 3500, night: 6000 };
 
 export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, boostersPerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
 
@@ -201,6 +206,11 @@ export const EconomyRulesSchema = z
         themeClock: storeProduct('Store tema Sahat-kula', 'Store Clock Tower theme').default(DEFAULT_STORE_PRODUCTS.themeClock),
         themeStorm: storeProduct('Store tema Olujna', 'Store Storm theme').default(DEFAULT_STORE_PRODUCTS.themeStorm),
         themeDesert: storeProduct('Store tema Pustinja', 'Store Desert theme').default(DEFAULT_STORE_PRODUCTS.themeDesert),
+        themeFire: storeProduct('Store tema Vatrena', 'Store Fire theme').default(DEFAULT_STORE_PRODUCTS.themeFire),
+        themeFestival: storeProduct('Store tema Festival', 'Store Festival theme').default(DEFAULT_STORE_PRODUCTS.themeFestival),
+        themeRoyal: storeProduct('Store tema Kraljevska', 'Store Royal theme').default(DEFAULT_STORE_PRODUCTS.themeRoyal),
+        themeAutumn: storeProduct('Store tema Jesenja', 'Store Autumn theme').default(DEFAULT_STORE_PRODUCTS.themeAutumn),
+        themeNight: storeProduct('Store tema Noćna', 'Store Night theme').default(DEFAULT_STORE_PRODUCTS.themeNight),
       })
       .meta(m('Proizvodi u storu', 'Store products'))
       .default(DEFAULT_STORE_PRODUCTS),
@@ -217,6 +227,11 @@ export const EconomyRulesSchema = z
         clock: count(0, 100_000, 'Tema Sahat-kula: cijena (coinsi)', 'Clock Tower theme: price (coins)').default(DEFAULT_THEME_PRICES.clock),
         storm: count(0, 100_000, 'Tema Olujna: cijena (coinsi)', 'Storm theme: price (coins)').default(DEFAULT_THEME_PRICES.storm),
         desert: count(0, 100_000, 'Tema Pustinja: cijena (coinsi)', 'Desert theme: price (coins)').default(DEFAULT_THEME_PRICES.desert),
+        fire: count(0, 100_000, 'Tema Vatrena: cijena (coinsi)', 'Fire theme: price (coins)').default(DEFAULT_THEME_PRICES.fire),
+        festival: count(0, 100_000, 'Tema Festival: cijena (coinsi)', 'Festival theme: price (coins)').default(DEFAULT_THEME_PRICES.festival),
+        royal: count(0, 100_000, 'Tema Kraljevska: cijena (coinsi)', 'Royal theme: price (coins)').default(DEFAULT_THEME_PRICES.royal),
+        autumn: count(0, 100_000, 'Tema Jesenja: cijena (coinsi)', 'Autumn theme: price (coins)').default(DEFAULT_THEME_PRICES.autumn),
+        night: count(0, 100_000, 'Tema Noćna: cijena (coinsi; osvaja se i završenom kampanjom)', 'Night theme: price (coins; also won by finishing a campaign)').default(DEFAULT_THEME_PRICES.night),
       })
       .meta(m('Teme (izgled igre)', 'Themes (game look)'))
       .default(DEFAULT_THEME_PRICES),
