@@ -1,7 +1,7 @@
 {
   "id": "kockice-karavan",
   "game": "kockice",
-  "version": 7,
+  "version": 8,
   "name": {
     "bs": "Karavan na putu",
     "en": "Caravan on the Road"
@@ -1055,7 +1055,8 @@
         "coins": 280,
         "xp": 140,
         "hints": 3
-      }
+      },
+      "theme": "ice"
     },
     {
       "id": "pustinja",
@@ -1478,7 +1479,8 @@
         "coins": 320,
         "xp": 160,
         "hints": 3
-      }
+      },
+      "theme": "desert"
     },
     {
       "id": "sajam",
@@ -2335,7 +2337,8 @@
         "coins": 400,
         "xp": 200,
         "hints": 4
-      }
+      },
+      "theme": "gold"
     },
     {
       "id": "kraj-puta",

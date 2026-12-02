@@ -1,7 +1,7 @@
 {
   "id": "peaks-vrhovi",
   "game": "peaks",
-  "version": 6,
+  "version": 7,
   "name": {
     "bs": "Vrhovi koji spavaju",
     "en": "Sleeping Peaks"
@@ -1408,7 +1408,8 @@
         "coins": 300,
         "xp": 120,
         "hints": 3
-      }
+      },
+      "theme": "gold"
     },
     {
       "id": "zelena-dolina",
@@ -2180,7 +2181,8 @@
         "coins": 320,
         "xp": 150,
         "hints": 3
-      }
+      },
+      "theme": "clock"
     },
     {
       "id": "kraljevska-riznica",
@@ -2937,7 +2939,8 @@
         "coins": 380,
         "xp": 180,
         "hints": 4
-      }
+      },
+      "theme": "desert"
     },
     {
       "id": "barutana",

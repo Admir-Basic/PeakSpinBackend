@@ -1368,6 +1368,20 @@ const CHAPTER_THEMES: Record<string, CampaignChapter['theme']> = {
   'srce-sume': 'forest',
   krcma: 'forge',
   'vjetrovito-brdo': 'spring',
+  // talas 2 (2026-12-02): Zlatna, Sahat-kula, Olujna, Pustinja (i Ledena za planinski prolaz u Kockicama)
+  'zlatni-rudnik': 'gold',
+  'zlatni-paviljon': 'gold',
+  'tovar-po-znaku': 'gold',
+  'brzi-pazar': 'gold',
+  'sahat-kula': 'clock',
+  'vodeni-sat': 'clock',
+  'stari-majstori': 'clock',
+  nevrijeme: 'storm',
+  oluja: 'storm',
+  kisa: 'storm',
+  'kamena-piramida': 'desert',
+  pustinja: 'desert',
+  'planinski-prolaz': 'ice',
 };
 
 function withBoss(c: Campaign): Campaign {
@@ -1394,8 +1408,8 @@ function withBoss(c: Campaign): Campaign {
 
 // ─────────────────────────── upis ───────────────────────────
 
-// verzija +3: +1 mješoviti ciljevi, +2 boss nivoi, +3 teme poglavlja (PLAN A12.3)
-const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb].map((c) => withGoals(withBoss({ ...c, version: c.version + 4 })));
+// verzija +5: +1 mješoviti ciljevi, +2 boss nivoi, +3 teme poglavlja (PLAN A12.3), +4 talas 1 tema, +5 talas 2 tema (A12.6)
+const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb].map((c) => withGoals(withBoss({ ...c, version: c.version + 5 })));
 for (const c of campaigns) {
   const p = CampaignSchema.safeParse(c);
   if (!p.success) throw new Error(`${c.id}: ${JSON.stringify(p.error.issues.slice(0, 5))}`);

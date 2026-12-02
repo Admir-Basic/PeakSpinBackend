@@ -1,7 +1,7 @@
 {
   "id": "mahjong-hram",
   "game": "mahjong",
-  "version": 6,
+  "version": 7,
   "name": {
     "bs": "Hram na brdu",
     "en": "Temple on the Hill"
@@ -1266,7 +1266,8 @@
         "coins": 320,
         "xp": 160,
         "hints": 3
-      }
+      },
+      "theme": "gold"
     },
     {
       "id": "vodeni-sat",
@@ -1654,7 +1655,8 @@
         "coins": 350,
         "xp": 180,
         "hints": 4
-      }
+      },
+      "theme": "clock"
     },
     {
       "id": "tihi-hram",

@@ -91,5 +91,5 @@ test('teme talasa 1 (PLAN A12.6): svaka kupovna tema ima cijenu i store paket; s
     assert.ok(themeStoreKey(DEFAULT_ECONOMY_RULES, id), `store paket ${id}`);
   }
   const parsed = EconomyRulesSchema.parse({ ...DEFAULT_ECONOMY_RULES, themes: { ice: 5000 } });
-  assert.deepEqual(parsed.themes, { ice: 5000, forge: 3500, spring: 3500, sailor: 4000, forest: 4000 });
+  assert.deepEqual(parsed.themes, { ice: 5000, forge: 3500, spring: 3500, sailor: 4000, forest: 4000, gold: 4500, clock: 4000, storm: 4000, desert: 4000 });
 });

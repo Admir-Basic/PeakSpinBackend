@@ -1,7 +1,7 @@
 {
   "id": "freecell-luka",
   "game": "freecell",
-  "version": 8,
+  "version": 9,
   "name": {
     "bs": "Luka prije oluje",
     "en": "Harbour Before the Storm"
@@ -1770,7 +1770,8 @@
         "coins": 360,
         "xp": 180,
         "hints": 4
-      }
+      },
+      "theme": "gold"
     },
     {
       "id": "nevrijeme",
@@ -2174,7 +2175,8 @@
         "coins": 400,
         "xp": 200,
         "hints": 4
-      }
+      },
+      "theme": "storm"
     },
     {
       "id": "oluja",
@@ -2583,7 +2585,8 @@
         "coins": 550,
         "xp": 260,
         "hints": 5
-      }
+      },
+      "theme": "storm"
     }
   ]
 }

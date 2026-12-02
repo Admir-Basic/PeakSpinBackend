@@ -790,7 +790,11 @@
                   "forge",
                   "spring",
                   "sailor",
-                  "forest"
+                  "forest",
+                  "gold",
+                  "clock",
+                  "storm",
+                  "desert"
                 ]
               }
             }
@@ -812,7 +816,11 @@
               "forge",
               "spring",
               "sailor",
-              "forest"
+              "forest",
+              "gold",
+              "clock",
+              "storm",
+              "desert"
             ]
           }
         },

@@ -4,11 +4,25 @@ import type { LocalizedText } from './meta';
  * Izgled igre (PLAN A12): tema = dizajn karata (i pločica) + sto. Samo kozmetika: ne mijenja pravila,
  * pa važi svuda (i rangirano). Katalog je ovdje da ga dijele aplikacija, server (kupovina) i dashboard.
  */
-export const THEME_IDS = ['classic', 'ice', 'forge', 'spring', 'sailor', 'forest'] as const;
+export const THEME_IDS = ['classic', 'ice', 'forge', 'spring', 'sailor', 'forest', 'gold', 'clock', 'storm', 'desert'] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 
-/** čestice na stolu (PLAN A12.6): snijeg, varnice, latice, mjehurići, krijesnice */
-export type ThemeParticles = 'snow' | 'sparks' | 'petals' | 'bubbles' | 'fireflies';
+/** čestice na stolu (PLAN A12.6): snijeg, varnice, latice, mjehurići, krijesnice, zlatni odsjaji, zupčanici, kiša (i munja), pijesak */
+export type ThemeParticles = 'snow' | 'sparks' | 'petals' | 'bubbles' | 'fireflies' | 'glints' | 'gears' | 'rain' | 'sand';
+
+/** kocke u Kockicama (PLAN A12.6): tijelo, obrub, tačkice, tačkice na 1 i 4, tijelo izdvojene kocke */
+export interface ThemeDice {
+  body: string;
+  edge: string;
+  pip: string;
+  pipRed: string;
+  sel: string;
+}
+/** rolna u Spin Yambu: pozadina i okvir */
+export interface ThemeReel {
+  bg: string;
+  border: string;
+}
 
 export interface ThemeDef {
   id: ThemeId;
@@ -17,6 +31,8 @@ export interface ThemeDef {
   cardSkin: ThemeId;
   /** sto u partiji: gradijent, svjetlo i čestice (null = bez) */
   table: { top: string; bottom: string; glow: string; particles: ThemeParticles | null };
+  dice: ThemeDice;
+  reel: ThemeReel;
   /** besplatna (osnovna) tema; ostale se kupuju ili osvajaju (faza 3) */
   free: boolean;
 }
@@ -28,6 +44,8 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
     cardSkin: 'classic',
     // osnovna tema zadržava boju stola svake igre (zeleni Peaks, plavi FreeCell ...)
     table: { top: '', bottom: '', glow: '', particles: null },
+    dice: { body: '#fbf7ee', edge: '#d9cdb4', pip: '#1b1b1b', pipRed: '#d32f2f', sel: '#fff6d6' },
+    reel: { bg: '#1d1d1d', border: '#1d1d1d' },
     free: true,
   },
   ice: {
@@ -35,6 +53,8 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
     name: { bs: 'Ledena', en: 'Frost' },
     cardSkin: 'ice',
     table: { top: '#1d5a8f', bottom: '#061424', glow: '#9fd8ff55', particles: 'snow' },
+    dice: { body: '#eef7ff', edge: '#8fb8dc', pip: '#163454', pipRed: '#c8283c', sel: '#ffffff' },
+    reel: { bg: '#0f2a44', border: '#6cc0f0' },
     free: false,
   },
   // PLAN A12.6, talas 1 (Admir odobrio 2026-12-02)
@@ -43,6 +63,8 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
     name: { bs: 'Kovačnica', en: 'Forge' },
     cardSkin: 'forge',
     table: { top: '#5a3424', bottom: '#140c08', glow: '#ff8a3d44', particles: 'sparks' },
+    dice: { body: '#3a3d42', edge: '#d9822b', pip: '#f3e3c8', pipRed: '#ff8a3d', sel: '#4b4f56' },
+    reel: { bg: '#24170f', border: '#b8692a' },
     free: false,
   },
   spring: {
@@ -50,6 +72,8 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
     name: { bs: 'Proljetna', en: 'Spring' },
     cardSkin: 'spring',
     table: { top: '#5fae6e', bottom: '#1d4a2c', glow: '#ffd6e255', particles: 'petals' },
+    dice: { body: '#fffaf2', edge: '#f3c3d1', pip: '#2f4a5c', pipRed: '#d94f6c', sel: '#fff0f4' },
+    reel: { bg: '#2f6e57', border: '#f7c6d4' },
     free: false,
   },
   sailor: {
@@ -57,6 +81,8 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
     name: { bs: 'Mornarska', en: 'Sailor' },
     cardSkin: 'sailor',
     table: { top: '#1d5f8f', bottom: '#06192e', glow: '#7fd3ff44', particles: 'bubbles' },
+    dice: { body: '#ffffff', edge: '#16325c', pip: '#16325c', pipRed: '#c62f3a', sel: '#eaf2fb' },
+    reel: { bg: '#0e2a52', border: '#e8b64a' },
     free: false,
   },
   forest: {
@@ -64,6 +90,45 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
     name: { bs: 'Šumska', en: 'Forest' },
     cardSkin: 'forest',
     table: { top: '#2f5a33', bottom: '#0b1a0e', glow: '#c5e86c33', particles: 'fireflies' },
+    dice: { body: '#c9a26b', edge: '#6b4423', pip: '#2d1c0e', pipRed: '#b23a2e', sel: '#d8b47e' },
+    reel: { bg: '#183020', border: '#9ccc65' },
+    free: false,
+  },
+  // PLAN A12.6, talas 2 (Admir odobrio 2026-12-02); slike se preuzimaju sa servera
+  gold: {
+    id: 'gold',
+    name: { bs: 'Zlatna', en: 'Golden' },
+    cardSkin: 'gold',
+    table: { top: '#1f5e45', bottom: '#071a12', glow: '#f2c94c44', particles: 'glints' },
+    dice: { body: '#f2cf63', edge: '#a8801f', pip: '#183a2c', pipRed: '#9e1b2a', sel: '#ffe08a' },
+    reel: { bg: '#0c2a20', border: '#d9a62e' },
+    free: false,
+  },
+  clock: {
+    id: 'clock',
+    name: { bs: 'Sahat-kula', en: 'Clock Tower' },
+    cardSkin: 'clock',
+    table: { top: '#5a4632', bottom: '#140e09', glow: '#e0b85a40', particles: 'gears' },
+    dice: { body: '#ece0bf', edge: '#9a7a3a', pip: '#2a2622', pipRed: '#a8322d', sel: '#f6eccf' },
+    reel: { bg: '#2a1f15', border: '#c9a24a' },
+    free: false,
+  },
+  storm: {
+    id: 'storm',
+    name: { bs: 'Olujna', en: 'Storm' },
+    cardSkin: 'storm',
+    table: { top: '#3e4f66', bottom: '#0b121c', glow: '#9fb8d833', particles: 'rain' },
+    dice: { body: '#dfe6ee', edge: '#5f7287', pip: '#24344a', pipRed: '#b8323e', sel: '#f2f6fa' },
+    reel: { bg: '#1a2534', border: '#9fb8d8' },
+    free: false,
+  },
+  desert: {
+    id: 'desert',
+    name: { bs: 'Pustinja', en: 'Desert' },
+    cardSkin: 'desert',
+    table: { top: '#c98f4a', bottom: '#5a3214', glow: '#ffe0a055', particles: 'sand' },
+    dice: { body: '#f3e2c0', edge: '#c08a4a', pip: '#1f4e5a', pipRed: '#1fa898', sel: '#fbefd6' },
+    reel: { bg: '#5e3816', border: '#40c9b8' },
     free: false,
   },
 };
