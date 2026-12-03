@@ -306,6 +306,11 @@ export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => st
       return bs ? 'Dostigni cilj' : 'Reach the target';
     case 'tilesLeft':
       if (g.op === 'lte' && v <= 0) return bs ? 'Očisti sto' : 'Clear the table';
+      // "najviše N" = skini sve osim njih (nije obrnut cilj): "Završi sa najviše 8 karata na stolu"
+      if (g.op === 'lte')
+        return bs
+          ? `Završi sa najviše ${v} ${mj ? plural(v, 'pločicom', 'pločice', 'pločica') : plural(v, 'kartom', 'karte', 'karata')} na stolu`
+          : `Finish with at most ${v} ${cards(v)} on the table`;
       return bs ? `Ostavi ${amount(g, bs)} ${v} ${cards(v)} na stolu` : `Leave ${amount(g, bs)} ${v} ${cards(v)} on the table`;
     case 'tilesCleared':
       return bs ? `Skini ${amount(g, bs)} ${v} ${cards(v)}` : `Clear ${amount(g, bs)} ${v} ${cards(v)}`;

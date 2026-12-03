@@ -100,6 +100,11 @@ test('kampanje: obrnuti ciljevi (tačno, ostavi karte, greške) i preostale kart
   assert.equal(goalTwist({ metric: 'cleared', op: 'gte', value: 1 }), false);
   assert.equal(goalText(leaveTwo, 'bs'), 'Ostavi tačno 2 karte na stolu');
   assert.equal(goalText(leaveTwo, 'bs', String, 'mahjong'), 'Ostavi tačno 2 pločice na stolu');
+  // najviše N na stolu nije obrnut cilj: kaže se kao kraj partije, ne kao "ostavi"
+  const atMost8 = { metric: 'tilesLeft', op: 'lte', value: 8 } as const;
+  assert.equal(goalText(atMost8, 'bs'), 'Završi sa najviše 8 karata na stolu');
+  assert.equal(goalText(atMost8, 'en'), 'Finish with at most 8 cards on the table');
+  assert.equal(goalText({ ...atMost8, value: 1 }, 'bs', String, 'mahjong'), 'Završi sa najviše 1 pločicom na stolu');
   assert.equal(goalText({ metric: 'wrongTaps', op: 'gte', value: 3 }, 'bs'), 'Napravi bar 3 pogrešna dodira');
 });
 
