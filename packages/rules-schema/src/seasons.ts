@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { THEME_IDS } from './cosmetics';
+import { themeKeySchema } from './cosmetics';
 import { m } from './meta';
 
 /**
@@ -14,7 +14,7 @@ export const SeasonPrizeSchema = z
     coins: z.number().int().min(0).max(100_000).meta(m('Coinsi', 'Coins', { unit: 'count' })),
     xp: z.number().int().min(0).max(100_000).meta(m('XP', 'XP', { unit: 'count' })),
     /** PLAN A12: tema za mjesto (dodano poslije; prazno = bez teme) */
-    theme: z.enum(THEME_IDS).optional().meta(m('Tema (nagrada)', 'Theme (reward)')),
+    theme: themeKeySchema('Tema (nagrada)', 'Theme (reward)').optional(),
   })
   .meta(m('Nagrada za mjesto', 'Prize for rank'));
 

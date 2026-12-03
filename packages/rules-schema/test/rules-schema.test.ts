@@ -160,7 +160,9 @@ test('teme kao nagrada (PLAN A12): mjesto u sezoni i poglavlje mogu dati temu, s
   const withTheme = { ...DEFAULT_SEASON_RULES, prizes: [{ upToRank: 1, coins: 1000, xp: 200, theme: 'ice' }, ...DEFAULT_SEASON_RULES.prizes.slice(1)] };
   assert.equal(SeasonRulesSchema.parse(withTheme).prizes[0]!.theme, 'ice');
   assert.equal(SeasonRulesSchema.parse(DEFAULT_SEASON_RULES).prizes[0]!.theme, undefined);
-  assert.ok(!SeasonRulesSchema.safeParse({ ...withTheme, prizes: [{ upToRank: 1, coins: 0, xp: 0, theme: 'nema-je' }] }).success);
+  // tema iz kataloga (bez nove verzije aplikacije) prolazi šemu; nepoznatu tema server ne daje (rewards.grant)
+  assert.equal(SeasonRulesSchema.parse({ ...withTheme, prizes: [{ upToRank: 1, coins: 0, xp: 0, theme: 'livada' }] }).prizes[0]!.theme, 'livada');
+  assert.ok(!SeasonRulesSchema.safeParse({ ...withTheme, prizes: [{ upToRank: 1, coins: 0, xp: 0, theme: 'Nema je!' }] }).success);
   assert.equal(CampaignRewardSchema.parse({ coins: 10, theme: 'ice' }).theme, 'ice');
   assert.deepEqual(CampaignRewardSchema.parse({ coins: 10 }), { coins: 10, xp: 0, hints: 0 });
 });

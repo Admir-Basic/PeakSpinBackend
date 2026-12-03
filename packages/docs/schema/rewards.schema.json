@@ -1162,6 +1162,7 @@
           "autumn": 3500,
           "night": 6000
         },
+        "catalogThemes": [],
         "themeTrialHours": 24
       },
       "type": "object",
@@ -7537,6 +7538,318 @@
           "label": {
             "bs": "Teme (izgled igre)",
             "en": "Themes (game look)"
+          }
+        },
+        "catalogThemes": {
+          "default": [],
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,31}$",
+                "title": "Id (image folder on the server)",
+                "label": {
+                  "bs": "Id (folder slika na serveru)",
+                  "en": "Id (image folder on the server)"
+                },
+                "help": {
+                  "bs": "Mala slova, brojevi i crtica; ne smije biti id ugrađene teme.",
+                  "en": "Lowercase letters, digits and dashes; must not be a built-in theme id."
+                }
+              },
+              "enabled": {
+                "default": true,
+                "title": "Enabled",
+                "label": {
+                  "bs": "Uključena",
+                  "en": "Enabled"
+                },
+                "type": "boolean"
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "bs": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30,
+                    "title": "Name (bs)",
+                    "label": {
+                      "bs": "Ime (bs)",
+                      "en": "Name (bs)"
+                    }
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30,
+                    "title": "Name (en)",
+                    "label": {
+                      "bs": "Ime (en)",
+                      "en": "Name (en)"
+                    }
+                  }
+                },
+                "required": [
+                  "bs",
+                  "en"
+                ],
+                "title": "Name",
+                "label": {
+                  "bs": "Ime",
+                  "en": "Name"
+                }
+              },
+              "price": {
+                "default": 4000,
+                "title": "Price (coins, 0 = not for sale)",
+                "label": {
+                  "bs": "Cijena (coinsi, 0 = ne prodaje se)",
+                  "en": "Price (coins, 0 = not for sale)"
+                },
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "table": {
+                "type": "object",
+                "properties": {
+                  "top": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Table: top",
+                    "label": {
+                      "bs": "Sto: gore",
+                      "en": "Table: top"
+                    }
+                  },
+                  "bottom": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Table: bottom",
+                    "label": {
+                      "bs": "Sto: dolje",
+                      "en": "Table: bottom"
+                    }
+                  },
+                  "glow": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Table: glow (may have alpha, #rrggbbaa)",
+                    "label": {
+                      "bs": "Sto: svjetlo (može sa providnošću, #rrggbbaa)",
+                      "en": "Table: glow (may have alpha, #rrggbbaa)"
+                    }
+                  },
+                  "particles": {
+                    "default": "none",
+                    "title": "Table particles (existing kinds)",
+                    "label": {
+                      "bs": "Čestice na stolu (postojeće vrste)",
+                      "en": "Table particles (existing kinds)"
+                    },
+                    "type": "string",
+                    "enum": [
+                      "snow",
+                      "sparks",
+                      "petals",
+                      "bubbles",
+                      "fireflies",
+                      "glints",
+                      "gears",
+                      "rain",
+                      "sand",
+                      "embers",
+                      "confetti",
+                      "twinkle",
+                      "leaves",
+                      "stars",
+                      "none"
+                    ]
+                  }
+                },
+                "required": [
+                  "top",
+                  "bottom",
+                  "glow"
+                ],
+                "title": "Table",
+                "label": {
+                  "bs": "Sto",
+                  "en": "Table"
+                }
+              },
+              "dice": {
+                "type": "object",
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Body",
+                    "label": {
+                      "bs": "Tijelo",
+                      "en": "Body"
+                    }
+                  },
+                  "edge": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Edge",
+                    "label": {
+                      "bs": "Obrub",
+                      "en": "Edge"
+                    }
+                  },
+                  "pip": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Pips",
+                    "label": {
+                      "bs": "Tačkice",
+                      "en": "Pips"
+                    }
+                  },
+                  "pipRed": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Pips on 1 and 4",
+                    "label": {
+                      "bs": "Tačkice 1 i 4",
+                      "en": "Pips on 1 and 4"
+                    }
+                  },
+                  "sel": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Held die",
+                    "label": {
+                      "bs": "Izdvojena kocka",
+                      "en": "Held die"
+                    }
+                  }
+                },
+                "required": [
+                  "body",
+                  "edge",
+                  "pip",
+                  "pipRed",
+                  "sel"
+                ],
+                "title": "Dice (Kockice)",
+                "label": {
+                  "bs": "Kocke (Kockice)",
+                  "en": "Dice (Kockice)"
+                }
+              },
+              "reel": {
+                "type": "object",
+                "properties": {
+                  "bg": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Background",
+                    "label": {
+                      "bs": "Pozadina",
+                      "en": "Background"
+                    }
+                  },
+                  "border": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Border",
+                    "label": {
+                      "bs": "Okvir",
+                      "en": "Border"
+                    }
+                  }
+                },
+                "required": [
+                  "bg",
+                  "border"
+                ],
+                "title": "Reels (Spin Yamb)",
+                "label": {
+                  "bs": "Rolne (Spin Yamb)",
+                  "en": "Reels (Spin Yamb)"
+                }
+              },
+              "tile": {
+                "type": "object",
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Body",
+                    "label": {
+                      "bs": "Tijelo",
+                      "en": "Body"
+                    }
+                  },
+                  "face": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Face",
+                    "label": {
+                      "bs": "Lice",
+                      "en": "Face"
+                    }
+                  },
+                  "edge": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+                    "title": "Face edge",
+                    "label": {
+                      "bs": "Obrub lica",
+                      "en": "Face edge"
+                    }
+                  }
+                },
+                "required": [
+                  "body",
+                  "face",
+                  "edge"
+                ],
+                "title": "Mahjong tile",
+                "label": {
+                  "bs": "Mahjong pločica",
+                  "en": "Mahjong tile"
+                }
+              },
+              "version": {
+                "title": "Image version (filled in by the server)",
+                "label": {
+                  "bs": "Verzija slika (server je popuni sam)",
+                  "en": "Image version (filled in by the server)"
+                },
+                "type": "string",
+                "maxLength": 40
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "table",
+              "dice",
+              "reel",
+              "tile"
+            ],
+            "title": "Catalog theme",
+            "label": {
+              "bs": "Tema iz kataloga",
+              "en": "Catalog theme"
+            }
+          },
+          "title": "Catalog themes (no new app version)",
+          "label": {
+            "bs": "Teme iz kataloga (bez nove verzije aplikacije)",
+            "en": "Catalog themes (no new app version)"
+          },
+          "help": {
+            "bs": "Slike prave `pnpm gen:cards` u public/themes/<id>/ na serveru; ovdje su ime, boje, čestice i cijena.",
+            "en": "Images come from `pnpm gen:cards` into public/themes/<id>/ on the server; name, colors, particles and price are here."
           }
         },
         "themeTrialHours": {

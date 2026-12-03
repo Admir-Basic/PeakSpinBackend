@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { LocalizedTextSchema, m, type LocalizedText } from './meta';
-import { THEME_IDS } from './cosmetics';
+import { themeKeySchema } from './cosmetics';
 import type { PeaksLayout } from './peaks-layout';
 
 /**
@@ -139,10 +139,7 @@ export const CampaignRewardSchema = z.object({
   xp: z.number().int().min(0).default(0).meta(m('XP', 'XP')),
   hints: z.number().int().min(0).default(0).meta(m('Pomoći', 'Hints')),
   /** PLAN A12: tema koju poglavlje daje (npr. finale kampanje); igrač koji je već ima ne dobija ništa više */
-  theme: z
-    .enum(THEME_IDS)
-    .optional()
-    .meta(m('Tema (nagrada)', 'Theme (reward)', { helpBs: 'Završeno poglavlje daje ovu temu zauvijek (npr. zadnje poglavlje kampanje).', helpEn: 'Finishing the chapter gives this theme for good (e.g. the last chapter of a campaign).' })),
+  theme: themeKeySchema('Tema (nagrada)', 'Theme (reward)', { helpBs: 'Završeno poglavlje daje ovu temu zauvijek (npr. zadnje poglavlje kampanje).', helpEn: 'Finishing the chapter gives this theme for good (e.g. the last chapter of a campaign).' }).optional(),
 });
 
 export const CampaignChapterSchema = z.object({
@@ -156,7 +153,7 @@ export const CampaignChapterSchema = z.object({
   /** jednom, kad su pređeni svi nivoi poglavlja */
   reward: CampaignRewardSchema.default({ coins: 0, xp: 0, hints: 0 }),
   /** izgled poglavlja (PLAN A12.3): kupovna tema u kojoj se poglavlje igra, kao izlog prodavnice */
-  theme: z.enum(THEME_IDS).optional().meta(m('Tema poglavlja', 'Chapter theme', { helpBs: 'Poglavlje se igra u ovoj temi (karte i sto); igrač je vidi i prije kupovine.', helpEn: 'The chapter is played in this theme (cards and table); players see it before buying.' })),
+  theme: themeKeySchema('Tema poglavlja', 'Chapter theme', { helpBs: 'Poglavlje se igra u ovoj temi (karte i sto); igrač je vidi i prije kupovine.', helpEn: 'The chapter is played in this theme (cards and table); players see it before buying.' }).optional(),
 });
 export type CampaignChapter = z.infer<typeof CampaignChapterSchema>;
 

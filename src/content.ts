@@ -1,5 +1,6 @@
 import type { Db } from './db';
 import { hashJson } from '@peakspin/net';
+import { withImageVersions } from './theme-assets';
 import {
   CampaignSchema,
   type EconomyRules,
@@ -465,7 +466,11 @@ export class ContentStore {
       rules: { peaks: modes('peaks'), spinyamb: modes('spinyamb'), freecell: modes('freecell'), kockice: modes('kockice'), spider: modes('spider') },
       layouts: this.listLayouts().filter((l) => l.pools.includes('quick') || l.pools.includes('campaign')),
       campaigns: games.map((g) => this.campaign(g)).filter((c): c is Campaign => !!c),
-      economy: currentRewardRules().economy,
+      // teme iz kataloga dobiju verziju slika sa servera (manifest.json), pa nove slike imaju novu adresu
+      economy: (() => {
+        const e = currentRewardRules().economy;
+        return e.catalogThemes.length ? { ...e, catalogThemes: withImageVersions(e.catalogThemes) } : e;
+      })(),
     };
     return { etag: `"${hashJson(body)}"`, body };
   }

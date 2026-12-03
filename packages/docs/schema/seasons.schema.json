@@ -76,29 +76,14 @@
             "unit": "count"
           },
           "theme": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,31}$",
             "title": "Theme (reward)",
             "label": {
               "bs": "Tema (nagrada)",
               "en": "Theme (reward)"
             },
-            "type": "string",
-            "enum": [
-              "classic",
-              "ice",
-              "forge",
-              "spring",
-              "sailor",
-              "forest",
-              "gold",
-              "clock",
-              "storm",
-              "desert",
-              "fire",
-              "festival",
-              "royal",
-              "autumn",
-              "night"
-            ]
+            "themeKey": true
           }
         },
         "required": [

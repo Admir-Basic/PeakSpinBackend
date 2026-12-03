@@ -1,4 +1,4 @@
-import { SHOP_COIN_ITEM_IDS, THEMES, THEME_IDS, boostersTotal, energyChange, type ShopCoinItemId, type ThemeId } from '@peakspin/rules-schema';
+import { SHOP_COIN_ITEM_IDS, THEME_KEY_RE, boostersTotal, energyChange, isThemeKey, themeDef, themePrice, type ShopCoinItemId } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -70,9 +70,10 @@ export class EnergyService {
    * Kupovina teme za coinse (PLAN A12). Jednom po nalogu; `requestId` kao kod prodavnice (dvostruki dodir = jedna kupovina).
    * Kupljena tema postaje i izabrana.
    */
-  async buyTheme(playerId: string, theme: ThemeId, requestId: string): Promise<{ bought: boolean; wallet: Wallet }> {
-    const price = (econ().themes as Record<string, number>)[theme] ?? 0;
-    if (THEMES[theme].free || price <= 0) throw new EnergyError('UNKNOWN_ITEM');
+  async buyTheme(playerId: string, theme: string, requestId: string): Promise<{ bought: boolean; wallet: Wallet }> {
+    // ugrađena tema (cijena u `economy.themes`) ili iz kataloga (`economy.catalogThemes`)
+    const price = themePrice(econ().themes as Record<string, number>, theme);
+    if (!isThemeKey(theme) || themeDef(theme)?.free || price <= 0) throw new EnergyError('UNKNOWN_ITEM');
     const r = await this.run(async (tx) => {
       const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
       if (p.themes.includes(theme)) throw new EnergyError('ALREADY_OWNED');
@@ -84,7 +85,7 @@ export class EnergyService {
   }
 
   /** Izabrana tema (pamti se na nalogu, pa ostaje i na drugom telefonu); besplatna, kupljena ili na probi. */
-  async setTheme(playerId: string, theme: ThemeId): Promise<Wallet> {
+  async setTheme(playerId: string, theme: string): Promise<Wallet> {
     const p = await this.db.player.findUniqueOrThrow({ where: { id: playerId } });
     if (!hasTheme(p, theme)) throw new EnergyError('NOT_OWNED');
     return walletOf(await this.db.player.update({ where: { id: playerId }, data: { theme } }));
@@ -94,9 +95,10 @@ export class EnergyService {
    * Proba teme poslije završenog poglavlja (PLAN A12.3): `economy.themeTrialHours` sati, jednom po temi.
    * Ne mijenja izabranu temu (igrač je uključi sam). null = nema probe (besplatna, kupljena, već probana ili isključeno).
    */
-  async trialTheme(playerId: string, theme: ThemeId): Promise<{ theme: ThemeId; ms: number; wallet: Wallet } | null> {
+  async trialTheme(playerId: string, theme: string): Promise<{ theme: string; ms: number; wallet: Wallet } | null> {
     const hours = econ().themeTrialHours;
-    if (hours <= 0 || THEMES[theme].free) return null;
+    const def = themeDef(theme);
+    if (hours <= 0 || !def || def.free) return null;
     const r = await this.run(async (tx) => {
       const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
       const trials = themeTrialsOf(p.themeTrials);
@@ -213,7 +215,8 @@ export async function energyRoutes(app: FastifyInstance, energy: EnergyService, 
   });
 
   const Buy = z.object({ item: z.enum(SHOP_COIN_ITEM_IDS), requestId: z.string().min(8).max(64) });
-  const ThemeBody = z.object({ theme: z.enum(THEME_IDS), requestId: z.string().min(8).max(64).optional() });
+  // tema: ugrađena ili iz kataloga (provjera u servisu)
+  const ThemeBody = z.object({ theme: z.string().regex(THEME_KEY_RE), requestId: z.string().min(8).max(64).optional() });
   /** kupovina teme za coinse (PLAN A12) */
   app.post('/shop/theme', async (req, reply) => {
     const id = await playerOf(req.headers.authorization);

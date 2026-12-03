@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_ECONOMY_RULES as E, DEFAULT_ECONOMY_RULES, DEFAULT_REWARD_RULES, EconomyRulesSchema, RewardRulesSchema, energyChange, energyNow, storeProductById, themeStoreKey } from '../src/index';
+import { DEFAULT_ECONOMY_RULES as E, DEFAULT_ECONOMY_RULES, DEFAULT_REWARD_RULES, EconomyRulesSchema, RewardRulesSchema, energyChange, energyNow, storeProductById, themeStoreKey, setThemeCatalog, themeDef, isThemeKey, themeKeys, themePrice } from '../src/index';
 
 const MIN = 60_000;
 
@@ -92,4 +92,44 @@ test('teme talasa 1 (PLAN A12.6): svaka kupovna tema ima cijenu i store paket; s
   }
   const parsed = EconomyRulesSchema.parse({ ...DEFAULT_ECONOMY_RULES, themes: { ice: 5000 } });
   assert.deepEqual(parsed.themes, { ice: 5000, forge: 3500, spring: 3500, sailor: 4000, forest: 4000, gold: 4500, clock: 4000, storm: 4000, desert: 4000, fire: 4000, festival: 4500, royal: 4500, autumn: 3500, night: 6000 });
+});
+
+const CAT = {
+  id: 'meadow',
+  name: { bs: 'Livada', en: 'Meadow' },
+  price: 3000,
+  table: { top: '#3f7a46', bottom: '#122317', glow: '#9ccc6544', particles: 'petals' },
+  dice: { body: '#ffffff', edge: '#3f7a46', pip: '#1b1b1b', pipRed: '#d32f2f', sel: '#eefbe8' },
+  reel: { bg: '#183020', border: '#9ccc65' },
+  tile: { body: '#6f8f4e', face: '#faf7ec', edge: '#d9d3b5' },
+};
+
+test('teme iz kataloga: stara pravila dobiju [], katalog ne smije imati ugrađenu temu ni isti id dvaput', () => {
+  assert.deepEqual(EconomyRulesSchema.parse({ ...DEFAULT_ECONOMY_RULES, catalogThemes: undefined }).catalogThemes, []);
+  const ok = EconomyRulesSchema.parse({ ...DEFAULT_ECONOMY_RULES, catalogThemes: [CAT] });
+  assert.equal(ok.catalogThemes[0]!.enabled, true);
+  assert.equal(EconomyRulesSchema.safeParse({ ...DEFAULT_ECONOMY_RULES, catalogThemes: [{ ...CAT, id: 'ice' }] }).success, false);
+  assert.equal(EconomyRulesSchema.safeParse({ ...DEFAULT_ECONOMY_RULES, catalogThemes: [CAT, CAT] }).success, false);
+  assert.equal(EconomyRulesSchema.safeParse({ ...DEFAULT_ECONOMY_RULES, catalogThemes: [{ ...CAT, table: { ...CAT.table, particles: 'lasers' } }] }).success, false);
+});
+
+test('teme iz kataloga: themeDef, isThemeKey, themeKeys i themePrice znaju ugrađene i katalog; isključena tema ne važi', () => {
+  const cat = EconomyRulesSchema.parse({ ...DEFAULT_ECONOMY_RULES, catalogThemes: [CAT, { ...CAT, id: 'hidden', enabled: false }] }).catalogThemes;
+  setThemeCatalog(cat);
+  try {
+    assert.equal(themeDef('meadow')?.name.bs, 'Livada');
+    assert.equal(themeDef('meadow')?.cardSkin, 'meadow');
+    assert.equal(themeDef('meadow')?.free, false);
+    assert.equal(themeDef('ice')?.id, 'ice');
+    assert.equal(themeDef('hidden'), null);
+    assert.equal(isThemeKey('meadow'), true);
+    assert.equal(isThemeKey('nope'), false);
+    assert.deepEqual(themeKeys().slice(-1), ['meadow']);
+    assert.equal(themePrice(DEFAULT_ECONOMY_RULES.themes, 'meadow'), 3000);
+    assert.equal(themePrice(DEFAULT_ECONOMY_RULES.themes, 'ice'), DEFAULT_ECONOMY_RULES.themes.ice);
+    assert.equal(themePrice(DEFAULT_ECONOMY_RULES.themes, 'nope'), 0);
+  } finally {
+    setThemeCatalog([]);
+  }
+  assert.equal(themeDef('meadow'), null);
 });

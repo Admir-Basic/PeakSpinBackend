@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { THEME_IDS, type ThemeId } from './cosmetics';
+import { CatalogThemeSchema, THEME_IDS, type ThemeId } from './cosmetics';
 import { m } from './meta';
 
 /**
@@ -244,6 +244,20 @@ export const EconomyRulesSchema = z
       })
       .meta(m('Teme (izgled igre)', 'Themes (game look)'))
       .default(DEFAULT_THEME_PRICES),
+    /** teme iz kataloga: nova tema bez nove verzije aplikacije (slike na serveru, kupuje se za coinse); dodano poslije, pa default */
+    catalogThemes: z
+      .array(CatalogThemeSchema)
+      .max(50)
+      .superRefine((list, ctx) => {
+        const seen = new Set<string>();
+        list.forEach((t, i) => {
+          if ((THEME_IDS as readonly string[]).includes(t.id)) ctx.addIssue({ code: 'custom', path: [i, 'id'], message: `${t.id} je ugrađena tema` });
+          else if (seen.has(t.id)) ctx.addIssue({ code: 'custom', path: [i, 'id'], message: `${t.id} se ponavlja` });
+          seen.add(t.id);
+        });
+      })
+      .meta(m('Teme iz kataloga (bez nove verzije aplikacije)', 'Catalog themes (no new app version)', { helpBs: 'Slike prave `pnpm gen:cards` u public/themes/<id>/ na serveru; ovdje su ime, boje, čestice i cijena.', helpEn: 'Images come from `pnpm gen:cards` into public/themes/<id>/ on the server; name, colors, particles and price are here.' }))
+      .default([]),
     /** PLAN A12.3: završeno poglavlje daje probu teme poglavlja (jednom po temi); dodano poslije, pa default */
     themeTrialHours: count(0, 168, 'Proba teme poslije poglavlja (sati, 0 = bez)', 'Theme trial after a chapter (hours, 0 = off)', [
       'Igrač koji završi poglavlje dobije temu tog poglavlja na probu (svaku temu jednom).',
@@ -275,6 +289,7 @@ export const DEFAULT_ECONOMY_RULES: EconomyRules = {
   ads: DEFAULT_ADS,
   store: DEFAULT_STORE_PRODUCTS,
   themes: DEFAULT_THEME_PRICES,
+  catalogThemes: [],
   themeTrialHours: 24,
 };
 

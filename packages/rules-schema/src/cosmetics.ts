@@ -1,4 +1,5 @@
-import type { LocalizedText } from './meta';
+import { z } from 'zod';
+import { m, type LocalizedText } from './meta';
 
 /**
  * Izgled igre (PLAN A12): tema = dizajn karata (i pločica) + sto. Samo kozmetika: ne mijenja pravila,
@@ -7,8 +8,12 @@ import type { LocalizedText } from './meta';
 export const THEME_IDS = ['classic', 'ice', 'forge', 'spring', 'sailor', 'forest', 'gold', 'clock', 'storm', 'desert', 'fire', 'festival', 'royal', 'autumn', 'night'] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 
-/** čestice na stolu (PLAN A12.6): snijeg, varnice, latice, mjehurići, krijesnice, zlatni odsjaji, zupčanici, kiša (i munja), pijesak */
-export type ThemeParticles = 'snow' | 'sparks' | 'petals' | 'bubbles' | 'fireflies' | 'glints' | 'gears' | 'rain' | 'sand' | 'embers' | 'confetti' | 'twinkle' | 'leaves' | 'stars';
+/**
+ * Čestice na stolu (PLAN A12.6): snijeg, varnice, latice, mjehurići, krijesnice, zlatni odsjaji, zupčanici, kiša (i munja),
+ * pijesak, žar, konfete, svjetlucanje, lišće, zvijezde. Crta ih aplikacija, pa nova vrsta traži novu verziju aplikacije.
+ */
+export const THEME_PARTICLES = ['snow', 'sparks', 'petals', 'bubbles', 'fireflies', 'glints', 'gears', 'rain', 'sand', 'embers', 'confetti', 'twinkle', 'leaves', 'stars'] as const;
+export type ThemeParticles = (typeof THEME_PARTICLES)[number];
 
 /** kocke u Kockicama (PLAN A12.6): tijelo, obrub, tačkice, tačkice na 1 i 4, tijelo izdvojene kocke */
 export interface ThemeDice {
@@ -24,17 +29,29 @@ export interface ThemeReel {
   border: string;
 }
 
+/** Mahjong pločica: tijelo (debljina), lice i obrub lica */
+export interface ThemeTile {
+  body: string;
+  face: string;
+  edge: string;
+}
+
 export interface ThemeDef {
-  id: ThemeId;
+  /** ugrađena tema (`ThemeId`) ili tema iz kataloga sa servera (`economy.catalogThemes`) */
+  id: string;
   name: LocalizedText;
-  /** dizajn karata i pločica iz `pnpm gen:cards` (isti id kao `CardSkin` u aplikaciji) */
-  cardSkin: ThemeId;
+  /** dizajn karata i pločica iz `pnpm gen:cards` (isti id kao `CardSkin` u aplikaciji, ili folder slika na serveru) */
+  cardSkin: string;
   /** sto u partiji: gradijent, svjetlo i čestice (null = bez) */
   table: { top: string; bottom: string; glow: string; particles: ThemeParticles | null };
   dice: ThemeDice;
   reel: ThemeReel;
   /** besplatna (osnovna) tema; ostale se kupuju ili osvajaju (faza 3) */
   free: boolean;
+  /** boje Mahjong pločice (tema iz kataloga; ugrađene ih imaju u aplikaciji, `TILE_COLORS`) */
+  tile?: ThemeTile;
+  /** verzija slika na serveru (tema iz kataloga: iz `manifest.json` koji piše `pnpm gen:cards`) */
+  version?: string;
 }
 
 export const THEMES: Record<ThemeId, ThemeDef> = {
@@ -181,3 +198,85 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
 };
 
 export const isThemeId = (x: unknown): x is ThemeId => typeof x === 'string' && (THEME_IDS as readonly string[]).includes(x);
+
+// ─────────────────────────── teme iz kataloga (bez nove verzije aplikacije) ───────────────────────────
+
+const hex = (bs: string, en: string) =>
+  z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/)
+    .meta(m(bs, en));
+
+/** id teme: ugrađena ili iz kataloga (isto kao folder slika na serveru) */
+export const THEME_KEY_RE = /^[a-z][a-z0-9-]{1,31}$/;
+/** polje sa temom (poglavlje, nagrada): dashboard nudi ugrađene teme i teme iz kataloga (`themeKey`) */
+export const themeKeySchema = (bs: string, en: string, extra: Parameters<typeof m>[2] = {}) =>
+  z
+    .string()
+    .regex(THEME_KEY_RE)
+    .meta({ ...m(bs, en, extra), themeKey: true });
+
+/**
+ * Tema iz kataloga (PLAN A12, "teme sa servera"): nova tema bez nove verzije aplikacije. Slike pravi `pnpm gen:cards`
+ * u `public/themes/<id>/` na serveru (sa `manifest.json`), a ovdje su ime, boje, čestice (postojeće vrste) i cijena.
+ * Uređuje se u dashboardu (Nagrade → Energija i prodavnica → Teme iz kataloga). Kupuje se za coinse.
+ */
+export const CatalogThemeSchema = z
+  .object({
+    id: z
+      .string()
+      .regex(THEME_KEY_RE)
+      .meta(m('Id (folder slika na serveru)', 'Id (image folder on the server)', { helpBs: 'Mala slova, brojevi i crtica; ne smije biti id ugrađene teme.', helpEn: 'Lowercase letters, digits and dashes; must not be a built-in theme id.' })),
+    enabled: z.boolean().default(true).meta(m('Uključena', 'Enabled')),
+    name: z
+      .object({ bs: z.string().min(1).max(30).meta(m('Ime (bs)', 'Name (bs)')), en: z.string().min(1).max(30).meta(m('Ime (en)', 'Name (en)')) })
+      .meta(m('Ime', 'Name')),
+    price: z.number().int().min(0).max(100_000).default(4000).meta(m('Cijena (coinsi, 0 = ne prodaje se)', 'Price (coins, 0 = not for sale)')),
+    table: z
+      .object({
+        top: hex('Sto: gore', 'Table: top'),
+        bottom: hex('Sto: dolje', 'Table: bottom'),
+        glow: hex('Sto: svjetlo (može sa providnošću, #rrggbbaa)', 'Table: glow (may have alpha, #rrggbbaa)'),
+        particles: z.enum([...THEME_PARTICLES, 'none']).default('none').meta(m('Čestice na stolu (postojeće vrste)', 'Table particles (existing kinds)')),
+      })
+      .meta(m('Sto', 'Table')),
+    dice: z
+      .object({ body: hex('Tijelo', 'Body'), edge: hex('Obrub', 'Edge'), pip: hex('Tačkice', 'Pips'), pipRed: hex('Tačkice 1 i 4', 'Pips on 1 and 4'), sel: hex('Izdvojena kocka', 'Held die') })
+      .meta(m('Kocke (Kockice)', 'Dice (Kockice)')),
+    reel: z.object({ bg: hex('Pozadina', 'Background'), border: hex('Okvir', 'Border') }).meta(m('Rolne (Spin Yamb)', 'Reels (Spin Yamb)')),
+    tile: z.object({ body: hex('Tijelo', 'Body'), face: hex('Lice', 'Face'), edge: hex('Obrub lica', 'Face edge') }).meta(m('Mahjong pločica', 'Mahjong tile')),
+    /** verzija slika: server je upiše iz `public/themes/<id>/manifest.json` kad šalje sadržaj */
+    version: z.string().max(40).optional().meta(m('Verzija slika (server je popuni sam)', 'Image version (filled in by the server)')),
+  })
+  .meta(m('Tema iz kataloga', 'Catalog theme'));
+export type CatalogTheme = z.infer<typeof CatalogThemeSchema>;
+
+/** Katalog koji važi (aplikacija: iz sadržaja servera; server: iz pravila nagrada). Uključene, bez sudara sa ugrađenim. */
+let catalog: readonly CatalogTheme[] = [];
+export function setThemeCatalog(list: readonly CatalogTheme[] | undefined) {
+  const seen = new Set<string>();
+  catalog = (list ?? []).filter((t) => t.enabled && !isThemeId(t.id) && !seen.has(t.id) && !!seen.add(t.id));
+}
+export const themeCatalog = (): readonly CatalogTheme[] => catalog;
+
+const fromCatalog = (t: CatalogTheme): ThemeDef => ({ id: t.id, name: t.name, cardSkin: t.id, table: { ...t.table, particles: t.table.particles === 'none' ? null : t.table.particles }, dice: t.dice, reel: t.reel, tile: t.tile, free: false, ...(t.version ? { version: t.version } : {}) });
+
+/** Tema po id-u: ugrađena ili iz kataloga; null = nepoznata (npr. tema uklonjena iz kataloga). */
+export function themeDef(id: string | null | undefined): ThemeDef | null {
+  if (!id) return null;
+  if (isThemeId(id)) return THEMES[id];
+  const t = catalog.find((x) => x.id === id);
+  return t ? fromCatalog(t) : null;
+}
+
+/** Poznata tema (ugrađena ili iz kataloga). */
+export const isThemeKey = (x: unknown): x is string => typeof x === 'string' && themeDef(x) !== null;
+
+/** Sve teme redom: ugrađene, pa katalog. */
+export const themeKeys = (): string[] => [...THEME_IDS, ...catalog.map((t) => t.id)];
+
+/** Cijena teme u coinsima (0 = ne prodaje se): ugrađena iz `economy.themes`, iz kataloga njena cijena. */
+export function themePrice(prices: Partial<Record<string, number>> | undefined, id: string): number {
+  if (isThemeId(id)) return prices?.[id] ?? 0;
+  return catalog.find((x) => x.id === id)?.price ?? 0;
+}

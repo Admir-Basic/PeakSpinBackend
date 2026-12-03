@@ -1,4 +1,4 @@
-import { BoardIdSchema, DEFAULT_REWARD_RULES, RewardRulesSchema, THEMES, boostersTotal, energyNow, isThemeId, levelFromXp, type BoardId, type RewardRules, type WalletBooster } from '@peakspin/rules-schema';
+import { BoardIdSchema, DEFAULT_REWARD_RULES, RewardRulesSchema, boostersTotal, energyNow, isThemeKey, levelFromXp, setThemeCatalog, themeDef, type BoardId, type RewardRules, type WalletBooster } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { displayName, type TokenService } from './auth/tokens';
@@ -109,7 +109,7 @@ export function themeTrialsOf(j: unknown): Record<string, number> {
 
 /** Da li igrač može koristiti temu: besplatna, kupljena ili proba koja još traje. */
 export function hasTheme(p: { themes: string[]; themeTrials?: unknown }, theme: string, now = Date.now()): boolean {
-  if (isThemeId(theme) && THEMES[theme].free) return true;
+  if (themeDef(theme)?.free) return true;
   return p.themes.includes(theme) || (themeTrialsOf(p.themeTrials)[theme] ?? 0) > now;
 }
 
@@ -153,12 +153,18 @@ const CAPPED: RewardSource[] = ['offline', 'campaign'];
  * Dodjela nagrada. Jedna partija (source + sourceId) daje nagradu samo jednom (RewardLedger je jedinstven),
  * pa ponovno slanje istog replaya ne daje ništa.
  */
+/** važeća pravila; uz njih i katalog tema (teme iz kataloga važe za kupovinu, izbor, probu i nagrade) */
+function setCurrent(rules: RewardRules) {
+  current = rules;
+  setThemeCatalog(rules.economy.catalogThemes);
+}
+
 export class RewardService {
   constructor(
     private readonly db: Db,
     rules: RewardRules = DEFAULT_REWARD_RULES,
   ) {
-    current = rules;
+    setCurrent(rules);
   }
 
   get rules(): RewardRules {
@@ -174,7 +180,7 @@ export class RewardService {
   async load() {
     const row = await this.db.setting.findFirst({ where: { key: 'rewards' }, orderBy: { version: 'desc' } });
     const parsed = row ? RewardRulesSchema.safeParse(row.value) : null;
-    current = parsed?.success ? parsed.data : DEFAULT_REWARD_RULES;
+    setCurrent(parsed?.success ? parsed.data : DEFAULT_REWARD_RULES);
     return { version: row?.version ?? 0, rules: current, updatedAt: row?.updatedAt.toISOString() ?? null };
   }
 
@@ -184,7 +190,7 @@ export class RewardService {
     if (!r.success) throw new RewardRulesError(r.error.issues);
     const last = await this.db.setting.findFirst({ where: { key: 'rewards' }, orderBy: { version: 'desc' } });
     const row = await this.db.setting.create({ data: { key: 'rewards', version: (last?.version ?? 0) + 1, value: r.data as object } });
-    current = r.data;
+    setCurrent(r.data);
     return { version: row.version, rules: current, updatedAt: row.updatedAt.toISOString() };
   }
 
@@ -197,7 +203,8 @@ export class RewardService {
     for (const i of items) for (const k of Object.keys(boosters) as WalletBooster[]) boosters[k] += i.boosters?.[k] ?? 0;
     const hasBoosters = boostersTotal(boosters) > 0;
     const reasons = items.filter((i) => i.coins || i.xp || i.hints || (i.boosters && boostersTotal(i.boosters) > 0) || i.themes?.length).map((i) => i.reason);
-    const wantThemes = [...new Set(items.flatMap((i) => i.themes ?? []))].filter((t) => !(isThemeId(t) && THEMES[t].free));
+    // nepoznata tema (npr. uklonjena iz kataloga) se ne daje
+    const wantThemes = [...new Set(items.flatMap((i) => i.themes ?? []))].filter((t) => isThemeKey(t) && !themeDef(t)?.free);
     let themes: string[] = [];
     try {
       const player = await this.db.$transaction(async (tx) => {
