@@ -187,10 +187,13 @@ export class ContentStore {
       await store.seed('spider', 'Spider: utrka i turnir', SPIDER_MULTIPLAYER_RULES, { type: 'modes', modes: ['race', 'tournament'] }, 'spider-multiplayer');
     }
     // prvi start: svi nivoi iz primjera; poslije: nivoi načina koji u bazi još nema (npr. Golf i Piramida)
-    // i nivoi sa preprekama (oznaka 'obstacles', A1.11) kojih u bazi nema
+    // i nivoi sa preprekama (oznaka 'obstacles', A1.11) kojih u bazi nema; nivo iz primjera sa većom verzijom
+    // od one u bazi zamijeni stari (npr. proto-3 v3 bez lanca, 2026-12-04); izmjena iz dashboarda dobije veću verziju
     const have = new Set([...store.layouts.values()].map((l) => l.variant));
-    for (const l of seedLayouts)
-      if (!have.has(l.variant) || (l.tags.includes('obstacles') && !store.layouts.has(l.id))) await store.persistLayout(l);
+    for (const l of seedLayouts) {
+      const inDb = store.layouts.get(l.id);
+      if (!have.has(l.variant) || (l.tags.includes('obstacles') && !inDb) || (inDb && inDb.version < l.version)) await store.persistLayout(l);
+    }
     // kampanje (PLAN A8); igra bez kampanje u bazi dobije ugrađeno prvo poglavlje (Peaks i Mahjong: iz rasporeda)
     for (const r of await db.campaign.findMany()) {
       const p = CampaignSchema.safeParse(r.data);

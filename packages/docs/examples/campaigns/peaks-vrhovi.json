@@ -1,7 +1,7 @@
 {
   "id": "peaks-vrhovi",
   "game": "peaks",
-  "version": 9,
+  "version": 10,
   "name": {
     "bs": "Vrhovi koji spavaju",
     "en": "Sleeping Peaks"
@@ -105,7 +105,7 @@
         },
         {
           "id": "proto-3",
-          "version": 2,
+          "version": 3,
           "name": {
             "bs": "Prototip nivo 3",
             "en": "Prototype level 3"
@@ -115,17 +115,17 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 15000
+              "value": 20000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 6
+              "value": 8
             },
             {
               "metric": "score",
               "op": "gte",
-              "value": 97500
+              "value": 121000
             }
           ]
         },

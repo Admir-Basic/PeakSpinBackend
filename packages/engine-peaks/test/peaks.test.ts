@@ -45,10 +45,18 @@ test('dijeljenje: sve karte jedinstvene, isti seed = isti raspored', () => {
   }
 });
 
-test('nivo 3: karta pod lancem i ključ', () => {
-  const s = PeaksEngine.createGame({ rules: PEAKS_DEFAULT_RULES, seed: 'k', setup: { layout: layout(3) } });
+test('karta pod lancem i ključ (nivo 3 sa ključem, kakav je bio do v3)', () => {
+  // proto-3 od v3 nema lanca (ključ se uči u 2. poglavlju kampanje), pa se ključ ovdje vrati
+  const l3 = layout(3);
+  const keyed = PeaksLayoutSchema.parse({
+    ...l3,
+    tiles: l3.tiles.map((t) => (t.id === 't32' ? { ...t, kind: 'key' } : t.id === 't44' ? { ...t, lockedByKey: 't32' } : t)),
+  });
+  const s = PeaksEngine.createGame({ rules: PEAKS_DEFAULT_RULES, seed: 'k', setup: { layout: keyed } });
   assert.equal(s.tiles['t44']!.chained, true);
   assert.equal(s.tiles['t32']!.card, null);
+  const plain = PeaksEngine.createGame({ rules: PEAKS_DEFAULT_RULES, seed: 'k', setup: { layout: l3 } });
+  assert.ok(Object.values(plain.tiles).every((t) => !t.chained && t.card !== null));
 });
 
 test('slobodne pločice i legalni potezi na početku', () => {

@@ -4,7 +4,7 @@
     "bs": "Prototip nivo 3",
     "en": "Prototype level 3"
   },
-  "version": 1,
+  "version": 3,
   "stars": [
     85000,
     125000,
@@ -95,7 +95,7 @@
     },
     {
       "id": "t32",
-      "kind": "key",
+      "kind": "card",
       "x": 1.5,
       "y": 5.5,
       "z": 0,
@@ -223,7 +223,6 @@
       "x": 4,
       "y": 5,
       "z": 1,
-      "lockedByKey": "t32",
       "coveredBy": []
     },
     {

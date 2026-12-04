@@ -158,8 +158,8 @@ Koordinate su u **kartama** (1 = širina/visina karte), korak 0.5, a `z` je sloj
 
 ```jsonc
 {
-  "id": "proto-3", "version": 1,
-  "name": { "bs": "Prototip nivo 3", "en": "Prototype level 3" },
+  "id": "primjer-kljuc", "version": 1,
+  "name": { "bs": "Primjer sa ključem", "en": "Key example" },
   "variant": "tripeaks",                   // tripeaks | golf | pyramid | mahjong (bez polja = tripeaks)
   "pools": ["campaign", "quick"], "campaignOrder": 3,
   "stars": [20000, 45000, 80000],          // opciono, za kampanju
@@ -184,7 +184,7 @@ Koordinate su u **kartama** (1 = širina/visina karte), korak 0.5, a `z` je sloj
 |---|---|---|---|
 | proto-1 | 27 | 3 | – |
 | proto-2 | 30 | 4 | – |
-| proto-3 | 28 | 2 | 1 (t32 → t44) |
+| proto-3 | 28 | 2 | – (do v2 ključ t32 → t44; v3 bez lanca, ključ se uči u 2. poglavlju) |
 | golf-1 | 35 (7 × 5) | 5 | – |
 | pyramid-1 | 28 (7 redova) | 7 | – |
 | mahjong-1 | 72 (Toranj, 4 sloja) | – | – |
