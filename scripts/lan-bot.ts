@@ -5,6 +5,13 @@
  *   pnpm lan:bot host spinyamb                    bot pravi sobu na ovom računaru (telefon ulazi)
  *   pnpm lan:bot online KOD                       bot ulazi u online sobu (server na localhost:2567)
  *   pnpm lan:bot online quick spinyamb            bot traži brzi meč
+ *   pnpm lan:bot online create forest 3           bot pravi privatnu Peaks sobu sa svojom temom (A13.3) i serijom od 3 partije (A13.2), kreće kad neko uđe
+ *   pnpm lan:bot online create classic 1 fun      isto sa zabavnim modom (A13.5)
+ *   pnpm lan:bot online create classic 1 fun spinyamb   Spin Yamb soba (3 runde ili BOT_ROUNDS, eliminacija) sa zabavnim modom
+ *   BOT_FORFEIT_SEC=15                            bot odustane poslije 15 s, pa (u zabavnom modu) smeta ostalima svakih 3,2 s
+ *   BOT_TEASE=emoji                               šalje samo tu vrstu efekta (emoji | shake | sound | blot)
+ *   BOT_ROUNDS=10                                 broj rundi Spin Yamb sobe u "create"
+ *   Bot igra samo Peaks i Spin Yamb; u drugim igrama samo stoji u sobi.
  *
  * Emulator: za "join" prvo `adb forward tcp:47820 tcp:47820` pa `join 127.0.0.1 KOD`;
  * za "host" emulator ulazi na adresu 10.0.2.2 (računar).
@@ -42,8 +49,24 @@ function playAsBot(tr: Transport, playerId: string, name: string, code: string, 
     if (apply(a)) tr.send({ t: 'action', action: a });
   };
 
+  // zabavni mod (A13.5): poslije odustajanja efekti svima, redom kroz sve vrste
+  const forfeitSec = Number(process.env.BOT_FORFEIT_SEC) || 0;
+  let teaseN = 0;
+  let lastTease = 0;
+  const all = [{ kind: 'emoji', pick: 0 }, { kind: 'shake' }, { kind: 'sound', pick: 1 }, { kind: 'blot' }, { kind: 'emoji', pick: 2 }, { kind: 'sound', pick: 0 }] as const;
+  // BOT_TEASE=emoji: samo ta vrsta (za snimanje jednog efekta)
+  const kinds = process.env.BOT_TEASE ? all.filter((k) => k.kind === process.env.BOT_TEASE) : all;
+  let teaseLeft = 1;
   const step = () => {
+    if (!engine) return;
+    if (state && state.status === 'ended' && forfeitSec && teaseLeft > 0 && Date.now() - lastTease > 3200) {
+      lastTease = Date.now();
+      const k = kinds[teaseN++ % kinds.length]!;
+      tr.send({ t: 'tease', to: 'all', ...k });
+      return;
+    }
     if (!state || state.status !== 'playing' || elapsed() < 0) return;
+    if (forfeitSec && elapsed() > forfeitSec * 1000) return send({ type: 'forfeit' });
     if (gameId === 'spinyamb') {
       const y = state as SpinYambState;
       if (y.phase === 'roundOver') return;
@@ -71,7 +94,9 @@ function playAsBot(tr: Transport, playerId: string, name: string, code: string, 
         return log('soba:', m.room.status, m.room.players.map((p) => `${p.name}${p.connected ? '' : '(off)'}`).join(', '));
       case 'start':
         gameId = m.match.gameId;
-        engine = gameId === 'peaks' ? PeaksEngine : SpinYambEngine;
+        engine = gameId === 'peaks' ? PeaksEngine : gameId === 'spinyamb' ? SpinYambEngine : null;
+        // druge igre bot ne zna igrati: samo stoji u sobi (za probu sobe i izgleda)
+        if (!engine) return log('START', gameId, '(bot samo stoji u sobi)');
         startWall = Date.now() + m.startsInMs;
         state = engine.createGame({ rules: m.match.rules, seed: m.seed, setup: m.match.setup });
         apply({ type: 'start', at: 0 });
@@ -81,6 +106,11 @@ function playAsBot(tr: Transport, playerId: string, name: string, code: string, 
         return;
       case 'progress':
         return;
+      case 'teased':
+        return log('EFEKT od', m.name, m.kind, m.pick ?? '');
+      case 'teaseAck':
+        teaseLeft = m.left;
+        return log('efekt poslan:', m.sent, 'preostalo', m.left);
       case 'roundStandings':
         log(`runda ${m.round}:`, m.standings.map((s) => `${s.place}. ${s.playerId.slice(0, 8)} ${s.roundScore}`).join(' | '));
         setTimeout(() => tr.send({ t: 'ready', ready: true }), 1500);
@@ -94,6 +124,11 @@ function playAsBot(tr: Transport, playerId: string, name: string, code: string, 
       case 'end':
         log('KRAJ:', m.ranking.map((r) => `${r.place}. ${r.name} ${r.score}`).join(' | '));
         if (loop) clearInterval(loop);
+        loop = null;
+        teaseN = 0;
+        teaseLeft = 1;
+        // serija (A13.2): tabela poslije partije, bot čeka sljedeći start
+        if (m.series && !m.series.final) return log(`serija ${m.series.game}/${m.series.of}:`, m.series.rows.map((r) => `${r.place}. ${r.name} ${r.total}`).join(' | '));
         return onEnd();
       case 'error':
         log('GREŠKA', m.code, m.message);
@@ -162,9 +197,31 @@ async function main() {
     const room =
       a1 === 'quick'
         ? await client.joinOrCreate(ONLINE_ROOM, { gameId: a2 === 'peaks' ? 'peaks' : 'spinyamb', mode: 'quick', accessToken })
-        : await client.joinById(String(a1).toUpperCase(), { accessToken });
+        : a1 === 'create'
+          ? await client.create(ONLINE_ROOM, { gameId: process.argv[7] === 'spinyamb' ? 'spinyamb' : 'peaks', mode: 'private', accessToken, variant: process.argv[7] === 'spinyamb' ? 'sprint' : 'tripeaks' })
+          : await client.joinById(String(a1).toUpperCase(), { accessToken });
     log('online soba', room.roomId);
     const tr = new OnlineTransport(room as unknown as OnlineRoomLike);
+    if (a1 === 'create') {
+      // vlasnik: tema domaćina i serija, pa start čim uđe drugi igrač
+      let configured = false;
+      let started = false;
+      tr.onMessage((m: HostMessage) => {
+        if ((m.t !== 'welcome' && m.t !== 'room') || !m.room.settings) return;
+        if (!configured) {
+          configured = true;
+          const games = Number(process.argv[5]) || 1;
+          const fun = process.argv[6] === 'fun';
+          const settings = { ...m.room.settings, ...(a2 && a2 !== 'classic' ? { hostTheme: a2 } : {}), ...(games > 1 ? { series: { games, timeStepSec: 0, obstacles: ['wild', 'gold'] as const } } : {}), ...(fun ? { fun: true } : {}), ...(process.argv[7] === 'spinyamb' ? { rounds: Number(process.env.BOT_ROUNDS) || 3, elimination: true } : {}) };
+          tr.send({ t: 'settings', settings: settings as never });
+          return log('postavke: tema', settings.hostTheme ?? '-', 'partija', games, fun ? 'zabavni mod' : '');
+        }
+        if (!started && m.room.status === 'lobby' && m.room.players.filter((p) => p.connected).length >= 2) {
+          started = true;
+          setTimeout(() => tr.send({ t: 'start' }), 8000);
+        }
+      });
+    }
     playAsBot(tr, `bot_${generateSeed().slice(0, 6)}`, 'Bot', room.roomId, () => setTimeout(() => process.exit(0), 500));
     return;
   }

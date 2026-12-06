@@ -16,6 +16,9 @@ import {
 } from '@peakspin/engine-spinyamb';
 import {
   PROTOCOL_VERSION,
+  TEASE_MAX_PER_GAME,
+  TEASE_RECIPIENT_GAP_MS,
+  TEASE_SENDER_GAP_MS,
   type ClientMessage,
   type HostErrorCode,
   type HostMessage,
@@ -26,9 +29,11 @@ import {
   type Progress,
   type RankingRow,
   type RoomInfo,
+  type SeriesRow,
+  type SeriesTable,
   type WireAction,
 } from '@peakspin/protocol';
-import { playerSeed, type RoomSettings } from '@peakspin/rules-schema';
+import { playerSeed, seriesGameSettings, seriesGames, type RoomSettings } from '@peakspin/rules-schema';
 import type { Clock } from './clock';
 
 /** Veza prema jednom klijentu (TCP socket, loopback, kasnije Colyseus klijent). */
@@ -90,8 +95,11 @@ export interface RoomHostOptions {
   settings?: RoomSettings;
   /** vlasnik smije mijenjati postavke i pokrenuti Igraj opet (LAN, privatna online soba) */
   editable?: boolean;
-  /** nove postavke → nova partija (pravila, raspored); null = ne prihvata */
-  configure?: (settings: RoomSettings) => MatchSetup | null;
+  /**
+   * nove postavke → nova partija (pravila, raspored); null = ne prihvata.
+   * `game`: partija serije (A13.2) sa seedom te partije (raspored iz `seriesLayout`); bez njega = lobi / obična utrka.
+   */
+  configure?: (settings: RoomSettings, game?: { index: number; of: number; seed: string }) => MatchSetup | null;
   /** Igraj opet: novi seed i id meča (isti igrači, nova partija) */
   onRematch?: () => { seed: string; matchId: string };
   /** kraj meča: poredak i replay svakog igrača (server ih verifikuje i čuva) */
@@ -109,6 +117,14 @@ export interface MatchReplay {
 }
 
 const HOST_ONLY = new Set(['start', 'nextRound', 'raceEnd', 'eliminate']);
+
+/** Serija (A13.2): pauza sa tabelom između partija (vlasnik može ranije, poruka next). */
+export const SERIES_PAUSE_MS = 10_000;
+
+/** Zaključana soba: pogrešne šifre po igraču i ukupno u minuti, poslije toga TOO_MANY_TRIES. */
+const PASSWORD_TRIES_PER_PLAYER = 5;
+const PASSWORD_TRIES_PER_ROOM = 30;
+const PASSWORD_WINDOW_MS = 60_000;
 
 /**
  * Autoritet jednog meča: LAN host na telefonu (kasnije i Colyseus soba na serveru).
@@ -146,6 +162,25 @@ export class RoomHost {
   private raceEnded = false;
   /** glas (LAN): ko je uključio glas i da li je utišan */
   private readonly voiceOn = new Map<string, { muted: boolean }>();
+  /** šifra zaključane sobe (PLAN A13.1): samo u memoriji hosta, ne ide u RoomInfo ni na listu */
+  private password: string | null = null;
+  /** ko smije ući bez šifre: već bio u sobi, pozvan (online), ili je šifru jednom upisao tačno */
+  private readonly admitted = new Set<string>();
+  /** vremena pogrešnih pokušaja (po igraču i za cijelu sobu) */
+  private readonly wrongTries = new Map<string, number[]>();
+  private roomWrongTries: number[] = [];
+  // serija partija (A13.2)
+  private seriesIndex = 0;
+  /** zbir po igraču (ostaje i kad igrač izađe) */
+  private readonly seriesTotals = new Map<string, { name: string; total: number; detail: number }>();
+  private seriesPrev = new Map<string, number>();
+  /** pauza između partija: tabela je poslana, čeka se sljedeća partija */
+  private between = false;
+  /** zadnja poruka end (sa tabelom serije) za igrača koji se vrati */
+  private lastEnd: HostMessage | null = null;
+  /** zabavni mod (A13.5): po pošiljaocu zadnji efekt i broj u partiji, po primaocu zadnji primljeni (sat hosta) */
+  private teaseSent = new Map<string, { at: number; count: number }>();
+  private teasedAt = new Map<string, number>();
 
   constructor(o: RoomHostOptions) {
     this.o = o;
@@ -170,6 +205,37 @@ export class RoomHost {
 
   get settings(): RoomSettings | undefined {
     return this._settings;
+  }
+
+  /** zaključana soba: novi igrači ulaze samo sa šifrom */
+  get locked(): boolean {
+    return this._settings?.visibility === 'locked' && this.password !== null;
+  }
+
+  /** Igrač ulazi bez šifre (online: pozivnica od nekog iz sobe, ili je server već provjerio šifru). */
+  admit(playerId: string) {
+    this.admitted.add(playerId);
+  }
+
+  /**
+   * Provjera šifre za novog igrača. Tačna šifra ga upiše (ponovni ulaz bez šifre); pogrešna se broji,
+   * pa poslije 5 pogrešnih u minuti (ili 30 za cijelu sobu) slijedi TOO_MANY_TRIES dok minuta ne prođe.
+   */
+  checkPassword(playerId: string, password: string | undefined): 'WRONG_PASSWORD' | 'TOO_MANY_TRIES' | null {
+    if (!this.locked || this.admitted.has(playerId)) return null;
+    const now = this.clock.now();
+    const recent = (this.wrongTries.get(playerId) ?? []).filter((t) => now - t < PASSWORD_WINDOW_MS);
+    this.roomWrongTries = this.roomWrongTries.filter((t) => now - t < PASSWORD_WINDOW_MS);
+    if (recent.length >= PASSWORD_TRIES_PER_PLAYER || this.roomWrongTries.length >= PASSWORD_TRIES_PER_ROOM) return 'TOO_MANY_TRIES';
+    if (password !== undefined && password.trim() === this.password) {
+      this.wrongTries.delete(playerId);
+      this.admitted.add(playerId);
+      return null;
+    }
+    recent.push(now);
+    this.roomWrongTries.push(now);
+    this.wrongTries.set(playerId, recent);
+    return 'WRONG_PASSWORD';
   }
 
   /** seed igrača: isti za sve ili svoj (postavka sobe) */
@@ -223,8 +289,14 @@ export class RoomHost {
     if (msg.t === 'action') return this.onAction(slot, msg.action);
     if (msg.t === 'leave') return this.leave(slot);
     if (msg.t === 'voice') return this.onVoice(slot, msg.m);
+    if (msg.t === 'tease') return this.onTease(slot, msg);
     if (msg.t === 'settings') {
-      const err = slot.isHost ? this.changeSettings(msg.settings) : 'NOT_HOST';
+      const err = slot.isHost ? this.changeSettings(msg.settings, msg.password) : 'NOT_HOST';
+      if (err) peer.link.send({ t: 'startFailed', reason: err });
+      return;
+    }
+    if (msg.t === 'next') {
+      const err = slot.isHost ? this.nextGame() : 'NOT_HOST';
       if (err) peer.link.send({ t: 'startFailed', reason: err });
       return;
     }
@@ -235,14 +307,21 @@ export class RoomHost {
     }
   }
 
-  /** Vlasnik mijenja postavke u lobiju: nova partija po njima (pravila, raspored), svi vide promjenu. */
-  changeSettings(settings: RoomSettings): string | null {
+  /**
+   * Vlasnik mijenja postavke u lobiju: nova partija po njima (pravila, raspored), svi vide promjenu.
+   * Zaključana soba traži šifru (nova ili ostaje stara); druga vidljivost je briše. Ko je već u sobi ostaje.
+   */
+  changeSettings(settings: RoomSettings, password?: string): string | null {
     if (!this.o.editable || !this.o.configure) return 'NOT_EDITABLE';
     if (this._status !== 'lobby') return 'NOT_IN_LOBBY';
+    const pw = settings.visibility === 'locked' ? (password?.trim() || this.password) : null;
+    if (settings.visibility === 'locked' && !pw) return 'NO_PASSWORD';
     const m = this.o.configure(settings);
     if (!m) return 'BAD_SETTINGS';
     this._match = RoomHost.normalize(m);
     this._settings = settings;
+    this.password = pw;
+    if (pw !== null) for (const s of this.slots.values()) this.admitted.add(s.playerId);
     this.broadcastRoom();
     return null;
   }
@@ -286,6 +365,7 @@ export class RoomHost {
     this.pendingNextAt = null;
     this.lastStandings = null;
     this.raceEnded = false;
+    this.resetSeries();
     this._status = 'lobby';
     this.broadcastRoom();
     return null;
@@ -306,6 +386,11 @@ export class RoomHost {
       if (this._status !== 'lobby') return this.fail(peer, 'ALREADY_STARTED', 'Meč je već počeo');
       if (this.slots.size >= this.match.rules.room.maxPlayers) return this.fail(peer, 'ROOM_FULL', 'Soba je puna');
       const isHost = this.o.hostPlayerId !== undefined ? msg.playerId === this.o.hostPlayerId : this.slots.size === 0;
+      if (!isHost) {
+        const err = this.checkPassword(msg.playerId, msg.password);
+        if (err) return this.fail(peer, err, err === 'WRONG_PASSWORD' ? 'Pogrešna šifra' : 'Previše pokušaja, pokušaj za minutu');
+      }
+      this.admitted.add(msg.playerId);
       slot = { playerId: msg.playerId, name: msg.name, isHost, ready: false, peer: null, state: null, log: [] };
       this.slots.set(slot.playerId, slot);
     }
@@ -325,7 +410,7 @@ export class RoomHost {
       peer.link.send(this.startMessage(slot, true));
       peer.link.send({ t: 'progress', players: this.progressAll() });
       if (this.lastStandings && this.pendingNextAt !== null) peer.link.send(this.lastStandings);
-      if (this.ranking) peer.link.send({ t: 'end', ranking: this.ranking });
+      if (this.ranking) peer.link.send(this.lastEnd ?? { t: 'end', ranking: this.ranking });
     }
     this.broadcastRoom();
   }
@@ -391,9 +476,18 @@ export class RoomHost {
     if (this._status !== 'lobby') return 'NOT_IN_LOBBY';
     const connected = [...this.slots.values()].filter((s) => s.peer);
     if (connected.length < this.match.rules.room.minPlayers) return 'NOT_ENOUGH_PLAYERS';
+    // serija (A13.2): prva partija po rasporedu serije (seed meča, partija 1 od N)
+    this.resetSeries();
+    if (this.seriesOf > 1) {
+      const m = this.configureGame(0);
+      if (!m) return 'BAD_SETTINGS';
+      this._match = m;
+    }
     // ko nije povezan u trenutku starta ne igra
     for (const s of [...this.slots.values()]) if (!s.peer) this.slots.delete(s.playerId);
 
+    this.teaseSent.clear();
+    this.teasedAt.clear();
     this.matchStartWall = this.clock.now() + this.countdownMs;
     for (const s of this.slots.values()) {
       s.ready = false;
@@ -449,6 +543,7 @@ export class RoomHost {
       match: this.match,
       startsInMs: this.matchStartWall - this.clock.now(),
       ...(rejoin ? { actions: [...slot.log] } : {}),
+      ...(this.seriesOf > 1 ? { series: { game: this.seriesIndex + 1, of: this.seriesOf } } : {}),
     };
   }
 
@@ -478,7 +573,7 @@ export class RoomHost {
   }
 
   private onAction(slot: Slot, action: WireAction) {
-    if (this._status !== 'playing' || !slot.state) return;
+    if (this._status !== 'playing' || this.between || !slot.state) return;
     const reject = (code: string, message: string) => slot.peer?.link.send({ t: 'rejected', code, message, action });
     if (HOST_ONLY.has(action.type)) return reject('HOST_ONLY', `${action.type} šalje samo host`);
     const tolerance = this.o.aheadToleranceMs ?? 3000;
@@ -491,7 +586,7 @@ export class RoomHost {
   }
 
   private afterChange() {
-    if (this._status !== 'playing') return;
+    if (this._status !== 'playing' || this.between) return;
     this.broadcastProgress();
     if (this.match.gameId === 'spinyamb') this.spinAfterChange();
     else this.peaksAfterChange();
@@ -654,14 +749,117 @@ export class RoomHost {
   // ─────────────────────────── kraj ───────────────────────────
 
   private finish() {
-    if (this._status === 'ended') return;
-    this._status = 'ended';
+    if (this._status === 'ended' || this.between) return;
     for (const t of this.timers) this.clock.clearTimeout(t);
     this.timers.clear();
-    this.ranking = this.computeRanking();
-    this.broadcast({ t: 'end', ranking: this.ranking });
+    const ranking = this.computeRanking();
+    if (this.seriesOf > 1) return this.finishSeriesGame(ranking);
+    this._status = 'ended';
+    this.ranking = ranking;
+    this.lastEnd = { t: 'end', ranking };
+    this.broadcast(this.lastEnd);
     this.broadcastRoom();
-    this.o.onEnd?.(this.ranking, this.replays());
+    this.o.onEnd?.(ranking, this.replays());
+  }
+
+  // ─────────────────────────── serija partija (A13.2) ───────────────────────────
+
+  /** broj partija u seriji (1 = obična utrka) */
+  get seriesOf(): number {
+    return seriesGames(this.match.gameId, this._settings);
+  }
+
+  private resetSeries() {
+    this.seriesIndex = 0;
+    this.seriesTotals.clear();
+    this.seriesPrev = new Map();
+    this.between = false;
+    this.lastEnd = null;
+  }
+
+  /** Partija `index` serije: postavke te partije (kraće vrijeme) i raspored iz seeda partije. */
+  private configureGame(index: number): MatchSetup | null {
+    if (!this._settings || !this.o.configure) return null;
+    const m = this.o.configure(seriesGameSettings(this._settings, index), { index, of: this.seriesOf, seed: this._seed });
+    return m ? RoomHost.normalize(m) : null;
+  }
+
+  /**
+   * Kraj partije u seriji: svaka partija je običan meč (onEnd: replay, nagrade), zbir ide u tabelu.
+   * Poslije zadnje partije konačni poredak je po zbiru; inače pauza (SERIES_PAUSE_MS) i sljedeća partija.
+   */
+  private finishSeriesGame(ranking: RankingRow[]) {
+    for (const r of ranking) {
+      const cur = this.seriesTotals.get(r.playerId) ?? { name: r.name, total: 0, detail: 0 };
+      this.seriesTotals.set(r.playerId, { name: r.name, total: cur.total + r.score, detail: cur.detail + (r.detail ?? 0) });
+    }
+    const of = this.seriesOf;
+    const final = this.seriesIndex >= of - 1;
+    const list = [...this.seriesTotals.entries()].map(([playerId, v]) => ({ playerId, ...v }));
+    const better = (a: (typeof list)[number], b: (typeof list)[number]) => b.total > a.total || (b.total === a.total && b.detail > a.detail);
+    const placed = list.map((r) => ({ ...r, place: 1 + list.filter((o) => better(r, o)).length })).sort((a, b) => a.place - b.place);
+    const rows: SeriesRow[] = placed.map((r) => ({
+      playerId: r.playerId,
+      name: r.name,
+      place: r.place,
+      gameScore: ranking.find((x) => x.playerId === r.playerId)?.score ?? 0,
+      total: r.total,
+      move: this.seriesPrev.has(r.playerId) ? this.seriesPrev.get(r.playerId)! - r.place : 0,
+    }));
+    this.seriesPrev = new Map(rows.map((r) => [r.playerId, r.place]));
+    const table: SeriesTable = { game: this.seriesIndex + 1, of, rows, nextInMs: final ? null : SERIES_PAUSE_MS, final };
+    // svaka partija je svoj meč (verifikacija, nagrade); poziva se prije nego se meč promijeni
+    this.o.onEnd?.(ranking, this.replays());
+    if (final) {
+      this._status = 'ended';
+      this.ranking = placed.map((r) => ({ playerId: r.playerId, name: r.name, place: r.place, score: r.total, detail: r.detail }));
+    } else {
+      this.between = true;
+      this.ranking = ranking;
+      this.timer(() => void this.nextGame(), SERIES_PAUSE_MS);
+    }
+    this.lastEnd = { t: 'end', ranking: this.ranking!, series: table };
+    this.broadcast(this.lastEnd);
+    this.broadcastRoom();
+  }
+
+  /** Sljedeća partija serije (kraj pauze ili vlasnik pritisne Dalje): novi seed, teži sto, isti igrači. */
+  nextGame(): string | null {
+    if (!this.between) return 'NOT_BETWEEN';
+    for (const t of this.timers) this.clock.clearTimeout(t);
+    this.timers.clear();
+    const index = this.seriesIndex + 1;
+    const next = this.o.onRematch?.() ?? { seed: `${this._seed}~${index}`, matchId: `${this._matchId}-${index}` };
+    const prev = { seed: this._seed, matchId: this._matchId };
+    this._seed = next.seed;
+    this._matchId = next.matchId;
+    const m = this.configureGame(index);
+    if (!m) {
+      this._seed = prev.seed;
+      this._matchId = prev.matchId;
+      return 'BAD_SETTINGS';
+    }
+    this._match = m;
+    this.seriesIndex = index;
+    this.between = false;
+    this.ranking = null;
+    this.lastEnd = null;
+    this.raceEnded = false;
+    // ko je izašao ne igra dalje (zbir mu ostaje u tabeli); ko je samo bez veze igra (host ga tiče na isteku)
+    for (const s of [...this.slots.values()]) if (s.left) this.slots.delete(s.playerId);
+    this.teaseSent.clear();
+    this.teasedAt.clear();
+    this.matchStartWall = this.clock.now() + this.countdownMs;
+    for (const s of this.slots.values()) {
+      s.ready = false;
+      s.log = [];
+      s.state = this.newState(s.playerId);
+    }
+    for (const s of this.slots.values()) s.peer?.link.send(this.startMessage(s, false));
+    this.broadcastRoom();
+    this.broadcastProgress();
+    this.scheduleDeadlineCheck();
+    return null;
   }
 
   /** Replay svakog igrača: start + sve primijenjene akcije, i rezultat koji je host izračunao. */
@@ -814,6 +1012,35 @@ export class RoomHost {
       const mine = this.voiceOn.get(s.playerId);
       s.peer!.link.send({ t: 'voice', m: { t: 'state', iceServers: peers.length ? v.iceServers : [], peers, me: { on: !!mine, muted: mine?.muted ?? false } } });
     }
+  }
+
+  /**
+   * Zabavni mod (A13.5): igrač koji je završio partiju šalje efekt onima koji još igraju. Samo privatna / LAN soba
+   * sa `settings.fun`, nikad u javnom meču. Limiti: pošiljalac jedan efekt na 3 s i 15 po partiji, primalac jedan
+   * u 2 s (ko je skoro dobio efekt se preskače). Ne dira stanje ni replay; pošiljalac dobije `teaseAck`.
+   */
+  private onTease(slot: Slot, msg: Extract<ClientMessage, { t: 'tease' }>) {
+    const ack = (sent: number) => slot.peer?.link.send({ t: 'teaseAck', sent, left: Math.max(0, TEASE_MAX_PER_GAME - (this.teaseSent.get(slot.playerId)?.count ?? 0)) });
+    if (!this.o.editable || !this._settings?.fun || this._status !== 'playing' || this.between) return ack(0);
+    if (slot.state?.status !== 'ended') return ack(0);
+    const now = this.clock.now();
+    const mine = this.teaseSent.get(slot.playerId);
+    if (mine && (now - mine.at < TEASE_SENDER_GAP_MS || mine.count >= TEASE_MAX_PER_GAME)) return ack(0);
+    const targets = [...this.slots.values()].filter(
+      (s) =>
+        s !== slot &&
+        s.peer &&
+        s.state?.status === 'playing' &&
+        (msg.to === 'all' || s.playerId === msg.to) &&
+        now - (this.teasedAt.get(s.playerId) ?? -Infinity) >= TEASE_RECIPIENT_GAP_MS,
+    );
+    if (targets.length === 0) return ack(0);
+    this.teaseSent.set(slot.playerId, { at: now, count: (mine?.count ?? 0) + 1 });
+    for (const s of targets) {
+      this.teasedAt.set(s.playerId, now);
+      s.peer!.link.send({ t: 'teased', from: slot.playerId, name: slot.name, kind: msg.kind, ...(msg.pick !== undefined ? { pick: msg.pick } : {}) });
+    }
+    ack(targets.length);
   }
 
   private onVoice(slot: Slot, m: Extract<ClientMessage, { t: 'voice' }>['m']) {

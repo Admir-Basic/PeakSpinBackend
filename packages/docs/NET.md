@@ -41,7 +41,17 @@ pnpm lan:bot join 127.0.0.1 KOD
 
 # računar je domaćin (bot), emulator ulazi ručno na "10.0.2.2 KOD"
 pnpm lan:bot host spinyamb   # ili peaks
+
+# online: bot pravi privatnu sobu sa temom domaćina i serijom (emulator ulazi kodom)
+pnpm lan:bot online create forest 3
+
+# zabavni mod (A13.5): bot odustane poslije 10 s pa smeta svima (BOT_TEASE=emoji = samo jedna vrsta)
+BOT_FORFEIT_SEC=10 pnpm lan:bot online create classic 1 fun
+# Spin Yamb soba sa eliminacijom, bot igra dalje (aplikacija ispadne pa šalje efekte); BOT_ROUNDS = broj rundi
+BOT_ROUNDS=10 pnpm lan:bot online create classic 1 fun spinyamb
 ```
+
+Bot igra samo Peaks i Spin Yamb; u drugim igrama (FreeCell, Spider, Kockice) samo stoji u sobi, što je dovoljno za probu lobija i izgleda partije.
 
 Na pravoj mreži: `pnpm lan:bot join 192.168.x.y KOD`, ili telefon ulazi na IP računara. mDNS ne radi kroz NAT emulatora, zato je tu ručni unos.
 
@@ -54,7 +64,7 @@ pnpm lan:bot online KOD              # bot ulazi u online sobu (SERVER_URL=ws://
 pnpm lan:bot online quick spinyamb   # bot traži brzi meč
 ```
 
-- **Soba `race`** (`RaceRoom.ts`): `filterBy(['gameId', 'mode', 'variant'])`. Opcije su `{ gameId: 'peaks' | 'spinyamb' | 'freecell', mode: 'quick' | 'private', variant? }` (Peaks: `variant` = `mahjong` | `classic`). FreeCell utrka radi kao Peaks: svako igra svoje stanje istog seeda, napredak = karte u kućama / 52, `race.endMode` = `timer` | `firstSolve`. `PROTOCOL_VERSION = 7` (5: prepreke u rasporedu i nova pravila; 6: Kockice; 7: Spider). Spider utrka radi kao FreeCell (napredak = nizovi / 8, `race.endMode` timer | firstSolve). Kockice utrka radi kao FreeCell: svako igra svoje stanje istog seeda, napredak = upisani bodovi / cilj, `race.endMode` = `timer` | `firstTarget`.
+- **Soba `race`** (`RaceRoom.ts`): `filterBy(['gameId', 'mode', 'variant'])`. Opcije su `{ gameId: 'peaks' | 'spinyamb' | 'freecell', mode: 'quick' | 'private', variant? }` (Peaks: `variant` = `mahjong` | `classic`). FreeCell utrka radi kao Peaks: svako igra svoje stanje istog seeda, napredak = karte u kućama / 52, `race.endMode` = `timer` | `firstSolve`. `PROTOCOL_VERSION = 12` (5: prepreke u rasporedu i nova pravila; 6: Kockice; 7: Spider; 8: glas na LAN-u; 9: postavke sobe; 10: zaključana soba; 11: serija partija i tema domaćina; 12: zabavni mod). Spider utrka radi kao FreeCell (napredak = nizovi / 8, `race.endMode` timer | firstSolve). Kockice utrka radi kao FreeCell: svako igra svoje stanje istog seeda, napredak = upisani bodovi / cilj, `race.endMode` = `timer` | `firstTarget`.
   - `quick`: `joinOrCreate` spaja igrače. Kreće sama kad je soba puna, ili `quickStartMs` (10 s) poslije što ih je dovoljno.
   - `private`: `create` pa `joinById(KOD)`. **Kod sobe je `roomId`** (5 znakova). Pokreće je vlasnik (prvi igrač) porukom `{ t: 'start' }`. Ako ne može, dobije `startFailed`.
   - Kad meč počne, soba se zaključa. Pravila bira server (`config.ts`), nikad klijent.
@@ -62,7 +72,7 @@ pnpm lan:bot online quick spinyamb   # bot traži brzi meč
 - **Kraj meča**: `RoomHost.onEnd` daje replay svakog igrača. Server ga ponovo odigra (`verifyMatch`: `verifyReplay` + hash pravila/setupa + tempo: 5 ljudskih akcija zaredom brže od 80 ms je "sumnjivo"). Rezultat čuva u Postgresu (`Match`, `MatchPlayer`).
 - **REST** (Fastify, port 2568):
   - `GET /health`
-  - `GET /rooms` (javne sobe koje čekaju)
+  - `GET /rooms` (javne sobe koje čekaju), `GET /rooms/open?game=&variant=` (privatne sobe na listi, A13.1)
   - `GET /matches/:id` (poredak, `verified`, `suspicious`, presude)
   - `POST /replays` (LAN meč poslan naknadno: provjeri se i sačuva kao `transport: 'lan'`, nikad `verified`; podmetnut rezultat dobija 422)
   - `GET /rules/:game?mode=` (pravila koja važe), `GET /layouts` (nivoi za brzu igru i utrku)
@@ -119,3 +129,28 @@ pnpm lan:bot online quick spinyamb   # bot traži brzi meč
 - `RoomInfo.settings` (svi vide u lobiju) i `RoomInfo.editable` (LAN i privatna online soba). Klijent: `{ t: 'settings', settings }` (samo vlasnik, u lobiju; `RoomHost.changeSettings` pozove `configure(settings)` koji napravi novu partiju: pravila + raspored) i `{ t: 'rematch' }` (samo vlasnik, poslije kraja; `RoomHost.rematch`: isti igrači, ko je izašao ili nije spojen ispada, novi seed i id meča iz `onRematch`, nova partija po istim postavkama, status `lobby`). Greška ide kao `startFailed` (`NOT_HOST`, `NOT_EDITABLE`, `NOT_IN_LOBBY`, `NOT_ENDED`, `BAD_SETTINGS`).
 - Online: opcija sobe `variant` (i u `filterBy`) je izabrani način ili težina (`roomSub`; Kockice `standard`, stari Peaks klijent `classic` = bilo koji raspored osim Mahjonga), pa brzi meč spaja samo isti izbor. Javni meč igra zadane postavke (`editable` nema); privatna soba: vlasnik mijenja postavke, Igraj opet otključa sobu.
 - Aplikacija: `RoomSettingsPanel` u lobiju (vlasnik bira čipovima, ostali vide sažetak), `changeRoomSettings`, `rematchRoom` (`src/net/match.ts`), dugme "Igraj opet" u `RankingOverlay` (vlasnik; ostali čekaju), a poruka `room` sa statusom `lobby` briše prethodni meč i sve vraća na ekran sobe (`MatchStore.roomScreen`). LAN i online primaju način / težinu sa ekrana igre (`sub`).
+
+## Zaključana soba i lista soba (protokol v10, 2026-12-06, PLAN A13.1)
+- `RoomSettings.visibility`: `code` (zadano online: samo kod ili QR), `open` (na listi soba, ulazi svako; zadano na LAN-u), `locked` (na listi sa katancem, ulaz sa šifrom). Šifra (`RoomPasswordSchema`, 4–12 znakova) nije u postavkama ni u `RoomInfo`: vlasnik je šalje u `{ t: 'settings', settings, password? }` (bez `password` ostaje stara; zaključavanje bez šifre = `startFailed` `NO_PASSWORD`; druga vidljivost je briše). Drži je samo `RoomHost` u memoriji.
+- `join.password`: novi igrač u zaključanoj sobi treba tačnu šifru (`RoomHost.checkPassword`, razmaci na krajevima se ne broje). Bez šifre ulaze vlasnik, ko je već bio u sobi (izlazak iz lobija i povratak, ko je ušao prije zaključavanja) i ko je `admit`-ovan. Pogrešna šifra = `error` `WRONG_PASSWORD` i zatvorena veza; 5 pogrešnih po igraču ili 30 za sobu u minuti = `TOO_MANY_TRIES` dok minuta ne prođe.
+- Online: `joinById(kod, { accessToken, password })`; `RaceRoom.onAuth` provjeri šifru (greška `WRONG_PASSWORD` / `TOO_MANY_TRIES`), a igrač sa važećim pozivom u sobu od nekog iz sobe (`SocialService.invitedTo`) ulazi bez nje. Privatna soba piše u metapodatke `visibility`, `hostName`, `timeSec`, `sameDeal`, `firstEnds` (`RoomListingMeta`). `GET /rooms/open?game=&variant=` (javno) vraća otvorene i zaključane sobe u lobiju koje nisu pune: `{ code, gameId, sub, hostName, clients, maxClients, locked, timeSec, sameDeal, firstEnds }`, nikad šifru.
+- LAN: domaćin objavljuje mDNS `txt.lock = '1'` za zaključanu sobu; soba `code` i soba u meču se ne objavljuju (promjena vidljivosti, načina ili statusa = unpublish + publish). `FoundRoom.locked`.
+- Aplikacija: red "Ko vidi sobu" u `RoomSettingsPanel` (vlasnik vidi svoju šifru i može je promijeniti), lista **Sobe** na ekranu Online (`listOpenRooms`, osvježava se svakih 5 s), 🔒 u listi LAN soba i uz kod sobe, `PasswordPrompt` (dodir na zaključanu sobu, ili poslije `WRONG_PASSWORD` kod ulaza kodom ili QR-om: `MatchStore.lastJoin`).
+
+## Serija partija i tema domaćina (protokol v11, 2026-12-06, PLAN A13.2 i A13.3)
+- `RoomSettings.series` (`{ games: 1–10, timeStepSec: 0–30, obstacles: SeriesObstacle[] }`; aplikacija nudi 1 / 3 / 5 / 10 i 0 / 5 / 10 / 15 s) i `RoomSettings.hostTheme` (ključ teme). Za sada samo Peaks bez Mahjonga (`seriesGames(game, s)`; `configure` u `RaceRoom` i LAN domaćinu skida `series` drugim igrama). `seriesGameSettings(s, i)` daje postavke partije `i`: `timeSec - timeStepSec * i`, nikad ispod 30 s (ni ispod početnog ako je ono kraće).
+- Tok (`RoomHost`): `start` → partija → `end` sa `series` (tabela) → pauza `SERIES_PAUSE_MS` (10 s) ili `{ t: 'next' }` vlasnika (drugi dobiju `startFailed` `NOT_HOST`) → novi `start` (`start.series = { game, of }`) → … → zadnji `end` sa `series.final`, kad je `ranking` konačni poredak po zbiru, a status `ended` (Igraj opet kao i inače).
+- Svaka partija je običan meč: novi seed i `matchId` iz `onRematch` (`configure(settings, { index, of, seed })` pravi sto), `onEnd` za svaku (server provjeri replay i dijeli nagrade po partiji). Dok traje pauza akcije se odbijaju; igrač koji uđe ponovo dobije zadnji `end`.
+- `SeriesTable`: `{ game, of, rows: [{ playerId, name, place, gameScore, total, move }], nextInMs: number | null, final }` (`move` = pomak u ukupnom poretku od prošle partije, + = gore).
+- Sto partije: `seriesLayout({ variant, seed, index, of, obstacles })` iz `@peakspin/engine-peaks` (čisto, iz seeda partije), pa server i LAN domaćin prave isti sto i bez interneta.
+- Tema domaćina je samo kozmetika: klijent je crta (`useThemeOverride` u `match.ts`) dok soba nije u lobiju; server je ne provjerava osim oblika ključa.
+- Lista soba: `RoomListingMeta.games`, `GET /rooms/open` vraća `games` kad je serija.
+- Bot: `pnpm lan:bot online create forest 3` pravi privatnu Peaks sobu sa temom i serijom i kreće 8 s poslije ulaska drugog igrača; bot koji ulazi (`online KOD`) ostaje kroz cijelu seriju.
+
+## Zabavni mod (protokol v12, 2026-12-06, PLAN A13.5)
+- `RoomSettings.fun: true` uključuje mod u privatnoj online i LAN sobi. `RoomHost` ga poštuje samo kad je soba `editable` (javni brzi meč ga nema), lista soba ga pokazuje (`RoomListingMeta.fun`, `GET /rooms/open` vraća `fun: true`).
+- Klijent → domaćin: `{ t: 'tease', to: playerId | 'all', kind: 'emoji' | 'shake' | 'sound' | 'blot', pick?: 0–9 }` (`pick` = koji smajli iz `TEASE_EMOJIS` ili zvuk iz `TEASE_SOUNDS`).
+- Domaćin uvijek odgovori pošiljaocu `{ t: 'teaseAck', sent, left }` (`sent` = koliko je primalaca dobilo efekt, `left` = još dozvoljenih u partiji). Odbija (`sent: 0`) kad: mod nije uključen, soba ne igra ili je pauza serije, pošiljalac još igra (njegovo stanje nije `ended`), prošlo je manje od `TEASE_SENDER_GAP_MS` (3 s) od njegovog zadnjeg efekta, ili je poslao `TEASE_MAX_PER_GAME` (15).
+- Primaoci: drugi povezani igrači čije stanje je `playing` (i odgovara `to`) i koji nisu dobili efekt u zadnjih `TEASE_RECIPIENT_GAP_MS` (2 s). Svaki dobije `{ t: 'teased', from, name, kind, pick? }`.
+- Brojači se nuliraju sa svakim `start` (i svakom partijom serije). Efekti nisu akcije: ne ulaze u stanje, replay ni provjeru rezultata.
+- Aplikacija: `sendTease` / `teaseEvents` / `MatchStore.teaseLeft` u `match.ts`, crtež u `components/race/Tease.tsx` (`TeaseBar` u `RankingOverlay` dok se čeka, `TeaseLayer` i `TeaseShake` u `App.tsx`; ništa ne hvata dodir).

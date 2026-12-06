@@ -176,8 +176,11 @@ Koordinate su u **kartama** (1 = širina/visina karte), korak 0.5, a `z` je sloj
   - id-evi su jedinstveni
   - nema ciklusa u pokrivanju
   - `lockedByKey` pokazuje na ključ
+  - ključ nije, ni posredno, ispod karte koju otključava (graf `coveredBy` + `lockedByKey` bez ciklusa, `keyDeadlocks`), inače se partija ne može završiti
+  - **grupni lanac** (PLAN A13.4): više karata sa istim `lockedByKey`; engine ih otključa sve odjednom (`keyUsed.unchained`), a aplikacija od 3 karte naviše crta jedan lanac oko grupe
   - postoji bar jedna slobodna pločica
   - karata na stolu + 1 ≤ 52 × `deckCount`
+- **Raspored za seriju partija** (PLAN A13.2): `seriesLayout({ variant, seed, index, of, obstacles })` u `engine-peaks/src/series.ts` (čista funkcija, `@peakspin/rng` iz seeda partije). Težina `seriesDifficulty(index, of)` = index / (of − 1) (jedna partija 0,5) bira veličinu stola (TriPeaks oko 15 + 20·d karata, Golf 5×3 → 7×5, Piramida 4 → 7 redova) i prepreke (`seriesDeco`: od lakše ka težoj, zadnja partija sve izabrane). Raspored uvijek prolazi `validateLayoutStructure` (do 5 pokušaja, inače bez prepreka). Isti fajl ima oblike i `decorate` / `groupLock` koje koristi i `gen-campaign.ts`. Engine se ne mijenja (nije pravilo igre), pa nema nove verzije.
 - **Konvertovani prototipni nivoi** su u `packages/docs/examples/layouts/proto-{1,2,3}.json`. Automatsko računanje pokrivanja daje **iste zavisnosti** kao ručno pisani nivoi (0 razlika na sva tri), pa format i pravilo preklapanja odgovaraju onome što već imaš.
 
 | Nivo | Pločica | Slojeva | Ključ |

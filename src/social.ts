@@ -147,6 +147,13 @@ export class SocialService {
     return rows.map((r) => ({ id: r.id, from: pub(r.from), gameId: r.gameId, roomCode: r.roomCode, expiresAt: r.expiresAt.toISOString() }));
   }
 
+  /** Zaključana soba (A13.1): da li igrač ima važeći poziv u sobu od nekog ko je u njoj. */
+  async invitedTo(toId: string, roomCode: string, fromIds: string[]) {
+    if (fromIds.length === 0) return false;
+    const n = await this.db.roomInvite.count({ where: { toId, roomCode, fromId: { in: fromIds }, expiresAt: { gt: new Date() } } });
+    return n > 0;
+  }
+
   async dismissInvite(me: string, id: string) {
     await this.db.roomInvite.deleteMany({ where: { id, toId: me } });
   }

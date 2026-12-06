@@ -1,7 +1,7 @@
 {
   "id": "peaks-vrhovi",
   "game": "peaks",
-  "version": 10,
+  "version": 11,
   "name": {
     "bs": "Vrhovi koji spavaju",
     "en": "Sleeping Peaks"
@@ -200,7 +200,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 40000
+              "value": 39500
             },
             {
               "metric": "maxStreak",
@@ -395,7 +395,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 33000
+              "value": 32500
             },
             {
               "metric": "maxStreak",
@@ -556,7 +556,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 60000
+              "value": 59000
             }
           ],
           "story": [
@@ -662,17 +662,12 @@
         },
         {
           "id": "pk-kljuc-7",
-          "version": 3,
+          "version": 2,
           "name": {
             "bs": "Greben lanaca",
             "en": "Ridge of Chains"
           },
           "layoutId": "pk-kljuc-7",
-          "rules": {
-            "boss": {
-              "avalancheSec": 15
-            }
-          },
           "win": [
             {
               "metric": "tilesLeft",
@@ -689,12 +684,124 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 57500
+              "value": 57000
             },
             {
               "metric": "maxStreak",
               "op": "gte",
               "value": 7
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-11",
+          "version": 2,
+          "name": {
+            "bs": "Okovani vrh",
+            "en": "Chained Summit"
+          },
+          "layoutId": "pk-kljuc-11",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 35500
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 20000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Vidiš veliki lanac oko cijelog vrha? Jedan lokot drži sve te karte. Nađi ključ iste boje i cijela grupa se oslobodi odjednom.",
+                "en": "See the big chain around the whole peak? One padlock holds all those cards. Find the key of the same colour and the whole group breaks free at once."
+              }
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-12",
+          "version": 2,
+          "name": {
+            "bs": "Gvozdeni obruč",
+            "en": "Iron Ring"
+          },
+          "layoutId": "pk-kljuc-12",
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 4
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 29000
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 27
+            }
+          ]
+        },
+        {
+          "id": "pk-kljuc-13",
+          "version": 3,
+          "name": {
+            "bs": "Kovačev majstorski rad",
+            "en": "The Smith's Masterpiece"
+          },
+          "layoutId": "pk-kljuc-13",
+          "rules": {
+            "boss": {
+              "avalancheSec": 15
+            }
+          },
+          "win": [
+            {
+              "metric": "tilesLeft",
+              "op": "lte",
+              "value": 8
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 38500
+            },
+            {
+              "metric": "maxStreak",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "tilesCleared",
+              "op": "gte",
+              "value": 31
             }
           ],
           "story": [
@@ -721,7 +828,7 @@
         "bs": "Ledeno jezero",
         "en": "Frozen Lake"
       },
-      "starsToUnlock": 27,
+      "starsToUnlock": 31,
       "intro": [
         {
           "text": {
@@ -774,7 +881,7 @@
             {
               "metric": "timeLeftMs",
               "op": "gte",
-              "value": 35000
+              "value": 40000
             }
           ]
         },
@@ -797,12 +904,12 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 39500
+              "value": 40500
             },
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 5
+              "value": 6
             },
             {
               "metric": "tilesCleared",
@@ -863,7 +970,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 47500
+              "value": 48000
             },
             {
               "metric": "wrongTaps",
@@ -963,7 +1070,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 46500
+              "value": 47500
             },
             {
               "metric": "maxStreak",
@@ -1006,7 +1113,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 17500
+              "value": 18000
             }
           ]
         },
@@ -1072,7 +1179,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 37000
+              "value": 38500
             },
             {
               "metric": "maxStreak",
@@ -1104,7 +1211,7 @@
         "bs": "Zlatni rudnik",
         "en": "Gold Mine"
       },
-      "starsToUnlock": 40,
+      "starsToUnlock": 44,
       "intro": [
         {
           "text": {
@@ -1178,7 +1285,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 58000
+              "value": 59000
             },
             {
               "metric": "maxStreak",
@@ -1270,7 +1377,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 81500
+              "value": 82000
             },
             {
               "metric": "maxStreak",
@@ -1365,7 +1472,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 47000
+              "value": 47500
             },
             {
               "metric": "maxStreak",
@@ -1375,7 +1482,7 @@
             {
               "metric": "tilesCleared",
               "op": "gte",
-              "value": 27
+              "value": 28
             }
           ]
         },
@@ -1398,7 +1505,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 47000
+              "value": 48000
             },
             {
               "metric": "maxStreak",
@@ -1436,7 +1543,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 62000
+              "value": 62500
             },
             {
               "metric": "maxStreak",
@@ -1473,7 +1580,7 @@
         "bs": "Zelena dolina",
         "en": "Green Valley"
       },
-      "starsToUnlock": 54,
+      "starsToUnlock": 58,
       "intro": [
         {
           "text": {
@@ -1556,7 +1663,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 33500
+              "value": 34000
             },
             {
               "metric": "maxStreak",
@@ -1615,14 +1722,14 @@
             {
               "metric": "tilesLeft",
               "op": "lte",
-              "value": 5
+              "value": 4
             }
           ],
           "goals": [
             {
               "metric": "score",
               "op": "gte",
-              "value": 32500
+              "value": 33000
             },
             {
               "metric": "wrongTaps",
@@ -1762,7 +1869,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 57500
+              "value": 58000
             },
             {
               "metric": "maxStreak",
@@ -1795,7 +1902,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 30500
+              "value": 32000
             },
             {
               "metric": "maxStreak",
@@ -1833,7 +1940,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 22000
+              "value": 22500
             },
             {
               "metric": "maxStreak",
@@ -1870,7 +1977,7 @@
         "bs": "Sahat-kula",
         "en": "Clock Tower"
       },
-      "starsToUnlock": 67,
+      "starsToUnlock": 71,
       "intro": [
         {
           "text": {
@@ -2022,7 +2129,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 108000
+              "value": 108500
             }
           ]
         },
@@ -2045,7 +2152,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 33000
+              "value": 33500
             },
             {
               "metric": "maxStreak",
@@ -2190,7 +2297,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 57000
+              "value": 58000
             },
             {
               "metric": "maxStreak",
@@ -2223,7 +2330,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 35500
+              "value": 36000
             },
             {
               "metric": "maxStreak",
@@ -2260,7 +2367,7 @@
         "bs": "Kraljevska riznica",
         "en": "Royal Treasury"
       },
-      "starsToUnlock": 81,
+      "starsToUnlock": 85,
       "intro": [
         {
           "text": {
@@ -2421,7 +2528,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 38500
+              "value": 39000
             },
             {
               "metric": "maxStreak",
@@ -2498,7 +2605,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 87000
+              "value": 88000
             }
           ]
         },
@@ -2597,7 +2704,7 @@
             {
               "metric": "maxStreak",
               "op": "gte",
-              "value": 4
+              "value": 5
             },
             {
               "metric": "tilesCleared",
@@ -2629,7 +2736,7 @@
         "bs": "Kamena piramida",
         "en": "Stone Pyramid"
       },
-      "starsToUnlock": 94,
+      "starsToUnlock": 98,
       "intro": [
         {
           "text": {
@@ -2684,7 +2791,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 36000
+              "value": 36500
             },
             {
               "metric": "maxStreak",
@@ -2821,7 +2928,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 25000
+              "value": 25500
             }
           ]
         },
@@ -3019,7 +3126,7 @@
         "bs": "Barutana",
         "en": "Powder House"
       },
-      "starsToUnlock": 108,
+      "starsToUnlock": 112,
       "intro": [
         {
           "text": {
@@ -3072,7 +3179,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 75000
+              "value": 76000
             }
           ]
         },
@@ -3098,7 +3205,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 92000
+              "value": 93000
             }
           ]
         },
@@ -3187,7 +3294,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 32000
+              "value": 32500
             },
             {
               "metric": "maxStreak",
@@ -3225,7 +3332,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 57000
+              "value": 57500
             },
             {
               "metric": "maxStreak",
@@ -3365,7 +3472,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 31500
+              "value": 32000
             },
             {
               "metric": "maxStreak",
@@ -3402,7 +3509,7 @@
         "bs": "Sajam čuda",
         "en": "Fair of Wonders"
       },
-      "starsToUnlock": 121,
+      "starsToUnlock": 125,
       "intro": [
         {
           "text": {
@@ -3734,7 +3841,7 @@
             {
               "metric": "score",
               "op": "gte",
-              "value": 41500
+              "value": 42000
             },
             {
               "metric": "maxStreak",
@@ -3771,7 +3878,7 @@
         "bs": "Krov svijeta",
         "en": "Roof of the World"
       },
-      "starsToUnlock": 135,
+      "starsToUnlock": 139,
       "intro": [
         {
           "text": {

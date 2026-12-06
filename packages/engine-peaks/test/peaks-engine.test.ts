@@ -112,6 +112,21 @@ test('lanac i ključ: karta pod lancem se odbija dok se ne iskoristi ključ; klj
   assert.ok(has(act(rk.s, { type: 'playTile', at: 30, tileId: 'a' }).ev, 'wrongTap'));
 });
 
+test('grupni lanac (A13.4): jedan ključ otključa cijelu grupu odjednom', () => {
+  const group = ['g1', 'g2', 'g3', 'g4'];
+  let s = table(
+    [tile('k', 0, 0, 0, { kind: 'key' }), ...group.map((id, i) => tile(id, 2 + i * 2, 0, 0, { lockedByKey: 'k' })), tile('b', 12, 0)],
+    { g1: c(6), g2: c(7), g3: c(8), g4: c(9), b: c(4) },
+    { main: [c(5)] },
+  );
+  for (const id of group) assert.equal(PeaksEngine.applyAction(s, { type: 'playTile', at: 5, tileId: id }).ok, false, `${id} je pod lancem`);
+  const rk = act(s, { type: 'playTile', at: 10, tileId: 'k' });
+  assert.deepEqual(has(rk.ev, 'keyUsed'), { type: 'keyUsed', tileId: 'k', unchained: group });
+  s = rk.s;
+  for (const [i, id] of group.entries()) s = act(s, { type: 'playTile', at: 20 + i * 10, tileId: id }).s;
+  assert.equal(s.streak, 4, '5 → 6 → 7 → 8 → 9');
+});
+
 test('očišćen sto: bonus za vrijeme (500/s) i špil (1000/karta)', () => {
   const s = table([tile('a', 0, 0)], { a: c(6) }, { main: [c(5)], deck: [c(9), c(10), c(11)] });
   const r = act(s, { type: 'playTile', at: 100_500, tileId: 'a' });

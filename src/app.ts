@@ -29,7 +29,7 @@ import { createPrisma, type Db } from './db';
 import { ContactService, contactAdminRoutes, contactRoutes, createContactNotifier, type ContactNotifier } from './contact';
 import { themeAssetRoutes } from './theme-assets';
 import { ContentError, ContentStore, RuleSetInputSchema } from './content';
-import { RaceRoom, setRaceRoomDeps } from './RaceRoom';
+import { RaceRoom, setRaceRoomDeps, type RoomListingMeta } from './RaceRoom';
 import { VoiceService } from './voice';
 import { ResultStore, flatVerdict } from './results';
 
@@ -71,7 +71,8 @@ export async function createServer(
   const activity = new ActivityService(db, `web:${config.jwtSecret}`);
   // glas u online sobi: server samo spaja igrače iz iste grupe (zvuk ide telefon ↔ telefon)
   const voice = new VoiceService(db, config.voice);
-  setRaceRoomDeps({ config, results, content, tokens, rewards, progress, energy, activity, voice });
+  const social = new SocialService(db);
+  setRaceRoomDeps({ config, results, content, tokens, rewards, progress, energy, activity, voice, social });
 
   const game = new Server({ transport: new WebSocketTransport(), presence: new LocalPresence(), driver: new LocalDriver(), greet: false, gracefullyShutdown: false });
   game.define(ONLINE_ROOM, RaceRoom).filterBy(['gameId', 'mode', 'variant']);
@@ -105,7 +106,6 @@ export async function createServer(
   await adRoutes(http, ads, tokens, { keys: deps.admobKeys ?? admobKeys(config.admobKeysUrl), devRewards: config.devRewards });
   const iap = new IapService(db, config.revenueCatSecretKey);
   await iapRoutes(http, iap, tokens, { webhookAuth: config.revenueCatWebhookAuth, devRewards: config.devRewards });
-  const social = new SocialService(db);
   await socialRoutes(http, social, tokens);
   const solo = new SoloService(db, content, tokens, rewards, progress);
   solo.activity = activity;
@@ -130,6 +130,26 @@ export async function createServer(
   http.get('/rooms', async () => {
     const rooms = await matchMaker.query({ name: ONLINE_ROOM });
     return rooms.filter((r) => !r.private && !r.locked).map((r) => ({ roomId: r.roomId, clients: r.clients, maxClients: r.maxClients, metadata: r.metadata }));
+  });
+
+  /**
+   * Privatne sobe na listi (PLAN A13.1): otvorene i zaključane sobe u lobiju, za igru i način.
+   * Šifra se nikad ne šalje, samo `locked`; soba u meču (zaključana u Colyseusu) i puna soba se ne vide.
+   */
+  http.get<{ Querystring: { game?: string; variant?: string } }>('/rooms/open', async (req) => {
+    const rooms = await matchMaker.query({ name: ONLINE_ROOM });
+    return rooms
+      .filter((r) => {
+        const m = r.metadata as RoomListingMeta | undefined;
+        if (!m || m.mode !== 'private' || r.locked || r.clients >= r.maxClients) return false;
+        if (m.visibility !== 'open' && m.visibility !== 'locked') return false;
+        return (!req.query.game || m.gameId === req.query.game) && (!req.query.variant || m.variant === req.query.variant);
+      })
+      .slice(0, 50)
+      .map((r) => {
+        const m = r.metadata as RoomListingMeta;
+        return { code: m.code, gameId: m.gameId, sub: m.sub, hostName: m.hostName ?? '?', clients: r.clients, maxClients: r.maxClients, locked: m.visibility === 'locked', timeSec: m.timeSec, sameDeal: m.sameDeal, firstEnds: m.firstEnds, ...(m.games ? { games: m.games } : {}), ...(m.fun ? { fun: true } : {}) };
+      });
   });
 
   http.get<{ Params: { id: string } }>('/matches/:id', async (req, reply) => {

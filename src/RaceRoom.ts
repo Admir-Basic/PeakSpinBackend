@@ -1,8 +1,9 @@
 import { Room, type Client } from '@colyseus/core';
 import type { TokenService } from './auth/tokens';
 import { ONLINE_MESSAGE, RoomHost, randomRoomCode, systemClock, type PeerHandle } from '@peakspin/net';
-import { ClientMessageSchema, VOICE_MESSAGE, VoiceClientMessageSchema, type ClientMessage, type MatchSetup, type VoiceHostMessage } from '@peakspin/protocol';
+import { ClientMessageSchema, VOICE_MESSAGE, VoiceClientMessageSchema, type ClientMessage, type MatchSetup, type RoomInfo, type VoiceHostMessage } from '@peakspin/protocol';
 import { generateSeed } from '@peakspin/rng';
+import { seriesLayout, type SeriesVariant } from '@peakspin/engine-peaks';
 import { applyRoomSettings, defaultRoomSettings, validRoomSub, type PeaksVariant, type RoomSettings } from '@peakspin/rules-schema';
 import type { ServerConfig } from './config';
 import type { ContentStore } from './content';
@@ -25,6 +26,27 @@ export interface RaceRoomOptions {
   variant?: string;
   /** access token iz /auth (gost ili registrovan) */
   accessToken?: string;
+  /** šifra zaključane sobe (PLAN A13.1), kod ulaza sa joinById */
+  password?: string;
+}
+
+/** Soba na listi soba (`GET /rooms/open`): bez šifre, samo da li je zaključana. */
+export interface RoomListingMeta {
+  gameId: string;
+  variant?: string;
+  sub?: string;
+  mode: 'quick' | 'private';
+  code: string;
+  visibility?: 'code' | 'open' | 'locked';
+  hostName?: string;
+  /** postavke ukratko (lista pokaže trajanje, isto dijeljenje, kraj) */
+  timeSec?: number;
+  sameDeal?: boolean;
+  firstEnds?: boolean;
+  /** serija partija (A13.2): broj partija (bez polja = jedna) */
+  games?: number;
+  /** zabavni mod (A13.5) */
+  fun?: boolean;
 }
 
 /** Ko je igrač (iz access tokena), postavlja se u onAuth. */
@@ -48,6 +70,8 @@ export interface RaceRoomDeps {
   activity?: ActivityService;
   /** glas (samo igrači iz iste grupe); bez njega soba nema glasa */
   voice?: VoiceService;
+  /** pozivi u sobu: pozvani ulazi u zaključanu sobu bez šifre */
+  social?: { invitedTo(toId: string, roomCode: string, fromIds: string[]): Promise<boolean> };
 }
 
 /** Deps se postavljaju jednom pri pokretanju servera (Colyseus sam pravi instance soba). */
@@ -94,8 +118,12 @@ export class RaceRoom extends Room {
       const pick = s.sub ? all.filter((l) => l.variant === (s.sub as PeaksVariant)) : all;
       return pick.length ? pick : all;
     };
-    const buildMatch = (s: RoomSettings): MatchSetup => {
+    const buildMatch = (s: RoomSettings, game?: { index: number; of: number; seed: string }): MatchSetup => {
       const rules = applyRoomSettings(gameId, rs.rules, s) as never;
+      // serija (A13.2): sto partije iz generatora (isti kao na LAN-u), od manjeg ka većem sa izabranim preprekama
+      if (gameId === 'peaks' && game && s.sub && s.sub !== 'mahjong') {
+        return { gameId, rules, setup: { layout: seriesLayout({ variant: s.sub as SeriesVariant, seed: game.seed, index: game.index, of: game.of, obstacles: s.series?.obstacles ?? [] }) } };
+      }
       if (gameId === 'peaks') {
         const layouts = layoutsFor(s);
         if (layouts.length === 0) throw new Error('NO_LAYOUT');
@@ -107,10 +135,13 @@ export class RaceRoom extends Room {
     const settings = defaultRoomSettings(gameId, rs.rules, sub);
     const match = buildMatch(settings);
     // privatna soba: vlasnik mijenja postavke (način ostaje u istoj igri: Mahjong soba ostaje Mahjong)
-    const configure = (s: RoomSettings): MatchSetup | null => {
-      const fixed: RoomSettings = variant ? { ...s, sub: 'mahjong' } : s;
+    const configure = (s: RoomSettings, game?: { index: number; of: number; seed: string }): MatchSetup | null => {
+      // serija i tema domaćina samo gdje ih ima (serija: Peaks bez Mahjonga, faza 7 za ostale igre)
+      const series = gameId === 'peaks' && !variant ? s.series : undefined;
+      const fixed: RoomSettings = { ...(variant ? { ...s, sub: 'mahjong' } : s), series };
+      if (!series) delete fixed.series;
       if (!validRoomSub(gameId, fixed.sub) || (gameId === 'peaks' && !variant && fixed.sub === 'mahjong')) return null;
-      return buildMatch(fixed);
+      return buildMatch(fixed, game);
     };
 
     this.maxClients = match.rules.room.maxPlayers;
@@ -127,6 +158,7 @@ export class RaceRoom extends Room {
       onRematch: () => ({ seed: generateSeed(), matchId: `on-${code}-${Date.now().toString(36)}` }),
       clock: systemClock,
       onChange: (room) => {
+        if (this.mode === 'private') this.updateListing(room);
         if (room.status !== 'lobby') {
           void this.lock();
           this.chargeEnergy(room.players.map((p) => p.playerId));
@@ -137,7 +169,8 @@ export class RaceRoom extends Room {
         if (this.mode === 'quick') this.scheduleQuickStart();
       },
       onEnd: (ranking, replays) => {
-        const h = this.host;
+        // vrijednosti meča odmah: u seriji (A13.2) sljedeća partija mijenja meč dok se ovaj još upisuje
+        const h = { matchId: this.host.matchId, seed: this.host.seed, rulesVersion: this.host.rulesVersion, match: this.host.match };
         void results
           .record({ matchId: h.matchId, seed: h.seed, rulesVersion: h.rulesVersion, ruleSetId: ruleSet.id, match: h.match }, 'online', ranking, replays, this.accounts)
           .then(async (rec) => {
@@ -159,7 +192,8 @@ export class RaceRoom extends Room {
           .catch((e) => console.error('[race] rezultat nije sačuvan', e));
       },
     });
-    void this.setMetadata({ gameId, variant: options.variant, sub, mode: this.mode, code });
+    const meta: RoomListingMeta = { gameId, variant: options.variant, sub, mode: this.mode, code };
+    void this.setMetadata(meta);
     if (this.mode === 'private') void this.setPrivate(true);
 
     this.onMessage(ONLINE_MESSAGE, (client: Client, payload: unknown) => {
@@ -185,6 +219,13 @@ export class RaceRoom extends Room {
     if (!claims) throw new Error('UNAUTHORIZED');
     // javni meč traži energiju (privatne sobe sa kodom su besplatne); skida se tek kad meč počne
     if (this.mode === 'quick' && deps!.energy && !(await deps!.energy.canPlayOnline(claims.sub))) throw new Error('NO_ENERGY');
+    // zaključana soba (A13.1): vlasnik i ko je već u sobi ulaze, pozvani od nekog iz sobe isto, ostali sa šifrom
+    if (this.host.locked) {
+      const inRoom = this.host.info.players.map((p) => p.playerId);
+      if (!inRoom.includes(claims.sub) && deps!.social && (await deps!.social.invitedTo(claims.sub, this.roomId, inRoom).catch(() => false))) this.host.admit(claims.sub);
+      const err = this.host.checkPassword(claims.sub, typeof options?.password === 'string' ? options.password.slice(0, 32) : undefined);
+      if (err) throw new Error(err);
+    }
     const medal = (await deps!.progress.badge(claims.sub).catch(() => null)) ?? undefined;
     return { playerId: claims.sub, name: claims.nick ?? `guest${claims.gn}`, medal };
   }
@@ -233,6 +274,21 @@ export class RaceRoom extends Room {
       this.voiceOn.delete(id);
       this.sendVoiceState();
     }
+  }
+
+  /** Privatna soba: lista soba vidi vidljivost, ime vlasnika i postavke (šifru nikad). */
+  private updateListing(room: RoomInfo) {
+    const s = room.settings;
+    const owner = room.players.find((p) => p.isHost);
+    const meta: RoomListingMeta = {
+      ...(this.metadata as RoomListingMeta),
+      visibility: s?.visibility ?? 'code',
+      ...(owner ? { hostName: owner.name } : {}),
+      ...(s ? { timeSec: s.timeSec, sameDeal: s.sameDeal, firstEnds: s.firstEnds, sub: s.sub } : {}),
+      games: s?.series && s.series.games > 1 && s.sub !== 'mahjong' ? s.series.games : undefined,
+      fun: s?.fun ? true : undefined,
+    };
+    void this.setMetadata(meta);
   }
 
   onDispose() {

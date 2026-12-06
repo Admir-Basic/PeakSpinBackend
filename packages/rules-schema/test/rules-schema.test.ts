@@ -166,3 +166,30 @@ test('teme kao nagrada (PLAN A12): mjesto u sezoni i poglavlje mogu dati temu, s
   assert.equal(CampaignRewardSchema.parse({ coins: 10, theme: 'ice' }).theme, 'ice');
   assert.deepEqual(CampaignRewardSchema.parse({ coins: 10 }), { coins: 10, xp: 0, hints: 0 });
 });
+
+test('grupni lanac (A13.4): ključ ne smije biti ispod karte koju otključava, ni dva ključa jedan pod drugim', () => {
+  const pyr = (edit: (t: ReturnType<typeof standardTiles>) => void) => {
+    const tiles = standardTiles('pyramid');
+    edit(tiles);
+    return () => compileLayout({ id: 'p', variant: 'pyramid', name: { bs: 'p', en: 'p' }, version: 1, pools: ['quick'], tiles });
+  };
+  const set = (tiles: ReturnType<typeof standardTiles>, id: string, patch: object) => Object.assign(tiles.find((t) => t.id === id)!, patch);
+  // vrh piramide (6 karata) zaključan ključem u slobodnom donjem redu: ispravno
+  const ok = pyr((ts) => {
+    set(ts, 'p63', { kind: 'key' });
+    for (const id of ['p00', 'p10', 'p11', 'p20', 'p21', 'p22']) set(ts, id, { lockedByKey: 'p63' });
+  })();
+  assert.equal(ok.tiles.filter((t) => t.lockedByKey === 'p63').length, 6);
+  // ključ na vrhu, a zaključan je donji red koji ga (posredno) pokriva
+  assert.throws(pyr((ts) => {
+    set(ts, 'p00', { kind: 'key' });
+    set(ts, 'p60', { lockedByKey: 'p00' });
+  }), /p00.*ne može završiti/);
+  // dva ključa: svaki je ispod karte koju drži drugi
+  assert.throws(pyr((ts) => {
+    set(ts, 'p50', { kind: 'key' });
+    set(ts, 'p55', { kind: 'key' });
+    set(ts, 'p66', { lockedByKey: 'p50' });
+    set(ts, 'p60', { lockedByKey: 'p55' });
+  }), /ne može završiti/);
+});

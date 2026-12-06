@@ -9,6 +9,7 @@ export * from './types';
 export * from './rules';
 export * from './engine';
 export * from './mahjong';
+export * from './series';
 
 export const PEAKS_ENGINE_VERSION = 6; // 2: Golf i Piramida (layout.variant), 3: Mahjong, 4: prepreke (A1.11), 5: Mahjong sa ledom (led popusti kad nema para), 6: boss lavina (A11)
 

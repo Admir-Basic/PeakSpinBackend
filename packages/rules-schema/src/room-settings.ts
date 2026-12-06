@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { THEME_KEY_RE } from './cosmetics';
 import { DifficultySchema, withFreeCellDifficulty, withSpiderDifficulty, withSpinYambMode, type SpinYambPlayMode } from './difficulty';
 import type { FreeCellRules } from './freecell';
 import type { KockiceRules } from './kockice';
@@ -14,6 +15,24 @@ import type { SpinYambRules } from './spinyamb';
  * `sub` je način ili težina igre: Peaks `tripeaks` | `golf` | `pyramid` | `mahjong`,
  * Spider i FreeCell `easy` | `medium` | `hard`, Spin Yamb `sprint` | `classic`, Kockice bez njega.
  */
+/**
+ * Prepreke u seriji partija (PLAN A13.2), redom od lakše ka težoj: serija ih uvodi tim redom,
+ * prva partija je bez prepreka (ili sa najlakšom), zadnja ima sve izabrane.
+ */
+export const SERIES_OBSTACLES = ['wild', 'ice', 'gold', 'clock', 'keys', 'suitLock', 'group', 'bombs'] as const;
+export type SeriesObstacle = (typeof SERIES_OBSTACLES)[number];
+
+/** Serija partija (Peaks: TriPeaks, Golf, Piramida): više partija zaredom, bodovi se sabiraju, svaka teža. */
+export const RoomSeriesSchema = z.object({
+  /** broj partija (1 = obična utrka) */
+  games: z.number().int().min(1).max(10),
+  /** svaka sljedeća partija je kraća za ovoliko sekundi (nikad ispod 30 s) */
+  timeStepSec: z.number().int().min(0).max(30),
+  /** izabrane prepreke (prazno = samo karte) */
+  obstacles: z.array(z.enum(SERIES_OBSTACLES)).max(SERIES_OBSTACLES.length),
+});
+export type RoomSeries = z.infer<typeof RoomSeriesSchema>;
+
 export const RoomSettingsSchema = z.object({
   sub: z.string().min(1).max(16).optional(),
   /** true = svi isti raspored / spinove / kocke; false = svako svoje (isti oblik stola) */
@@ -28,8 +47,26 @@ export const RoomSettingsSchema = z.object({
   elimination: z.boolean().optional(),
   /** Kockice: cilj (bodovi) */
   target: z.number().int().min(1000).max(100_000).optional(),
+  /**
+   * Ko vidi sobu (PLAN A13.1): `code` = samo sa kodom ili QR-om (bez polja isto), `open` = na listi soba,
+   * `locked` = na listi sa katancem, ulaz samo sa šifrom. Šifra nije u postavkama (ne ide drugim igračima).
+   */
+  visibility: z.enum(['code', 'open', 'locked']).optional(),
+  /** serija partija (PLAN A13.2); bez polja = jedna partija */
+  series: RoomSeriesSchema.optional(),
+  /** tema domaćina za sve u sobi (PLAN A13.3): ključ teme (ugrađena ili iz kataloga); samo izgled */
+  hostTheme: z.string().regex(THEME_KEY_RE).optional(),
+  /**
+   * zabavni mod (PLAN A13.5): ko završi partiju smeta ostalima (smajliji, drmanje, zvuk, mrlja). Samo crtež i zvuk,
+   * nikad ne ulazi u stanje ni replay; samo privatna i LAN soba (`RoomHost` ga u javnom meču ignoriše).
+   */
+  fun: z.boolean().optional(),
 });
 export type RoomSettings = z.infer<typeof RoomSettingsSchema>;
+export type RoomVisibility = NonNullable<RoomSettings['visibility']>;
+
+/** Šifra zaključane sobe (PLAN A13.1): 4–12 znakova, bez razmaka na krajevima. */
+export const RoomPasswordSchema = z.string().trim().min(4).max(12);
 
 type RoomGame = 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider';
 
@@ -43,6 +80,24 @@ export const ROOM_TIME_OPTIONS: Record<RoomGame | 'mahjong', number[]> = {
   spinyamb: [20, 30, 40, 60, 90],
 };
 export const ROOM_ROUND_OPTIONS = [1, 3, 5, 7, 10];
+/** serija (A13.2): broj partija i skraćivanje vremena po partiji */
+export const ROOM_SERIES_OPTIONS = [1, 3, 5, 10];
+export const ROOM_SERIES_STEP_OPTIONS = [0, 5, 10, 15];
+/** najkraća partija u seriji (s) */
+export const SERIES_MIN_TIME_SEC = 30;
+
+/** Koliko partija ima serija (1 = obična utrka). Za sada samo Peaks bez Mahjonga (ostale igre faza 7). */
+export function seriesGames(game: string, s: RoomSettings | undefined): number {
+  if (game !== 'peaks' || !s?.series || s.sub === 'mahjong') return 1;
+  return Math.max(1, Math.min(10, s.series.games));
+}
+
+/** Postavke za partiju `index` (od 0) u seriji: vrijeme kraće za `timeStepSec` po partiji, ne ispod 30 s (ni ispod polaznog). */
+export function seriesGameSettings(s: RoomSettings, index: number): RoomSettings {
+  const step = s.series?.timeStepSec ?? 0;
+  if (!step || index <= 0) return s;
+  return { ...s, timeSec: Math.max(Math.min(SERIES_MIN_TIME_SEC, s.timeSec), s.timeSec - step * index) };
+}
 export const ROOM_TARGET_OPTIONS = [3000, 5000, 7500, 10_000, 15_000];
 
 const PEAKS_SUBS: readonly string[] = ['tripeaks', 'golf', 'pyramid', 'mahjong'];

@@ -13,6 +13,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 import { fileURLToPath } from 'node:url';
 import { planFreeCell, suggestFreeCellGoals, suggestKockiceGoals, suggestPeaksGoals, suggestSpiderGoals, suggestSpinYambGoals, type GoalMixOptions } from '@peakspin/bots';
 import { FreeCellEngine } from '@peakspin/engine-freecell';
+import { decorate, golfTiles, peaksTiles, pyramidTiles, type Deco } from '@peakspin/engine-peaks';
 import { createRng } from '@peakspin/rng';
 import {
   CAMPAIGN_GUIDES,
@@ -32,6 +33,7 @@ import {
   campaignFromLayouts,
   compileLayout,
   mergeRules,
+  validateLayoutStructure,
   validateMahjongLayout,
   type Campaign,
   type CampaignChapter,
@@ -57,40 +59,7 @@ const log = (...a: unknown[]) => console.log(...a);
 
 // ─────────────────────────── oblici: Peaks ───────────────────────────
 
-type Peak = [cx: number, h: number];
-
-/** TriPeaks: vrhovi (centar, visina); red r odozdo ima karte gdje je |x − cx| ≤ (h − 1 − r) / 2. */
-function peaksTiles(peaks: Peak[]): PeaksTileDraft[] {
-  const H = Math.max(...peaks.map((p) => p[1]));
-  const tiles: PeaksTileDraft[] = [];
-  for (let r = 0; r < H; r++) {
-    const top = H - 1 - r;
-    for (let x2 = 0; x2 <= 18; x2++) {
-      const x = x2 / 2;
-      if ((x * 2) % 2 !== (r % 2)) continue; // red r: cijele (paran r) ili polovine (neparan r)
-      if (peaks.some(([cx, h]) => r <= h - 1 && Math.abs(x - cx) <= (h - 1 - r) / 2 + 1e-9)) tiles.push({ id: `t${top}${String(x2).padStart(2, '0')}`, kind: 'card', x, y: top / 2, z: top });
-    }
-  }
-  return tiles;
-}
-
-/** Golf: kolone (visine), karta k leži preko karte k − 1. */
-function golfTiles(heights: number[], x0 = 1): PeaksTileDraft[] {
-  const tiles: PeaksTileDraft[] = [];
-  heights.forEach((h, c) => {
-    for (let k = 0; k < h; k++) tiles.push({ id: `g${c}${k}`, kind: 'card', x: x0 + c, y: k / 2, z: k });
-  });
-  return tiles;
-}
-
-/** Piramida: redovi (širine), svaki red centriran na `cx`; red ispod pokriva red iznad. */
-function pyramidTiles(widths: number[], cx = 4.5, prefix = 'p'): PeaksTileDraft[] {
-  const tiles: PeaksTileDraft[] = [];
-  widths.forEach((w, r) => {
-    for (let i = 0; i < w; i++) tiles.push({ id: `${prefix}${r}${i}`, kind: 'card', x: cx - w / 2 + i, y: r / 2, z: r });
-  });
-  return tiles;
-}
+// oblici (TriPeaks, Golf, Piramida) i prepreke su u @peakspin/engine-peaks (series.ts), dijeli ih i serija partija (A13.2)
 
 // ─────────────────────────── oblici: Mahjong ───────────────────────────
 
@@ -108,38 +77,6 @@ function mahjongTiles(layers: { rows: string[]; dx: number; dy: number }[]): Pea
   return tiles;
 }
 const L = (dx: number, dy: number, ...rows: string[]) => ({ rows, dx, dy });
-
-// ─────────────────────────── prepreke ───────────────────────────
-
-type Deco = { ice?: number; bombs?: number; locks?: number; keys?: number; gold?: number; clocks?: number; wild?: boolean };
-
-/** Doda prepreke na oblik (deterministički): led i lanci gore, bombe i lokoti u sredini, bonusi bilo gdje. */
-function decorate(tiles: PeaksTileDraft[], d: Deco, seed: string): PeaksTileDraft[] {
-  const rng = createRng(seed, 'deco');
-  const out = tiles.map((x) => ({ ...x }));
-  const maxZ = Math.max(...out.map((x) => x.z));
-  const free = (x: PeaksTileDraft) => x.kind === 'card' && !x.ice && !x.bomb && !x.suitLock && !x.lockedByKey;
-  const pick = (pred: (x: PeaksTileDraft) => boolean, n: number) => rng.shuffle(out.filter((x) => free(x) && pred(x))).slice(0, n);
-  const top = (x: PeaksTileDraft) => x.z <= Math.floor(maxZ / 2);
-  const mid = (x: PeaksTileDraft) => x.z > 0 && x.z < maxZ;
-  for (let k = 0; k < (d.keys ?? 0); k++) {
-    const key = pick(mid, 1)[0];
-    if (!key) break;
-    key.kind = 'key';
-    for (const c of pick((x) => x.z < key.z, 2)) c.lockedByKey = key.id;
-  }
-  for (const c of pick(top, d.ice ?? 0)) c.ice = 1 + rng.int(0, 1);
-  for (const c of pick(mid, d.bombs ?? 0)) c.bomb = 10 + rng.int(0, 4);
-  for (const c of pick(top, d.locks ?? 0)) c.suitLock = { color: rng.next() < 0.5 ? 'red' : 'black', count: 2 + rng.int(0, 2) };
-  const bonus = (x: PeaksTileDraft) => x.kind === 'card' && !x.gold && !x.clock;
-  for (const c of rng.shuffle(out.filter(bonus)).slice(0, d.gold ?? 0)) c.gold = true;
-  for (const c of rng.shuffle(out.filter(bonus)).slice(0, d.clocks ?? 0)) c.clock = true;
-  if (d.wild) {
-    const w = pick((x) => x.z === maxZ && !x.gold && !x.clock, 1)[0];
-    if (w) w.kind = 'wild';
-  }
-  return out;
-}
 
 // ─────────────────────────── kalibracija ───────────────────────────
 
@@ -160,6 +97,9 @@ function calibratePeaks(s: Shape) {
     if (e.length && !process.env.COUNT_ONLY) throw new Error(`${s.id}: ${e.join('; ')}`);
     const ys = layout.tiles.map((x) => x.y);
     if (process.env.COUNT_ONLY) log(`  ${s.id} ${layout.tiles.length} pločica, y ${Math.min(...ys)}–${Math.max(...ys)}, slojeva ${new Set(layout.tiles.map((x) => x.z)).size}`);
+  } else {
+    const e = validateLayoutStructure(layout.tiles);
+    if (e.length) throw new Error(`${s.id}: ${e.join('; ')}`);
   }
   if (process.env.COUNT_ONLY) return { layout: { ...layout, stars: [1, 2, 3] as [number, number, number] }, win: 0, stars: [1, 2, 3] as [number, number, number], tiles: layout.tiles.length };
   const rules = PeaksRulesSchema.parse(mergeRules(PEAKS_DEFAULT_RULES, s.rules));
@@ -410,6 +350,8 @@ log(' 2. Kovačnica (ključ i lanac)');
 const pk2 = [
   ...half('ključ', [], [lv(TP('brezuljci'), 'kljuc-1', 'Prva brava', 'First Lock', { keys: 1 }), lv(TP('tri-vrha'), 'kljuc-2', 'Kovačev ključ', "Smith's Key", { keys: 1 }), lv(TP('dolina'), 'kljuc-3', 'Lanac u dolini', 'Chain in the Valley', { keys: 1 }), lv(TP('cetiri'), 'kljuc-4', 'Dva ključa', 'Two Keys', { keys: 2 }), lv(TP('blizanci'), 'kljuc-5', 'Blizanci pod ključem', 'Twins Under Lock', { keys: 2 })]),
   ...mixLine(half('ključ: teže', [], [lv(TP('stit'), 'kljuc-6', 'Kovani štit', 'Forged Shield', { keys: 2 }), lv(TP('greben'), 'kljuc-7', 'Greben lanaca', 'Ridge of Chains', { keys: 2 }), lv(TP('lanac'), 'kljuc-8', 'Gvozdeni lanac', 'Iron Chain', { keys: 3 }), lv(TP('gigant'), 'kljuc-9', 'Okovani gigant', 'Chained Giant', { keys: 2 }), lv(TP('kruna'), 'kljuc-10', 'Kruna od gvožđa', 'Iron Crown', { keys: 3 })]), say('Sad više ključeva i veći stolovi. Pazi koji lanac otvaraš prvi.', 'Now more keys and bigger tables. Mind which chain you open first.')),
+  // grupni lanac (PLAN A13.4): jedan ključ drži cijeli vrh
+  ...mixLine(half('grupni lanac', [], [lv(TP('tri-vrha'), 'kljuc-11', 'Okovani vrh', 'Chained Summit', { group: 6 }), lv(TP('blizanci'), 'kljuc-12', 'Gvozdeni obruč', 'Iron Ring', { group: 10 }), lv(TP('kruna'), 'kljuc-13', 'Kovačev majstorski rad', "The Smith's Masterpiece", { group: 6, keys: 1 })]), say('Vidiš veliki lanac oko cijelog vrha? Jedan lokot drži sve te karte. Nađi ključ iste boje i cijela grupa se oslobodi odjednom.', 'See the big chain around the whole peak? One padlock holds all those cards. Find the key of the same colour and the whole group breaks free at once.')),
 ];
 
 log(' 3. Ledeno jezero (led)');
@@ -469,7 +411,8 @@ const peaks: Campaign = {
   id: 'peaks-vrhovi',
   game: 'peaks',
   // 2 (2026-11-30): poglavlje po novoj stvari (prepreka ili način), 1–5 samo novo, 6–10 mješavina
-  version: 2,
+  // 4 (2026-12-06; JSON v10 je ručno podignut za proto-3): Kovačnica 11–13, grupni lanac (PLAN A13.4)
+  version: 4,
   name: peaksFirst.name,
   guide: CAMPAIGN_GUIDES.peaks,
   chapters: withUnlocks([

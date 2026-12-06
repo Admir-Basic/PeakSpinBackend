@@ -421,6 +421,73 @@ test('RoomHost postavke sobe: samo vlasnik mijenja, svako svoje spinove (seed po
   assert.ok(host.ranking && a.ranking, 'druga partija završena');
 });
 
+test('Zaključana soba (A13.1): šifra za nove igrače, ko je u sobi ostaje, pozvani bez šifre, limit pokušaja', async () => {
+  const { applyRoomSettings, defaultRoomSettings } = await import('@peakspin/rules-schema');
+  const clock = new ManualClock();
+  const build = (s: any): MatchSetup => ({ gameId: 'peaks', rules: applyRoomSettings('peaks', PEAKS_DEFAULT_RULES, s), setup: { layout } });
+  const settings = defaultRoomSettings('peaks', PEAKS_DEFAULT_RULES, 'tripeaks');
+  const room = new RoomHost({ code: 'LOCK1', matchId: 'm1', seed: 's', rulesVersion: 1, match: build(settings), hostPlayerId: 'host', clock, settings, editable: true, configure: build });
+  const join = (c: FakeClient, password?: string) => {
+    c.closed = false;
+    c.handle = room.attach({ send: (m) => (c as any).onMessage(m), close: () => (c.closed = true) });
+    c.handle.receive({ t: 'join', protocolVersion: PROTOCOL_VERSION, playerId: c.playerId, name: c.name, code: room.code, ...(password !== undefined ? { password } : {}) });
+  };
+  const host = new FakeClient(room, clock, 'host');
+  const early = new FakeClient(room, clock, 'early');
+  host.connect();
+  early.connect();
+
+  // zaključana bez šifre ne prolazi; sa šifrom prolazi, a šifra se ne vidi u sobi
+  assert.equal(room.changeSettings({ ...settings, visibility: 'locked' }), 'NO_PASSWORD');
+  host.handle!.receive({ t: 'settings', settings: { ...settings, visibility: 'locked' }, password: ' tajna1 ' });
+  assert.equal(room.locked, true);
+  assert.equal(room.info.settings?.visibility, 'locked');
+  assert.ok(!JSON.stringify(room.info).includes('tajna1'), 'šifra ne ide u RoomInfo');
+
+  const stranger = new FakeClient(room, clock, 'stranger');
+  join(stranger);
+  assert.deepEqual(stranger.errors, ['WRONG_PASSWORD']);
+  assert.ok(stranger.closed);
+  join(stranger, 'tajna2');
+  assert.deepEqual(stranger.errors, ['WRONG_PASSWORD', 'WRONG_PASSWORD']);
+  join(stranger, 'tajna1');
+  assert.equal(stranger.errors.length, 2, 'tačna šifra (razmaci se ne broje)');
+  assert.ok(room.info.players.some((p) => p.playerId === 'stranger'));
+
+  // izašao iz lobija pa se vraća: ne treba šifru ponovo; ko je bio u sobi prije zaključavanja isto
+  stranger.disconnect();
+  join(stranger);
+  assert.equal(stranger.errors.length, 2);
+  early.disconnect();
+  join(early);
+  assert.deepEqual(early.errors, []);
+
+  // pozvani (online: server ga pusti) ulazi bez šifre
+  const friend = new FakeClient(room, clock, 'friend');
+  room.admit('friend');
+  join(friend);
+  assert.deepEqual(friend.errors, []);
+
+  // 5 pogrešnih u minuti: i tačna šifra čeka
+  const bad = new FakeClient(room, clock, 'bad');
+  for (let k = 0; k < 5; k++) join(bad, 'nije');
+  join(bad, 'tajna1');
+  assert.equal(bad.errors.at(-1), 'TOO_MANY_TRIES');
+  clock.advance(60_000);
+  join(bad, 'tajna1');
+  assert.equal(bad.errors.at(-1), 'TOO_MANY_TRIES', 'prije je bilo TOO_MANY_TRIES');
+  assert.ok(room.info.players.some((p) => p.playerId === 'bad'), 'poslije minute ulazi');
+
+  // otključavanje briše šifru: svako ulazi
+  host.handle!.receive({ t: 'settings', settings: { ...settings, visibility: 'open' } });
+  assert.equal(room.locked, false);
+  const late = new FakeClient(room, clock, 'late');
+  join(late);
+  assert.deepEqual(late.errors, []);
+  // ponovo zaključana bez nove šifre: stara je obrisana
+  assert.equal(room.changeSettings({ ...settings, visibility: 'locked' }), 'NO_PASSWORD');
+});
+
 test('Postavke sobe: primjena na pravila svake igre i isto dijeljenje = isti seed', async () => {
   const rs = await import('@peakspin/rules-schema');
   const pk = rs.applyRoomSettings('peaks', rs.PEAKS_DEFAULT_RULES, { sub: 'golf', sameDeal: true, timeSec: 120, firstEnds: true });
@@ -447,4 +514,150 @@ test('Postavke sobe: primjena na pravila svake igre i isto dijeljenje = isti see
   assert.equal(rs.validRoomSub('peaks', 'golf'), true);
   assert.equal(rs.validRoomSub('peaks', 'hard'), false);
   assert.equal(rs.validRoomSub('kockice', undefined), true);
+});
+
+test('Serija partija (A13.2): 3 partije, tabela poslije svake, pauza ili Dalje, sto raste, svaka partija svoj meč, zbir na kraju', async () => {
+  const { applyRoomSettings, defaultRoomSettings, seriesGameSettings } = await import('@peakspin/rules-schema');
+  const { seriesLayout } = await import('@peakspin/engine-peaks');
+  const { verifyMatch, SERIES_PAUSE_MS } = await import('../src/index');
+  const clock = new ManualClock();
+  const base = { ...PEAKS_DEFAULT_RULES, time: { ...PEAKS_DEFAULT_RULES.time, limitSec: 60 } };
+  const build = (s: any, game?: { index: number; of: number; seed: string }): MatchSetup => ({
+    gameId: 'peaks',
+    rules: applyRoomSettings('peaks', base, s),
+    setup: { layout: game ? seriesLayout({ variant: s.sub, seed: game.seed, index: game.index, of: game.of, obstacles: s.series?.obstacles ?? [] }) : layout },
+  });
+  const settings = { ...defaultRoomSettings('peaks', base, 'tripeaks'), series: { games: 3, timeStepSec: 15, obstacles: ['ice', 'keys', 'group'] as const } };
+  const ends: { ranking: any[]; replays: any[]; match: MatchSetup; matchId: string; seed: string }[] = [];
+  let n = 1;
+  const room: RoomHost = new RoomHost({
+    code: 'K7QX', matchId: 'm1', seed: 'series-seed', rulesVersion: 1, match: build(settings), hostPlayerId: 'host', clock,
+    settings: settings as any, editable: true, configure: build,
+    onRematch: () => ({ seed: `series-seed-${++n}`, matchId: `m${n}` }),
+    onEnd: (ranking, replays) => ends.push({ ranking, replays, match: room.match, matchId: room.matchId, seed: room.seed }),
+  });
+  const host = new FakeClient(room, clock, 'host');
+  const a = new FakeClient(room, clock, 'a');
+  host.connect();
+  a.connect();
+  assert.equal(room.seriesOf, 3);
+  assert.equal(room.start(), null);
+
+  const starts = () => host.inbox.filter((m): m is Extract<HostMessage, { t: 'start' }> => m.t === 'start');
+  const tables = () => host.inbox.filter((m): m is Extract<HostMessage, { t: 'end' }> => m.t === 'end' && !!m.series).map((m) => m.series!);
+  assert.deepEqual(starts()[0]!.series, { game: 1, of: 3 });
+  assert.equal((starts()[0]!.match.rules as any).time.limitSec, 60);
+
+  // partija 1 do kraja: tabela, pauza 10 s, pa partija 2 sama
+  run(clock, [host, a], () => tables().length === 1, 600);
+  assert.equal(tables()[0]!.game, 1);
+  assert.equal(tables()[0]!.nextInMs, SERIES_PAUSE_MS);
+  assert.equal(tables()[0]!.final, false);
+  assert.equal(room.status, 'playing', 'serija traje');
+  a.handle!.receive({ t: 'next' });
+  assert.ok(a.inbox.some((m) => m.t === 'startFailed' && m.reason === 'NOT_HOST'), 'samo vlasnik preskače pauzu');
+  clock.advance(SERIES_PAUSE_MS + 10);
+  assert.equal(starts().length, 2, 'partija 2 krenula poslije pauze');
+  assert.deepEqual(starts()[1]!.series, { game: 2, of: 3 });
+  assert.equal((starts()[1]!.match.rules as any).time.limitSec, 45, 'svaka partija 15 s kraća');
+
+  // partija 2, pa vlasnik pritisne Dalje odmah
+  run(clock, [host, a], () => tables().length === 2, 600);
+  host.handle!.receive({ t: 'next' });
+  assert.equal(starts().length, 3);
+  assert.equal(seriesGameSettings(settings as any, 2).timeSec, 30);
+  run(clock, [host, a], () => tables().length === 3, 600);
+
+  const last = tables()[2]!;
+  assert.equal(last.final, true);
+  assert.equal(last.nextInMs, null);
+  assert.equal(room.status, 'ended');
+  // tri meča, svaki se verifikuje sa svojim seedom i rasporedom; sto raste
+  assert.equal(ends.length, 3);
+  const sizes = ends.map((e) => (e.match.setup as any).layout.tiles.length);
+  assert.ok(sizes[0] < sizes[2], `sto raste: ${sizes}`);
+  assert.equal(new Set(ends.map((e) => e.matchId)).size, 3);
+  for (const e of ends) {
+    const v = verifyMatch({ matchId: e.matchId, seed: e.seed, rulesVersion: 1, match: e.match }, e.replays);
+    assert.ok(v.every((x) => x.verdict.valid), JSON.stringify(v.map((x) => x.verdict)));
+  }
+  // zbir: konačni poredak po zbiru partija
+  for (const p of ['host', 'a']) {
+    const sum = ends.reduce((acc, e) => acc + (e.ranking.find((r: any) => r.playerId === p)?.score ?? 0), 0);
+    assert.equal(last.rows.find((r) => r.playerId === p)!.total, sum);
+    assert.equal(host.ranking!.find((r) => r.playerId === p)!.score, sum);
+  }
+  // povratak u meč usred pauze dobija tabelu (ovdje: kraj serije)
+  const again = new FakeClient(room, clock, 'a');
+  again.connect();
+  assert.ok(again.inbox.some((m) => m.t === 'end' && m.series?.final));
+
+  // Igraj opet: serija kreće iz početka
+  host.handle!.receive({ t: 'rematch' });
+  assert.equal(room.status, 'lobby');
+  host.inbox = [];
+  assert.equal(room.start(), null);
+  assert.deepEqual(starts()[0]!.series, { game: 1, of: 3 });
+});
+
+test('Zabavni mod (A13.5): efekt šalje samo ko je završio, samo onima koji igraju, limiti pošiljaoca i primaoca, bez fun ništa', async () => {
+  const { defaultRoomSettings } = await import('@peakspin/rules-schema');
+  const { TEASE_MAX_PER_GAME, TEASE_SENDER_GAP_MS } = await import('@peakspin/protocol');
+  const clock = new ManualClock();
+  const match: MatchSetup = { gameId: 'peaks', rules: { ...PEAKS_DEFAULT_RULES, time: { ...PEAKS_DEFAULT_RULES.time, limitSec: 600 } }, setup: { layout } };
+  const make = (fun: boolean, editable = true) =>
+    new RoomHost({ code: 'K7QX', matchId: 'm1', seed: 'fun-seed', rulesVersion: 1, match, hostPlayerId: 'host', clock, settings: { ...defaultRoomSettings('peaks', match.rules as any, 'tripeaks'), fun } as any, editable, configure: () => match });
+  const room = make(true);
+  const [host, a, b] = ['host', 'a', 'b'].map((id) => new FakeClient(room, clock, id));
+  for (const c of [host!, a!, b!]) c.connect();
+  assert.equal(room.start(), null);
+  clock.advance(3100);
+  const teased = (c: FakeClient) => c.inbox.filter((m): m is Extract<HostMessage, { t: 'teased' }> => m.t === 'teased');
+  const acks = (c: FakeClient) => c.inbox.filter((m): m is Extract<HostMessage, { t: 'teaseAck' }> => m.t === 'teaseAck');
+  const tease = (c: FakeClient, to: string, kind: 'emoji' | 'shake' | 'sound' | 'blot' = 'emoji', pick?: number) => {
+    c.handle!.receive({ t: 'tease', to, kind, ...(pick !== undefined ? { pick } : {}) });
+    return acks(c).at(-1)!;
+  };
+
+  // dok igra ne smije
+  assert.equal(tease(a!, 'all').sent, 0);
+  assert.equal(teased(b!).length, 0);
+  // a završi (odustane), pa smeta svima koji još igraju
+  a!.send({ type: 'forfeit' });
+  const first = tease(a!, 'all', 'emoji', 2);
+  assert.deepEqual([first.sent, first.left], [2, TEASE_MAX_PER_GAME - 1]);
+  assert.deepEqual(teased(b!)[0], { t: 'teased', from: 'a', name: 'a', kind: 'emoji', pick: 2 });
+  assert.equal(teased(host!).length, 1);
+  assert.equal(teased(a!).length, 0, 'sebi ne');
+  // pošiljalac: jedan na 3 s
+  assert.equal(tease(a!, 'b', 'shake').sent, 0);
+  clock.advance(TEASE_SENDER_GAP_MS);
+  assert.equal(tease(a!, 'b', 'shake').sent, 1);
+  // primalac: drugi pošiljalac odmah poslije = preskočen (jedan efekt u 2 s)
+  host!.send({ type: 'forfeit' });
+  assert.equal(tease(host!, 'b', 'blot').sent, 0, 'b je upravo dobio efekt');
+  assert.equal(tease(host!, 'a', 'blot').sent, 0, 'a ne igra');
+  clock.advance(2000);
+  assert.equal(tease(host!, 'b', 'sound', 1).sent, 1);
+  // najviše 15 po partiji
+  for (let i = 0; i < 20; i++) {
+    clock.advance(TEASE_SENDER_GAP_MS);
+    tease(a!, 'b');
+  }
+  assert.equal(acks(a!).at(-1)!.left, 0);
+  assert.equal(teased(b!).filter((m) => m.from === 'a').length, TEASE_MAX_PER_GAME);
+  // efekti ne ulaze u replay
+  assert.ok(room.replays().every((r) => r.actions.every((x) => x.type !== 'tease')));
+
+  // bez zabavnog moda, ili soba koja nije privatna (javni meč), ništa
+  for (const other of [make(false), make(true, false)]) {
+    const [h2, x] = ['host', 'x'].map((id) => new FakeClient(other, clock, id));
+    h2!.connect();
+    x!.connect();
+    assert.equal(other.start(), null);
+    clock.advance(3100);
+    x!.send({ type: 'forfeit' });
+    assert.equal(tease(x!, 'all').sent, 0);
+    assert.equal(teased(h2!).length, 0);
+  }
 });

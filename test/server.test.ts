@@ -140,6 +140,101 @@ test('privatna Peaks soba: kod = roomId, samo vlasnik pokreće, kraj + verifikov
   await roomB.leave();
 });
 
+test('zaključana soba (A13.1): lista soba bez šifre, ulaz samo sa šifrom, pozvani bez nje', async () => {
+  const [go, gs, gf] = [await guest(), await guest(), await guest()];
+  const roomO = await client().create(ONLINE_ROOM, { gameId: 'peaks', mode: 'private', variant: 'golf', accessToken: go.token });
+  const owner = new Player(go.id).attach(roomO as unknown as OnlineRoomLike);
+  const w = await owner.waitFor('welcome');
+  const code = roomO.roomId;
+  const openList = async () => (await (await fetch(`http://127.0.0.1:${HTTP_PORT}/rooms/open?game=peaks&variant=golf`)).text());
+
+  // samo kod (zadano): nije na listi
+  await sleep(50);
+  assert.ok(!(await openList()).includes(code));
+
+  owner.inbox = [];
+  owner.tr.send({ t: 'settings', settings: { ...w.room.settings!, visibility: 'locked' }, password: 'zmaj42' });
+  await owner.waitFor('room');
+  await sleep(50);
+  const raw = await openList();
+  assert.ok(!raw.includes('zmaj42'), 'šifra nikad na listi');
+  const row = (JSON.parse(raw) as any[]).find((r) => r.code === code);
+  assert.ok(row, 'zaključana soba je na listi');
+  assert.equal(row.locked, true);
+  assert.equal(row.hostName, go.name);
+  assert.equal(row.clients, 1);
+  // druga igra / način je ne vide
+  assert.ok(!(await (await fetch(`http://127.0.0.1:${HTTP_PORT}/rooms/open?game=peaks&variant=pyramid`)).text()).includes(code));
+
+  await assert.rejects(client().joinById(code, { accessToken: gs.token }), /WRONG_PASSWORD/);
+  await assert.rejects(client().joinById(code, { accessToken: gs.token, password: 'krivo' }), /WRONG_PASSWORD/);
+  const roomS = await client().joinById(code, { accessToken: gs.token, password: 'zmaj42' });
+  const s = new Player(gs.id).attach(roomS as unknown as OnlineRoomLike);
+  await s.waitFor('welcome');
+
+  // pozvani od vlasnika ulazi bez šifre
+  await server.db.roomInvite.create({ data: { fromId: go.id, toId: gf.id, gameId: 'peaks', roomCode: code, expiresAt: new Date(Date.now() + 60_000) } });
+  const roomF = await client().joinById(code, { accessToken: gf.token });
+  const f = new Player(gf.id).attach(roomF as unknown as OnlineRoomLike);
+  const wf = await f.waitFor('welcome');
+  assert.equal(wf.room.players.length, 3);
+  assert.equal(wf.room.settings?.visibility, 'locked');
+  for (const r of [roomO, roomS, roomF]) await r.leave();
+});
+
+test('serija partija (A13.2): privatna Golf soba, sto iz generatora, tabela, Dalje, svaka partija verifikovan meč', async () => {
+  const [ga, gb] = [await guest(), await guest()];
+  const roomA = await client().create(ONLINE_ROOM, { gameId: 'peaks', mode: 'private', variant: 'golf', accessToken: ga.token });
+  const a = new Player(ga.id).attach(roomA as unknown as OnlineRoomLike);
+  const w = await a.waitFor('welcome');
+  const roomB = await client().joinById(roomA.roomId, { accessToken: gb.token });
+  const b = new Player(gb.id).attach(roomB as unknown as OnlineRoomLike);
+  await b.waitFor('welcome');
+
+  a.inbox = [];
+  a.tr.send({ t: 'settings', settings: { ...w.room.settings!, visibility: 'open', hostTheme: 'forest', series: { games: 2, timeStepSec: 10, obstacles: ['ice'] } } });
+  const room = await a.waitFor('room');
+  assert.equal(room.room.settings?.series?.games, 2);
+  assert.equal(room.room.settings?.hostTheme, 'forest');
+  await sleep(50);
+  const row = ((await (await fetch(`http://127.0.0.1:${HTTP_PORT}/rooms/open?game=peaks&variant=golf`)).json()) as any[]).find((r) => r.code === roomA.roomId);
+  assert.equal(row?.games, 2, 'lista soba zna broj partija');
+
+  const matches: string[] = [];
+  for (const game of [1, 2]) {
+    for (const p of [a, b]) p.inbox = [];
+    if (game === 1) a.tr.send({ t: 'start' });
+    else {
+      b.tr.send({ t: 'next' });
+      assert.equal((await b.waitFor('startFailed')).reason, 'NOT_HOST');
+      a.tr.send({ t: 'next' });
+    }
+    const start = await a.waitFor('start');
+    await b.waitFor('start');
+    assert.deepEqual(start.series, { game, of: 2 });
+    assert.equal(start.match.gameId === 'peaks' && start.match.setup.layout.id, `series-golf-${game}`);
+    assert.equal(start.match.gameId === 'peaks' && start.match.rules.time.limitSec, w.room.settings!.timeSec - (game - 1) * 10);
+    matches.push(start.matchId);
+    await sleep(start.startsInMs + 50);
+    a.act({ type: 'forfeit' });
+    b.act({ type: 'forfeit' });
+    const end = await a.waitFor('end');
+    assert.equal(end.series?.game, game);
+    assert.equal(end.series?.final, game === 2);
+  }
+  assert.notEqual(matches[0], matches[1]);
+  for (const id of matches) {
+    let rec: any = null;
+    for (let i = 0; i < 30 && !rec?.verified; i++) {
+      await sleep(100);
+      rec = await (await fetch(`http://127.0.0.1:${HTTP_PORT}/matches/${id}`)).json();
+    }
+    assert.equal(rec.verified, true, `partija ${id} verifikovana`);
+  }
+  await roomA.leave();
+  await roomB.leave();
+});
+
 test('brzi Spin Yamb meč: dva igrača u istoj sobi, automatski start', async () => {
   const [g1, g2, g3] = [await guest(), await guest(), await guest()];
   const r1 = await client().joinOrCreate(ONLINE_ROOM, { gameId: 'spinyamb', mode: 'quick', accessToken: g1.token });

@@ -199,9 +199,44 @@ export function validateLayoutStructure(tiles: readonly PeaksTile[]): string[] {
     return cyc;
   };
   if (tiles.some((t) => visit(t.id))) errors.push('Ciklus u pokrivanju pločica');
+  else errors.push(...keyDeadlocks(tiles, byId));
 
   if (!tiles.some((t) => t.coveredBy.length === 0)) errors.push('Nijedna pločica nije slobodna na početku');
   return errors;
+}
+
+/**
+ * Ključ ne smije biti, ni posredno, ispod karte koju sam otključava (PLAN A13.4): karta zavisi od onih koje je pokrivaju
+ * i od svog ključa, pa ciklus u tim zavisnostima znači da se partija ne može završiti (i dva ključa koji drže jedan drugog).
+ */
+function keyDeadlocks(tiles: readonly PeaksTile[], byId: Map<string, PeaksTile>): string[] {
+  if (!tiles.some((t) => t.lockedByKey)) return [];
+  const deps = (t: PeaksTile) => (t.lockedByKey ? [...t.coveredBy, t.lockedByKey] : t.coveredBy);
+  const state = new Map<string, 0 | 1 | 2>();
+  const stack: string[] = [];
+  let found: string[] | null = null;
+  const visit = (id: string): boolean => {
+    const s = state.get(id);
+    if (s === 1) {
+      found = stack.slice(stack.indexOf(id));
+      return true;
+    }
+    if (s === 2) return false;
+    state.set(id, 1);
+    stack.push(id);
+    const t = byId.get(id);
+    const cyc = !!t && deps(t).some(visit);
+    stack.pop();
+    state.set(id, 2);
+    return cyc;
+  };
+  for (const t of tiles) {
+    if (visit(t.id)) {
+      const keys = [...new Set((found ?? []).filter((id) => byId.get(id)?.kind === 'key'))];
+      return [`Ključ ${keys.join(', ')} je (posredno) ispod karte koju otključava: partija se ne može završiti`];
+    }
+  }
+  return [];
 }
 
 /** Mahjong: najviše pločica u setu (PLAN A1.10). */
