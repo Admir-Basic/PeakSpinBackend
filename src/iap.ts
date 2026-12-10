@@ -5,6 +5,7 @@ import { z } from 'zod';
 import type { TokenService } from './auth/tokens';
 import { Prisma, type Db } from './db';
 import { extendUnlimited } from './energy';
+import { normCountry } from './geo';
 import { currentRewardRules, hasTheme, walletOf, type Wallet } from './rewards';
 
 /**
@@ -30,7 +31,7 @@ export class IapService {
    * (tada se samo osigura noAds). Nepoznat igrač: null.
    */
   async grant(playerId: string, productId: string, transactionId: string, paid: Paid = {}): Promise<{ granted: boolean; wallet: Wallet } | null> {
-    const player = await this.db.player.findUnique({ where: { id: playerId }, select: { id: true } });
+    const player = await this.db.player.findUnique({ where: { id: playerId }, select: { id: true, country: true } });
     if (!player) return null;
     const found = storeProductById(econ(), productId);
     if (!found) {
@@ -40,7 +41,7 @@ export class IapService {
     const { key, product } = found;
     // novac (statistika u dashboardu): upiše se i kad proizvod "jednom po nalogu" ne da ništa novo
     await this.db.purchase.createMany({
-      data: [{ transactionId, playerId, productId, productKey: key, store: paid.store ?? (transactionId.startsWith('dev:') ? 'test' : 'unknown'), sandbox: paid.sandbox ?? transactionId.startsWith('dev:'), priceUsd: paid.priceUsd ?? null, price: paid.price ?? null, currency: paid.currency ?? null }],
+      data: [{ transactionId, playerId, productId, productKey: key, store: paid.store ?? (transactionId.startsWith('dev:') ? 'test' : 'unknown'), sandbox: paid.sandbox ?? transactionId.startsWith('dev:'), priceUsd: paid.priceUsd ?? null, price: paid.price ?? null, currency: paid.currency ?? null, country: normCountry(paid.country) ?? player.country }],
       skipDuplicates: true,
     });
     let granted = false;
@@ -148,6 +149,7 @@ export class IapService {
         priceUsd: typeof event.price === 'number' ? event.price : undefined,
         price: typeof event.price_in_purchased_currency === 'number' ? event.price_in_purchased_currency : undefined,
         currency: event.currency,
+        country: event.country_code,
       };
       return (await this.grant(playerId, event.product_id, tx, paid))?.granted ? 'granted' : 'ignored';
     }
@@ -188,6 +190,8 @@ export interface RcEvent {
   currency?: string;
   store?: string;
   environment?: string;
+  /** ISO alpha-2 zemlja kupca (zadnja poznata lokacija u RevenueCatu) */
+  country_code?: string;
 }
 
 /** Plaćeno (iz webhooka); "Vrati kupovine" cijenu ne zna. */
@@ -197,6 +201,8 @@ export interface Paid {
   priceUsd?: number;
   price?: number;
   currency?: string;
+  /** PLAN A14.3: država kupca; bez nje država igrača */
+  country?: string;
 }
 
 export async function iapRoutes(app: FastifyInstance, iap: IapService, tokens: TokenService, opts: { webhookAuth?: string; devRewards: boolean }) {

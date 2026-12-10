@@ -121,6 +121,46 @@ export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   themePackAll: product('peakspin_theme_pack_all', { themes: ['ice', 'forge', 'spring', 'sailor', 'forest', 'gold', 'clock', 'storm', 'desert', 'fire', 'festival', 'royal', 'autumn', 'night'], oncePerAccount: true }),
 };
 
+/**
+ * Planirane cijene u eurima (2026-12-09, Admir): upisuju se u Play Console i App Store Connect pod istim `productId`.
+ * Aplikacija ih prikazuje samo dok store nije podešen (testna faza); poslije piše cijena iz stora u valuti igrača.
+ * Pravilo: 1 € ≈ 1.000 🪙, a kupovina za novac nikad nije lošija od kupovine istog za kupljene coinse.
+ */
+export const PLANNED_STORE_PRICES_EUR: Record<StoreProductKey, number> = {
+  coinsSmall: 0.99,
+  coinsMedium: 2.49,
+  coinsLarge: 6.99,
+  energy10: 0.99,
+  energy30: 2.49,
+  unlimited1h: 0.99,
+  unlimited1d: 1.99,
+  unlimited30d: 7.99,
+  unlimitedForever: 19.99,
+  hints5: 0.99,
+  hints15: 1.99,
+  hints40: 3.99,
+  noAds: 3.99,
+  starter: 4.99,
+  themeIce: 1.99,
+  themeForge: 1.99,
+  themeSpring: 1.99,
+  themeSailor: 1.99,
+  themeForest: 1.99,
+  themeGold: 1.99,
+  themeClock: 1.99,
+  themeStorm: 1.99,
+  themeDesert: 1.99,
+  themeFire: 1.99,
+  themeFestival: 1.99,
+  themeRoyal: 1.99,
+  themeAutumn: 1.99,
+  themeNight: 2.99,
+  themePackSeasons: 4.99,
+  themePackJourney: 4.99,
+  themePackSplendor: 4.99,
+  themePackAll: 12.99,
+};
+
 /** "Zauvijek" se upiše kao datum daleko u budućnosti; sve preko 10 godina telefon prikazuje kao zauvijek. */
 export const UNLIMITED_FOREVER_UNTIL = Date.UTC(9999, 11, 31);
 export const isUnlimitedForever = (msLeft: number | null) => msLeft !== null && msLeft > 10 * 365 * 24 * 3600_000;
@@ -156,7 +196,7 @@ export const EconomyRulesSchema = z
         energy1: shopItem('Prodavnica paket ⚡', 'Shop ⚡ pack'),
         energyRefill: shopItem('Prodavnica dopuna ⚡', 'Shop energy refill'),
         hints3: shopItem('Prodavnica paket 💡', 'Shop hint pack'),
-        unlimited1h: shopItem('Prodavnica neograničena ⚡', 'Shop unlimited ⚡').default({ coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60, nameChanges: 0, boosters: NO_BOOSTERS }),
+        unlimited1h: shopItem('Prodavnica neograničena ⚡', 'Shop unlimited ⚡').default({ coins: 800, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60, nameChanges: 0, boosters: NO_BOOSTERS }),
         nameChange: shopItem('Prodavnica promjena imena', 'Shop name change').default({ coins: 1500, energy: 0, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 1, boosters: NO_BOOSTERS }),
         /** boosteri (PLAN A10): po 3 za coinse */
         boostTime: shopItem('Prodavnica 3 × ⏱', 'Shop 3 × ⏱').default(DEFAULT_SHOP_BOOSTERS.boostTime),
@@ -279,10 +319,11 @@ export const DEFAULT_ECONOMY_RULES: EconomyRules = {
   onlineCost: 5,
   onlineWinnerRefund: true,
   shop: {
-    energy1: { coins: 80, energy: 5, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 0, boosters: NO_BOOSTERS },
-    energyRefill: { coins: 300, energy: 0, hints: 0, refill: true, unlimitedMinutes: 0, nameChanges: 0, boosters: NO_BOOSTERS },
-    hints3: { coins: 250, energy: 0, hints: 3, refill: false, unlimitedMinutes: 0, nameChanges: 0, boosters: NO_BOOSTERS },
-    unlimited1h: { coins: 600, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60, nameChanges: 0, boosters: NO_BOOSTERS },
+    // cijene za coinse usklađene sa storom 2026-12-09 (1 € ≈ 1.000 🪙): 5 ⚡ 80 → 100, dopuna 300 → 400, 3 💡 250 → 400, 1 sat ∞ 600 → 800
+    energy1: { coins: 100, energy: 5, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 0, boosters: NO_BOOSTERS },
+    energyRefill: { coins: 400, energy: 0, hints: 0, refill: true, unlimitedMinutes: 0, nameChanges: 0, boosters: NO_BOOSTERS },
+    hints3: { coins: 400, energy: 0, hints: 3, refill: false, unlimitedMinutes: 0, nameChanges: 0, boosters: NO_BOOSTERS },
+    unlimited1h: { coins: 800, energy: 0, hints: 0, refill: false, unlimitedMinutes: 60, nameChanges: 0, boosters: NO_BOOSTERS },
     nameChange: { coins: 1500, energy: 0, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 1, boosters: NO_BOOSTERS },
     ...DEFAULT_SHOP_BOOSTERS,
   },

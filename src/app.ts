@@ -3,7 +3,7 @@ import { Server, LocalDriver, LocalPresence, matchMaker } from '@colyseus/core';
 import { WebSocketTransport } from '@colyseus/ws-transport';
 import { ONLINE_ROOM, verifyMatch } from '@peakspin/net';
 import { MatchSetupSchema, WireActionSchema } from '@peakspin/protocol';
-import Fastify from 'fastify';
+import Fastify, { type FastifyServerOptions } from 'fastify';
 import { z } from 'zod';
 import { authRoutes } from './auth/routes';
 import { appleVerifier, googleVerifier, type IdTokenVerifier } from './auth/idtoken';
@@ -16,6 +16,8 @@ import { AdService, adRoutes, admobKeys, type KeyProvider } from './ads';
 import { IapService, iapRoutes } from './iap';
 import { economyAdminRoutes } from './economy-admin';
 import { ActivityService, activityAdminRoutes, activityRoutes } from './activity';
+import { AdmobReportService } from './admob-report';
+import { mmdbLookup, type GeoLookup } from './geo';
 import { SocialService, socialRoutes } from './social';
 import { LeaderboardService, RewardRulesError, RewardService, leaderboardRoutes } from './rewards';
 import { SoloService, soloRoutes } from './solo';
@@ -52,7 +54,18 @@ const LanUploadSchema = z.object({
  */
 export async function createServer(
   over: Partial<ServerConfig> = {},
-  deps: { db?: Db; mailer?: Mailer; contactNotifier?: ContactNotifier; verifiers?: { google: IdTokenVerifier; apple: IdTokenVerifier }; admobKeys?: KeyProvider; themeAssetsDir?: string } = {},
+  deps: {
+    db?: Db;
+    mailer?: Mailer;
+    contactNotifier?: ContactNotifier;
+    verifiers?: { google: IdTokenVerifier; apple: IdTokenVerifier };
+    admobKeys?: KeyProvider;
+    themeAssetsDir?: string;
+    /** PLAN A14.1: država iz IP-a (testovi ubace svoju; inače MMDB fajl) */
+    geo?: GeoLookup;
+    /** PLAN A14.2: fetch za AdMob API (testovi) */
+    admobFetch?: typeof fetch;
+  } = {},
 ) {
   const config = defaultConfig(over);
   const db = deps.db ?? createPrisma(config.databaseUrl);
@@ -77,7 +90,9 @@ export async function createServer(
   const game = new Server({ transport: new WebSocketTransport(), presence: new LocalPresence(), driver: new LocalDriver(), greet: false, gracefullyShutdown: false });
   game.define(ONLINE_ROOM, RaceRoom).filterBy(['gameId', 'mode', 'variant']);
 
-  const http = Fastify({ logger: false, bodyLimit: 2 * 1024 * 1024 });
+  // trustProxy (PLAN A14.1): iza nginxa req.ip = IP igrača (X-Forwarded-For), za državu i limite po IP-u
+  const httpOptions: FastifyServerOptions = { logger: false, bodyLimit: 2 * 1024 * 1024, trustProxy: config.trustProxy };
+  const http = Fastify(httpOptions);
   await http.register(cors, { origin: true });
 
   http.get('/health', async () => {
@@ -98,7 +113,9 @@ export async function createServer(
   campaign.activity = activity;
   // stari zapisi napretka: koji ciljevi su ispunjeni (jednom, u pozadini)
   void campaign.backfillGoals().then((n) => n && http.log.info(`kampanja: ispunjeni ciljevi dopunjeni za ${n} zapisa`)).catch(() => {});
-  await activityRoutes(http, activity, tokens);
+  await activityRoutes(http, activity, tokens, { geo: deps.geo ?? mmdbLookup(config.geoDbPath), geoHeader: config.geoHeader });
+  // PLAN A14.2: službeni AdMob izvještaj (samo kad su podešeni ADMOB_* ključevi)
+  const admobReport = new AdmobReportService(db, config.admobReport, deps.admobFetch);
   await campaignRoutes(http, campaign, tokens);
   await energyRoutes(http, energy, tokens);
   // PLAN A9.3 / A9.4: nagrađene reklame (AdMob SSV) i kupovine u storu (RevenueCat)
@@ -282,10 +299,16 @@ export async function createServer(
     // ekonomija (PLAN A9 faza 4): igrači, istorija, poklon, statistika
     await economyAdminRoutes(admin, db, ads);
     // statistika (pregled, igrači): aktivnost, partije, web, reklame i kupovine
-    await activityAdminRoutes(admin, activity, content, async () => {
-      const rooms = await matchMaker.query({ name: ONLINE_ROOM });
-      return { rooms: rooms.length, players: rooms.reduce((n, r) => n + r.clients, 0) };
-    });
+    await activityAdminRoutes(
+      admin,
+      activity,
+      content,
+      async () => {
+        const rooms = await matchMaker.query({ name: ONLINE_ROOM });
+        return { rooms: rooms.length, players: rooms.reduce((n, r) => n + r.clients, 0) };
+      },
+      admobReport,
+    );
     // pravila nagrada (forma iz packages/docs/schema/rewards.schema.json)
     admin.get('/rewards', async () => rewards.load());
     admin.put('/rewards', async (req, reply) => {
@@ -313,12 +336,15 @@ export async function createServer(
     seasons,
     game,
     http,
+    admobReport,
     async listen() {
       await game.listen(config.gamePort, config.host);
       await http.listen({ port: config.httpPort, host: config.host });
+      admobReport.start();
       return { gamePort: config.gamePort, httpPort: config.httpPort };
     },
     async close() {
+      admobReport.stop();
       await http.close();
       await game.gracefullyShutdown(false);
       if (!deps.db) await db.$disconnect();

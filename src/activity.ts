@@ -1,12 +1,14 @@
 import { CampaignGameSchema, peaksBoard, type CampaignGame, type PeaksVariant } from '@peakspin/rules-schema';
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { TokenService } from './auth/tokens';
 import { displayName } from './auth/tokens';
 import { RateLimiter } from './contact';
 import type { ContentStore } from './content';
+import type { AdmobReportService } from './admob-report';
 import { Prisma, table, type Db } from './db';
+import { normCountry, type GeoLookup } from './geo';
 import { walletOf } from './rewards';
 
 /**
@@ -43,22 +45,40 @@ export class ActivityService {
     private readonly secret: string,
   ) {}
 
-  /** Aplikacija se javila: start / povratak u prvi plan (`open`) ili puls dok je otvorena. */
-  async hello(playerId: string, h: { platform?: string; appVersion?: string; open?: boolean }, now = new Date()) {
+  /**
+   * Aplikacija se javila: start / povratak u prvi plan (`open`) ili puls dok je otvorena. `country` (PLAN A14.1) je
+   * država iz IP adrese ili regije telefona (ruta je odredi); null = ostaje zadnja poznata.
+   */
+  async hello(playerId: string, h: { platform?: string; appVersion?: string; open?: boolean }, country: string | null = null, now = new Date()) {
     const platform = h.platform && (PLATFORMS as readonly string[]).includes(h.platform) ? h.platform : undefined;
     const appVersion = h.appVersion?.slice(0, 20);
-    const p = await this.db.player.update({ where: { id: playerId }, data: { lastSeenAt: now, ...(platform ? { platform } : {}), ...(appVersion ? { appVersion } : {}) } }).catch(() => null);
+    const p = await this.db.player
+      .update({ where: { id: playerId }, data: { lastSeenAt: now, ...(platform ? { platform } : {}), ...(appVersion ? { appVersion } : {}), ...(country ? { country } : {}) } })
+      .catch(() => null);
     if (!p) return false;
-    await this.touch(playerId, now, h.open ? 1 : 0, platform ?? p.platform ?? undefined);
+    await this.touch(playerId, now, h.open ? 1 : 0, platform ?? p.platform ?? undefined, country ?? p.country ?? undefined);
     return true;
   }
 
-  private touch(playerId: string, now: Date, opens: number, platform?: string) {
+  private touch(playerId: string, now: Date, opens: number, platform?: string, country?: string) {
     const day = dayOf(now);
     return this.db.playerDay.upsert({
       where: { playerId_day: { playerId, day } },
-      create: { playerId, day, opens, platform, firstAt: now, lastAt: now },
-      update: { opens: { increment: opens }, lastAt: now, ...(platform ? { platform } : {}) },
+      create: { playerId, day, opens, platform, country, firstAt: now, lastAt: now },
+      update: { opens: { increment: opens }, lastAt: now, ...(platform ? { platform } : {}), ...(country ? { country } : {}) },
+    });
+  }
+
+  /**
+   * PLAN A14.2: zarada jednog prikaza reklame (AdMob "paid" događaj iz aplikacije), sabrano po igraču, danu, vrsti i
+   * valuti. Procjena za statistiku; nagrade za reklame idu samo preko SSV.
+   */
+  async adPaid(playerId: string, e: { format: AdFormat; currency: string; micros: number }, now = new Date()) {
+    const day = dayOf(now);
+    await this.db.adRevenueDay.upsert({
+      where: { playerId_day_format_currency: { playerId, day, format: e.format, currency: e.currency } },
+      create: { playerId, day, format: e.format, currency: e.currency, micros: BigInt(e.micros), impressions: 1 },
+      update: { micros: { increment: BigInt(e.micros) }, impressions: { increment: 1 } },
     });
   }
 
@@ -98,6 +118,16 @@ export class ActivityService {
       FROM ${T('Purchase')} WHERE at >= ${sinceAt} ${P} GROUP BY 1 ORDER BY 3 DESC, 2 DESC`;
     const payers = await db.$queryRaw<{ n: number }[]>`
       SELECT count(DISTINCT "playerId")::int AS n FROM ${T('Purchase')} WHERE at >= ${sinceAt} AND NOT sandbox AND store <> 'test' AND "refundedAt" IS NULL ${P}`;
+    // PLAN A14.2: zarada po prikazu (procjena iz aplikacije) i službeni AdMob izvještaj (samo ukupno, nije po igraču)
+    const est = await db.$queryRaw<{ format: string; currency: string; micros: number; impressions: number; players: number }[]>`
+      SELECT format, currency, coalesce(sum(micros), 0)::float AS micros, coalesce(sum(impressions), 0)::int AS impressions, count(DISTINCT "playerId")::int AS players
+      FROM ${T('AdRevenueDay')} WHERE day >= ${since} ${P} GROUP BY format, currency`;
+    const rep = playerId
+      ? []
+      : await db.$queryRaw<{ format: string; currency: string; micros: number; impressions: number; requests: number; matched: number; clicks: number }[]>`
+      SELECT format, currency, coalesce(sum("earningsMicros"), 0)::float AS micros, coalesce(sum(impressions), 0)::int AS impressions,
+        coalesce(sum(requests), 0)::int AS requests, coalesce(sum(matched), 0)::int AS matched, coalesce(sum(clicks), 0)::int AS clicks
+      FROM ${T('AdmobReportDay')} WHERE day >= ${since} GROUP BY format, currency`;
     const sum = <R,>(rows: R[], f: (r: R) => number) => rows.reduce((n, r) => n + f(r), 0);
     const round = (x: number) => Math.round(x * 100) / 100;
     return {
@@ -107,6 +137,8 @@ export class ActivityService {
         rewardedPlayers: Math.max(0, ...ads.map((a) => a.players)),
         interstitials: inter[0]?.n ?? 0,
         interstitialPlayers: inter[0]?.players ?? 0,
+        revenue: adRevenueSummary(est),
+        admob: playerId ? null : admobSummary(rep),
       },
       shop: { items: shop, purchases: sum(shop, (r) => r.n), coins: sum(shop, (r) => r.coins) },
       iap: {
@@ -240,6 +272,11 @@ export class ActivityService {
       SELECT to_char("createdAt", 'YYYY-MM-DD') AS day, count(*)::int AS n FROM ${T('RewardLedger')} WHERE source IN ('ad', 'ad-double') AND "createdAt" >= ${sinceAt} GROUP BY 1`;
     const interByDay = await db.$queryRaw<{ day: string; n: number }[]>`
       SELECT day, sum(interstitials)::int AS n FROM ${T('PlayerDay')} WHERE day >= ${since} GROUP BY day`;
+    const adCurrency = await this.adCurrency(since);
+    const adRevByDay = await db.$queryRaw<{ day: string; micros: number }[]>`
+      SELECT day, coalesce(sum(micros), 0)::float AS micros FROM ${T('AdRevenueDay')} WHERE day >= ${since} AND currency = ${adCurrency} GROUP BY day`;
+    const admobByDay = await db.$queryRaw<{ day: string; micros: number }[]>`
+      SELECT day, coalesce(sum("earningsMicros"), 0)::float AS micros FROM ${T('AdmobReportDay')} WHERE day >= ${since} AND currency = ${adCurrency} GROUP BY day`;
 
     const series = Array.from({ length: days }, (_, i) => {
       const day = daysAgo(now, days - 1 - i);
@@ -251,6 +288,8 @@ export class ActivityService {
         purchases: revenueByDay.find((r) => r.day === day)?.n ?? 0,
         rewardedAds: adsByDay.find((r) => r.day === day)?.n ?? 0,
         interstitials: interByDay.find((r) => r.day === day)?.n ?? 0,
+        adEarnings: money2((adRevByDay.find((r) => r.day === day)?.micros ?? 0) / 1e6),
+        admobEarnings: admobByDay.some((r) => r.day === day) ? money2((admobByDay.find((r) => r.day === day)?.micros ?? 0) / 1e6) : null,
       };
     });
 
@@ -298,10 +337,112 @@ export class ActivityService {
       web: { views: series.reduce((n, d) => n + d.webViews, 0), visitors: series.reduce((n, d) => n + d.webVisitors, 0), pages, referrers },
       money,
       shop: await this.shopFunnel(sinceAt, money),
+      adCurrency,
+      countries: await this.countryTop(since),
     };
   }
 
-  async players(q: { search?: string; sort?: string; page?: number; platform?: string }, now = new Date()) {
+  /** Valuta zarade od reklama (AdMob nalog ima jednu; ako ih ima više, ona sa najviše prikaza). */
+  private async adCurrency(since: string) {
+    const T = (n: string) => table(this.db, n);
+    const r = await this.db.$queryRaw<{ currency: string }[]>`
+      SELECT currency FROM (
+        SELECT currency, sum(impressions) AS n FROM ${T('AdmobReportDay')} WHERE day >= ${since} GROUP BY currency
+        UNION ALL SELECT currency, sum(impressions) AS n FROM ${T('AdRevenueDay')} WHERE day >= ${since} GROUP BY currency
+      ) x GROUP BY currency ORDER BY sum(n) DESC LIMIT 1`;
+    return r[0]?.currency ?? 'USD';
+  }
+
+  /** Pregled: 5 država sa najviše aktivnih u periodu (cijela tabela je na stranici Države). */
+  private async countryTop(since: string) {
+    const T = (n: string) => table(this.db, n);
+    const rows = await this.db.$queryRaw<{ country: string | null; n: number }[]>`
+      SELECT coalesce(d.country, p.country) AS country, count(DISTINCT d."playerId")::int AS n
+      FROM ${T('PlayerDay')} d JOIN ${T('Player')} p ON p.id = d."playerId" WHERE d.day >= ${since} GROUP BY 1 ORDER BY 2 DESC`;
+    return { top: rows.filter((r) => r.country).slice(0, 5).map((r) => ({ country: r.country!, active: r.n })), count: rows.filter((r) => r.country).length, unknown: rows.find((r) => !r.country)?.n ?? 0 };
+  }
+
+  /**
+   * PLAN A14.4: sve po državi za mapu u dashboardu. Država aktivnosti je država tog dana (`PlayerDay.country`, inače
+   * zadnja poznata igrača); igrači, neaktivni i novi po zadnjoj poznatoj državi; kupovine po državi kupca.
+   * `country: null` = nepoznata država (stari zapisi, lokalna mreža).
+   */
+  async countries(days: number, now = new Date()) {
+    const db = this.db;
+    const T = (n: string) => table(db, n);
+    const today = dayOf(now);
+    const since = daysAgo(now, days - 1);
+    const sinceAt = new Date(`${since}T00:00:00.000Z`);
+    const monthAgo = new Date(now.getTime() - 30 * 86_400_000);
+    const adCurrency = await this.adCurrency(since);
+    const players = await db.$queryRaw<{ country: string | null; total: number; inactive: number; newPlayers: number; registered: number }[]>`
+      SELECT p.country, count(*)::int AS total, count(*) FILTER (WHERE p."lastSeenAt" < ${monthAgo})::int AS inactive,
+        count(*) FILTER (WHERE p."createdAt" >= ${sinceAt})::int AS "newPlayers",
+        count(*) FILTER (WHERE EXISTS (SELECT 1 FROM ${T('Identity')} i WHERE i."playerId" = p.id))::int AS registered
+      FROM ${T('Player')} p GROUP BY p.country`;
+    const active = await db.$queryRaw<{ country: string | null; today: number; week: number; month: number; period: number; opens: number }[]>`
+      SELECT coalesce(d.country, p.country) AS country,
+        count(DISTINCT d."playerId") FILTER (WHERE d.day = ${today})::int AS today,
+        count(DISTINCT d."playerId") FILTER (WHERE d.day >= ${daysAgo(now, 6)})::int AS week,
+        count(DISTINCT d."playerId") FILTER (WHERE d.day >= ${daysAgo(now, 29)})::int AS month,
+        count(DISTINCT d."playerId") FILTER (WHERE d.day >= ${since})::int AS period,
+        coalesce(sum(d.opens) FILTER (WHERE d.day >= ${since}), 0)::int AS opens
+      FROM ${T('PlayerDay')} d JOIN ${T('Player')} p ON p.id = d."playerId"
+      WHERE d.day >= ${daysAgo(now, Math.max(days, 30) - 1)} GROUP BY 1`;
+    const games = await db.$queryRaw<{ country: string | null; n: number }[]>`
+      SELECT coalesce(d.country, p.country) AS country, count(*)::int AS n
+      FROM ${T('GamePlay')} g JOIN ${T('Player')} p ON p.id = g."playerId"
+      LEFT JOIN ${T('PlayerDay')} d ON d."playerId" = g."playerId" AND d.day = to_char(g.at, 'YYYY-MM-DD')
+      WHERE g.at >= ${sinceAt} GROUP BY 1`;
+    const iap = await db.$queryRaw<{ country: string | null; usd: number; n: number; payers: number }[]>`
+      SELECT coalesce(u.country, p.country) AS country, coalesce(sum(u."priceUsd"), 0)::float AS usd, count(*)::int AS n, count(DISTINCT u."playerId")::int AS payers
+      FROM ${T('Purchase')} u JOIN ${T('Player')} p ON p.id = u."playerId"
+      WHERE u.at >= ${sinceAt} AND NOT u.sandbox AND u.store <> 'test' AND u."refundedAt" IS NULL GROUP BY 1`;
+    const ads = await db.$queryRaw<{ country: string | null; micros: number; impressions: number }[]>`
+      SELECT coalesce(d.country, p.country) AS country, coalesce(sum(a.micros), 0)::float AS micros, coalesce(sum(a.impressions), 0)::int AS impressions
+      FROM ${T('AdRevenueDay')} a JOIN ${T('Player')} p ON p.id = a."playerId"
+      LEFT JOIN ${T('PlayerDay')} d ON d."playerId" = a."playerId" AND d.day = a.day
+      WHERE a.day >= ${since} AND a.currency = ${adCurrency} GROUP BY 1`;
+    const admob = await db.$queryRaw<{ country: string; micros: number; impressions: number }[]>`
+      SELECT country, coalesce(sum("earningsMicros"), 0)::float AS micros, coalesce(sum(impressions), 0)::int AS impressions
+      FROM ${T('AdmobReportDay')} WHERE day >= ${since} AND currency = ${adCurrency} GROUP BY country`;
+
+    const keys = new Set<string | null>([...players, ...active, ...games, ...iap, ...ads].map((r) => r.country));
+    for (const r of admob) keys.add(r.country || null);
+    const by = <R extends { country: string | null }>(rows: R[], c: string | null) => rows.find((r) => (r.country || null) === c);
+    const rows = [...keys].map((c) => {
+      const pl = by(players, c);
+      const ac = by(active, c);
+      const ad = by(ads, c);
+      const am = admob.find((r) => (r.country || null) === c);
+      const ip = by(iap, c);
+      return {
+        country: c,
+        players: pl?.total ?? 0,
+        registered: pl?.registered ?? 0,
+        inactive: pl?.inactive ?? 0,
+        newPlayers: pl?.newPlayers ?? 0,
+        activeToday: ac?.today ?? 0,
+        activeWeek: ac?.week ?? 0,
+        activeMonth: ac?.month ?? 0,
+        activePeriod: ac?.period ?? 0,
+        opens: ac?.opens ?? 0,
+        games: by(games, c)?.n ?? 0,
+        iapUsd: money2(ip?.usd ?? 0),
+        purchases: ip?.n ?? 0,
+        payers: ip?.payers ?? 0,
+        // reklame na 4 decimale: jedan prikaz je djelić centa, pa zaokruživanje po državi ne smije pojesti zbir
+        adEarnings: money4((ad?.micros ?? 0) / 1e6),
+        adImpressions: ad?.impressions ?? 0,
+        admobEarnings: am ? money4(am.micros / 1e6) : null,
+        admobImpressions: am?.impressions ?? null,
+      };
+    });
+    rows.sort((a, b) => b.activePeriod - a.activePeriod || b.players - a.players);
+    return { days, adCurrency, hasAdmob: admob.length > 0, countries: rows };
+  }
+
+  async players(q: { search?: string; sort?: string; page?: number; platform?: string; country?: string }, now = new Date()) {
     const db = this.db;
     const T = (n: string) => table(db, n);
     const since = daysAgo(now, 29);
@@ -312,6 +453,8 @@ export class ActivityService {
     if (s) where.push(num ? Prisma.sql`p."guestNumber" = ${Number(num[2])}` : z.uuid().safeParse(s).success ? Prisma.sql`p.id = ${s}::uuid` : Prisma.sql`p.nickname ILIKE ${`%${s.replace(/[%_\\]/g, '\\$&')}%`}`);
     if (q.platform === 'android' || q.platform === 'ios') where.push(Prisma.sql`p.platform = ${q.platform}`);
     if (q.platform === 'unknown') where.push(Prisma.sql`p.platform IS NULL`);
+    if (q.country === 'unknown') where.push(Prisma.sql`p.country IS NULL`);
+    else if (q.country && /^[A-Z]{2}$/.test(q.country)) where.push(Prisma.sql`p.country = ${q.country}`);
     const W = where.length ? Prisma.sql`WHERE ${Prisma.join(where, ' AND ')}` : Prisma.empty;
     const order =
       q.sort === 'active'
@@ -330,9 +473,9 @@ export class ActivityService {
     const size = 50;
     const page = Math.max(0, Math.trunc(q.page ?? 0));
     const rows = await db.$queryRaw<
-      { id: string; guestNumber: number; nickname: string | null; createdAt: Date; lastSeenAt: Date; platform: string | null; appVersion: string | null; coins: number; xp: number; activeDays: number; opens: number; games: number; registered: boolean; spentUsd: number; ads: number; noAds: boolean }[]
+      { id: string; guestNumber: number; nickname: string | null; createdAt: Date; lastSeenAt: Date; platform: string | null; appVersion: string | null; country: string | null; coins: number; xp: number; activeDays: number; opens: number; games: number; registered: boolean; spentUsd: number; ads: number; noAds: boolean }[]
     >`
-      SELECT p.id, p."guestNumber", p.nickname, p."createdAt", p."lastSeenAt", p.platform, p."appVersion", p.coins, p.xp,
+      SELECT p.id, p."guestNumber", p.nickname, p."createdAt", p."lastSeenAt", p.platform, p."appVersion", p.country, p.coins, p.xp,
         coalesce(d.days, 0)::int AS "activeDays", coalesce(d.opens, 0)::int AS opens,
         (SELECT count(*)::int FROM ${T('GamePlay')} g WHERE g."playerId" = p.id AND g.at >= ${sinceAt}) AS games,
         EXISTS (SELECT 1 FROM ${T('Identity')} i WHERE i."playerId" = p.id) AS registered,
@@ -356,6 +499,7 @@ export class ActivityService {
         registered: p.registered,
         platform: p.platform,
         appVersion: p.appVersion,
+        country: p.country,
         createdAt: p.createdAt.toISOString(),
         lastSeenAt: p.lastSeenAt.toISOString(),
         activeDays: p.activeDays,
@@ -427,6 +571,7 @@ export class ActivityService {
       nickname: p.nickname,
       platform: p.platform,
       appVersion: p.appVersion,
+      country: p.country,
       createdAt: p.createdAt.toISOString(),
       lastSeenAt: p.lastSeenAt.toISOString(),
       identities: p.identities.map((i) => ({ provider: i.provider, email: i.email })),
@@ -439,7 +584,7 @@ export class ActivityService {
         activeDays90: days.length,
         // prosječan razmak između aktivnih dana (dani), null = manje od dva dana
         avgGapDays: activeDates.length > 1 ? Math.round(((Date.parse(activeDates.at(-1)!) - Date.parse(activeDates[0]!)) / 86_400_000 / (activeDates.length - 1)) * 10) / 10 : null,
-        days: days.map((d) => ({ day: d.day, opens: d.opens, interstitials: d.interstitials, firstAt: d.firstAt.toISOString(), lastAt: d.lastAt.toISOString(), platform: d.platform })),
+        days: days.map((d) => ({ day: d.day, opens: d.opens, interstitials: d.interstitials, firstAt: d.firstAt.toISOString(), lastAt: d.lastAt.toISOString(), platform: d.platform, country: d.country })),
         hoursUtc: Array.from({ length: 24 }, (_, h) => hours.find((r) => r.h === h)?.n ?? 0),
       },
       games: byGame.map((r) => ({ ...r, last: r.last.toISOString() })),
@@ -452,10 +597,55 @@ export class ActivityService {
         allTime: moneyAll,
         last30: money30,
         shop,
-        purchases: purchases.map((u) => ({ transactionId: u.transactionId, product: u.productKey, store: u.store, sandbox: u.sandbox, priceUsd: u.priceUsd, price: u.price, currency: u.currency, at: u.at.toISOString(), refundedAt: u.refundedAt?.toISOString() ?? null })),
+        purchases: purchases.map((u) => ({ transactionId: u.transactionId, product: u.productKey, store: u.store, sandbox: u.sandbox, priceUsd: u.priceUsd, price: u.price, currency: u.currency, country: u.country, at: u.at.toISOString(), refundedAt: u.refundedAt?.toISOString() ?? null })),
       },
     };
   }
+}
+
+export const AD_FORMATS = ['rewarded', 'interstitial'] as const;
+export type AdFormat = (typeof AD_FORMATS)[number];
+
+const money2 = (x: number) => Math.round(x * 100) / 100;
+const money4 = (x: number) => Math.round(x * 10_000) / 10_000;
+
+/** Zarada po prikazu (procjena iz aplikacije): po vrsti, u glavnoj valuti (ona sa najviše prikaza). */
+function adRevenueSummary(rows: { format: string; currency: string; micros: number; impressions: number; players: number }[]) {
+  const cur = [...rows].sort((a, b) => b.impressions - a.impressions)[0]?.currency ?? null;
+  const main = rows.filter((r) => r.currency === cur);
+  const earnings = main.reduce((n, r) => n + r.micros, 0) / 1e6;
+  const impressions = main.reduce((n, r) => n + r.impressions, 0);
+  return {
+    currency: cur,
+    earnings: money2(earnings),
+    impressions,
+    ecpm: impressions ? money2((earnings / impressions) * 1000) : null,
+    byFormat: main.map((r) => ({ format: r.format, earnings: money2(r.micros / 1e6), impressions: r.impressions, players: r.players, ecpm: r.impressions ? money2((r.micros / 1e6 / r.impressions) * 1000) : null })),
+    otherCurrencies: [...new Set(rows.filter((r) => r.currency !== cur).map((r) => r.currency))],
+  };
+}
+
+/** Službeni AdMob izvještaj: zarada, prikazi, eCPM, popunjenost, klikovi po vrsti. null = nema podataka (nije povezano). */
+function admobSummary(rows: { format: string; currency: string; micros: number; impressions: number; requests: number; matched: number; clicks: number }[]) {
+  if (!rows.length) return null;
+  const cur = [...rows].sort((a, b) => b.impressions - a.impressions)[0]!.currency;
+  const main = rows.filter((r) => r.currency === cur);
+  const sum = (f: (r: (typeof main)[number]) => number) => main.reduce((n, r) => n + f(r), 0);
+  const earnings = sum((r) => r.micros) / 1e6;
+  const impressions = sum((r) => r.impressions);
+  const requests = sum((r) => r.requests);
+  return {
+    currency: cur,
+    earnings: money2(earnings),
+    impressions,
+    requests,
+    clicks: sum((r) => r.clicks),
+    ecpm: impressions ? money2((earnings / impressions) * 1000) : null,
+    matchRate: requests ? Math.round((sum((r) => r.matched) / requests) * 1000) / 10 : null,
+    byFormat: main
+      .map((r) => ({ format: r.format, earnings: money2(r.micros / 1e6), impressions: r.impressions, requests: r.requests, clicks: r.clicks, ecpm: r.impressions ? money2((r.micros / 1e6 / r.impressions) * 1000) : null }))
+      .sort((a, b) => b.earnings - a.earnings),
+  };
 }
 
 /** Put stranice bez upita i jezika ostaje kakav jeste ("/bs/games/peaks/"); samo siguran oblik, najviše 120 znakova. */
@@ -465,11 +655,36 @@ export function normalizePath(raw: string) {
   return p.endsWith('/') || p.includes('.') ? p : `${p}/`;
 }
 
-const HelloSchema = z.object({ platform: z.string().max(20).optional(), appVersion: z.string().max(40).optional(), open: z.boolean().optional() });
+const HelloSchema = z.object({
+  platform: z.string().max(20).optional(),
+  appVersion: z.string().max(40).optional(),
+  open: z.boolean().optional(),
+  /** PLAN A14.1: regija telefona (iz jezika uređaja, npr. "BA"); koristi se samo kad IP ne da državu */
+  region: z.string().max(8).optional(),
+});
+const AdPaidSchema = z.object({
+  format: z.enum(AD_FORMATS),
+  currency: z.string().regex(/^[A-Z]{3}$/),
+  /** iznos jednog prikaza u mikro jedinicama; više od 5 jedinica po prikazu nije stvarno (odbije se) */
+  micros: z.number().int().min(0).max(5_000_000),
+  precision: z.number().int().min(0).max(3).optional(),
+});
 const HitSchema = z.object({ path: z.string().max(300), ref: z.string().max(500).optional() });
 
-export async function activityRoutes(http: FastifyInstance, activity: ActivityService, tokens: TokenService, limiter = new RateLimiter(240, 60 * 60 * 1000)) {
+export async function activityRoutes(
+  http: FastifyInstance,
+  activity: ActivityService,
+  tokens: TokenService,
+  opts: { geo?: GeoLookup; geoHeader?: string; limiter?: RateLimiter } = {},
+) {
+  const limiter = opts.limiter ?? new RateLimiter(240, 60 * 60 * 1000);
+  const adLimiter = new RateLimiter(120, 60 * 60 * 1000);
   const playerOf = async (h: string | undefined) => (await tokens.verifyAccess(h?.startsWith('Bearer ') ? h.slice(7) : null))?.sub ?? null;
+  /** PLAN A14.1: država iz zaglavlja proxyja (ako je podešeno), pa iz IP adrese, pa regija telefona. IP se ne čuva. */
+  const countryOf = (req: FastifyRequest, region?: string) => {
+    const h = opts.geoHeader ? req.headers[opts.geoHeader] : undefined;
+    return normCountry(Array.isArray(h) ? h[0] : h) ?? opts.geo?.(req.ip) ?? normCountry(region);
+  };
 
   /** Aplikacija: start, povratak u prvi plan (`open: true`) i puls svake minute dok je otvorena. */
   http.post('/hello', async (req, reply) => {
@@ -477,7 +692,18 @@ export async function activityRoutes(http: FastifyInstance, activity: ActivitySe
     if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
     const b = HelloSchema.safeParse(req.body ?? {});
     if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST' });
-    await activity.hello(id, b.data);
+    await activity.hello(id, b.data, countryOf(req, b.data.region));
+    return { ok: true };
+  });
+
+  /** PLAN A14.2: aplikacija javlja zaradu jednog prikaza reklame (AdMob "paid" događaj). Samo statistika. */
+  http.post('/ads/paid', async (req, reply) => {
+    const id = await playerOf(req.headers.authorization);
+    if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    const b = AdPaidSchema.safeParse(req.body ?? {});
+    if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST' });
+    if (!adLimiter.allow(id)) return reply.code(429).send({ error: 'TOO_MANY_REQUESTS' });
+    await activity.adPaid(id, b.data);
     return { ok: true };
   });
 
@@ -532,13 +758,26 @@ export async function activityRoutes(http: FastifyInstance, activity: ActivitySe
   });
 }
 
-export async function activityAdminRoutes(admin: FastifyInstance, activity: ActivityService, content: ContentStore, live: () => Promise<{ rooms: number; players: number }>) {
+export async function activityAdminRoutes(
+  admin: FastifyInstance,
+  activity: ActivityService,
+  content: ContentStore,
+  live: () => Promise<{ rooms: number; players: number }>,
+  admob?: AdmobReportService,
+) {
+  const daysOf = (v: unknown) => ([7, 30, 90].includes(Number(v)) ? Number(v) : 30);
   admin.get<{ Querystring: { days?: string } }>('/stats/overview', async (req) => {
-    const days = [7, 30, 90].includes(Number(req.query.days)) ? Number(req.query.days) : 30;
-    return activity.overview(days, await live().catch(() => ({ rooms: 0, players: 0 })));
+    const o = await activity.overview(daysOf(req.query.days), await live().catch(() => ({ rooms: 0, players: 0 })));
+    return { ...o, admob: admob?.status() ?? { connected: false, last: null } };
   });
-  admin.get<{ Querystring: { q?: string; sort?: string; page?: string; platform?: string } }>('/stats/players', async (req) =>
-    activity.players({ search: req.query.q, sort: req.query.sort, page: Number(req.query.page) || 0, platform: req.query.platform }),
+  admin.get<{ Querystring: { days?: string } }>('/stats/countries', async (req) => ({ ...(await activity.countries(daysOf(req.query.days))), admob: admob?.status() ?? { connected: false, last: null } }));
+  /** PLAN A14.2: odmah pročitaj AdMob izvještaj (inače server to radi sam svakih 6 sati). */
+  admin.post('/stats/admob/sync', async (_req, reply) => {
+    if (!admob?.status().connected) return reply.code(409).send({ error: 'NOT_CONFIGURED' });
+    return admob.sync();
+  });
+  admin.get<{ Querystring: { q?: string; sort?: string; page?: string; platform?: string; country?: string } }>('/stats/players', async (req) =>
+    activity.players({ search: req.query.q, sort: req.query.sort, page: Number(req.query.page) || 0, platform: req.query.platform, country: req.query.country }),
   );
   admin.get<{ Params: { id: string } }>('/stats/players/:id', async (req, reply) => {
     if (!z.uuid().safeParse(req.params.id).success) return reply.code(404).send({ error: 'NOT_FOUND' });

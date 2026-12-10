@@ -51,6 +51,8 @@ model Player {
   /// zadnja platforma i verzija aplikacije (POST /hello); null = stara aplikacija
   platform    String?
   appVersion  String?
+  /// PLAN A14.1: zadnja poznata država (ISO 3166-1 alpha-2) iz IP adrese (IP se ne čuva) ili regije telefona; null = nepoznato
+  country     String?
 
   identities    Identity[]
   refreshTokens RefreshToken[]
@@ -71,6 +73,7 @@ model Player {
   plays         GamePlay[]
   purchases     Purchase[]
   shopEvents    ShopEvent[]
+  adRevenue     AdRevenueDay[]
 }
 
 /// Način prijave vezan za igrača: email, google, apple. (provider, subject) je jedinstven.
@@ -454,6 +457,8 @@ model PlayerDay {
   day      String
   /// android | ios (zadnja tog dana)
   platform String?
+  /// PLAN A14.1: država tog dana (zadnja javljena)
+  country  String?
   opens    Int      @default(0)
   /// prikazane međureklame tog dana (javlja aplikacija; nagrađene su u RewardLedger, izvor ad)
   interstitials Int @default(0)
@@ -529,6 +534,8 @@ model Purchase {
   priceUsd      Float?
   price         Float?
   currency      String?
+  /// PLAN A14.3: država kupca (RevenueCat `country_code`, inače država igrača u trenutku kupovine)
+  country       String?
   at            DateTime  @default(now())
   refundedAt    DateTime?
 
@@ -546,5 +553,45 @@ model ShopEvent {
   n        Int    @default(0)
 
   @@id([playerId, day, key])
+  @@index([day])
+}
+
+/// PLAN A14.2: zarada od reklama po pregledu (AdMob "paid" događaj, javlja aplikacija), zbir po igraču, danu, vrsti i
+/// valuti. Procjena: šalje je klijent, služi samo za statistiku (nagrade idu preko SSV). Država je u PlayerDay tog dana.
+model AdRevenueDay {
+  playerId    String @db.Uuid
+  player      Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  day         String
+  /// rewarded | interstitial
+  format      String
+  /// valuta AdMob naloga (USD, EUR, ...)
+  currency    String
+  /// zbir u mikro jedinicama valute (1.000.000 = 1 jedinica)
+  micros      BigInt @default(0)
+  impressions Int    @default(0)
+
+  @@id([playerId, day, format, currency])
+  @@index([day])
+}
+
+/// PLAN A14.2: službeni AdMob izvještaj (AdMob API networkReport) po danu, državi, vrsti reklame i platformi.
+/// Server ga čita jednom dnevno za zadnjih 7 dana i prepisuje redove (AdMob ispravlja procjene par dana).
+model AdmobReportDay {
+  day         String
+  /// ISO alpha-2; '' = AdMob nije dao državu
+  country     String
+  /// rewarded | interstitial | banner | ... (AdMob FORMAT malim slovima)
+  format      String
+  /// android | ios | ''
+  platform    String
+  currency    String
+  earningsMicros BigInt @default(0)
+  impressions Int    @default(0)
+  requests    Int    @default(0)
+  matched     Int    @default(0)
+  clicks      Int    @default(0)
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  @@id([day, country, format, platform])
   @@index([day])
 }

@@ -92,16 +92,16 @@ test('prodavnica za coinse: cijena, dvostruki zahtjev, dopuna do maksimuma', asy
   const poor = await call('POST', '/shop/buy', { item: 'hints3', requestId: 'req-poor-1' }, g.accessToken);
   assert.equal(poor.status, 409);
   assert.equal(poor.body.error, 'NOT_ENOUGH_COINS');
-  await server.db.player.update({ where: { id: g.player.id }, data: { coins: 1000, energy: 1, energyAt: new Date() } });
+  await server.db.player.update({ where: { id: g.player.id }, data: { coins: 2000, energy: 1, energyAt: new Date() } });
 
   const h = await call('POST', '/shop/buy', { item: 'hints3', requestId: 'req-hints-1' }, g.accessToken);
   assert.equal(h.status, 200);
   assert.equal(h.body.bought, true);
-  assert.equal(h.body.wallet.coins, 1000 - E.shop.hints3.coins);
+  assert.equal(h.body.wallet.coins, 2000 - E.shop.hints3.coins);
   assert.equal(h.body.wallet.hints, g.wallet.hints + 3);
   const again = await call('POST', '/shop/buy', { item: 'hints3', requestId: 'req-hints-1' }, g.accessToken);
   assert.equal(again.body.bought, false, 'isti requestId = jedna kupovina');
-  assert.equal(again.body.wallet.coins, 1000 - E.shop.hints3.coins);
+  assert.equal(again.body.wallet.coins, 2000 - E.shop.hints3.coins);
 
   const one = await call('POST', '/shop/buy', { item: 'energy1', requestId: 'req-energy-1' }, g.accessToken);
   assert.equal(one.body.wallet.energy, 1 + E.shop.energy1.energy);

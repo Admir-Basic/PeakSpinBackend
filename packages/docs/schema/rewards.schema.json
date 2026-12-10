@@ -619,7 +619,7 @@
         "onlineWinnerRefund": true,
         "shop": {
           "energy1": {
-            "coins": 80,
+            "coins": 100,
             "energy": 5,
             "hints": 0,
             "refill": false,
@@ -632,7 +632,7 @@
             }
           },
           "energyRefill": {
-            "coins": 300,
+            "coins": 400,
             "energy": 0,
             "hints": 0,
             "refill": true,
@@ -645,7 +645,7 @@
             }
           },
           "hints3": {
-            "coins": 250,
+            "coins": 400,
             "energy": 0,
             "hints": 3,
             "refill": false,
@@ -658,7 +658,7 @@
             }
           },
           "unlimited1h": {
-            "coins": 600,
+            "coins": 800,
             "energy": 0,
             "hints": 0,
             "refill": false,
@@ -1638,7 +1638,7 @@
             },
             "unlimited1h": {
               "default": {
-                "coins": 600,
+                "coins": 800,
                 "energy": 0,
                 "hints": 0,
                 "refill": false,

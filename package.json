@@ -20,7 +20,9 @@
     "shared:check": "node packages/sync.mjs",
     "shared:push": "node packages/sync.mjs push",
     "postinstall": "prisma generate",
-    "gen:campaign": "tsx --tsconfig tsconfig.json packages/scripts/gen-campaign.ts"
+    "gen:campaign": "tsx --tsconfig tsconfig.json packages/scripts/gen-campaign.ts",
+    "geo:update": "tsx --tsconfig tsconfig.json scripts/geo-update.ts",
+    "admob:auth": "tsx --tsconfig tsconfig.json scripts/admob-auth.ts"
   },
   "dependencies": {
     "@colyseus/core": "^0.18.29",
@@ -29,8 +31,8 @@
     "@peakspin/engine-core": "workspace:*",
     "@peakspin/engine-freecell": "workspace:*",
     "@peakspin/engine-kockice": "workspace:*",
-    "@peakspin/engine-spider": "workspace:*",
     "@peakspin/engine-peaks": "workspace:*",
+    "@peakspin/engine-spider": "workspace:*",
     "@peakspin/engine-spinyamb": "workspace:*",
     "@peakspin/net": "workspace:*",
     "@peakspin/protocol": "workspace:*",
@@ -40,15 +42,16 @@
     "@prisma/client": "7.10.1",
     "fastify": "^5.12.8",
     "jose": "^6.2.18",
+    "mmdb-lib": "^3.0.5",
     "pg": "^8.16.0",
     "zod": "^4.1.0"
   },
   "devDependencies": {
     "@colyseus/sdk": "^0.18.10",
-    "prisma": "7.10.1",
-    "@types/pg": "^8.15.0",
     "@peakspin/bots": "workspace:*",
     "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.0",
+    "prisma": "7.10.1",
     "tsx": "^4.20.0",
     "typescript": "^5.9.0"
   },

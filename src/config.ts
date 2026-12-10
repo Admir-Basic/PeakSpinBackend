@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_DATABASE_URL } from './db';
+import { DEFAULT_GEO_DB } from './geo';
 import {
   PEAKS_DEFAULT_RULES,
   PeaksLayoutSchema,
@@ -65,9 +66,43 @@ export interface ServerConfig {
   revenueCatSecretKey?: string;
   /** glas u online sobi (samo ljudi iz iste grupe): STUN i TURN (coturn use-auth-secret) */
   voice: { stunUrls: string[]; turnUrls: string[]; turnSecret?: string; turnTtlSec: number };
+  /**
+   * Fastify `trustProxy` (PLAN A14.1): iza nginxa `req.ip` treba biti IP igrača iz X-Forwarded-For. `TRUST_PROXY`:
+   * prazno = ne (server direktno na internetu), `true` / `1`, broj skokova ili lista adresa (`127.0.0.1`, `loopback`).
+   */
+  trustProxy: boolean | string | ((addr: string, hop: number) => boolean);
+  /** PLAN A14.1: MMDB baza država (`pnpm geo:update`); `GEOIP_DB` */
+  geoDbPath: string;
+  /** zaglavlje sa državom koje postavlja proxy (Cloudflare: `cf-ipcountry`); prazno = samo baza. Samo iza tog proxyja! */
+  geoHeader?: string;
+  /**
+   * PLAN A14.2: AdMob izvještaj (AdMob API, OAuth korisnika vlasnika naloga; `pnpm admob:auth` daje refresh token).
+   * Bez svih četiri vrijednosti izvještaj se ne čita.
+   */
+  admobReport?: { publisherId: string; clientId: string; clientSecret: string; refreshToken: string };
 }
 
 const list = (v: string | undefined) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+
+export function parseTrustProxy(v: string | undefined): ServerConfig['trustProxy'] {
+  const t = (v ?? '').trim();
+  if (!t || t === '0' || t === 'false') return false;
+  if (t === '1' || t === 'true') return true;
+  // broj = vjeruj tolikom broju proxyja ispred servera (kao Fastify za broj)
+  if (/^\d+$/.test(t)) {
+    const hops = Number(t);
+    return (_addr, hop) => hop < hops;
+  }
+  return t;
+}
+
+function admobReportConfig(env: Record<string, string | undefined>): ServerConfig['admobReport'] {
+  const publisherId = env.ADMOB_PUBLISHER_ID?.trim();
+  const clientId = env.ADMOB_CLIENT_ID?.trim();
+  const clientSecret = env.ADMOB_CLIENT_SECRET?.trim();
+  const refreshToken = env.ADMOB_REFRESH_TOKEN?.trim();
+  return publisherId && clientId && clientSecret && refreshToken ? { publisherId, clientId, clientSecret, refreshToken } : undefined;
+}
 
 export function loadLayouts(dir = join(root, 'packages/docs/examples/layouts')): PeaksLayout[] {
   return readdirSync(dir)
@@ -129,6 +164,10 @@ export function defaultConfig(over: Partial<ServerConfig> = {}): ServerConfig {
       turnSecret: process.env.VOICE_TURN_SECRET || undefined,
       turnTtlSec: Number(process.env.VOICE_TURN_TTL_SEC ?? 6 * 3600),
     },
+    trustProxy: parseTrustProxy(process.env.TRUST_PROXY),
+    geoDbPath: process.env.GEOIP_DB || DEFAULT_GEO_DB,
+    geoHeader: process.env.GEO_HEADER?.trim().toLowerCase() || undefined,
+    admobReport: admobReportConfig(process.env),
     ...over,
   };
 }
