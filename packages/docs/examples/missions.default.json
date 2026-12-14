@@ -19,8 +19,8 @@
     {
       "id": "d-clear1",
       "name": {
-        "bs": "Očisti sto u Peaksu",
-        "en": "Clear the table in Peaks"
+        "bs": "Očisti sto u igri Solitaire",
+        "en": "Clear the table in Solitaire"
       },
       "metric": "peaksCleared",
       "target": 1,
@@ -34,8 +34,8 @@
     {
       "id": "d-goals3",
       "name": {
-        "bs": "Dostigni 3 cilja runde u Spin Yambu",
-        "en": "Reach 3 round goals in Spin Yamb"
+        "bs": "Dostigni 3 cilja runde u igri Pickup",
+        "en": "Reach 3 round goals in Pickup"
       },
       "metric": "spinGoals",
       "target": 3,

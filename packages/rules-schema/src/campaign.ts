@@ -66,7 +66,7 @@ export const CampaignLevelSchema = z.object({
   version: z.number().int().min(1).meta(m('Verzija', 'Version')),
   name: LocalizedTextSchema.meta(m('Naziv', 'Name')),
   /** Peaks i Mahjong: raspored iz editora nivoa */
-  layoutId: z.string().min(1).optional().meta(m('Raspored', 'Layout', { helpBs: 'Peaks i Mahjong', helpEn: 'Peaks and Mahjong' })),
+  layoutId: z.string().min(1).optional().meta(m('Raspored', 'Layout', { helpBs: 'Solitaire i Mahjong', helpEn: 'Solitaire and Mahjong' })),
   /** FreeCell i Spider: fiksno dijeljenje (isto u svakom pokušaju) */
   seed: z.string().min(1).max(64).optional().meta(m('Seed', 'Seed', { helpBs: 'FreeCell i Spider: isto dijeljenje u svakom pokušaju', helpEn: 'FreeCell and Spider: same deal on every attempt' })),
   /** izmjena pravila kampanje te igre (spaja se duboko; nizovi se zamijene) */

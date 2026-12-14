@@ -74,7 +74,7 @@ const storeProduct = (bs: string, en: string) =>
     .meta(m(bs, en));
 export const StoreProductSchema = storeProduct('Proizvod', 'Product');
 export type StoreProduct = z.infer<typeof StoreProductSchema>;
-export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h', 'unlimited1d', 'unlimited30d', 'unlimitedForever', 'coinsSmall', 'coinsMedium', 'coinsLarge', 'themeIce', 'themeForge', 'themeSpring', 'themeSailor', 'themeForest', 'themeGold', 'themeClock', 'themeStorm', 'themeDesert', 'themeFire', 'themeFestival', 'themeRoyal', 'themeAutumn', 'themeNight', 'themePackSeasons', 'themePackJourney', 'themePackSplendor', 'themePackAll'] as const;
+export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h', 'unlimited1d', 'unlimited30d', 'unlimitedForever', 'coinsSmall', 'coinsMedium', 'coinsLarge', 'themePicture', 'themeIce', 'themeForge', 'themeSpring', 'themeSailor', 'themeForest', 'themeGold', 'themeClock', 'themeStorm', 'themeDesert', 'themeFire', 'themeFestival', 'themeRoyal', 'themeAutumn', 'themeNight', 'themeNeon', 'themePackSeasons', 'themePackJourney', 'themePackSplendor', 'themePackAll'] as const;
 export type StoreProductKey = (typeof STORE_PRODUCT_KEYS)[number];
 
 const product = (productId: string, p: Partial<StoreProduct>): StoreProduct => ({ productId, coins: 0, energy: 0, hints: 0, noAds: false, unlimitedMinutes: 0, unlimitedForever: false, oncePerAccount: false, themes: [], ...p });
@@ -98,6 +98,8 @@ export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   coinsMedium: product('peakspin_coins_3000', { coins: 3000 }),
   coinsLarge: product('peakspin_coins_10000', { coins: 10000 }),
   // teme za pravi novac (PLAN A12): ista tema se može kupiti i za coinse (`economy.themes`)
+  // PLAN A15.6: dosadašnji osnovni dizajn sa likovima J/Q/K
+  themePicture: product('peakspin_theme_picture', { themes: ['picture'], oncePerAccount: true }),
   themeIce: product('peakspin_theme_ice', { themes: ['ice'], oncePerAccount: true }),
   // PLAN A12.6, talas 1
   themeForge: product('peakspin_theme_forge', { themes: ['forge'], oncePerAccount: true }),
@@ -114,11 +116,12 @@ export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   themeRoyal: product('peakspin_theme_royal', { themes: ['royal'], oncePerAccount: true }),
   themeAutumn: product('peakspin_theme_autumn', { themes: ['autumn'], oncePerAccount: true }),
   themeNight: product('peakspin_theme_night', { themes: ['night'], oncePerAccount: true }),
+  themeNeon: product('peakspin_theme_neon', { themes: ['neon'], oncePerAccount: true }),
   // paketi više tema (PLAN A12.5): jedna kupovina, sve teme iz paketa (koje igrač već ima ostaju kakve jesu)
   themePackSeasons: product('peakspin_theme_pack_seasons', { themes: ['spring', 'autumn', 'ice', 'storm'], oncePerAccount: true }),
   themePackJourney: product('peakspin_theme_pack_journey', { themes: ['sailor', 'forest', 'desert', 'clock'], oncePerAccount: true }),
   themePackSplendor: product('peakspin_theme_pack_splendor', { themes: ['gold', 'royal', 'festival', 'fire'], oncePerAccount: true }),
-  themePackAll: product('peakspin_theme_pack_all', { themes: ['ice', 'forge', 'spring', 'sailor', 'forest', 'gold', 'clock', 'storm', 'desert', 'fire', 'festival', 'royal', 'autumn', 'night'], oncePerAccount: true }),
+  themePackAll: product('peakspin_theme_pack_all', { themes: ['picture', 'ice', 'forge', 'spring', 'sailor', 'forest', 'gold', 'clock', 'storm', 'desert', 'fire', 'festival', 'royal', 'autumn', 'night', 'neon'], oncePerAccount: true }),
 };
 
 /**
@@ -141,6 +144,7 @@ export const PLANNED_STORE_PRICES_EUR: Record<StoreProductKey, number> = {
   hints40: 3.99,
   noAds: 3.99,
   starter: 4.99,
+  themePicture: 1.99,
   themeIce: 1.99,
   themeForge: 1.99,
   themeSpring: 1.99,
@@ -155,6 +159,7 @@ export const PLANNED_STORE_PRICES_EUR: Record<StoreProductKey, number> = {
   themeRoyal: 1.99,
   themeAutumn: 1.99,
   themeNight: 2.99,
+  themeNeon: 1.99,
   themePackSeasons: 4.99,
   themePackJourney: 4.99,
   themePackSplendor: 4.99,
@@ -166,7 +171,7 @@ export const UNLIMITED_FOREVER_UNTIL = Date.UTC(9999, 11, 31);
 export const isUnlimitedForever = (msLeft: number | null) => msLeft !== null && msLeft > 10 * 365 * 24 * 3600_000;
 
 /** cijene tema u coinsima (PLAN A12) */
-export const DEFAULT_THEME_PRICES = { ice: 4000, forge: 3500, spring: 3500, sailor: 4000, forest: 4000, gold: 4500, clock: 4000, storm: 4000, desert: 4000, fire: 4000, festival: 4500, royal: 4500, autumn: 3500, night: 6000 };
+export const DEFAULT_THEME_PRICES = { picture: 3000, ice: 4000, forge: 3500, spring: 3500, sailor: 4000, forest: 4000, gold: 4500, clock: 4000, storm: 4000, desert: 4000, fire: 4000, festival: 4500, royal: 4500, autumn: 3500, night: 6000, neon: 4500 };
 
 export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, boostersPerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
 
@@ -242,6 +247,7 @@ export const EconomyRulesSchema = z
         coinsSmall: storeProduct('Store mali paket 🪙', 'Store small 🪙 pack').default(DEFAULT_STORE_PRODUCTS.coinsSmall),
         coinsMedium: storeProduct('Store srednji paket 🪙', 'Store medium 🪙 pack').default(DEFAULT_STORE_PRODUCTS.coinsMedium),
         coinsLarge: storeProduct('Store veliki paket 🪙', 'Store large 🪙 pack').default(DEFAULT_STORE_PRODUCTS.coinsLarge),
+        themePicture: storeProduct('Store tema Slikovita', 'Store Picture theme').default(DEFAULT_STORE_PRODUCTS.themePicture),
         themeIce: storeProduct('Store tema Ledena', 'Store Frost theme').default(DEFAULT_STORE_PRODUCTS.themeIce),
         themeForge: storeProduct('Store tema Kovačnica', 'Store Forge theme').default(DEFAULT_STORE_PRODUCTS.themeForge),
         themeSpring: storeProduct('Store tema Proljetna', 'Store Spring theme').default(DEFAULT_STORE_PRODUCTS.themeSpring),
@@ -256,6 +262,7 @@ export const EconomyRulesSchema = z
         themeRoyal: storeProduct('Store tema Kraljevska', 'Store Royal theme').default(DEFAULT_STORE_PRODUCTS.themeRoyal),
         themeAutumn: storeProduct('Store tema Jesenja', 'Store Autumn theme').default(DEFAULT_STORE_PRODUCTS.themeAutumn),
         themeNight: storeProduct('Store tema Noćna', 'Store Night theme').default(DEFAULT_STORE_PRODUCTS.themeNight),
+        themeNeon: storeProduct('Store tema Neon', 'Store Neon theme').default(DEFAULT_STORE_PRODUCTS.themeNeon),
         themePackSeasons: storeProduct('Store paket tema Godišnja doba', 'Store theme pack Seasons').default(DEFAULT_STORE_PRODUCTS.themePackSeasons),
         themePackJourney: storeProduct('Store paket tema Putovanje', 'Store theme pack Journey').default(DEFAULT_STORE_PRODUCTS.themePackJourney),
         themePackSplendor: storeProduct('Store paket tema Sjaj', 'Store theme pack Splendor').default(DEFAULT_STORE_PRODUCTS.themePackSplendor),
@@ -266,6 +273,8 @@ export const EconomyRulesSchema = z
     /** PLAN A12: cijene tema (izgled igre) u coinsima; 0 = ne prodaje se */
     themes: z
       .object({
+        /** PLAN A15.6: dosadašnji osnovni dizajn sa likovima, dodano poslije, pa default */
+        picture: count(0, 100_000, 'Tema Slikovita: cijena (coinsi)', 'Picture theme: price (coins)').default(DEFAULT_THEME_PRICES.picture),
         ice: count(0, 100_000, 'Tema Ledena: cijena (coinsi)', 'Frost theme: price (coins)'),
         /** talas 1 (PLAN A12.6): dodano poslije, pa default */
         forge: count(0, 100_000, 'Tema Kovačnica: cijena (coinsi)', 'Forge theme: price (coins)').default(DEFAULT_THEME_PRICES.forge),
@@ -281,6 +290,7 @@ export const EconomyRulesSchema = z
         royal: count(0, 100_000, 'Tema Kraljevska: cijena (coinsi)', 'Royal theme: price (coins)').default(DEFAULT_THEME_PRICES.royal),
         autumn: count(0, 100_000, 'Tema Jesenja: cijena (coinsi)', 'Autumn theme: price (coins)').default(DEFAULT_THEME_PRICES.autumn),
         night: count(0, 100_000, 'Tema Noćna: cijena (coinsi; osvaja se i završenom kampanjom)', 'Night theme: price (coins; also won by finishing a campaign)').default(DEFAULT_THEME_PRICES.night),
+        neon: count(0, 100_000, 'Tema Neon: cijena (coinsi)', 'Neon theme: price (coins)').default(DEFAULT_THEME_PRICES.neon),
       })
       .meta(m('Teme (izgled igre)', 'Themes (game look)'))
       .default(DEFAULT_THEME_PRICES),

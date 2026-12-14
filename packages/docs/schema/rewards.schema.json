@@ -45,10 +45,10 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 100000,
-          "title": "Peaks: table cleared: coins",
+          "title": "Solitaire: table cleared: coins",
           "label": {
-            "bs": "Peaks: očišćen sto: coinsi",
-            "en": "Peaks: table cleared: coins"
+            "bs": "Solitaire: očišćen sto: coinsi",
+            "en": "Solitaire: table cleared: coins"
           },
           "unit": "count"
         },
@@ -56,10 +56,10 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 100000,
-          "title": "Peaks: table cleared: XP",
+          "title": "Solitaire: table cleared: XP",
           "label": {
-            "bs": "Peaks: očišćen sto: XP",
-            "en": "Peaks: table cleared: XP"
+            "bs": "Solitaire: očišćen sto: XP",
+            "en": "Solitaire: table cleared: XP"
           },
           "unit": "count"
         }
@@ -68,10 +68,10 @@
         "coins",
         "xp"
       ],
-      "title": "Peaks: table cleared",
+      "title": "Solitaire: table cleared",
       "label": {
-        "bs": "Peaks: očišćen sto",
-        "en": "Peaks: table cleared"
+        "bs": "Solitaire: očišćen sto",
+        "en": "Solitaire: table cleared"
       }
     },
     "spinGoalReached": {
@@ -81,10 +81,10 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 100000,
-          "title": "Spin Yamb: round goal reached (per round): coins",
+          "title": "Pickup: round goal reached (per round): coins",
           "label": {
-            "bs": "Spin Yamb: dostignut cilj runde (po rundi): coinsi",
-            "en": "Spin Yamb: round goal reached (per round): coins"
+            "bs": "Pickup: dostignut cilj runde (po rundi): coinsi",
+            "en": "Pickup: round goal reached (per round): coins"
           },
           "unit": "count"
         },
@@ -92,10 +92,10 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 100000,
-          "title": "Spin Yamb: round goal reached (per round): XP",
+          "title": "Pickup: round goal reached (per round): XP",
           "label": {
-            "bs": "Spin Yamb: dostignut cilj runde (po rundi): XP",
-            "en": "Spin Yamb: round goal reached (per round): XP"
+            "bs": "Pickup: dostignut cilj runde (po rundi): XP",
+            "en": "Pickup: round goal reached (per round): XP"
           },
           "unit": "count"
         }
@@ -104,10 +104,10 @@
         "coins",
         "xp"
       ],
-      "title": "Spin Yamb: round goal reached (per round)",
+      "title": "Pickup: round goal reached (per round)",
       "label": {
-        "bs": "Spin Yamb: dostignut cilj runde (po rundi)",
-        "en": "Spin Yamb: round goal reached (per round)"
+        "bs": "Pickup: dostignut cilj runde (po rundi)",
+        "en": "Pickup: round goal reached (per round)"
       }
     },
     "freecellSolved": {
@@ -889,6 +889,19 @@
             "oncePerAccount": false,
             "themes": []
           },
+          "themePicture": {
+            "productId": "peakspin_theme_picture",
+            "coins": 0,
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "unlimitedForever": false,
+            "oncePerAccount": true,
+            "themes": [
+              "picture"
+            ]
+          },
           "themeIce": {
             "productId": "peakspin_theme_ice",
             "coins": 0,
@@ -1071,6 +1084,19 @@
               "night"
             ]
           },
+          "themeNeon": {
+            "productId": "peakspin_theme_neon",
+            "coins": 0,
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "unlimitedForever": false,
+            "oncePerAccount": true,
+            "themes": [
+              "neon"
+            ]
+          },
           "themePackSeasons": {
             "productId": "peakspin_theme_pack_seasons",
             "coins": 0,
@@ -1129,6 +1155,7 @@
             "unlimitedForever": false,
             "oncePerAccount": true,
             "themes": [
+              "picture",
               "ice",
               "forge",
               "spring",
@@ -1142,11 +1169,13 @@
               "festival",
               "royal",
               "autumn",
-              "night"
+              "night",
+              "neon"
             ]
           }
         },
         "themes": {
+          "picture": 3000,
           "ice": 4000,
           "forge": 3500,
           "spring": 3500,
@@ -1160,7 +1189,8 @@
           "festival": 4500,
           "royal": 4500,
           "autumn": 3500,
-          "night": 6000
+          "night": 6000,
+          "neon": 4500
         },
         "catalogThemes": [],
         "themeTrialHours": 24
@@ -2650,6 +2680,19 @@
               "oncePerAccount": false,
               "themes": []
             },
+            "themePicture": {
+              "productId": "peakspin_theme_picture",
+              "coins": 0,
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "unlimitedForever": false,
+              "oncePerAccount": true,
+              "themes": [
+                "picture"
+              ]
+            },
             "themeIce": {
               "productId": "peakspin_theme_ice",
               "coins": 0,
@@ -2832,6 +2875,19 @@
                 "night"
               ]
             },
+            "themeNeon": {
+              "productId": "peakspin_theme_neon",
+              "coins": 0,
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "unlimitedForever": false,
+              "oncePerAccount": true,
+              "themes": [
+                "neon"
+              ]
+            },
             "themePackSeasons": {
               "productId": "peakspin_theme_pack_seasons",
               "coins": 0,
@@ -2890,6 +2946,7 @@
               "unlimitedForever": false,
               "oncePerAccount": true,
               "themes": [
+                "picture",
                 "ice",
                 "forge",
                 "spring",
@@ -2903,7 +2960,8 @@
                 "festival",
                 "royal",
                 "autumn",
-                "night"
+                "night",
+                "neon"
               ]
             }
           },
@@ -3000,6 +3058,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -3013,7 +3072,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store small ⚡ pack: gives themes",
@@ -3128,6 +3188,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -3141,7 +3202,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store large ⚡ pack: gives themes",
@@ -3256,6 +3318,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -3269,7 +3332,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store 5 💡: gives themes",
@@ -3384,6 +3448,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -3397,7 +3462,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store 15 💡: gives themes",
@@ -3512,6 +3578,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -3525,7 +3592,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store 40 💡: gives themes",
@@ -3640,6 +3708,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -3653,7 +3722,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store No ads: gives themes",
@@ -3768,6 +3838,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -3781,7 +3852,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store starter pack: gives themes",
@@ -3896,6 +3968,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -3909,7 +3982,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store unlimited ⚡ 1 hour: gives themes",
@@ -4035,6 +4109,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -4048,7 +4123,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store unlimited ⚡ 1 day: gives themes",
@@ -4174,6 +4250,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -4187,7 +4264,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store unlimited ⚡ 30 days: gives themes",
@@ -4313,6 +4391,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -4326,7 +4405,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store unlimited ⚡ forever: gives themes",
@@ -4452,6 +4532,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -4465,7 +4546,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store small 🪙 pack: gives themes",
@@ -4591,6 +4673,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -4604,7 +4687,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store medium 🪙 pack: gives themes",
@@ -4730,6 +4814,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -4743,7 +4828,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store large 🪙 pack: gives themes",
@@ -4765,6 +4851,149 @@
               "label": {
                 "bs": "Store veliki paket 🪙",
                 "en": "Store large 🪙 pack"
+              }
+            },
+            "themePicture": {
+              "default": {
+                "productId": "peakspin_theme_picture",
+                "coins": 0,
+                "energy": 0,
+                "hints": 0,
+                "noAds": false,
+                "unlimitedMinutes": 0,
+                "unlimitedForever": false,
+                "oncePerAccount": true,
+                "themes": [
+                  "picture"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store Picture theme: store product id",
+                  "label": {
+                    "bs": "Store tema Slikovita: id proizvoda u storu",
+                    "en": "Store Picture theme: store product id"
+                  }
+                },
+                "coins": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "title": "Store Picture theme: gives 🪙",
+                  "label": {
+                    "bs": "Store tema Slikovita: daje 🪙",
+                    "en": "Store Picture theme: gives 🪙"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Picture theme: gives ⚡",
+                  "label": {
+                    "bs": "Store tema Slikovita: daje ⚡",
+                    "en": "Store Picture theme: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Picture theme: gives 💡",
+                  "label": {
+                    "bs": "Store tema Slikovita: daje 💡",
+                    "en": "Store Picture theme: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store Picture theme: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store tema Slikovita: ukida međureklame (trajno)",
+                    "en": "Store Picture theme: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 527040,
+                  "title": "Store Picture theme: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store tema Slikovita: neograničena ⚡ (minuta)",
+                    "en": "Store Picture theme: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "unlimitedForever": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Picture theme: unlimited ⚡ forever",
+                  "label": {
+                    "bs": "Store tema Slikovita: neograničena ⚡ zauvijek",
+                    "en": "Store Picture theme: unlimited ⚡ forever"
+                  }
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store Picture theme: once per account",
+                  "label": {
+                    "bs": "Store tema Slikovita: samo jednom po nalogu",
+                    "en": "Store Picture theme: once per account"
+                  }
+                },
+                "themes": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "picture",
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest",
+                      "gold",
+                      "clock",
+                      "storm",
+                      "desert",
+                      "fire",
+                      "festival",
+                      "royal",
+                      "autumn",
+                      "night",
+                      "neon"
+                    ]
+                  },
+                  "title": "Store Picture theme: gives themes",
+                  "label": {
+                    "bs": "Store tema Slikovita: daje teme",
+                    "en": "Store Picture theme: gives themes"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store Picture theme",
+              "label": {
+                "bs": "Store tema Slikovita",
+                "en": "Store Picture theme"
               }
             },
             "themeIce": {
@@ -4871,6 +5100,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -4884,7 +5114,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Frost theme: gives themes",
@@ -5012,6 +5243,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -5025,7 +5257,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Forge theme: gives themes",
@@ -5153,6 +5386,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -5166,7 +5400,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Spring theme: gives themes",
@@ -5294,6 +5529,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -5307,7 +5543,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Sailor theme: gives themes",
@@ -5435,6 +5672,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -5448,7 +5686,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Forest theme: gives themes",
@@ -5576,6 +5815,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -5589,7 +5829,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Golden theme: gives themes",
@@ -5717,6 +5958,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -5730,7 +5972,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Clock Tower theme: gives themes",
@@ -5858,6 +6101,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -5871,7 +6115,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Storm theme: gives themes",
@@ -5999,6 +6244,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -6012,7 +6258,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Desert theme: gives themes",
@@ -6140,6 +6387,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -6153,7 +6401,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Fire theme: gives themes",
@@ -6281,6 +6530,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -6294,7 +6544,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Festival theme: gives themes",
@@ -6422,6 +6673,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -6435,7 +6687,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Royal theme: gives themes",
@@ -6563,6 +6816,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -6576,7 +6830,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Autumn theme: gives themes",
@@ -6704,6 +6959,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -6717,7 +6973,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store Night theme: gives themes",
@@ -6739,6 +6996,149 @@
               "label": {
                 "bs": "Store tema Noćna",
                 "en": "Store Night theme"
+              }
+            },
+            "themeNeon": {
+              "default": {
+                "productId": "peakspin_theme_neon",
+                "coins": 0,
+                "energy": 0,
+                "hints": 0,
+                "noAds": false,
+                "unlimitedMinutes": 0,
+                "unlimitedForever": false,
+                "oncePerAccount": true,
+                "themes": [
+                  "neon"
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store Neon theme: store product id",
+                  "label": {
+                    "bs": "Store tema Neon: id proizvoda u storu",
+                    "en": "Store Neon theme: store product id"
+                  }
+                },
+                "coins": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "title": "Store Neon theme: gives 🪙",
+                  "label": {
+                    "bs": "Store tema Neon: daje 🪙",
+                    "en": "Store Neon theme: gives 🪙"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Neon theme: gives ⚡",
+                  "label": {
+                    "bs": "Store tema Neon: daje ⚡",
+                    "en": "Store Neon theme: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store Neon theme: gives 💡",
+                  "label": {
+                    "bs": "Store tema Neon: daje 💡",
+                    "en": "Store Neon theme: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store Neon theme: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store tema Neon: ukida međureklame (trajno)",
+                    "en": "Store Neon theme: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 527040,
+                  "title": "Store Neon theme: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store tema Neon: neograničena ⚡ (minuta)",
+                    "en": "Store Neon theme: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "unlimitedForever": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Neon theme: unlimited ⚡ forever",
+                  "label": {
+                    "bs": "Store tema Neon: neograničena ⚡ zauvijek",
+                    "en": "Store Neon theme: unlimited ⚡ forever"
+                  }
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store Neon theme: once per account",
+                  "label": {
+                    "bs": "Store tema Neon: samo jednom po nalogu",
+                    "en": "Store Neon theme: once per account"
+                  }
+                },
+                "themes": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "picture",
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest",
+                      "gold",
+                      "clock",
+                      "storm",
+                      "desert",
+                      "fire",
+                      "festival",
+                      "royal",
+                      "autumn",
+                      "night",
+                      "neon"
+                    ]
+                  },
+                  "title": "Store Neon theme: gives themes",
+                  "label": {
+                    "bs": "Store tema Neon: daje teme",
+                    "en": "Store Neon theme: gives themes"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store Neon theme",
+              "label": {
+                "bs": "Store tema Neon",
+                "en": "Store Neon theme"
               }
             },
             "themePackSeasons": {
@@ -6848,6 +7248,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -6861,7 +7262,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store theme pack Seasons: gives themes",
@@ -6992,6 +7394,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -7005,7 +7408,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store theme pack Journey: gives themes",
@@ -7136,6 +7540,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -7149,7 +7554,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store theme pack Splendor: gives themes",
@@ -7184,6 +7590,7 @@
                 "unlimitedForever": false,
                 "oncePerAccount": true,
                 "themes": [
+                  "picture",
                   "ice",
                   "forge",
                   "spring",
@@ -7197,7 +7604,8 @@
                   "festival",
                   "royal",
                   "autumn",
-                  "night"
+                  "night",
+                  "neon"
                 ]
               },
               "type": "object",
@@ -7290,6 +7698,7 @@
                     "type": "string",
                     "enum": [
                       "classic",
+                      "picture",
                       "ice",
                       "forge",
                       "spring",
@@ -7303,7 +7712,8 @@
                       "festival",
                       "royal",
                       "autumn",
-                      "night"
+                      "night",
+                      "neon"
                     ]
                   },
                   "title": "Store pack All themes: gives themes",
@@ -7346,6 +7756,7 @@
         },
         "themes": {
           "default": {
+            "picture": 3000,
             "ice": 4000,
             "forge": 3500,
             "spring": 3500,
@@ -7359,10 +7770,23 @@
             "festival": 4500,
             "royal": 4500,
             "autumn": 3500,
-            "night": 6000
+            "night": 6000,
+            "neon": 4500
           },
           "type": "object",
           "properties": {
+            "picture": {
+              "default": 3000,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000,
+              "title": "Picture theme: price (coins)",
+              "label": {
+                "bs": "Tema Slikovita: cijena (coinsi)",
+                "en": "Picture theme: price (coins)"
+              },
+              "unit": "count"
+            },
             "ice": {
               "type": "integer",
               "minimum": 0,
@@ -7527,6 +7951,18 @@
               "label": {
                 "bs": "Tema Noćna: cijena (coinsi; osvaja se i završenom kampanjom)",
                 "en": "Night theme: price (coins; also won by finishing a campaign)"
+              },
+              "unit": "count"
+            },
+            "neon": {
+              "default": 4500,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000,
+              "title": "Neon theme: price (coins)",
+              "label": {
+                "bs": "Tema Neon: cijena (coinsi)",
+                "en": "Neon theme: price (coins)"
               },
               "unit": "count"
             }
@@ -7770,10 +8206,10 @@
                   "bg",
                   "border"
                 ],
-                "title": "Reels (Spin Yamb)",
+                "title": "Reels (Pickup)",
                 "label": {
-                  "bs": "Rolne (Spin Yamb)",
-                  "en": "Reels (Spin Yamb)"
+                  "bs": "Rolne (Pickup)",
+                  "en": "Reels (Pickup)"
                 }
               },
               "tile": {

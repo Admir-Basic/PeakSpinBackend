@@ -49,6 +49,8 @@ pnpm lan:bot online create forest 3
 BOT_FORFEIT_SEC=10 pnpm lan:bot online create classic 1 fun
 # Spin Yamb soba sa eliminacijom, bot igra dalje (aplikacija ispadne pa šalje efekte); BOT_ROUNDS = broj rundi
 BOT_ROUNDS=10 pnpm lan:bot online create classic 1 fun spinyamb
+# spor bot (potez svakih 6 s): igrač koji završi prvi vidi zaključan sto i "Čekamo ostale igrače" (PLAN A15.5)
+BOT_STEP_MS=6000 pnpm lan:bot host peaks
 ```
 
 Bot igra samo Peaks i Spin Yamb; u drugim igrama (FreeCell, Spider, Kockice) samo stoji u sobi, što je dovoljno za probu lobija i izgleda partije.

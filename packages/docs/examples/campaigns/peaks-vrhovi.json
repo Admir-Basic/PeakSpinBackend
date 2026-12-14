@@ -1,7 +1,7 @@
 {
   "id": "peaks-vrhovi",
   "game": "peaks",
-  "version": 11,
+  "version": 12,
   "name": {
     "bs": "Vrhovi koji spavaju",
     "en": "Sleeping Peaks"
@@ -105,7 +105,7 @@
         },
         {
           "id": "proto-3",
-          "version": 3,
+          "version": 4,
           "name": {
             "bs": "Prototip nivo 3",
             "en": "Prototype level 3"
@@ -356,15 +356,15 @@
       "intro": [
         {
           "text": {
-            "bs": "Vidiš ove lance? Karta pod lancem je zaključana, ne možeš je uzeti.",
-            "en": "See these chains? A card under a chain is locked, you cannot take it."
+            "bs": "Vidiš ovaj lokot? Karta sa lokotom je zaključana, ne možeš je uzeti.",
+            "en": "See this padlock? A padlocked card is locked, you cannot take it."
           },
           "show": "key"
         },
         {
           "text": {
-            "bs": "Negdje na stolu je ključ iste boje. Odigraj ga kao običnu kartu i lanci te boje padnu.",
-            "en": "Somewhere on the table is a key of the same colour. Play it like a normal card and the chains of that colour fall."
+            "bs": "Negdje na stolu je ključ iste boje. Odigraj ga kao običnu kartu i lokoti te boje se otvore.",
+            "en": "Somewhere on the table is a key of the same colour. Play it like a normal card and the padlocks of that colour open."
           }
         },
         {
@@ -377,8 +377,8 @@
       "outro": [
         {
           "text": {
-            "bs": "Kovač bi bio ponosan. Nijedan lanac te nije zaustavio.",
-            "en": "The smith would be proud. Not one chain stopped you."
+            "bs": "Kovač bi bio ponosan. Nijedan lokot te nije zaustavio.",
+            "en": "The smith would be proud. Not one padlock stopped you."
           }
         }
       ],
@@ -413,8 +413,8 @@
           "id": "pk-kljuc-3",
           "version": 2,
           "name": {
-            "bs": "Lanac u dolini",
-            "en": "Chain in the Valley"
+            "bs": "Brava u dolini",
+            "en": "Lock in the Valley"
           },
           "layoutId": "pk-kljuc-3",
           "goals": [
@@ -538,8 +538,8 @@
           "id": "pk-kljuc-8",
           "version": 2,
           "name": {
-            "bs": "Gvozdeni lanac",
-            "en": "Iron Chain"
+            "bs": "Gvozdena brava",
+            "en": "Iron Lock"
           },
           "layoutId": "pk-kljuc-8",
           "goals": [
@@ -562,8 +562,8 @@
           "story": [
             {
               "text": {
-                "bs": "Sad više ključeva i veći stolovi. Pazi koji lanac otvaraš prvi.",
-                "en": "Now more keys and bigger tables. Mind which chain you open first."
+                "bs": "Sad više ključeva i veći stolovi. Pazi koji lokot otvaraš prvi.",
+                "en": "Now more keys and bigger tables. Mind which lock you open first."
               }
             }
           ]
@@ -664,8 +664,8 @@
           "id": "pk-kljuc-7",
           "version": 2,
           "name": {
-            "bs": "Greben lanaca",
-            "en": "Ridge of Chains"
+            "bs": "Greben brava",
+            "en": "Ridge of Locks"
           },
           "layoutId": "pk-kljuc-7",
           "win": [
@@ -728,8 +728,8 @@
           "story": [
             {
               "text": {
-                "bs": "Vidiš veliki lanac oko cijelog vrha? Jedan lokot drži sve te karte. Nađi ključ iste boje i cijela grupa se oslobodi odjednom.",
-                "en": "See the big chain around the whole peak? One padlock holds all those cards. Find the key of the same colour and the whole group breaks free at once."
+                "bs": "Vidiš cijeli vrh pod lokotima iste boje? Jedan ključ ih sve otvara. Nađi ga i cijela grupa se oslobodi odjednom.",
+                "en": "See the whole peak under padlocks of one colour? One key opens them all. Find it and the whole group breaks free at once."
               }
             }
           ]

@@ -410,8 +410,8 @@
                     "en": "Layout"
                   },
                   "help": {
-                    "bs": "Peaks i Mahjong",
-                    "en": "Peaks and Mahjong"
+                    "bs": "Solitaire i Mahjong",
+                    "en": "Solitaire and Mahjong"
                   },
                   "type": "string",
                   "minLength": 1

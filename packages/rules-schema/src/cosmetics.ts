@@ -5,7 +5,7 @@ import { m, type LocalizedText } from './meta';
  * Izgled igre (PLAN A12): tema = dizajn karata (i pločica) + sto. Samo kozmetika: ne mijenja pravila,
  * pa važi svuda (i rangirano). Katalog je ovdje da ga dijele aplikacija, server (kupovina) i dashboard.
  */
-export const THEME_IDS = ['classic', 'ice', 'forge', 'spring', 'sailor', 'forest', 'gold', 'clock', 'storm', 'desert', 'fire', 'festival', 'royal', 'autumn', 'night'] as const;
+export const THEME_IDS = ['classic', 'picture', 'ice', 'forge', 'spring', 'sailor', 'forest', 'gold', 'clock', 'storm', 'desert', 'fire', 'festival', 'royal', 'autumn', 'night', 'neon'] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 
 /**
@@ -64,6 +64,17 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
     dice: { body: '#fbf7ee', edge: '#d9cdb4', pip: '#1b1b1b', pipRed: '#d32f2f', sel: '#fff6d6' },
     reel: { bg: '#1d1d1d', border: '#1d1d1d' },
     free: true,
+  },
+  // PLAN A15.6 (2026-12-12): osnovne karte su jednostavne (velik rang u sredini), a dosadašnje sa likovima J/Q/K su kupovna tema
+  picture: {
+    id: 'picture',
+    name: { bs: 'Slikovita', en: 'Picture' },
+    cardSkin: 'picture',
+    // kao osnovna: sto zadržava boju svake igre, mijenjaju se samo karte
+    table: { top: '', bottom: '', glow: '', particles: null },
+    dice: { body: '#fbf7ee', edge: '#d9cdb4', pip: '#1b1b1b', pipRed: '#d32f2f', sel: '#fff6d6' },
+    reel: { bg: '#1d1d1d', border: '#1d1d1d' },
+    free: false,
   },
   ice: {
     id: 'ice',
@@ -195,6 +206,16 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
     reel: { bg: '#0c1434', border: '#7fd8ff' },
     free: false,
   },
+  // Neon (Admir, 2026-12-14): tamne karte sa svijetlećim rangom, ljubičasti sto sa ružičastim i tirkiznim svjetlom
+  neon: {
+    id: 'neon',
+    name: { bs: 'Neon', en: 'Neon' },
+    cardSkin: 'neon',
+    table: { top: '#3a0f7a', bottom: '#08021c', glow: '#ff3ea566', particles: 'twinkle' },
+    dice: { body: '#160a34', edge: '#ff3ea5', pip: '#35e7ff', pipRed: '#ff3ea5', sel: '#2c1660' },
+    reel: { bg: '#0d0626', border: '#ff3ea5' },
+    free: false,
+  },
 };
 
 export const isThemeId = (x: unknown): x is ThemeId => typeof x === 'string' && (THEME_IDS as readonly string[]).includes(x);
@@ -243,7 +264,7 @@ export const CatalogThemeSchema = z
     dice: z
       .object({ body: hex('Tijelo', 'Body'), edge: hex('Obrub', 'Edge'), pip: hex('Tačkice', 'Pips'), pipRed: hex('Tačkice 1 i 4', 'Pips on 1 and 4'), sel: hex('Izdvojena kocka', 'Held die') })
       .meta(m('Kocke (Kockice)', 'Dice (Kockice)')),
-    reel: z.object({ bg: hex('Pozadina', 'Background'), border: hex('Okvir', 'Border') }).meta(m('Rolne (Spin Yamb)', 'Reels (Spin Yamb)')),
+    reel: z.object({ bg: hex('Pozadina', 'Background'), border: hex('Okvir', 'Border') }).meta(m('Rolne (Pickup)', 'Reels (Pickup)')),
     tile: z.object({ body: hex('Tijelo', 'Body'), face: hex('Lice', 'Face'), edge: hex('Obrub lica', 'Face edge') }).meta(m('Mahjong pločica', 'Mahjong tile')),
     /** verzija slika: server je upiše iz `public/themes/<id>/manifest.json` kad šalje sadržaj */
     version: z.string().max(40).optional().meta(m('Verzija slika (server je popuni sam)', 'Image version (filled in by the server)')),

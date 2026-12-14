@@ -1,6 +1,6 @@
 # PeakSpin backend: upute za Claude Code
 
-Server za PeakSpin (igre **Peaks** sa Mahjongom, **FreeCell**, **Spider**, **Kockice** i **Spin Yamb**): online sobe, nalozi, replay verifikacija, nagrade, rang liste, misije, lige, sezone, turniri i admin API za dashboard.
+Server za PeakSpin (igre **Peaks** sa Mahjongom, **FreeCell**, **Spider**, **Kockice** i **Spin Yamb**; igrači od 2026-12-12 vide imena Solitaire i Pickup, PLAN A15.1, id-jevi ostaju): online sobe, nalozi, replay verifikacija, nagrade, rang liste, misije, lige, sezone, turniri i admin API za dashboard.
 Komunikacija je na bosanskom. Kod i nazivi mogu biti na engleskom, komentari su na bosanskom.
 
 Ovo je jedan od četiri odvojena repozitorija: `app`, `backend`, `dashboard`, `website`. Lokalno stoje jedan pored drugog (`PeakSpin/backend`, `PeakSpin/app`, ...).
@@ -34,7 +34,7 @@ pnpm test          # paketi + test/ (treba pnpm db:up)
 pnpm gen:json      # packages/docs/examples i packages/docs/schema
 pnpm simulate      # bot statistika (težina nivoa, ciljevi rundi)
 pnpm gen:campaign  # kampanje svih igara (PLAN A8.4): rasporedi iz šablona + bot pragovi → packages/docs/examples/{layouts/campaign,campaigns}
-pnpm lan:bot join 127.0.0.1 KOD   # bot igra LAN utrku; `online KOD` za online sobu
+pnpm lan:bot join 127.0.0.1 KOD   # bot igra LAN utrku; `online KOD` za online sobu; BOT_STEP_MS=6000 = spor bot (čekanje na kraju utrke)
 pnpm shared:check / shared:push
 pnpm geo:update    # baza država DB-IP Lite → data/geo/country.mmdb (PLAN A14.1; na serveru mjesečno iz crona)
 pnpm admob:auth    # jednom: refresh token za AdMob izvještaj (PLAN A14.2)

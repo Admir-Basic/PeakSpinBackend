@@ -346,12 +346,12 @@ const peaksFirst = campaignFromLayouts('peaks', existing)!;
 log(' 1. Prvi uspon (samo karte)');
 const pk1 = half('samo karte', ['proto-1', 'proto-2', 'proto-3'], [TP('brezuljci'), TP('tri-vrha'), TP('dolina'), TP('stit'), TP('blizanci'), TP('cetiri'), TP('kruna')]);
 
-log(' 2. Kovačnica (ključ i lanac)');
+log(' 2. Kovačnica (ključ i lokot)');
 const pk2 = [
-  ...half('ključ', [], [lv(TP('brezuljci'), 'kljuc-1', 'Prva brava', 'First Lock', { keys: 1 }), lv(TP('tri-vrha'), 'kljuc-2', 'Kovačev ključ', "Smith's Key", { keys: 1 }), lv(TP('dolina'), 'kljuc-3', 'Lanac u dolini', 'Chain in the Valley', { keys: 1 }), lv(TP('cetiri'), 'kljuc-4', 'Dva ključa', 'Two Keys', { keys: 2 }), lv(TP('blizanci'), 'kljuc-5', 'Blizanci pod ključem', 'Twins Under Lock', { keys: 2 })]),
-  ...mixLine(half('ključ: teže', [], [lv(TP('stit'), 'kljuc-6', 'Kovani štit', 'Forged Shield', { keys: 2 }), lv(TP('greben'), 'kljuc-7', 'Greben lanaca', 'Ridge of Chains', { keys: 2 }), lv(TP('lanac'), 'kljuc-8', 'Gvozdeni lanac', 'Iron Chain', { keys: 3 }), lv(TP('gigant'), 'kljuc-9', 'Okovani gigant', 'Chained Giant', { keys: 2 }), lv(TP('kruna'), 'kljuc-10', 'Kruna od gvožđa', 'Iron Crown', { keys: 3 })]), say('Sad više ključeva i veći stolovi. Pazi koji lanac otvaraš prvi.', 'Now more keys and bigger tables. Mind which chain you open first.')),
+  ...half('ključ', [], [lv(TP('brezuljci'), 'kljuc-1', 'Prva brava', 'First Lock', { keys: 1 }), lv(TP('tri-vrha'), 'kljuc-2', 'Kovačev ključ', "Smith's Key", { keys: 1 }), lv(TP('dolina'), 'kljuc-3', 'Brava u dolini', 'Lock in the Valley', { keys: 1 }), lv(TP('cetiri'), 'kljuc-4', 'Dva ključa', 'Two Keys', { keys: 2 }), lv(TP('blizanci'), 'kljuc-5', 'Blizanci pod ključem', 'Twins Under Lock', { keys: 2 })]),
+  ...mixLine(half('ključ: teže', [], [lv(TP('stit'), 'kljuc-6', 'Kovani štit', 'Forged Shield', { keys: 2 }), lv(TP('greben'), 'kljuc-7', 'Greben brava', 'Ridge of Locks', { keys: 2 }), lv(TP('lanac'), 'kljuc-8', 'Gvozdena brava', 'Iron Lock', { keys: 3 }), lv(TP('gigant'), 'kljuc-9', 'Okovani gigant', 'Chained Giant', { keys: 2 }), lv(TP('kruna'), 'kljuc-10', 'Kruna od gvožđa', 'Iron Crown', { keys: 3 })]), say('Sad više ključeva i veći stolovi. Pazi koji lokot otvaraš prvi.', 'Now more keys and bigger tables. Mind which lock you open first.')),
   // grupni lanac (PLAN A13.4): jedan ključ drži cijeli vrh
-  ...mixLine(half('grupni lanac', [], [lv(TP('tri-vrha'), 'kljuc-11', 'Okovani vrh', 'Chained Summit', { group: 6 }), lv(TP('blizanci'), 'kljuc-12', 'Gvozdeni obruč', 'Iron Ring', { group: 10 }), lv(TP('kruna'), 'kljuc-13', 'Kovačev majstorski rad', "The Smith's Masterpiece", { group: 6, keys: 1 })]), say('Vidiš veliki lanac oko cijelog vrha? Jedan lokot drži sve te karte. Nađi ključ iste boje i cijela grupa se oslobodi odjednom.', 'See the big chain around the whole peak? One padlock holds all those cards. Find the key of the same colour and the whole group breaks free at once.')),
+  ...mixLine(half('grupa pod ključem', [], [lv(TP('tri-vrha'), 'kljuc-11', 'Okovani vrh', 'Chained Summit', { group: 6 }), lv(TP('blizanci'), 'kljuc-12', 'Gvozdeni obruč', 'Iron Ring', { group: 10 }), lv(TP('kruna'), 'kljuc-13', 'Kovačev majstorski rad', "The Smith's Masterpiece", { group: 6, keys: 1 })]), say('Vidiš cijeli vrh pod lokotima iste boje? Jedan ključ ih sve otvara. Nađi ga i cijela grupa se oslobodi odjednom.', 'See the whole peak under padlocks of one colour? One key opens them all. Find it and the whole group breaks free at once.')),
 ];
 
 log(' 3. Ledeno jezero (led)');
@@ -412,7 +412,7 @@ const peaks: Campaign = {
   game: 'peaks',
   // 2 (2026-11-30): poglavlje po novoj stvari (prepreka ili način), 1–5 samo novo, 6–10 mješavina
   // 4 (2026-12-06; JSON v10 je ručno podignut za proto-3): Kovačnica 11–13, grupni lanac (PLAN A13.4)
-  version: 4,
+  version: 5, // 5: lokot umjesto lanca u tekstovima (PLAN A15.2)
   name: peaksFirst.name,
   guide: CAMPAIGN_GUIDES.peaks,
   chapters: withUnlocks([
@@ -422,11 +422,11 @@ const peaks: Campaign = {
       t('Kovačnica', 'The Forge'),
       pk2,
       [
-        show('key', 'Vidiš ove lance? Karta pod lancem je zaključana, ne možeš je uzeti.', 'See these chains? A card under a chain is locked, you cannot take it.'),
-        say('Negdje na stolu je ključ iste boje. Odigraj ga kao običnu kartu i lanci te boje padnu.', 'Somewhere on the table is a key of the same colour. Play it like a normal card and the chains of that colour fall.'),
+        show('key', 'Vidiš ovaj lokot? Karta sa lokotom je zaključana, ne možeš je uzeti.', 'See this padlock? A padlocked card is locked, you cannot take it.'),
+        say('Negdje na stolu je ključ iste boje. Odigraj ga kao običnu kartu i lokoti te boje se otvore.', 'Somewhere on the table is a key of the same colour. Play it like a normal card and the padlocks of that colour open.'),
         say('Prvih pet nivoa vježbamo samo ključeve. Poslije ih bude više, na većim stolovima.', 'For the first five levels we practise only keys. Then there will be more of them, on bigger tables.'),
       ],
-      [say('Kovač bi bio ponosan. Nijedan lanac te nije zaustavio.', 'The smith would be proud. Not one chain stopped you.')],
+      [say('Kovač bi bio ponosan. Nijedan lokot te nije zaustavio.', 'The smith would be proud. Not one padlock stopped you.')],
       { coins: 200, xp: 100, hints: 2 },
     ),
     chapter(

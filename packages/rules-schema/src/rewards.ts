@@ -13,8 +13,8 @@ const pair = (bs: string, en: string) =>
 
 export const RewardRulesSchema = z.object({
   soloFinished: pair('Završena solo partija', 'Finished solo game'),
-  peaksCleared: pair('Peaks: očišćen sto', 'Peaks: table cleared'),
-  spinGoalReached: pair('Spin Yamb: dostignut cilj runde (po rundi)', 'Spin Yamb: round goal reached (per round)'),
+  peaksCleared: pair('Solitaire: očišćen sto', 'Solitaire: table cleared'),
+  spinGoalReached: pair('Pickup: dostignut cilj runde (po rundi)', 'Pickup: round goal reached (per round)'),
   /** dodano poslije: default za stara snimljena pravila */
   freecellSolved: pair('FreeCell: riješena partija', 'FreeCell: game solved').default({ coins: 30, xp: 10 }),
   /** brza igra po težini (difficulty.ts): Lako (5 ćelija) manje, Teško (3 ćelije) više; Srednje = freecellSolved */

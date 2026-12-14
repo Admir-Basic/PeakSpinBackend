@@ -102,7 +102,8 @@ function playAsBot(tr: Transport, playerId: string, name: string, code: string, 
         apply({ type: 'start', at: 0 });
         for (const a of m.actions ?? []) apply(a);
         log('START', gameId, 'za', m.startsInMs, 'ms');
-        loop ??= setInterval(step, 900);
+        // BOT_STEP_MS: koliko često bot igra potez (sporiji bot = vidi se čekanje ostalih na kraju utrke)
+        loop ??= setInterval(step, Number(process.env.BOT_STEP_MS) || 900);
         return;
       case 'progress':
         return;

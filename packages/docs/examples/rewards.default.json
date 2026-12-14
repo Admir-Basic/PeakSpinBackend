@@ -345,6 +345,19 @@
         "oncePerAccount": false,
         "themes": []
       },
+      "themePicture": {
+        "productId": "peakspin_theme_picture",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "picture"
+        ]
+      },
       "themeIce": {
         "productId": "peakspin_theme_ice",
         "coins": 0,
@@ -527,6 +540,19 @@
           "night"
         ]
       },
+      "themeNeon": {
+        "productId": "peakspin_theme_neon",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": true,
+        "themes": [
+          "neon"
+        ]
+      },
       "themePackSeasons": {
         "productId": "peakspin_theme_pack_seasons",
         "coins": 0,
@@ -585,6 +611,7 @@
         "unlimitedForever": false,
         "oncePerAccount": true,
         "themes": [
+          "picture",
           "ice",
           "forge",
           "spring",
@@ -598,11 +625,13 @@
           "festival",
           "royal",
           "autumn",
-          "night"
+          "night",
+          "neon"
         ]
       }
     },
     "themes": {
+      "picture": 3000,
       "ice": 4000,
       "forge": 3500,
       "spring": 3500,
@@ -616,7 +645,8 @@
       "festival": 4500,
       "royal": 4500,
       "autumn": 3500,
-      "night": 6000
+      "night": 6000,
+      "neon": 4500
     },
     "catalogThemes": [],
     "themeTrialHours": 24
