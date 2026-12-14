@@ -22,6 +22,10 @@ import {
   FreeCellRulesSchema,
   KOCKICE_DEFAULT_RULES,
   KockiceRulesSchema,
+  BLOCKS_DEFAULT_RULES,
+  BLOCKS_RACE_RULES,
+  BlocksRulesSchema,
+  type BlocksRules,
   SPIDER_DEFAULT_RULES,
   SPIDER_MULTIPLAYER_RULES,
   SpiderRulesSchema,
@@ -43,7 +47,7 @@ import { z } from 'zod';
 import { currentRewardRules } from './rewards';
 
 /** Pravila bilo koje igre. */
-export type GameRules = PeaksRules | SpinYambRules | FreeCellRules | KockiceRules | SpiderRules;
+export type GameRules = PeaksRules | SpinYambRules | FreeCellRules | KockiceRules | SpiderRules | BlocksRules;
 
 /** RuleSet kako ga čuva server (jedan zapis po verziji; objavljena verzija se ne mijenja). */
 export interface StoredRuleSet {
@@ -89,7 +93,7 @@ export interface StoredCampaign {
 }
 
 export const RuleSetInputSchema = z.object({
-  game: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider']),
+  game: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks']),
   name: z.string().trim().min(1).max(80),
   target: RuleSetTargetSchema,
   validFrom: z.iso.datetime().optional(),
@@ -109,7 +113,7 @@ export class ContentError extends Error {
 }
 
 const rulesSchemaFor = (game: GameId) =>
-  game === 'peaks' ? PeaksRulesSchema : game === 'freecell' ? FreeCellRulesSchema : game === 'kockice' ? KockiceRulesSchema : game === 'spider' ? SpiderRulesSchema : SpinYambRulesSchema;
+  game === 'peaks' ? PeaksRulesSchema : game === 'freecell' ? FreeCellRulesSchema : game === 'kockice' ? KockiceRulesSchema : game === 'spider' ? SpiderRulesSchema : game === 'blocks' ? BlocksRulesSchema : SpinYambRulesSchema;
 
 /** Ugrađena pravila (id 'builtin', v0) kad nema objavljenog RuleSeta; isto u aplikaciji. FreeCell utrka i turnir: bez undo. */
 export function builtinRules(game: GameId, mode: GameMode): GameRules {
@@ -117,6 +121,8 @@ export function builtinRules(game: GameId, mode: GameMode): GameRules {
   if (game === 'freecell') return mode === 'race' || mode === 'tournament' ? FREECELL_MULTIPLAYER_RULES : FREECELL_DEFAULT_RULES;
   if (game === 'kockice') return KOCKICE_DEFAULT_RULES;
   if (game === 'spider') return mode === 'race' || mode === 'tournament' ? SPIDER_MULTIPLAYER_RULES : SPIDER_DEFAULT_RULES;
+  // blokovi (PLAN A16): utrka i dvoboj 2 min, solo 3 min
+  if (game === 'blocks') return mode === 'race' || mode === 'tournament' ? BLOCKS_RACE_RULES : BLOCKS_DEFAULT_RULES;
   return SPINYAMB_DEFAULT_RULES;
 }
 function withDefaults(game: GameId, rules: unknown): GameRules {
@@ -185,6 +191,11 @@ export class ContentStore {
     if (!store.rulesets.some((r) => r.game === 'spider')) {
       await store.seed('spider', 'Spider: osnovna pravila', SPIDER_DEFAULT_RULES);
       await store.seed('spider', 'Spider: utrka i turnir', SPIDER_MULTIPLAYER_RULES, { type: 'modes', modes: ['race', 'tournament'] }, 'spider-multiplayer');
+    }
+    // padajući blokovi (PLAN A16): solo 3 min, utrka i dvoboj 2 min
+    if (!store.rulesets.some((r) => r.game === 'blocks')) {
+      await store.seed('blocks', 'Blokovi: osnovna pravila', BLOCKS_DEFAULT_RULES);
+      await store.seed('blocks', 'Blokovi: utrka i dvoboj', BLOCKS_RACE_RULES, { type: 'modes', modes: ['race', 'tournament'] }, 'blocks-race');
     }
     // prvi start: svi nivoi iz primjera; poslije: nivoi načina koji u bazi još nema (npr. Golf i Piramida)
     // i nivoi sa preprekama (oznaka 'obstacles', A1.11) kojih u bazi nema; nivo iz primjera sa većom verzijom
@@ -306,6 +317,7 @@ export class ContentStore {
   resolve(game: 'freecell', mode: GameMode): StoredRuleSet & { rules: FreeCellRules };
   resolve(game: 'kockice', mode: GameMode): StoredRuleSet & { rules: KockiceRules };
   resolve(game: 'spider', mode: GameMode): StoredRuleSet & { rules: SpiderRules };
+  resolve(game: 'blocks', mode: GameMode): StoredRuleSet & { rules: BlocksRules };
   resolve(game: GameId, mode: GameMode): StoredRuleSet {
     const pick = resolveRuleSet(
       this.rulesets.filter((r) => r.game === game),
@@ -466,7 +478,7 @@ export class ContentStore {
     const modes = (g: GameId) => ({ quick: pick(this.resolve(g as 'peaks', 'quick')), race: pick(this.resolve(g as 'peaks', 'race')), campaign: pick(this.resolve(g as 'peaks', 'campaign')) });
     const games: CampaignGame[] = ['peaks', 'mahjong', 'freecell', 'spider', 'kockice', 'spinyamb'];
     const body: ClientContent = {
-      rules: { peaks: modes('peaks'), spinyamb: modes('spinyamb'), freecell: modes('freecell'), kockice: modes('kockice'), spider: modes('spider') },
+      rules: { peaks: modes('peaks'), spinyamb: modes('spinyamb'), freecell: modes('freecell'), kockice: modes('kockice'), spider: modes('spider'), blocks: modes('blocks') },
       layouts: this.listLayouts().filter((l) => l.pools.includes('quick') || l.pools.includes('campaign')),
       campaigns: games.map((g) => this.campaign(g)).filter((c): c is Campaign => !!c),
       // teme iz kataloga dobiju verziju slika sa servera (manifest.json), pa nove slike imaju novu adresu

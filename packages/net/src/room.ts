@@ -1,3 +1,4 @@
+import { BlocksEngine, columnHeights, type BlocksAction, type BlocksEvent, type BlocksState } from '@peakspin/engine-blocks';
 import { FreeCellEngine, homeCards, type FreeCellAction, type FreeCellState } from '@peakspin/engine-freecell';
 import { KockiceEngine, type KockiceAction, type KockiceState } from '@peakspin/engine-kockice';
 import { SpiderEngine, type SpiderAction, type SpiderState } from '@peakspin/engine-spider';
@@ -48,7 +49,7 @@ export interface PeerHandle {
   closed(): void;
 }
 
-type GameState = PeaksState | SpinYambState | FreeCellState | KockiceState | SpiderState;
+type GameState = PeaksState | SpinYambState | FreeCellState | KockiceState | SpiderState | BlocksState;
 
 interface Slot {
   playerId: string;
@@ -528,6 +529,12 @@ export class RoomHost {
       if (!r.ok) throw new Error(r.error.code);
       return r.state;
     }
+    if (m.gameId === 'blocks') {
+      const s = BlocksEngine.createGame({ rules: m.rules, seed: this.seedFor(playerId), setup: {} });
+      const r = BlocksEngine.applyAction(s, { type: 'start', at: 0 });
+      if (!r.ok) throw new Error(r.error.code);
+      return r.state;
+    }
     const s = SpinYambEngine.createGame({ rules: m.rules, seed: this.seedFor(playerId), setup: m.setup });
     const r = SpinYambEngine.applyAction(s, { type: 'start', at: 0 });
     if (!r.ok) throw new Error(r.error.code);
@@ -565,11 +572,29 @@ export class RoomHost {
             ? KockiceEngine.applyAction(st as KockiceState, action as KockiceAction)
             : this.match.gameId === 'spider'
               ? SpiderEngine.applyAction(st as SpiderState, action as SpiderAction)
-              : SpinYambEngine.applyAction(st as SpinYambState, action as SpinYambAction);
+              : this.match.gameId === 'blocks'
+                ? BlocksEngine.applyAction(st as BlocksState, action as BlocksAction)
+                : SpinYambEngine.applyAction(st as SpinYambState, action as SpinYambAction);
     if (!res.ok) return { ok: false, code: res.error.code, message: res.error.message };
     slot.state = res.state;
     slot.log.push(action);
+    if (this.match.gameId === 'blocks') this.relayAttacks(slot, res.events as BlocksEvent[]);
     return { ok: true };
+  }
+
+  /**
+   * Blokovi dvoboj: napad (izračunat ovdje iz poteza onoga ko briše) ide svakom protivniku koji još igra.
+   * Host ga ne upisuje u tuđe stanje: primalac ga vrati kao svoju akciju `garbage`, pa redoslijed sa
+   * njegovim potezima ostaje isti kod hosta i na telefonu.
+   */
+  private relayAttacks(from: Slot, events: BlocksEvent[]) {
+    for (const e of events) {
+      if (e.type !== 'attack') continue;
+      for (const s of this.slots.values()) {
+        if (s === from || s.state?.status !== 'playing') continue;
+        s.peer?.link.send({ t: 'attack', from: from.playerId, lines: e.lines });
+      }
+    }
   }
 
   private onAction(slot: Slot, action: WireAction) {
@@ -610,6 +635,17 @@ export class RoomHost {
             ? m.rules.race.endMode === 'firstTarget'
             : m.gameId === 'spider' && m.rules.race.endMode === 'firstSolve';
     const winReason = m.gameId === 'peaks' ? 'cleared' : m.gameId === 'kockice' ? 'target' : 'solved';
+    // blokovi lastStanding: kad igra još samo jedan (ostali napunili tablu), partija je gotova
+    if (m.gameId === 'blocks' && m.rules.race.endMode === 'lastStanding' && !this.raceEnded && this.slots.size > 1) {
+      const playing = [...this.slots.values()].filter((s) => s.state?.status === 'playing');
+      if (playing.length <= 1) {
+        this.raceEnded = true;
+        const at = Math.max(0, ...[...this.slots.values()].map((s) => s.state?.nowMs ?? 0));
+        for (const s of playing) this.applyFor(s, { type: 'raceEnd', at: this.clampAt(s, at) });
+        if (playing[0]) this.broadcast({ t: 'raceEnd', at, byPlayerId: playing[0].playerId });
+        this.broadcastProgress();
+      }
+    }
     if (firstWins && !this.raceEnded) {
       const winner = [...this.slots.values()].find((s) => (s.state as PeaksState | FreeCellState | KockiceState | SpiderState | null)?.endReason === winReason);
       if (winner) {
@@ -720,6 +756,8 @@ export class RoomHost {
     if (this.match.gameId === 'freecell') return (st as FreeCellState).timeLimitMs;
     if (this.match.gameId === 'kockice') return (st as KockiceState).timeLimitMs;
     if (this.match.gameId === 'spider') return (st as SpiderState).timeLimitMs;
+    // blokovi bez vremena (0): nema roka, partija traje dok se table ne napune
+    if (this.match.gameId === 'blocks') return (st as BlocksState).timeLimitMs || null;
     const s = st as SpinYambState;
     return s.phase === 'roundOver' ? null : timerDeadline(s);
   }
@@ -880,7 +918,9 @@ export class RoomHost {
                 ? KockiceEngine.getResult(s.state as KockiceState)
                 : this.match.gameId === 'spider'
                   ? SpiderEngine.getResult(s.state as SpiderState)
-                  : SpinYambEngine.getResult(s.state as SpinYambState),
+                  : this.match.gameId === 'blocks'
+                    ? BlocksEngine.getResult(s.state as BlocksState)
+                    : SpinYambEngine.getResult(s.state as SpinYambState),
       }));
   }
 
@@ -911,6 +951,20 @@ export class RoomHost {
         score: r.totalScore,
         detail: r.goalsReached,
       }));
+    }
+    if (m.gameId === 'blocks') {
+      // dvoboj: prvo oni koji nisu napunili tablu (po bodovima), pa ostali po tome ko je duže izdržao; utrka: bodovi, pa redovi
+      const versus = m.rules.versus.enabled;
+      const rows = [...this.slots.values()].map((s) => {
+        const b = s.state as BlocksState | null;
+        return { playerId: s.playerId, name: s.name, score: b?.score ?? 0, detail: b?.lines ?? 0, out: versus && b?.endReason === 'topOut', lasted: b?.nowMs ?? 0 };
+      });
+      type Row = (typeof rows)[number];
+      const better = (a: Row, b: Row) =>
+        a.out !== b.out ? !b.out : a.out ? b.lasted > a.lasted || (b.lasted === a.lasted && b.score > a.score) : b.score > a.score || (b.score === a.score && b.detail > a.detail);
+      return rows
+        .map((r) => ({ playerId: r.playerId, name: r.name, score: r.score, detail: r.detail, place: 1 + rows.filter((o) => better(r, o)).length }))
+        .sort((a, b) => a.place - b.place);
     }
     const rows = [...this.slots.values()].map((s) => {
       if (m.gameId === 'freecell') {
@@ -967,6 +1021,12 @@ export class RoomHost {
     if (this.match.gameId === 'spider') {
       const sp = st as SpiderState;
       return { playerId: s.playerId, score: sp.score, progress: sp.runs / 8, ended: sp.status === 'ended' };
+    }
+    if (this.match.gameId === 'blocks') {
+      const b = st as BlocksState;
+      // napredak = proteklo vrijeme (bez vremena: redovi do 40); visine kolona za malu tablu protivnika
+      const progress = b.timeLimitMs > 0 ? Math.min(1, b.nowMs / b.timeLimitMs) : Math.min(1, b.lines / 40);
+      return { playerId: s.playerId, score: b.score, progress, ended: b.status === 'ended', heights: columnHeights(b) };
     }
     const y = st as SpinYambState;
     const roundOpen = y.phase !== 'roundOver' && y.status === 'playing';

@@ -111,7 +111,7 @@ export class SoloService {
   private rules(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider', id: string, version: number, mode: GameMode = 'quick'): PeaksRules | SpinYambRules | FreeCellRules | KockiceRules | SpiderRules {
     // 'builtin' = ugrađena pravila (isto u aplikaciji); FreeCell turnir ih ima bez undo
     // boosteri (PLAN A10) samo u brzoj igri; izazov dana i turnir ih nemaju (`withBoosters` ih za druge modove ne uključuje)
-    if (id === 'builtin') return withBoosters(builtinRules(gameId, mode), mode);
+    if (id === 'builtin') return withBoosters(builtinRules(gameId, mode) as PeaksRules | SpinYambRules | FreeCellRules | KockiceRules | SpiderRules, mode);
     let r: PeaksRules | SpinYambRules | FreeCellRules | KockiceRules | SpiderRules;
     try {
       const rs = this.content.getRuleSet(id, version);

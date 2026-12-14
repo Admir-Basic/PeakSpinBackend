@@ -339,6 +339,17 @@ Paket `engine-freecell`, `gameId: 'freecell'`, `FREECELL_ENGINE_VERSION = 1`. Se
 - **Poslije poteza** (`settle`): niz K–A iste boje na vrhu kolone ide u kuću (`runPoints`), gornja karta licem dolje se okrene (`revealPoints`). 8 nizova = riješeno (bonus za vrijeme i poteze ispod `movesPar`). Bez poteza, dijeljenja i undo-a: `noMoves`.
 - Undo snimak se pravi od stanja prije poteza (nacrt ima svoje kopije nizova).
 
+## 7d. Padajući blokovi: stanje, akcije, događaji (PLAN A16)
+
+`@peakspin/engine-blocks`, `gameId: 'blocks'`, `BLOCKS_ENGINE_VERSION = 2`, pravila `BlocksRulesSchema` (`BLOCKS_DEFAULT_RULES`: tabla 9 × 18, 3 min; `BLOCKS_ZEN_RULES`: bez vremena; `BLOCKS_RACE_RULES`: 2 min, utrka i dvoboj). Ime igre za igrače još nije odlučeno (ne "Tetris", A16.2). Solo i Zen su lokalni; utrka i dvoboj idu kroz sobu (`GameIdSchema` ima `blocks`, RuleSetovi `blocks-default` i `blocks-race`).
+
+- **Komadi**: I, O, T, S, Z, J, L (`pieces.ts`, okret u smjeru kazaljke unutar kutije n × n), niz iz vreće od 7 (`pieceAt(seed, i)`: `createRng(seed, 'blocks', 'bag', i / 7).shuffle`), pa niz zavisi samo od seeda. Okret pokuša pomake `ROTATE_KICKS` (naši, ne SRS). Komad se rađa na `y = -1` po sredini.
+- **Vrijeme**: pad i zaključavanje su apsolutna vremena (`fallAt`, `lockAt`), a svaka akcija prvo pusti vrijeme do svog `at` (`advance`). Zato je jedan `tick` na kraju isto što i mnogo malih: aplikacija pušta vrijeme svaki frejm bez upisa u replay i upiše samo tick koji završi partiju. Brzina: `fallInterval` = `startMs × (factorPct / 100)^(nivo − 1)`, najmanje `minMs`; nivo = 1 + redovi / `linesPerLevel`. Na dnu komad čeka `lock.delayMs`, a pomak ili okret to vrati najviše `maxResets` puta.
+- **Akcije**: `start`, `move{dx}`, `rotate{dir}`, `softDrop` (+1 bod po polju), `hardDrop` (+2 boda po polju, zaključa odmah), `hold` (jednom po komadu), `tick`, `forfeit`, `raceEnd`. Odbijanja: NOT_STARTED, ALREADY_STARTED, ENDED, TIME_ORDER, BLOCKED, GROUNDED, NO_ROTATE, HOLD_DISABLED, HOLD_USED.
+- **Bodovi**: 1–4 reda = `single` … `quad` × nivo, niz (komadi zaredom koji brišu) + `comboStep × niz × nivo`, prazna tabla + `perfectClear × nivo`.
+- **Kraj**: `topOut` (novi komad nema mjesta ili se komad zaključa iznad table), `timeUp`, `target` (`target.lines`), `forfeit`, `raceEnded`.
+- **Dvoboj** (`versus.enabled`, v2): brisanje daje napad `attackLines(rules, broj, niz, prazna)` = `single` … `quad` (0, 1, 2, 4) ili `perfectClear`, + 1 za svaki `comboEvery`. niz. Napad prvo poništi redove koji čekaju (`incoming`, događaj `garbageCancelled`), a ostatak je događaj `attack{lines}` i ide u `sent`. Akcija `garbage{lines}` (1–40, odbija se `VERSUS_OFF` / `BAD_LINES`) doda redove u `incoming` (`garbageQueued`, `received`). Kad se komad zaključa bez brisanja, svi redovi koji čekaju uđu odozdo (`garbageAdded{lines, hole}`): siva polja (`GARBAGE_CELL` = 8) sa rupom na `garbageHole(seed, serija, kolone)`, ista za cijelu seriju; blok koji tada izađe iznad table = `topOut`. Napad ne upisuje host u tuđe stanje: igrač ga dobije porukom `attack` i sam ga pošalje kao svoju akciju (NET.md).
+
 ## 8. Replay i validacija
 
 ```ts

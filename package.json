@@ -30,6 +30,7 @@
     "@fastify/cors": "^11.4.3",
     "@peakspin/engine-core": "workspace:*",
     "@peakspin/engine-freecell": "workspace:*",
+    "@peakspin/engine-blocks": "workspace:*",
     "@peakspin/engine-kockice": "workspace:*",
     "@peakspin/engine-peaks": "workspace:*",
     "@peakspin/engine-spider": "workspace:*",

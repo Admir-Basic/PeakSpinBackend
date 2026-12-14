@@ -11,19 +11,22 @@
  *   BOT_FORFEIT_SEC=15                            bot odustane poslije 15 s, pa (u zabavnom modu) smeta ostalima svakih 3,2 s
  *   BOT_TEASE=emoji                               šalje samo tu vrstu efekta (emoji | shake | sound | blot)
  *   BOT_ROUNDS=10                                 broj rundi Spin Yamb sobe u "create"
- *   Bot igra samo Peaks i Spin Yamb; u drugim igrama samo stoji u sobi.
+ *   pnpm lan:bot host blocks                      soba padajućih blokova sa dvobojem (BOT_VERSUS=0: obična utrka)
+ *   Bot igra Peaks, Spin Yamb i blokove; u drugim igrama samo stoji u sobi.
  *
  * Emulator: za "join" prvo `adb forward tcp:47820 tcp:47820` pa `join 127.0.0.1 KOD`;
  * za "host" emulator ulazi na adresu 10.0.2.2 (računar).
  */
 import * as net from 'node:net';
+import { bestBlocksPlacement } from '@peakspin/bots';
+import { BlocksEngine, type BlocksState } from '@peakspin/engine-blocks';
 import { PeaksEngine, type PeaksAction, type PeaksState } from '@peakspin/engine-peaks';
 import { SpinYambEngine, availableCombinations, pickPoints, timerDeadline, type SpinYambState } from '@peakspin/engine-spinyamb';
 import { Client } from '@colyseus/sdk';
 import { LanClientTransport, LanHostServer, LoopbackTransport, ONLINE_ROOM, OnlineTransport, RoomHost, randomRoomCode, systemClock, type OnlineRoomLike, type TcpModuleLike, type Transport } from '@peakspin/net';
 import { LAN_PORT, PROTOCOL_VERSION, parseLanInvite, type HostMessage, type WireAction } from '@peakspin/protocol';
 import { generateSeed } from '@peakspin/rng';
-import { PEAKS_DEFAULT_RULES, PeaksLayoutSchema, SPINYAMB_MULTIPLAYER_RULES } from '@peakspin/rules-schema';
+import { BLOCKS_RACE_RULES, PEAKS_DEFAULT_RULES, PeaksLayoutSchema, SPINYAMB_MULTIPLAYER_RULES } from '@peakspin/rules-schema';
 import { readFileSync } from 'node:fs';
 
 const tcp = net as unknown as TcpModuleLike;
@@ -57,6 +60,7 @@ function playAsBot(tr: Transport, playerId: string, name: string, code: string, 
   // BOT_TEASE=emoji: samo ta vrsta (za snimanje jednog efekta)
   const kinds = process.env.BOT_TEASE ? all.filter((k) => k.kind === process.env.BOT_TEASE) : all;
   let teaseLeft = 1;
+  let nextMoveWall = 0;
   const step = () => {
     if (!engine) return;
     if (state && state.status === 'ended' && forfeitSec && teaseLeft > 0 && Date.now() - lastTease > 3200) {
@@ -67,6 +71,21 @@ function playAsBot(tr: Transport, playerId: string, name: string, code: string, 
     }
     if (!state || state.status !== 'playing' || elapsed() < 0) return;
     if (forfeitSec && elapsed() > forfeitSec * 1000) return send({ type: 'forfeit' });
+    if (gameId === 'blocks') {
+      // sat lokalno (kao BlocksSession: tick se šalje samo kad završi partiju), potez svakih BOT_STEP_MS
+      const b = state as BlocksState;
+      const at = Math.max(b.nowMs, elapsed());
+      const r = BlocksEngine.applyAction(b, { type: 'tick', at });
+      if (r.ok) {
+        state = r.state;
+        if (state.status === 'ended') return log('kraj:', state.endReason), tr.send({ t: 'action', action: { type: 'tick', at } as WireAction });
+      }
+      if (Date.now() < nextMoveWall) return;
+      nextMoveWall = Date.now() + (Number(process.env.BOT_STEP_MS) || 1300) * (0.7 + Math.random() * 0.6);
+      const plan = bestBlocksPlacement(state as BlocksState);
+      if (plan) for (const input of plan.inputs) send(input);
+      return;
+    }
     if (gameId === 'spinyamb') {
       const y = state as SpinYambState;
       if (y.phase === 'roundOver') return;
@@ -94,7 +113,7 @@ function playAsBot(tr: Transport, playerId: string, name: string, code: string, 
         return log('soba:', m.room.status, m.room.players.map((p) => `${p.name}${p.connected ? '' : '(off)'}`).join(', '));
       case 'start':
         gameId = m.match.gameId;
-        engine = gameId === 'peaks' ? PeaksEngine : gameId === 'spinyamb' ? SpinYambEngine : null;
+        engine = gameId === 'peaks' ? PeaksEngine : gameId === 'spinyamb' ? SpinYambEngine : gameId === 'blocks' ? BlocksEngine : null;
         // druge igre bot ne zna igrati: samo stoji u sobi (za probu sobe i izgleda)
         if (!engine) return log('START', gameId, '(bot samo stoji u sobi)');
         startWall = Date.now() + m.startsInMs;
@@ -103,9 +122,14 @@ function playAsBot(tr: Transport, playerId: string, name: string, code: string, 
         for (const a of m.actions ?? []) apply(a);
         log('START', gameId, 'za', m.startsInMs, 'ms');
         // BOT_STEP_MS: koliko često bot igra potez (sporiji bot = vidi se čekanje ostalih na kraju utrke)
-        loop ??= setInterval(step, Number(process.env.BOT_STEP_MS) || 900);
+        loop ??= setInterval(step, gameId === 'blocks' ? 100 : Number(process.env.BOT_STEP_MS) || 900);
         return;
       case 'progress':
+        return;
+      case 'attack':
+        // dvoboj: sivi redovi od protivnika, bot ih upiše kao svoju akciju (kao telefon)
+        log('napad od', m.from.slice(0, 8), m.lines);
+        if (state?.status === 'playing') send({ type: 'garbage', lines: m.lines });
         return;
       case 'teased':
         return log('EFEKT od', m.name, m.kind, m.pick ?? '');
@@ -163,7 +187,7 @@ async function main() {
     return;
   }
   if (mode === 'host') {
-    const gameId = a1 === 'peaks' ? 'peaks' : 'spinyamb';
+    const gameId = a1 === 'peaks' ? 'peaks' : a1 === 'blocks' ? 'blocks' : 'spinyamb';
     const code = randomRoomCode();
     const layout = PeaksLayoutSchema.parse(JSON.parse(readFileSync(new URL('../packages/docs/examples/layouts/proto-1.json', import.meta.url), 'utf8')));
     const room = new RoomHost({
@@ -171,7 +195,12 @@ async function main() {
       matchId: `bot-${code}`,
       seed: generateSeed(),
       rulesVersion: 1,
-      match: gameId === 'peaks' ? { gameId, rules: PEAKS_DEFAULT_RULES, setup: { layout } } : { gameId, rules: SPINYAMB_MULTIPLAYER_RULES, setup: { streamKey: 'shared' } },
+      match:
+        gameId === 'peaks'
+          ? { gameId, rules: PEAKS_DEFAULT_RULES, setup: { layout } }
+          : gameId === 'blocks'
+            ? { gameId, rules: { ...BLOCKS_RACE_RULES, versus: { ...BLOCKS_RACE_RULES.versus, enabled: process.env.BOT_VERSUS !== '0' } }, setup: {} }
+            : { gameId, rules: SPINYAMB_MULTIPLAYER_RULES, setup: { streamKey: 'shared' } },
       hostPlayerId: 'bot-host',
       clock: systemClock,
       onChange: (r) => {
@@ -226,7 +255,7 @@ async function main() {
     playAsBot(tr, `bot_${generateSeed().slice(0, 6)}`, 'Bot', room.roomId, () => setTimeout(() => process.exit(0), 500));
     return;
   }
-  console.log('Upotreba: lan-bot join <ip[:port]> <KOD> | lan-bot host <peaks|spinyamb>');
+  console.log('Upotreba: lan-bot join <ip[:port]> <KOD> | lan-bot host <peaks|spinyamb|blocks>');
 }
 
 void main();

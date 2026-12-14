@@ -1,0 +1,508 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "board": {
+      "type": "object",
+      "properties": {
+        "cols": {
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 12,
+          "title": "Board width",
+          "label": {
+            "bs": "Širina table",
+            "en": "Board width"
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 24,
+          "title": "Board height",
+          "label": {
+            "bs": "Visina table",
+            "en": "Board height"
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "cols",
+        "rows"
+      ]
+    },
+    "pieces": {
+      "type": "object",
+      "properties": {
+        "preview": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "title": "Next pieces shown",
+          "label": {
+            "bs": "Komada unaprijed",
+            "en": "Next pieces shown"
+          },
+          "unit": "count"
+        },
+        "hold": {
+          "type": "boolean",
+          "title": "Hold piece",
+          "label": {
+            "bs": "Čuvaj komad",
+            "en": "Hold piece"
+          },
+          "help": {
+            "bs": "Igrač može jedan komad ostaviti sa strane (jednom po komadu).",
+            "en": "The player may set one piece aside (once per piece)."
+          }
+        }
+      },
+      "required": [
+        "preview",
+        "hold"
+      ]
+    },
+    "speed": {
+      "type": "object",
+      "properties": {
+        "startMs": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 3000,
+          "title": "Fall at level 1 (ms per cell)",
+          "label": {
+            "bs": "Pad na prvom nivou (ms po polju)",
+            "en": "Fall at level 1 (ms per cell)"
+          },
+          "lockedInRanked": true
+        },
+        "factorPct": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 100,
+          "title": "Speed-up per level",
+          "label": {
+            "bs": "Ubrzanje po nivou",
+            "en": "Speed-up per level"
+          },
+          "help": {
+            "bs": "Vrijeme pada na sljedećem nivou = ovoliko % prethodnog.",
+            "en": "Fall time on the next level = this % of the previous one."
+          },
+          "unit": "%",
+          "lockedInRanked": true
+        },
+        "minMs": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 1000,
+          "title": "Fastest fall (ms per cell)",
+          "label": {
+            "bs": "Najbrži pad (ms po polju)",
+            "en": "Fastest fall (ms per cell)"
+          },
+          "lockedInRanked": true
+        },
+        "linesPerLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "title": "Lines per level",
+          "label": {
+            "bs": "Redova po nivou",
+            "en": "Lines per level"
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "startMs",
+        "factorPct",
+        "minMs",
+        "linesPerLevel"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "properties": {
+        "delayMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3000,
+          "title": "Lock delay (ms)",
+          "label": {
+            "bs": "Kašnjenje zaključavanja (ms)",
+            "en": "Lock delay (ms)"
+          },
+          "help": {
+            "bs": "Koliko komad može stajati na dnu prije nego se zaključa.",
+            "en": "How long a piece may rest before it locks."
+          }
+        },
+        "maxResets": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50,
+          "title": "Max lock resets per piece",
+          "label": {
+            "bs": "Najviše odgoda po komadu",
+            "en": "Max lock resets per piece"
+          },
+          "help": {
+            "bs": "Pomjeranje ili okret na dnu ponovo pokreće kašnjenje, najviše ovoliko puta.",
+            "en": "Moving or rotating on the ground restarts the delay, at most this many times."
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "delayMs",
+        "maxResets"
+      ]
+    },
+    "scoring": {
+      "type": "object",
+      "properties": {
+        "single": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "One line (× level)",
+          "label": {
+            "bs": "Jedan red (× nivo)",
+            "en": "One line (× level)"
+          },
+          "unit": "pts"
+        },
+        "double": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Two lines (× level)",
+          "label": {
+            "bs": "Dva reda (× nivo)",
+            "en": "Two lines (× level)"
+          },
+          "unit": "pts"
+        },
+        "triple": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Three lines (× level)",
+          "label": {
+            "bs": "Tri reda (× nivo)",
+            "en": "Three lines (× level)"
+          },
+          "unit": "pts"
+        },
+        "quad": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Four lines (× level)",
+          "label": {
+            "bs": "Četiri reda (× nivo)",
+            "en": "Four lines (× level)"
+          },
+          "unit": "pts"
+        },
+        "softDropPerCell": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Soft drop (per cell)",
+          "label": {
+            "bs": "Spuštanje (po polju)",
+            "en": "Soft drop (per cell)"
+          },
+          "unit": "pts"
+        },
+        "hardDropPerCell": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Hard drop (per cell)",
+          "label": {
+            "bs": "Bacanje dole (po polju)",
+            "en": "Hard drop (per cell)"
+          },
+          "unit": "pts"
+        },
+        "comboStep": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Combo (× combo × level)",
+          "label": {
+            "bs": "Niz (× niz × nivo)",
+            "en": "Combo (× combo × level)"
+          },
+          "unit": "pts"
+        },
+        "perfectClear": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Perfect clear (× level)",
+          "label": {
+            "bs": "Prazna tabla (× nivo)",
+            "en": "Perfect clear (× level)"
+          },
+          "unit": "pts"
+        }
+      },
+      "required": [
+        "single",
+        "double",
+        "triple",
+        "quad",
+        "softDropPerCell",
+        "hardDropPerCell",
+        "comboStep",
+        "perfectClear"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500,
+          "title": "Target: lines",
+          "label": {
+            "bs": "Cilj: redova",
+            "en": "Target: lines"
+          },
+          "help": {
+            "bs": "0 = bez cilja. Kad igrač obriše ovoliko redova, partija je gotova (Sprint).",
+            "en": "0 = no target. Clearing this many lines ends the game (Sprint)."
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "lines"
+      ]
+    },
+    "time": {
+      "type": "object",
+      "properties": {
+        "limitSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600,
+          "title": "Time limit",
+          "label": {
+            "bs": "Trajanje partije",
+            "en": "Time limit"
+          },
+          "help": {
+            "bs": "0 = bez vremena (igra traje dok se tabla ne napuni).",
+            "en": "0 = no limit (the game lasts until the board fills up)."
+          },
+          "unit": "s",
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "limitSec"
+      ]
+    },
+    "versus": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Versus (garbage lines)",
+          "label": {
+            "bs": "Dvoboj (sivi redovi)",
+            "en": "Versus (garbage lines)"
+          },
+          "help": {
+            "bs": "Obrisani redovi šalju protivnicima sive redove sa jednom rupom. Svoje brisanje prvo poništi redove koji čekaju.",
+            "en": "Cleared lines send opponents grey lines with one gap. Your own clears first cancel lines waiting for you."
+          }
+        },
+        "single": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "title": "Attack: one line",
+          "label": {
+            "bs": "Napad: jedan red",
+            "en": "Attack: one line"
+          },
+          "unit": "count"
+        },
+        "double": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "title": "Attack: two lines",
+          "label": {
+            "bs": "Napad: dva reda",
+            "en": "Attack: two lines"
+          },
+          "unit": "count"
+        },
+        "triple": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "title": "Attack: three lines",
+          "label": {
+            "bs": "Napad: tri reda",
+            "en": "Attack: three lines"
+          },
+          "unit": "count"
+        },
+        "quad": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "title": "Attack: four lines",
+          "label": {
+            "bs": "Napad: četiri reda",
+            "en": "Attack: four lines"
+          },
+          "unit": "count"
+        },
+        "perfectClear": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "title": "Attack: perfect clear (extra)",
+          "label": {
+            "bs": "Napad: prazna tabla (dodatno)",
+            "en": "Attack: perfect clear (extra)"
+          },
+          "unit": "count"
+        },
+        "comboEvery": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "title": "Combo: +1 line every",
+          "label": {
+            "bs": "Niz: +1 red na svakih",
+            "en": "Combo: +1 line every"
+          },
+          "help": {
+            "bs": "0 = niz ne dodaje redove. 2 = svako drugo brisanje zaredom šalje red više.",
+            "en": "0 = combos add nothing. 2 = every second clear in a row sends one more line."
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "enabled",
+        "single",
+        "double",
+        "triple",
+        "quad",
+        "perfectClear",
+        "comboEvery"
+      ]
+    },
+    "race": {
+      "type": "object",
+      "properties": {
+        "endMode": {
+          "type": "string",
+          "enum": [
+            "timer",
+            "lastStanding"
+          ],
+          "title": "Race end mode",
+          "label": {
+            "bs": "Kraj utrke",
+            "en": "Race end mode"
+          },
+          "help": {
+            "bs": "timer: svi igraju do kraja vremena (ili dok im se tabla ne napuni). lastStanding: kad ostane samo jedan igrač, partija je gotova.",
+            "en": "timer: everyone plays until time runs out (or their board fills up). lastStanding: when only one player is left, the match ends."
+          }
+        }
+      },
+      "required": [
+        "endMode"
+      ]
+    },
+    "room": {
+      "type": "object",
+      "properties": {
+        "minPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Min players per room",
+          "label": {
+            "bs": "Min. igrača u sobi",
+            "en": "Min players per room"
+          },
+          "unit": "players"
+        },
+        "maxPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Max players per room",
+          "label": {
+            "bs": "Max. igrača u sobi",
+            "en": "Max players per room"
+          },
+          "unit": "players"
+        },
+        "reconnectGraceSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300,
+          "title": "Reconnect grace",
+          "label": {
+            "bs": "Vrijeme za povratak",
+            "en": "Reconnect grace"
+          },
+          "help": {
+            "bs": "Koliko sekundi igrač ima da se vrati u sync meč prije nego mu se rezultat zamrzne.",
+            "en": "Seconds a player has to reconnect before their result is frozen."
+          },
+          "unit": "s"
+        },
+        "leaveCountsAsLoss": {
+          "type": "boolean",
+          "title": "Leaving counts as loss",
+          "label": {
+            "bs": "Napuštanje = poraz",
+            "en": "Leaving counts as loss"
+          }
+        }
+      },
+      "required": [
+        "minPlayers",
+        "maxPlayers",
+        "reconnectGraceSec",
+        "leaveCountsAsLoss"
+      ]
+    }
+  },
+  "required": [
+    "board",
+    "pieces",
+    "speed",
+    "lock",
+    "scoring",
+    "target",
+    "time",
+    "versus",
+    "race",
+    "room"
+  ]
+}

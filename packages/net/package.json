@@ -10,6 +10,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@peakspin/engine-blocks": "workspace:*",
     "@peakspin/engine-core": "workspace:*",
     "@peakspin/engine-freecell": "workspace:*",
     "@peakspin/engine-kockice": "workspace:*",

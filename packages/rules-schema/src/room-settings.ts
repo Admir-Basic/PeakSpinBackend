@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { THEME_KEY_RE } from './cosmetics';
 import { DifficultySchema, withFreeCellDifficulty, withSpiderDifficulty, withSpinYambMode, type SpinYambPlayMode } from './difficulty';
+import type { BlocksRules } from './blocks';
 import type { FreeCellRules } from './freecell';
 import type { KockiceRules } from './kockice';
 import type { PeaksRules } from './peaks';
@@ -47,6 +48,8 @@ export const RoomSettingsSchema = z.object({
   elimination: z.boolean().optional(),
   /** Kockice: cilj (bodovi) */
   target: z.number().int().min(1000).max(100_000).optional(),
+  /** Blokovi: dvoboj (obrisani redovi šalju protivnicima sive redove, PLAN A16.3) */
+  versus: z.boolean().optional(),
   /**
    * Ko vidi sobu (PLAN A13.1): `code` = samo sa kodom ili QR-om (bez polja isto), `open` = na listi soba,
    * `locked` = na listi sa katancem, ulaz samo sa šifrom. Šifra nije u postavkama (ne ide drugim igračima).
@@ -68,7 +71,7 @@ export type RoomVisibility = NonNullable<RoomSettings['visibility']>;
 /** Šifra zaključane sobe (PLAN A13.1): 4–12 znakova, bez razmaka na krajevima. */
 export const RoomPasswordSchema = z.string().trim().min(4).max(12);
 
-type RoomGame = 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider';
+export type RoomGame = 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks';
 
 /** Ponuđene vrijednosti u lobiju (trenutna vrijednost se doda ako je nema, npr. admin je postavio drugačije). */
 export const ROOM_TIME_OPTIONS: Record<RoomGame | 'mahjong', number[]> = {
@@ -78,6 +81,7 @@ export const ROOM_TIME_OPTIONS: Record<RoomGame | 'mahjong', number[]> = {
   spider: [300, 480, 600, 900, 1200],
   kockice: [120, 180, 300, 480, 600],
   spinyamb: [20, 30, 40, 60, 90],
+  blocks: [60, 120, 180, 300, 600],
 };
 export const ROOM_ROUND_OPTIONS = [1, 3, 5, 7, 10];
 /** serija (A13.2): broj partija i skraćivanje vremena po partiji */
@@ -128,6 +132,10 @@ export function defaultRoomSettings(game: RoomGame, rules: unknown, sub?: string
     case 'spinyamb': {
       const r = rules as SpinYambRules;
       return { ...base, timeSec: r.timer.roundSec, firstEnds: false, rounds: r.rounds.count, elimination: r.sync.elimination };
+    }
+    case 'blocks': {
+      const r = rules as BlocksRules;
+      return { ...base, timeSec: r.time.limitSec || 120, firstEnds: r.race.endMode === 'lastStanding', versus: r.versus.enabled };
     }
   }
 }
@@ -190,6 +198,15 @@ export function applyRoomSettings<R>(game: RoomGame, rules: R, s: RoomSettings):
         sync: { ...r.sync, elimination: s.elimination ?? r.sync.elimination },
       } as unknown as R;
     }
+    case 'blocks': {
+      const r = rules as unknown as BlocksRules;
+      return {
+        ...r,
+        time: { ...r.time, limitSec: clampTime(s.timeSec, 30, 1800) },
+        versus: { ...r.versus, enabled: s.versus ?? r.versus.enabled },
+        race: { ...r.race, endMode: s.firstEnds ? 'lastStanding' : 'timer' },
+      } as unknown as R;
+    }
   }
 }
 
@@ -198,7 +215,7 @@ export const playerSeed = (seed: string, playerId: string, sameDeal: boolean | u
 
 /** Da li je `sub` poznat način ili težina za igru (server ne vjeruje klijentu). */
 export function validRoomSub(game: RoomGame, sub: string | undefined): boolean {
-  if (sub === undefined) return game === 'kockice';
+  if (sub === undefined) return game === 'kockice' || game === 'blocks';
   if (game === 'peaks') return PEAKS_SUBS.includes(sub);
   if (game === 'freecell' || game === 'spider') return DifficultySchema.safeParse(sub).success;
   if (game === 'spinyamb') return sub === 'sprint' || sub === 'classic';

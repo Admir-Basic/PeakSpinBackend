@@ -7,7 +7,7 @@ Ovo je jedan od četiri odvojena repozitorija: `app`, `backend`, `dashboard`, `w
 
 ## Zajednički paketi (kopija!)
 `packages/` je **kopija** zajedničkih paketa, ista u `app/packages` i `dashboard/packages`:
-`rng`, `rules-schema`, `engine-core`, `engine-peaks`, `engine-spinyamb`, `engine-freecell`, `engine-kockice`, `engine-spider`, `bots`, `protocol`, `net`, plus `packages/docs` (ENGINE.md, NET.md, JSON primjeri i šeme) i `packages/scripts/generate-json.ts`.
+`rng`, `rules-schema`, `engine-core`, `engine-peaks`, `engine-spinyamb`, `engine-freecell`, `engine-kockice`, `engine-spider`, `engine-blocks`, `bots`, `protocol`, `net`, plus `packages/docs` (ENGINE.md, NET.md, JSON primjeri i šeme) i `packages/scripts/generate-json.ts`.
 - Kopije moraju biti identične: server ponovo odigra replay svojim engineom, pa razlika znači odbijene partije.
 - Poslije svake izmjene u `packages/`: `pnpm shared:push` (kopira u `../app` i `../dashboard`), provjera: `pnpm shared:check`.
 - Dokumentacija enginea i protokola: `packages/docs/ENGINE.md`, `packages/docs/NET.md`.

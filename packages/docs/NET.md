@@ -40,7 +40,7 @@ adb forward tcp:47820 tcp:47820
 pnpm lan:bot join 127.0.0.1 KOD
 
 # računar je domaćin (bot), emulator ulazi ručno na "10.0.2.2 KOD"
-pnpm lan:bot host spinyamb   # ili peaks
+pnpm lan:bot host spinyamb   # ili peaks, blocks (dvoboj; BOT_VERSUS=0 = obična utrka)
 
 # online: bot pravi privatnu sobu sa temom domaćina i serijom (emulator ulazi kodom)
 pnpm lan:bot online create forest 3
@@ -53,7 +53,7 @@ BOT_ROUNDS=10 pnpm lan:bot online create classic 1 fun spinyamb
 BOT_STEP_MS=6000 pnpm lan:bot host peaks
 ```
 
-Bot igra samo Peaks i Spin Yamb; u drugim igrama (FreeCell, Spider, Kockice) samo stoji u sobi, što je dovoljno za probu lobija i izgleda partije.
+Bot igra Peaks, Spin Yamb i blokove (`bestBlocksPlacement`, napad upiše kao svoju akciju); u drugim igrama (FreeCell, Spider, Kockice) samo stoji u sobi, što je dovoljno za probu lobija i izgleda partije.
 
 Na pravoj mreži: `pnpm lan:bot join 192.168.x.y KOD`, ili telefon ulazi na IP računara. mDNS ne radi kroz NAT emulatora, zato je tu ručni unos.
 
@@ -66,7 +66,7 @@ pnpm lan:bot online KOD              # bot ulazi u online sobu (SERVER_URL=ws://
 pnpm lan:bot online quick spinyamb   # bot traži brzi meč
 ```
 
-- **Soba `race`** (`RaceRoom.ts`): `filterBy(['gameId', 'mode', 'variant'])`. Opcije su `{ gameId: 'peaks' | 'spinyamb' | 'freecell', mode: 'quick' | 'private', variant? }` (Peaks: `variant` = `mahjong` | `classic`). FreeCell utrka radi kao Peaks: svako igra svoje stanje istog seeda, napredak = karte u kućama / 52, `race.endMode` = `timer` | `firstSolve`. `PROTOCOL_VERSION = 12` (5: prepreke u rasporedu i nova pravila; 6: Kockice; 7: Spider; 8: glas na LAN-u; 9: postavke sobe; 10: zaključana soba; 11: serija partija i tema domaćina; 12: zabavni mod). Spider utrka radi kao FreeCell (napredak = nizovi / 8, `race.endMode` timer | firstSolve). Kockice utrka radi kao FreeCell: svako igra svoje stanje istog seeda, napredak = upisani bodovi / cilj, `race.endMode` = `timer` | `firstTarget`.
+- **Soba `race`** (`RaceRoom.ts`): `filterBy(['gameId', 'mode', 'variant'])`. Opcije su `{ gameId: 'peaks' | 'spinyamb' | 'freecell', mode: 'quick' | 'private', variant? }` (Peaks: `variant` = `mahjong` | `classic`). FreeCell utrka radi kao Peaks: svako igra svoje stanje istog seeda, napredak = karte u kućama / 52, `race.endMode` = `timer` | `firstSolve`. `PROTOCOL_VERSION = 13` (5: prepreke u rasporedu i nova pravila; 6: Kockice; 7: Spider; 8: glas na LAN-u; 9: postavke sobe; 10: zaključana soba; 11: serija partija i tema domaćina; 12: zabavni mod; 13: padajući blokovi i dvoboj). Spider utrka radi kao FreeCell (napredak = nizovi / 8, `race.endMode` timer | firstSolve). Kockice utrka radi kao FreeCell: svako igra svoje stanje istog seeda, napredak = upisani bodovi / cilj, `race.endMode` = `timer` | `firstTarget`.
   - `quick`: `joinOrCreate` spaja igrače. Kreće sama kad je soba puna, ili `quickStartMs` (10 s) poslije što ih je dovoljno.
   - `private`: `create` pa `joinById(KOD)`. **Kod sobe je `roomId`** (5 znakova). Pokreće je vlasnik (prvi igrač) porukom `{ t: 'start' }`. Ako ne može, dobije `startFailed`.
   - Kad meč počne, soba se zaključa. Pravila bira server (`config.ts`), nikad klijent.
@@ -156,3 +156,11 @@ pnpm lan:bot online quick spinyamb   # bot traži brzi meč
 - Primaoci: drugi povezani igrači čije stanje je `playing` (i odgovara `to`) i koji nisu dobili efekt u zadnjih `TEASE_RECIPIENT_GAP_MS` (2 s). Svaki dobije `{ t: 'teased', from, name, kind, pick? }`.
 - Brojači se nuliraju sa svakim `start` (i svakom partijom serije). Efekti nisu akcije: ne ulaze u stanje, replay ni provjeru rezultata.
 - Aplikacija: `sendTease` / `teaseEvents` / `MatchStore.teaseLeft` u `match.ts`, crtež u `components/race/Tease.tsx` (`TeaseBar` u `RankingOverlay` dok se čeka, `TeaseLayer` i `TeaseShake` u `App.tsx`; ništa ne hvata dodir).
+
+## Padajući blokovi: utrka i dvoboj (protokol v13, 2026-12-14, PLAN A16)
+- `MatchSetup` `{ gameId: 'blocks', rules: BlocksRules, setup: {} }`. Postavke sobe: `timeSec` (1–10 min), `firstEnds` = `race.endMode` `lastStanding` (kad igra još samo jedan, domaćin pošalje `raceEnd`), `versus` = `versus.enabled` (dvoboj, bira vlasnik privatne i LAN sobe).
+- Klijent pušta vrijeme lokalno (tick svaki frejm se ne šalje), šalje poteze i samo tick koji završi partiju. Kad nema roka (`timeLimitMs` 0), domaćin ne tiče.
+- Dvoboj: kad potez igrača napravi događaj `attack`, domaćin pošalje `{ t: 'attack', from, lines }` svakom drugom igraču čije stanje je `playing`. Primalac ga upiše kao svoju akciju `garbage{lines}` i pošalje je kao običnu akciju (nije `HOST_ONLY`), pa je redoslijed sa njegovim potezima isti kod domaćina, na telefonu i u replayu. Napad koji stigne kad je primalac već napunio tablu se ne upiše.
+- `progress` za blokove: `score`, `progress` = proteklo vrijeme / rok (bez roka redovi / 40), `heights` = visina svake kolone (mala tabla protivnika).
+- Poredak: dvoboj prvo igrači koji nisu napunili tablu (bodovi, pa redovi), pa ostali po tome ko je duže izdržao (`nowMs`); utrka bez dvoboja po bodovima, pa redovima. Provjera tempa (`timingReport`) za blokove gleda samo okret, čuvaj i bacanje, jer držano dugme ponavlja pomak brže od 80 ms.
+- Aplikacija: `attackEvents` u `match.ts`, `BlocksScreen` mode `race` (`BlocksRace`), `MiniBoard` u kolonama, `useBottomRow` stavlja 👥 i mikrofon između table i dugmadi.

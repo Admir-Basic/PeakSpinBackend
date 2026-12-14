@@ -1,9 +1,9 @@
-import { MedalTierSchema, RoomPasswordSchema, RoomSettingsSchema, FreeCellRulesSchema, KockiceRulesSchema, PeaksLayoutSchema, PeaksRulesSchema, SpiderRulesSchema, SpinYambRulesSchema } from '@peakspin/rules-schema';
+import { MedalTierSchema, RoomPasswordSchema, RoomSettingsSchema, BlocksRulesSchema, FreeCellRulesSchema, KockiceRulesSchema, PeaksLayoutSchema, PeaksRulesSchema, SpiderRulesSchema, SpinYambRulesSchema } from '@peakspin/rules-schema';
 import { z } from 'zod';
 import { VoiceClientMessageSchema, VoiceHostMessageSchema } from './voice';
 
 /** Povećati kad se promijeni oblik poruka (host odbija stariju verziju). */
-export const PROTOCOL_VERSION = 12; // 12: zabavni mod (settings.fun, tease / teased / teaseAck), 11: serija partija (start.series, end.series, next) i tema domaćina (settings.hostTheme), 10: zaključana soba (šifra u join i settings, WRONG_PASSWORD), 9: postavke sobe (settings, seed po igraču) i Igraj opet (rematch), 8: glas na LAN-u (poruka voice), 2: Golf i Piramida (layout.variant, nove Peaks akcije), 3: Mahjong (shuffle), 4: FreeCell, 5: prepreke u rasporedu (A1.11) i nova pravila (A5.8: eliminacija, FreeCell buildBy/emptyColumn, Mahjong pairTimeBonusSec), 6: Kockice, 7: Spider
+export const PROTOCOL_VERSION = 13; // 13: padajući blokovi (gameId blocks, dvoboj: poruka attack, progress.heights), 12: zabavni mod (settings.fun, tease / teased / teaseAck), 11: serija partija (start.series, end.series, next) i tema domaćina (settings.hostTheme), 10: zaključana soba (šifra u join i settings, WRONG_PASSWORD), 9: postavke sobe (settings, seed po igraču) i Igraj opet (rematch), 8: glas na LAN-u (poruka voice), 2: Golf i Piramida (layout.variant, nove Peaks akcije), 3: Mahjong (shuffle), 4: FreeCell, 5: prepreke u rasporedu (A1.11) i nova pravila (A5.8: eliminacija, FreeCell buildBy/emptyColumn, Mahjong pairTimeBonusSec), 6: Kockice, 7: Spider
 
 /**
  * Poruke između igrača i autoriteta meča (LAN host na telefonu ili online server).
@@ -72,7 +72,7 @@ export type ClientMessage = z.infer<typeof ClientMessageSchema>;
 
 // ─────────────────────────── host → klijent ───────────────────────────
 
-export const GameIdSchema = z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider']);
+export const GameIdSchema = z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks']);
 
 export const PlayerInfoSchema = z.object({
   playerId: Id,
@@ -111,6 +111,8 @@ export const MatchSetupSchema = z.discriminatedUnion('gameId', [
   z.object({ gameId: z.literal('kockice'), rules: KockiceRulesSchema, setup: z.object({}).strict() }),
   /** Spider (PLAN A7): partija je samo seed (prazan setup) */
   z.object({ gameId: z.literal('spider'), rules: SpiderRulesSchema, setup: z.object({}).strict() }),
+  /** Padajući blokovi (PLAN A16): partija je samo seed (niz komada) */
+  z.object({ gameId: z.literal('blocks'), rules: BlocksRulesSchema, setup: z.object({}).strict() }),
 ]);
 export type MatchSetup = z.infer<typeof MatchSetupSchema>;
 
@@ -125,6 +127,8 @@ export const ProgressSchema = z.object({
   round: z.number().int().optional(),
   roundFinished: z.boolean().optional(),
   roundScore: z.number().optional(),
+  /** Blokovi: visina svake kolone (mala tabla protivnika u dvoboju) */
+  heights: z.array(z.number().int().min(0).max(40)).max(16).optional(),
 });
 export type Progress = z.infer<typeof ProgressSchema>;
 
@@ -200,6 +204,11 @@ export const HostMessageSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('nextRound'), at: z.number().int() }),
   /** Peaks firstClear: neko je očistio sto, partija staje kod svih */
   z.object({ t: z.literal('raceEnd'), at: z.number().int(), byPlayerId: Id }),
+  /**
+   * Blokovi dvoboj: protivnik `from` je obrisao redove i šalje ti `lines` sivih redova. Host ih ne ubacuje sam:
+   * klijent ih upiše kao svoju akciju `garbage` (redoslijed sa njegovim potezima ostaje isti kod hosta i kod njega).
+   */
+  z.object({ t: z.literal('attack'), from: Id, lines: z.number().int().min(1).max(40) }),
   /** Spin Yamb eliminacija (sync.elimination): ovi igrači su ispali poslije runde (akcija eliminate) */
   z.object({ t: z.literal('eliminated'), at: z.number().int(), playerIds: z.array(Id) }),
   /**

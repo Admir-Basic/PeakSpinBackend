@@ -18,7 +18,7 @@ import type { RewardService } from './rewards';
 
 /** Šta se desilo u jednoj provjerenoj partiji (iz replaya ili rezultata utrke). */
 export interface GameFacts {
-  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider';
+  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks';
   score?: number;
   cleared?: boolean;
   /** FreeCell: sve karte u kućama */

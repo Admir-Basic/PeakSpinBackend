@@ -26,6 +26,9 @@
       "@peakspin/engine-freecell": [
         "./packages/engine-freecell/src/index.ts"
       ],
+      "@peakspin/engine-blocks": [
+        "./packages/engine-blocks/src/index.ts"
+      ],
       "@peakspin/engine-kockice": [
         "./packages/engine-kockice/src/index.ts"
       ],

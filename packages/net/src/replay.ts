@@ -1,5 +1,6 @@
 import { verifyReplay, type Replay, type ReplayVerdict, type TimedAction } from '@peakspin/engine-core';
 import { FreeCellEngine } from '@peakspin/engine-freecell';
+import { BlocksEngine } from '@peakspin/engine-blocks';
 import { KockiceEngine } from '@peakspin/engine-kockice';
 import { SpiderEngine } from '@peakspin/engine-spider';
 import { PeaksEngine } from '@peakspin/engine-peaks';
@@ -32,7 +33,8 @@ export interface MatchInfo {
 }
 
 export function buildReplay(info: MatchInfo, p: { playerId: string; actions: WireAction[]; claimedResult: unknown; seed?: string }): Replay<TimedAction, unknown> {
-  const engine = info.match.gameId === 'peaks' ? PeaksEngine : info.match.gameId === 'freecell' ? FreeCellEngine : info.match.gameId === 'kockice' ? KockiceEngine : info.match.gameId === 'spider' ? SpiderEngine : SpinYambEngine;
+  const g = info.match.gameId;
+  const engine = g === 'peaks' ? PeaksEngine : g === 'freecell' ? FreeCellEngine : g === 'kockice' ? KockiceEngine : g === 'spider' ? SpiderEngine : g === 'blocks' ? BlocksEngine : SpinYambEngine;
   return {
     gameId: info.match.gameId,
     engineVersion: engine.engineVersion,
@@ -52,7 +54,7 @@ export function buildReplay(info: MatchInfo, p: { playerId: string; actions: Wir
 }
 
 /** Akcije koje igrač pravi rukom (tick, nextRound, raceEnd šalje sat ili host). */
-const HUMAN = new Set(['playTile', 'playPair', 'playPile', 'redeal', 'shuffle', 'draw', 'move', 'undo', 'useBooster', 'spin', 'toggleHold', 'pick', 'roll', 'bank', 'deal']);
+const HUMAN = new Set(['playTile', 'playPair', 'playPile', 'redeal', 'shuffle', 'draw', 'move', 'undo', 'useBooster', 'spin', 'toggleHold', 'pick', 'roll', 'bank', 'deal', 'rotate', 'softDrop', 'hardDrop', 'hold']);
 
 export interface TimingReport {
   humanActions: number;
@@ -93,7 +95,8 @@ export function verifyMatch(info: MatchInfo, players: readonly { playerId: strin
   const rulesHash = hashJson(info.match.rules);
   const setupHash = hashJson(info.match.setup);
   return players.map((p) => {
-    const timing = timingReport(p.actions);
+    // blokovi: držano dugme (◀ ▶ ▼) ponavlja potez brže od 80 ms, pa se tempo mjeri samo na dodirima koji se ne ponavljaju
+    const timing = timingReport(info.match.gameId === 'blocks' ? p.actions.filter((a) => a.type === 'rotate' || a.type === 'hold' || a.type === 'hardDrop') : p.actions);
     if (hashes && (hashes.rulesHash !== rulesHash || hashes.setupHash !== setupHash)) {
       return { playerId: p.playerId, verdict: { valid: false, reason: 'HASH_MISMATCH' }, timing };
     }
@@ -107,7 +110,9 @@ export function verifyMatch(info: MatchInfo, players: readonly { playerId: strin
             ? verifyReplay(KockiceEngine as never, replay as never, info.match.rules, same)
             : info.match.gameId === 'spider'
               ? verifyReplay(SpiderEngine as never, replay as never, info.match.rules, same)
-              : verifyReplay(SpinYambEngine as never, replay as never, info.match.rules, same);
+              : info.match.gameId === 'blocks'
+                ? verifyReplay(BlocksEngine as never, replay as never, info.match.rules, same)
+                : verifyReplay(SpinYambEngine as never, replay as never, info.match.rules, same);
     return { playerId: p.playerId, verdict: verdict as ReplayVerdict<unknown>, timing };
   });
 }

@@ -1,0 +1,54 @@
+{
+  "board": {
+    "cols": 9,
+    "rows": 18
+  },
+  "pieces": {
+    "preview": 3,
+    "hold": true
+  },
+  "speed": {
+    "startMs": 800,
+    "factorPct": 85,
+    "minMs": 50,
+    "linesPerLevel": 10
+  },
+  "lock": {
+    "delayMs": 500,
+    "maxResets": 15
+  },
+  "scoring": {
+    "single": 100,
+    "double": 300,
+    "triple": 500,
+    "quad": 800,
+    "softDropPerCell": 1,
+    "hardDropPerCell": 2,
+    "comboStep": 50,
+    "perfectClear": 2000
+  },
+  "target": {
+    "lines": 0
+  },
+  "time": {
+    "limitSec": 180
+  },
+  "versus": {
+    "enabled": false,
+    "single": 0,
+    "double": 1,
+    "triple": 2,
+    "quad": 4,
+    "perfectClear": 4,
+    "comboEvery": 2
+  },
+  "race": {
+    "endMode": "timer"
+  },
+  "room": {
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "reconnectGraceSec": 30,
+    "leaveCountsAsLoss": true
+  }
+}
