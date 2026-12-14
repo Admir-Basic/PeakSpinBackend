@@ -11,11 +11,14 @@
  */
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { planFreeCell, suggestFreeCellGoals, suggestKockiceGoals, suggestPeaksGoals, suggestSpiderGoals, suggestSpinYambGoals, type GoalMixOptions } from '@peakspin/bots';
+import { planFreeCell, suggestBlocksGoals, suggestFreeCellGoals, suggestKockiceGoals, suggestPeaksGoals, suggestSpiderGoals, suggestSpinYambGoals, type GoalMixOptions } from '@peakspin/bots';
 import { FreeCellEngine } from '@peakspin/engine-freecell';
 import { decorate, golfTiles, peaksTiles, pyramidTiles, type Deco } from '@peakspin/engine-peaks';
 import { createRng } from '@peakspin/rng';
+import { blocksChapters } from './blocks-campaign';
 import {
+  BLOCKS_DEFAULT_RULES,
+  BlocksRulesSchema,
   CAMPAIGN_GUIDES,
   CampaignSchema,
   FREECELL_DEFAULT_RULES,
@@ -1239,6 +1242,16 @@ const spinyamb: Campaign = {
   ]),
 };
 
+// ─────────────────────────── Padajući blokovi (PLAN A16 faza 4, 2026-12-14) ───────────────────────────
+// Prvo poglavlje (Gradilište, samo redovi) je ugrađeno, ostala su po preprekama (kamen, led, zlato,
+// ključ i lokot, bomba, finale) u `blocks-campaign.ts`. Ciljeve predloži bot (withGoals).
+
+const blocks: Campaign = {
+  ...STARTER_CAMPAIGNS.blocks,
+  // verzija +7 dolje je ista kao za ostale igre (ciljevi, boss, teme)
+  chapters: withUnlocks(blocksChapters()),
+};
+
 // ─────────────────────────── ciljevi (model od 2026-12-01) ───────────────────────────
 //
 // Svaki nivo dobija uslov pobjede (bez `win` = zadani za igru) i tri cilja iz mješavine (bodovi, niz, vrijeme,
@@ -1265,6 +1278,7 @@ function levelGoals(c: Campaign, l: CampaignLevel, ci: number, li: number): Pick
   } else if (c.game === 'freecell') sug = suggestFreeCellGoals(FreeCellRulesSchema.parse(mergeRules(FREECELL_DEFAULT_RULES, l.rules)), l.seed!, 25_000, opts);
   else if (c.game === 'spider') sug = suggestSpiderGoals(SpiderRulesSchema.parse(mergeRules(SPIDER_DEFAULT_RULES, l.rules)), l.seed!, 30, opts);
   else if (c.game === 'kockice') sug = suggestKockiceGoals(KockiceRulesSchema.parse(mergeRules(KOCKICE_DEFAULT_RULES, l.rules)), RUNS, cal, opts);
+  else if (c.game === 'blocks') sug = suggestBlocksGoals(BlocksRulesSchema.parse(mergeRules(BLOCKS_DEFAULT_RULES, l.rules)), Math.min(RUNS, 40), cal, opts);
   else sug = suggestSpinYambGoals(SpinYambRulesSchema.parse(mergeRules(SPINYAMB_DEFAULT_RULES, l.rules)), RUNS, cal, opts);
   log(`  ${l.id.padEnd(18)} ${sug.win ? `pobjeda: ${sug.win.map((g) => `${g.metric} ${g.op} ${g.value}`).join(' & ')}  ` : ''}★ ${sug.goals.map((g) => `${g.metric} ${g.op} ${g.value}`).join(' | ')}${twist ? `  (obrnuto: ${twist})` : ''}`);
   return { ...(sug.win ? { win: sug.win } : {}), goals: sug.goals };
@@ -1296,6 +1310,7 @@ const BOSS_RULES: Record<Campaign['game'], Record<string, unknown>> = {
   spider: { boss: { autoDealMoves: 25 } },
   kockice: { scoring: { noTriples: true } },
   spinyamb: { boss: { requiredCombo: 'full_house' } },
+  blocks: { boss: { riseSec: 25 } },
 };
 
 /** tema poglavlja (PLAN A12.3, kampanja kao izlog): poglavlje se igra u kupovnoj temi */
@@ -1376,14 +1391,14 @@ function withBoss(c: Campaign): Campaign {
 // ─────────────────────────── upis ───────────────────────────
 
 // verzija +5: +1 mješoviti ciljevi, +2 boss nivoi, +3 teme poglavlja (PLAN A12.3), +4 talas 1 tema, +5 talas 2 tema (A12.6)
-const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb].map((c) => withGoals(withBoss({ ...c, version: c.version + 7 })));
+const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb, blocks].map((c) => withGoals(withBoss({ ...c, version: c.version + 7 })));
 for (const c of campaigns) {
   const p = CampaignSchema.safeParse(c);
   if (!p.success) throw new Error(`${c.id}: ${JSON.stringify(p.error.issues.slice(0, 5))}`);
 }
 // pravila svakog nivoa moraju proći šemu igre
-const schemas = { peaks: PeaksRulesSchema, mahjong: PeaksRulesSchema, freecell: FreeCellRulesSchema, spider: SpiderRulesSchema, kockice: KockiceRulesSchema, spinyamb: SpinYambRulesSchema } as const;
-const bases = { peaks: PEAKS_DEFAULT_RULES, mahjong: PEAKS_DEFAULT_RULES, freecell: FREECELL_DEFAULT_RULES, spider: SPIDER_DEFAULT_RULES, kockice: KOCKICE_DEFAULT_RULES, spinyamb: SPINYAMB_DEFAULT_RULES } as const;
+const schemas = { peaks: PeaksRulesSchema, mahjong: PeaksRulesSchema, freecell: FreeCellRulesSchema, spider: SpiderRulesSchema, kockice: KockiceRulesSchema, spinyamb: SpinYambRulesSchema, blocks: BlocksRulesSchema } as const;
+const bases = { peaks: PEAKS_DEFAULT_RULES, mahjong: PEAKS_DEFAULT_RULES, freecell: FREECELL_DEFAULT_RULES, spider: SPIDER_DEFAULT_RULES, kockice: KOCKICE_DEFAULT_RULES, spinyamb: SPINYAMB_DEFAULT_RULES, blocks: BLOCKS_DEFAULT_RULES } as const;
 for (const c of campaigns)
   for (const l of c.chapters.flatMap((ch) => ch.levels))
     if (!(schemas[c.game] as { safeParse: (x: unknown) => { success: boolean } }).safeParse(mergeRules(bases[c.game], l.rules)).success) throw new Error(`${c.id}/${l.id}: pravila nisu ispravna`);

@@ -1,5 +1,6 @@
 import { FreeCellEngine } from '@peakspin/engine-freecell';
-import type { CampaignGoal, FreeCellRules, KockiceRules, PeaksLayout, PeaksRules, SpiderRules, SpinYambRules } from '@peakspin/rules-schema';
+import type { BlocksRules, CampaignGoal, FreeCellRules, KockiceRules, PeaksLayout, PeaksRules, SpiderRules, SpinYambRules } from '@peakspin/rules-schema';
+import { playBlocks } from './blocks';
 import { planFreeCell } from './freecell';
 import { playKockice } from './kockice';
 import { playPeaks } from './peaks';
@@ -290,4 +291,71 @@ export function suggestSpinYambGoals(rules: SpinYambRules, runs = 200, seedPrefi
       ? [b > a ? gte('goalsReached', b) : gte('totalScore', down(q(scores, P[0]), 1000)), gte('totalScore', s60), c > b ? gte('goalsReached', c) : gte('totalScore', Math.max(s60 + 1000, s88))]
       : [gte('totalScore', down(q(scores, P[0]), 1000)), b > a ? gte('goalsReached', b) : gte('totalScore', s60), gte('totalScore', Math.max(s60 + 1000, s88))];
   return { win: [gte('goalsReached', a)], winRate: avg(g.map((x) => (x >= a ? 1 : 0))), goals, summary: [`bot prosječno dostigne ${avg(g).toFixed(1)} od ${n} ciljeva rundi`] };
+}
+
+/**
+ * Padajući blokovi (PLAN A16 faza 4): bot odigra nivo (novi seed svaki put, kao u aplikaciji).
+ * Pobjeda je zadana (cilj redova) ili `cleared` (nivo sa preprekama); ciljevi: preostalo vrijeme, bodovi,
+ * redovi, niz brisanja, zlato i broj komada.
+ */
+export function suggestBlocksGoals(rules: BlocksRules, runs = 40, seedPrefix = 'cal-blocks', opts: GoalMixOptions = {}): GoalSuggestion {
+  // ljudski tempo ~1,8 s po komadu (bot sa 1100 ms je davao ciljeve vremena koje igrač teško stigne)
+  const res = Array.from({ length: runs }, (_, i) => playBlocks(rules, `${seedPrefix}-${i}`, { msPerPiece: 1800 }).result);
+  const obstacles = rules.obstacles.clearToWin;
+  const won = res.filter((x) => (obstacles ? x.cleared : rules.target.lines > 0 ? x.targetReached : x.endReason === 'timeUp'));
+  const winRate = won.length / Math.max(1, runs);
+  const enough = won.length >= runs * 0.2;
+  const makers: Record<string, Maker> = {
+    time: (p) => {
+      if (!enough || rules.time.limitSec <= 0) return null;
+      const v = Math.floor(q(won.map((x) => x.timeLeftMs), p) / 5000) * 5000;
+      return v >= 10_000 ? gte('timeLeftMs', v) : null;
+    },
+    score: (p) => gte('score', down(q(res.map((x) => x.score), p), 500)),
+    pieces: (p) => {
+      if (!enough) return null;
+      const v = q(won.map((x) => x.pieces), 1 - p);
+      return v > 5 ? lte('pieces', v) : null;
+    },
+    combo: (p) => {
+      const v = q(res.map((x) => x.maxCombo), p);
+      return v >= 2 ? gte('maxCombo', v) : null;
+    },
+    lines: (p) => (rules.target.lines > 0 ? null : gte('lines', Math.max(2, q(res.map((x) => x.lines), p)))),
+    gold: (p) => {
+      const total = res[0]?.goldTotal ?? 0;
+      if (total < 2) return null;
+      const v = q(res.map((x) => x.goldCollected), p);
+      return v >= 1 ? gte('goldCollected', Math.min(total, v)) : null;
+    },
+  };
+  const combos = [
+    ['score', 'time', 'pieces'],
+    ['lines', 'combo', 'time'],
+    ['gold', 'score', 'time'],
+    ['score', 'pieces', 'combo'],
+    ['time', 'score', 'combo'],
+    ['score', 'time', 'lines'],
+    ['lines', 'score', 'time'],
+  ];
+  let goals = mix(makers, combos, opts);
+  // kratki nivoi (prepreke nestanu za par komada): mix padne na bodove, pa pragovi moraju rasti
+  for (let i = 1; i < goals.length; i++) {
+    const a = goals[i - 1]!;
+    const b = goals[i]!;
+    if (a.metric === b.metric && a.op === b.op && b.value <= a.value && a.op === 'gte') goals[i] = { ...b, value: a.value + (a.metric === 'score' ? 500 : 1) };
+  }
+  // obrnuti cilj "bar N komada" se ne slaže sa "najviše N komada"
+  if (opts.twist === 'star' && !goals.some((g, i) => i !== 1 && g.metric === 'pieces')) {
+    const many = Math.ceil(q(res.map((x) => x.pieces), 0.5) * 1.1);
+    goals = withTwist(goals, gte('pieces', Math.max(10, many)));
+  }
+  // uslov pobjede: ukloni sve prepreke, ili obriši bar N redova (tekst kaže koliko, kraj partije je isti)
+  const win = obstacles ? [gte('cleared', 1)] : rules.target.lines > 0 ? [gte('lines', rules.target.lines)] : undefined;
+  return {
+    ...(win ? { win } : {}),
+    winRate,
+    goals,
+    summary: [`bot pobijedi u ${pct(winRate)} partija (${runs})`, `p50 komada: ${q(res.map((x) => x.pieces), 0.5)}, p50 redova: ${q(res.map((x) => x.lines), 0.5)}`],
+  };
 }

@@ -12,6 +12,7 @@ import {
   mergeRules,
   withBoosters,
   countBoosters,
+  BlocksRulesSchema,
   FreeCellRulesSchema,
   KockiceRulesSchema,
   PeaksRulesSchema,
@@ -77,7 +78,10 @@ export interface CampaignRow extends CampaignLevelProgress {
   updatedAt: string;
 }
 
-const RULES_SCHEMA = { peaks: PeaksRulesSchema, freecell: FreeCellRulesSchema, kockice: KockiceRulesSchema, spider: SpiderRulesSchema, spinyamb: SpinYambRulesSchema } as const;
+const RULES_SCHEMA = { peaks: PeaksRulesSchema, freecell: FreeCellRulesSchema, kockice: KockiceRulesSchema, spider: SpiderRulesSchema, spinyamb: SpinYambRulesSchema, blocks: BlocksRulesSchema } as const;
+
+/** Blokovi: dugmad za pomjeranje i spuštanje se drže i ponavljaju brže od 80 ms, pa se brzina mjeri samo na okretu, čuvanju i bacanju. */
+const timedActions = (engine: GameId, actions: CampaignResultInput['actions']) => (engine === 'blocks' ? actions.filter((a) => a.type === 'rotate' || a.type === 'hold' || a.type === 'hardDrop') : actions);
 
 /** Činjenice za misije (kao u solo partiji). */
 function missionFacts(engine: GameId, r: AnyResult): GameFacts {
@@ -143,8 +147,8 @@ export class CampaignService {
     const engine = campaignEngine(game);
     const merged = RULES_SCHEMA[engine].safeParse(mergeRules(this.baseRules(engine, input.ruleSetId, input.rulesVersion), level.rules));
     if (!merged.success) throw new CampaignError('UNKNOWN_RULES', `Pravila nivoa ${levelId} nisu ispravna`);
-    // boosteri (PLAN A10) rade i u kampanji
-    const rules = withBoosters(merged.data as { boosters: { enabled: boolean; maxPerMatch: Record<string, number> } }, 'campaign') as typeof merged.data;
+    // boosteri (PLAN A10) rade i u kampanji (blokovi ih nemaju)
+    const rules = 'boosters' in merged.data ? (withBoosters(merged.data as { boosters: { enabled: boolean; maxPerMatch: Record<string, number> } }, 'campaign') as typeof merged.data) : merged.data;
     let layout: PeaksLayout | undefined;
     if (level.layoutId) {
       try {
@@ -168,7 +172,7 @@ export class CampaignService {
     // koji ciljevi su ispunjeni (bitovi), da aplikacija označi osvojene zvjezdice
     const goalsMet = campaignGoalsMask(level, facts);
     const score = 'totalScore' in result ? result.totalScore : result.score;
-    return { game, engine, campaign, chapter, level, result, won, stars, goalsMet, score, suspicious: timingReport(input.actions).suspicious };
+    return { game, engine, campaign, chapter, level, result, won, stars, goalsMet, score, suspicious: timingReport(timedActions(engine, input.actions)).suspicious };
   }
 
   async submit(playerId: string, input: CampaignResultInput) {

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  BLOCKS_DEFAULT_RULES,
+  BlocksRulesSchema,
   CampaignSchema,
   FREECELL_DEFAULT_RULES,
   FreeCellRulesSchema,
@@ -26,6 +28,7 @@ import {
   campaignTotalStars,
   bossText,
   campaignBoss,
+  DEFAULT_WIN,
   chapterUnlocked,
   mergeRules,
   type Campaign,
@@ -33,7 +36,7 @@ import {
 } from '../src/index';
 
 test('kampanje: ugrađene prolaze šemu, a pravila svakog nivoa prolaze šemu igre', () => {
-  const base = { freecell: [FREECELL_DEFAULT_RULES, FreeCellRulesSchema], spider: [SPIDER_DEFAULT_RULES, SpiderRulesSchema], kockice: [KOCKICE_DEFAULT_RULES, KockiceRulesSchema], spinyamb: [SPINYAMB_DEFAULT_RULES, SpinYambRulesSchema] } as const;
+  const base = { freecell: [FREECELL_DEFAULT_RULES, FreeCellRulesSchema], spider: [SPIDER_DEFAULT_RULES, SpiderRulesSchema], kockice: [KOCKICE_DEFAULT_RULES, KockiceRulesSchema], spinyamb: [SPINYAMB_DEFAULT_RULES, SpinYambRulesSchema], blocks: [BLOCKS_DEFAULT_RULES, BlocksRulesSchema] } as const;
   for (const [game, c] of Object.entries(STARTER_CAMPAIGNS)) {
     const p = CampaignSchema.safeParse(c);
     assert.ok(p.success, `${game}: ${JSON.stringify(!p.success && p.error.issues)}`);
@@ -158,4 +161,21 @@ test('kampanje: boss nivo (A11) iz izmjene pravila i tekst pravila', () => {
   const c = structuredClone(STARTER_CAMPAIGNS.kockice) as Campaign;
   c.chapters[0]!.levels[0]!.boss = true;
   assert.ok(CampaignSchema.safeParse(c).success);
+});
+
+test('kampanje: blokovi (PLAN A16 faza 4): mjere, zadana pobjeda, boss i tekst ciljeva', () => {
+  assert.deepEqual(DEFAULT_WIN.blocks, [{ metric: 'targetReached', op: 'gte', value: 1 }]);
+  assert.deepEqual(campaignBoss('blocks', { rules: { boss: { riseSec: 25 } } }), { kind: 'rise', sec: 25 });
+  assert.equal(campaignBoss('blocks', { rules: {} }), null);
+  assert.equal(goalText({ metric: 'cleared', op: 'gte', value: 1 }, 'bs', String, 'blocks'), 'Ukloni sve prepreke');
+  assert.equal(goalText({ metric: 'lines', op: 'gte', value: 12 }, 'bs'), 'Obriši bar 12 redova');
+  assert.equal(goalText({ metric: 'goldCollected', op: 'gte', value: 3 }, 'en'), 'Collect at least 3 gold blocks');
+  const facts = campaignFacts('blocks', { score: 900, lines: 4, cleared: true, targetReached: false, obstaclesLeft: 0, goldCollected: 2, timeLeftMs: 40_000 });
+  assert.equal(facts.cleared, 1);
+  assert.ok(campaignWon('blocks', { win: [{ metric: 'cleared', op: 'gte', value: 1 }] }, facts));
+  assert.equal(campaignWon('blocks', {}, facts), false, 'zadano: cilj redova');
+  const lost = campaignFacts('blocks', { score: 74, lines: 0, cleared: false, targetReached: false, obstaclesLeft: 11, timeLeftMs: 155_000, pieces: 12 });
+  assert.equal(lost.timeLeftMs, undefined, 'eksplozija ne daje zvjezdicu za vrijeme');
+  assert.equal(lost.pieces, undefined);
+  assert.equal(campaignStars({ goals: [{ metric: 'timeLeftMs', op: 'gte', value: 30_000 }, { metric: 'pieces', op: 'lte', value: 40 }] }, lost), 0);
 });

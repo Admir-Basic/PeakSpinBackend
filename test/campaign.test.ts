@@ -84,7 +84,7 @@ test('kampanja: server odigra replay, čuva najbolji, odbija podmetnut i zastari
 test('kampanje svih igara (PLAN A8): FreeCell fiksno dijeljenje, zvjezdice po ciljevima, nagrada za poglavlje', async () => {
   const g = (await call('POST', '/auth/guest', {})).body;
   const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
-  assert.deepEqual(content.campaigns.map((c: any) => c.game).sort(), ['freecell', 'kockice', 'mahjong', 'peaks', 'spider', 'spinyamb']);
+  assert.deepEqual(content.campaigns.map((c: any) => c.game).sort(), ['blocks', 'freecell', 'kockice', 'mahjong', 'peaks', 'spider', 'spinyamb']);
   // generisane kampanje (pnpm gen:campaign) su objavljene: više poglavlja, prvo isto kao ugrađeno
   assert.ok(content.campaigns.every((c: any) => c.chapters.length >= 2), 'svaka igra ima bar 2 poglavlja');
   assert.ok(content.layouts.some((l: any) => l.id.startsWith('c-')), 'rasporedi kampanja su u sadržaju');

@@ -45,6 +45,18 @@
   "race": {
     "endMode": "timer"
   },
+  "start": {
+    "rows": [],
+    "garbageRows": 0
+  },
+  "obstacles": {
+    "bombPieces": 12,
+    "goldPoints": 500,
+    "clearToWin": false
+  },
+  "boss": {
+    "riseSec": 0
+  },
   "room": {
     "minPlayers": 2,
     "maxPlayers": 6,

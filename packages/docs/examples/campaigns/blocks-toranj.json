@@ -1,0 +1,3842 @@
+{
+  "id": "blocks-toranj",
+  "game": "blocks",
+  "version": 8,
+  "name": {
+    "bs": "Toranj do oblaka",
+    "en": "Tower to the Clouds"
+  },
+  "guide": {
+    "id": "zidarka",
+    "name": {
+      "bs": "Zidarka Ciglica",
+      "en": "Bricky the Builder"
+    }
+  },
+  "chapters": [
+    {
+      "id": "gradiliste",
+      "name": {
+        "bs": "Gradilište",
+        "en": "Building Site"
+      },
+      "starsToUnlock": 0,
+      "intro": [
+        {
+          "text": {
+            "bs": "Zdravo! Ja sam Zidarka Ciglica. Gradimo toranj do oblaka, a za to treba mnogo pospremljenih redova.",
+            "en": "Hi! I’m Bricky the Builder. We’re building a tower to the clouds, and that takes lots of tidy rows."
+          }
+        },
+        {
+          "text": {
+            "bs": "Kad je red pun, nestane. Obriši zadani broj redova prije nego istekne vrijeme.",
+            "en": "When a row is full, it disappears. Clear the target lines before the time runs out."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Temelji stoje! Sljedeće: kamenolom, gdje tabla ne počinje prazna.",
+            "en": "The foundations stand! Next: the quarry, where the board doesn’t start empty."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bl-gradiliste-1",
+          "version": 2,
+          "name": {
+            "bs": "Sprat 1",
+            "en": "Floor 1"
+          },
+          "rules": {
+            "target": {
+              "lines": 5
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "speed": {
+              "startMs": 800
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 145000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 16
+            }
+          ]
+        },
+        {
+          "id": "bl-gradiliste-2",
+          "version": 2,
+          "name": {
+            "bs": "Sprat 2",
+            "en": "Floor 2"
+          },
+          "rules": {
+            "target": {
+              "lines": 8
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "speed": {
+              "startMs": 800
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 135000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 23
+            }
+          ]
+        },
+        {
+          "id": "bl-gradiliste-3",
+          "version": 2,
+          "name": {
+            "bs": "Sprat 3",
+            "en": "Floor 3"
+          },
+          "rules": {
+            "target": {
+              "lines": 10
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "speed": {
+              "startMs": 750
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 10
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 125000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 29
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Čuvaj pomaže: ostavi komad sa strane i uzmi ga kad mu nađeš mjesto.",
+                "en": "Hold helps: set a piece aside and take it back when you find its spot."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bl-gradiliste-4",
+          "version": 2,
+          "name": {
+            "bs": "Sprat 4",
+            "en": "Floor 4"
+          },
+          "rules": {
+            "target": {
+              "lines": 12
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "speed": {
+              "startMs": 700
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 12
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 120000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 31
+            }
+          ]
+        },
+        {
+          "id": "bl-gradiliste-5",
+          "version": 2,
+          "name": {
+            "bs": "Sprat 5",
+            "en": "Floor 5"
+          },
+          "rules": {
+            "target": {
+              "lines": 15
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "speed": {
+              "startMs": 650
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 15
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 3000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 100000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 40
+            }
+          ]
+        },
+        {
+          "id": "bl-gradiliste-6",
+          "version": 2,
+          "name": {
+            "bs": "Sprat 6",
+            "en": "Floor 6"
+          },
+          "rules": {
+            "target": {
+              "lines": 15
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "speed": {
+              "startMs": 600
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 15
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 3000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 75000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 39
+            }
+          ]
+        },
+        {
+          "id": "bl-gradiliste-7",
+          "version": 2,
+          "name": {
+            "bs": "Sprat 7",
+            "en": "Floor 7"
+          },
+          "rules": {
+            "target": {
+              "lines": 20
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "speed": {
+              "startMs": 550
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 20
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 4500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 80000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 53
+            }
+          ]
+        },
+        {
+          "id": "bl-gradiliste-8",
+          "version": 2,
+          "name": {
+            "bs": "Sprat 8",
+            "en": "Floor 8"
+          },
+          "rules": {
+            "target": {
+              "lines": 20
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "speed": {
+              "startMs": 500
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 20
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 4500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 50000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 51
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 150,
+        "xp": 80,
+        "hints": 2
+      }
+    },
+    {
+      "id": "kamenolom",
+      "name": {
+        "bs": "Kamenolom",
+        "en": "The Quarry"
+      },
+      "starsToUnlock": 10,
+      "intro": [
+        {
+          "text": {
+            "bs": "U kamenolomu tabla ne počinje prazna: dole su redovi kamenja, svaki sa jednom rupom.",
+            "en": "In the quarry the board doesn’t start empty: at the bottom are rows of stone, each with one gap."
+          },
+          "show": "blStone"
+        },
+        {
+          "text": {
+            "bs": "Kamen se briše kao i svaki red: popuni rupu i red nestane.",
+            "en": "Stone clears like any row: fill the gap and the row is gone."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Kamen je naš! Ali u pećini iza kamenoloma nešto se ledi.",
+            "en": "The stone is ours! But in the cave beyond the quarry something is freezing."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bl-kamen-1",
+          "version": 2,
+          "name": {
+            "bs": "Prvi blok",
+            "en": "First Block"
+          },
+          "rules": {
+            "target": {
+              "lines": 6
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 2
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 6
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 145000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 15
+            }
+          ]
+        },
+        {
+          "id": "bl-kamen-2",
+          "version": 2,
+          "name": {
+            "bs": "Klesar",
+            "en": "Stonecutter"
+          },
+          "rules": {
+            "target": {
+              "lines": 8
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 3
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 145000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 17
+            }
+          ]
+        },
+        {
+          "id": "bl-kamen-3",
+          "version": 2,
+          "name": {
+            "bs": "Kamena ploča",
+            "en": "Stone Slab"
+          },
+          "rules": {
+            "target": {
+              "lines": 8
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 4
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 145000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 17
+            }
+          ]
+        },
+        {
+          "id": "bl-kamen-4",
+          "version": 2,
+          "name": {
+            "bs": "Usjek",
+            "en": "The Cut"
+          },
+          "rules": {
+            "target": {
+              "lines": 10
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 5
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 10
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1500
+            },
+            {
+              "metric": "pieces",
+              "op": "gte",
+              "value": 22
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bl-kamen-5",
+          "version": 2,
+          "name": {
+            "bs": "Duboki sloj",
+            "en": "Deep Layer"
+          },
+          "rules": {
+            "target": {
+              "lines": 10
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 6
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 10
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 135000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 22
+            }
+          ]
+        },
+        {
+          "id": "bl-kamen-6",
+          "version": 2,
+          "name": {
+            "bs": "Teretna kola",
+            "en": "Cart Load"
+          },
+          "rules": {
+            "target": {
+              "lines": 12
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 4
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 12
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 95000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 26
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Isti kamen, a manje vremena. Prvo otvori rupu u kamenom redu.",
+                "en": "Same stone, less time. First open the gap in the stone row."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bl-kamen-7",
+          "version": 2,
+          "name": {
+            "bs": "Kran",
+            "en": "The Crane"
+          },
+          "rules": {
+            "target": {
+              "lines": 12
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 5
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 12
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 95000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 25
+            }
+          ]
+        },
+        {
+          "id": "bl-kamen-8",
+          "version": 2,
+          "name": {
+            "bs": "Zid od kamena",
+            "en": "Stone Wall"
+          },
+          "rules": {
+            "target": {
+              "lines": 14
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 6
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 14
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 90000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 29
+            }
+          ]
+        },
+        {
+          "id": "bl-kamen-9",
+          "version": 2,
+          "name": {
+            "bs": "Mramor",
+            "en": "Marble"
+          },
+          "rules": {
+            "target": {
+              "lines": 14
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 7
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 14
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2500
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 32
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bl-kamen-10",
+          "version": 3,
+          "name": {
+            "bs": "Majstor klesar",
+            "en": "Master Mason"
+          },
+          "rules": {
+            "target": {
+              "lines": 15
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 8
+            },
+            "boss": {
+              "riseSec": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 15
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2500
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 33
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Plima kamenja: Svakih 25 s odozdo izađe red kamenja sa jednom rupom i digne cijelu tablu.",
+                "en": "Boss level! Rising stone: Every 25 s a row of stone with one gap rises from below and lifts the whole board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "xp": 100,
+        "hints": 2
+      }
+    },
+    {
+      "id": "ledena-pecina",
+      "name": {
+        "bs": "Ledena pećina",
+        "en": "Ice Cave"
+      },
+      "starsToUnlock": 24,
+      "intro": [
+        {
+          "text": {
+            "bs": "Led je tvrdoglav: kad popuniš njegov red, led samo napukne, a tvoji komadi iz tog reda nestanu.",
+            "en": "Ice is stubborn: when you fill its row, the ice only cracks and your pieces in that row vanish."
+          },
+          "show": "blIce"
+        },
+        {
+          "text": {
+            "bs": "Popuni red još jednom i napukao led nestane. Ukloni sav led i nivo je pređen.",
+            "en": "Fill the row once more and the cracked ice is gone. Remove all the ice and the level is won."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Pećina se otopila! Iza nje svjetluca nešto žuto...",
+            "en": "The cave has melted! Behind it something yellow glitters..."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bl-led-1",
+          "version": 2,
+          "name": {
+            "bs": "Inje",
+            "en": "Frost"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                ".###.#.#I",
+                "##I#.####"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 100000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 28
+            }
+          ]
+        },
+        {
+          "id": "bl-led-2",
+          "version": 2,
+          "name": {
+            "bs": "Ledenica",
+            "en": "Icicle"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                ".####.#I.",
+                ".I###.###",
+                "#####.I##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 12
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 110000
+            }
+          ]
+        },
+        {
+          "id": "bl-led-3",
+          "version": 2,
+          "name": {
+            "bs": "Zaleđen potok",
+            "en": "Frozen Brook"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "I..##I#.#",
+                "##.#I##.I",
+                "I####I#.#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 4000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 71
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bl-led-4",
+          "version": 2,
+          "name": {
+            "bs": "Santa",
+            "en": "Ice Floe"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "I##.#..##",
+                "I##.#..##",
+                "###.I#.##",
+                "#I####.##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 4500
+            },
+            {
+              "metric": "pieces",
+              "op": "gte",
+              "value": 106
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "bl-led-5",
+          "version": 2,
+          "name": {
+            "bs": "Ledeni zid",
+            "en": "Ice Wall"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "##II#.#..",
+                "I#I##.#..",
+                "#####II..",
+                "####I#I#."
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 60000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 5000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bl-led-6",
+          "version": 2,
+          "name": {
+            "bs": "Kristal",
+            "en": "Crystal"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "#I..#.###",
+                "##..#.I##",
+                "###.I.###",
+                "I##.#.###",
+                "I####.###"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 3000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 7500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 9500
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad je leda više, a vremena manje. Led ispod kamena ostavi za kraj.",
+                "en": "Now there’s more ice and less time. Leave ice under stone for last."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bl-led-7",
+          "version": 2,
+          "name": {
+            "bs": "Mećava",
+            "en": "Blizzard"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "II..####.",
+                "II..####.",
+                "I#..###I#",
+                "I#..I####",
+                "###.I#I##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 19
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 8000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 85000
+            }
+          ]
+        },
+        {
+          "id": "bl-led-8",
+          "version": 2,
+          "name": {
+            "bs": "Ledeni most",
+            "en": "Ice Bridge"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                ".####.##.",
+                ".##I#.##.",
+                "#####.##.",
+                "#####.I#.",
+                "##I##.###"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 9500
+            }
+          ]
+        },
+        {
+          "id": "bl-led-9",
+          "version": 2,
+          "name": {
+            "bs": "Srce leda",
+            "en": "Heart of Ice"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "...#I####",
+                "...##I###",
+                "...####I#",
+                ".#.####I#",
+                ".#.#I####",
+                ".###I####"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 5000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 9000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 11500
+            }
+          ]
+        },
+        {
+          "id": "bl-led-10",
+          "version": 3,
+          "name": {
+            "bs": "Ledena kraljica",
+            "en": "Ice Queen"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "I..#.###I",
+                "#..I.I###",
+                "#..#.II##",
+                "#..####II",
+                "#..II####",
+                "II.######"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            },
+            "boss": {
+              "riseSec": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 4000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 8500
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Plima kamenja: Svakih 25 s odozdo izađe red kamenja sa jednom rupom i digne cijelu tablu.",
+                "en": "Boss level! Rising stone: Every 25 s a row of stone with one gap rises from below and lifts the whole board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 230,
+        "xp": 110,
+        "hints": 3
+      }
+    },
+    {
+      "id": "rudnik-zlata",
+      "name": {
+        "bs": "Rudnik zlata",
+        "en": "Gold Mine"
+      },
+      "starsToUnlock": 37,
+      "intro": [
+        {
+          "text": {
+            "bs": "Zlatne kocke su prepreka koja se isplati: obriši njihov red i dobiješ bonus bodove.",
+            "en": "Gold blocks are an obstacle worth having: clear their row and you get bonus points."
+          },
+          "show": "blGold"
+        },
+        {
+          "text": {
+            "bs": "Skupi svo zlato i nivo je pređen. Što prije, to više vremena ostane.",
+            "en": "Collect all the gold and the level is won. The sooner, the more time is left."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Džepovi puni! Ali na izlazu iz rudnika stoji stara kapija pod lokotom.",
+            "en": "Pockets full! But at the mine exit stands an old gate under a lock."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bl-zlato-1",
+          "version": 2,
+          "name": {
+            "bs": "Grumen",
+            "en": "Nugget"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "..###G##.",
+                "###G####."
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "goldCollected",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            }
+          ]
+        },
+        {
+          "id": "bl-zlato-2",
+          "version": 2,
+          "name": {
+            "bs": "Žila",
+            "en": "The Vein"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "###..#G.#",
+                "####.##.G",
+                "####.###G"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "goldCollected",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            }
+          ]
+        },
+        {
+          "id": "bl-zlato-3",
+          "version": 2,
+          "name": {
+            "bs": "Kolica",
+            "en": "Mine Cart"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "G#.#G#..#",
+                "G###G#..#",
+                "G#####G.#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "goldCollected",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 3500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            }
+          ]
+        },
+        {
+          "id": "bl-zlato-4",
+          "version": 2,
+          "name": {
+            "bs": "Okno",
+            "en": "The Shaft"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "#.#G###..",
+                "#.##G##..",
+                "G.######.",
+                "#.##G####"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 3000
+            },
+            {
+              "metric": "pieces",
+              "op": "gte",
+              "value": 29
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bl-zlato-5",
+          "version": 2,
+          "name": {
+            "bs": "Zlatna žila",
+            "en": "Golden Vein"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "##.G###..",
+                "##.G###..",
+                "##.#G###.",
+                "##.#G###.",
+                "##.###G##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 95000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 6000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bl-zlato-6",
+          "version": 2,
+          "name": {
+            "bs": "Rudar",
+            "en": "The Miner"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "##.##.#.G",
+                "##.G#.#.#",
+                "##.##I#.#",
+                "##.#I####"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 10000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 30000
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 34
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno! Prije svakog komada pogledaj gdje je najbliža prepreka.",
+                "en": "Now all together! Before every piece, look where the nearest obstacle is."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bl-zlato-7",
+          "version": 2,
+          "name": {
+            "bs": "Lampa",
+            "en": "Miner’s Lamp"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                ".##..###I",
+                ".##..##I#",
+                ".##.###G#",
+                ".##.####G",
+                ".######G#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 15
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 9500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 90000
+            }
+          ]
+        },
+        {
+          "id": "bl-zlato-8",
+          "version": 2,
+          "name": {
+            "bs": "Duboko okno",
+            "en": "Deep Shaft"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                ".#..#G###",
+                ".#..##I##",
+                ".##.####G",
+                ".#I.#####",
+                "G##.#####"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 6500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 55000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 42
+            }
+          ]
+        },
+        {
+          "id": "bl-zlato-9",
+          "version": 2,
+          "name": {
+            "bs": "Riznica",
+            "en": "The Vault"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "G#.#.#.##",
+                "##.I.#.#G",
+                "G#.#.####",
+                "G#.#.###I",
+                "##.#G####"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 18
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 85000
+            }
+          ]
+        },
+        {
+          "id": "bl-zlato-10",
+          "version": 3,
+          "name": {
+            "bs": "Zlatna dvorana",
+            "en": "Golden Hall"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                ".#G#..##G",
+                ".I##..###",
+                ".G##..#G#",
+                ".###.##I#",
+                ".G#G.####",
+                "##I#.####"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            },
+            "boss": {
+              "riseSec": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "goldCollected",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 7000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 70000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Plima kamenja: Svakih 25 s odozdo izađe red kamenja sa jednom rupom i digne cijelu tablu.",
+                "en": "Boss level! Rising stone: Every 25 s a row of stone with one gap rises from below and lifts the whole board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 260,
+        "xp": 120,
+        "hints": 3
+      }
+    },
+    {
+      "id": "stara-kapija",
+      "name": {
+        "bs": "Stara kapija",
+        "en": "The Old Gate"
+      },
+      "starsToUnlock": 51,
+      "intro": [
+        {
+          "text": {
+            "bs": "Red sa lokotom se ne briše, ma koliko bio pun. Prvo treba ključ.",
+            "en": "A row with a lock won’t clear, however full it is. First you need the key."
+          },
+          "show": "blKey"
+        },
+        {
+          "text": {
+            "bs": "Obriši red sa ključem i svi lokoti se otvore. Onda se i njihovi redovi brišu.",
+            "en": "Clear the key’s row and every lock opens. Then their rows clear too."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Kapija je otvorena! Ali iza nje... miriše na barut.",
+            "en": "The gate is open! But behind it... it smells of gunpowder."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bl-kapija-1",
+          "version": 2,
+          "name": {
+            "bs": "Brava",
+            "en": "The Latch"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "K###..#..",
+                "#####.L##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bl-kapija-2",
+          "version": 2,
+          "name": {
+            "bs": "Dvije brave",
+            "en": "Two Latches"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "#..K.#.##",
+                "L#.#.#.##",
+                "##L#.####"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "bl-kapija-3",
+          "version": 2,
+          "name": {
+            "bs": "Visoki ključ",
+            "en": "High Key"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "#..#.###.",
+                "##.#.K##.",
+                "##.#L###.",
+                "##.###L##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 155000
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 9
+            }
+          ]
+        },
+        {
+          "id": "bl-kapija-4",
+          "version": 2,
+          "name": {
+            "bs": "Zasun",
+            "en": "The Bolt"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                ".##..###.",
+                ".##..##K.",
+                ".##..#L##",
+                ".##.####L",
+                ".######L#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "pieces",
+              "op": "gte",
+              "value": 10
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "id": "bl-kapija-5",
+          "version": 2,
+          "name": {
+            "bs": "Ključar",
+            "en": "Keeper of Keys"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                ".#.####..",
+                ".#.####..",
+                ".#K####..",
+                ".L#####..",
+                "L######..",
+                "L######.#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 165000
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "id": "bl-kapija-6",
+          "version": 2,
+          "name": {
+            "bs": "Ledena brava",
+            "en": "Frozen Lock"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "I.###.#..",
+                "####K.#..",
+                "#####.#L.",
+                "##L#####."
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 85000
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 31
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno! Prije svakog komada pogledaj gdje je najbliža prepreka.",
+                "en": "Now all together! Before every piece, look where the nearest obstacle is."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bl-kapija-7",
+          "version": 2,
+          "name": {
+            "bs": "Zlatni ključ",
+            "en": "Golden Key"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                ".#..##.##",
+                ".#..G#.K#",
+                ".L.###.##",
+                ".#.###L##",
+                ".##L#####"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 135000
+            }
+          ]
+        },
+        {
+          "id": "bl-kapija-8",
+          "version": 2,
+          "name": {
+            "bs": "Kula stražara",
+            "en": "Guard Tower"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                ".#.###..#",
+                ".#.###..#",
+                "##.##K..#",
+                "#L.###..#",
+                "L#.#I##.#",
+                "###L###.#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 95000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 18
+            }
+          ]
+        },
+        {
+          "id": "bl-kapija-9",
+          "version": 2,
+          "name": {
+            "bs": "Tamnica",
+            "en": "The Dungeon"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "...##G#.#",
+                "...####.#",
+                ".K.####.#",
+                ".#.LG##.#",
+                ".L.######",
+                ".L.######",
+                "##.L###G#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 18
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 95000
+            }
+          ]
+        },
+        {
+          "id": "bl-kapija-10",
+          "version": 3,
+          "name": {
+            "bs": "Velika kapija",
+            "en": "Great Gate"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "#..###.#.",
+                "K..###.#.",
+                "I.##L#.#.",
+                "#.##L#.#.",
+                "#.#L####.",
+                "##LG####."
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            },
+            "boss": {
+              "riseSec": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 4000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 43
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Plima kamenja: Svakih 25 s odozdo izađe red kamenja sa jednom rupom i digne cijelu tablu.",
+                "en": "Boss level! Rising stone: Every 25 s a row of stone with one gap rises from below and lifts the whole board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 290,
+        "xp": 130,
+        "hints": 3
+      }
+    },
+    {
+      "id": "skladiste-baruta",
+      "name": {
+        "bs": "Skladište baruta",
+        "en": "Powder Store"
+      },
+      "starsToUnlock": 64,
+      "intro": [
+        {
+          "text": {
+            "bs": "Bomba odbrojava: svaki komad koji spustiš skine jedan broj.",
+            "en": "A bomb counts down: every piece you drop takes one off."
+          },
+          "show": "blBomb"
+        },
+        {
+          "text": {
+            "bs": "Obriši red sa bombom prije nule i bomba je ugašena. Na nuli... bum, i partija je gotova.",
+            "en": "Clear the bomb’s row before zero and it’s defused. At zero... boom, and the game is over."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Sve bombe ugašene! Ostao je samo vrh tornja, i tamo nas čeka sve odjednom.",
+            "en": "Every bomb defused! Only the top of the tower is left, and everything waits for us there at once."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bl-barut-1",
+          "version": 2,
+          "name": {
+            "bs": "Fitilj",
+            "en": "The Fuse"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "#####..#.",
+                "###B##.##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 175000
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bl-barut-2",
+          "version": 2,
+          "name": {
+            "bs": "Iskra",
+            "en": "Spark"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "#.#.####.",
+                "#.#.#####",
+                "#.#####B#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bl-barut-3",
+          "version": 2,
+          "name": {
+            "bs": "Bure",
+            "en": "The Barrel"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "#..####.#",
+                "##.####.#",
+                "#B#####.#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 20
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 160000
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "id": "bl-barut-4",
+          "version": 2,
+          "name": {
+            "bs": "Dva bureta",
+            "en": "Two Barrels"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "####.#..#",
+                "####.B..#",
+                "####.#.##",
+                "####.##B#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "pieces",
+              "op": "gte",
+              "value": 15
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bl-barut-5",
+          "version": 2,
+          "name": {
+            "bs": "Brzi fitilj",
+            "en": "Quick Fuse"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 180
+            },
+            "start": {
+              "rows": [
+                "#.##.##.#",
+                "#.##.##.#",
+                "####.##.#",
+                "####.##B#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 16
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 170000
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "bl-barut-6",
+          "version": 2,
+          "name": {
+            "bs": "Ledeni barut",
+            "en": "Frozen Powder"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "#.###..##",
+                "#.###..#I",
+                "#.###.###",
+                "#.##B####"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 22
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 1000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 115000
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 10
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno! Prije svakog komada pogledaj gdje je najbliža prepreka.",
+                "en": "Now all together! Before every piece, look where the nearest obstacle is."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bl-barut-7",
+          "version": 2,
+          "name": {
+            "bs": "Zlatni fitilj",
+            "en": "Golden Fuse"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "###.#G..#",
+                "#G#.##..#",
+                "#G####..#",
+                "######B.#"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 22
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 140000
+            }
+          ]
+        },
+        {
+          "id": "bl-barut-8",
+          "version": 2,
+          "name": {
+            "bs": "Zaključano bure",
+            "en": "Locked Barrel"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "###K..##.",
+                "#L##..##.",
+                "#L##..###",
+                "####.B###"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 140000
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "bl-barut-9",
+          "version": 2,
+          "name": {
+            "bs": "Vatromet",
+            "en": "Fireworks"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                ".####..##",
+                ".####..##",
+                ".G####.#I",
+                ".#####.##",
+                "#####B.##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 22
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 110000
+            }
+          ]
+        },
+        {
+          "id": "bl-barut-10",
+          "version": 3,
+          "name": {
+            "bs": "Barutana",
+            "en": "Powder Keg"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "##.#.#.##",
+                "#I.#.#.##",
+                "##.#.##B#",
+                "##.#.####",
+                "##B#.####"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 32
+            },
+            "boss": {
+              "riseSec": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 33
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Plima kamenja: Svakih 25 s odozdo izađe red kamenja sa jednom rupom i digne cijelu tablu.",
+                "en": "Boss level! Rising stone: Every 25 s a row of stone with one gap rises from below and lifts the whole board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 320,
+        "xp": 150,
+        "hints": 4
+      }
+    },
+    {
+      "id": "vrh-tornja",
+      "name": {
+        "bs": "Vrh tornja",
+        "en": "Top of the Tower"
+      },
+      "starsToUnlock": 78,
+      "intro": [
+        {
+          "text": {
+            "bs": "Vrh tornja! Ovdje je sve: kamen, led, zlato, ključ, lokot i bombe, a komadi padaju brže.",
+            "en": "The top of the tower! Everything is here: stone, ice, gold, key, lock and bombs, and the pieces fall faster."
+          }
+        },
+        {
+          "text": {
+            "bs": "Polako, red po red. Gradili smo ovaj toranj zajedno, završićemo ga zajedno.",
+            "en": "Easy, row by row. We built this tower together, we’ll finish it together."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Toranj je dotakao oblake! Najbolji graditelj kojeg sam ikad imala. Hvala ti!",
+            "en": "The tower touched the clouds! The best builder I ever had. Thank you!"
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bl-vrh-1",
+          "version": 2,
+          "name": {
+            "bs": "Skela",
+            "en": "Scaffold"
+          },
+          "rules": {
+            "target": {
+              "lines": 15
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 5
+            },
+            "speed": {
+              "startMs": 600
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 15
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 3000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 90000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 32
+            }
+          ]
+        },
+        {
+          "id": "bl-vrh-2",
+          "version": 2,
+          "name": {
+            "bs": "Prozor",
+            "en": "The Window"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "##.#G..##",
+                "I#.##..##",
+                "#G.###.##",
+                "#I.###.##",
+                "##G###.##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            },
+            "speed": {
+              "startMs": 650
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 21
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 100000
+            }
+          ]
+        },
+        {
+          "id": "bl-vrh-3",
+          "version": 2,
+          "name": {
+            "bs": "Zvonik",
+            "en": "Belfry"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                ".####..#.",
+                ".####..K.",
+                ".L####.#.",
+                "###IL#.#.",
+                "######L#."
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            },
+            "speed": {
+              "startMs": 650
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 6500
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 46
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "bl-vrh-4",
+          "version": 2,
+          "name": {
+            "bs": "Barutni sprat",
+            "en": "Powder Floor"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "I...#####",
+                "#...####I",
+                "##..#G###",
+                "##..I####",
+                "#B.######"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 24
+            },
+            "speed": {
+              "startMs": 650
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2000
+            },
+            {
+              "metric": "pieces",
+              "op": "gte",
+              "value": 40
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "bl-vrh-5",
+          "version": 2,
+          "name": {
+            "bs": "Vjetar",
+            "en": "The Wind"
+          },
+          "rules": {
+            "target": {
+              "lines": 18
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [],
+              "garbageRows": 7
+            },
+            "speed": {
+              "startMs": 550
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 18
+            }
+          ],
+          "goals": [
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 75000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 4000
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "bl-vrh-6",
+          "version": 2,
+          "name": {
+            "bs": "Oblak",
+            "en": "The Cloud"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "#.I##..#G",
+                "#.##I..##",
+                "I.###..##",
+                "#.I##G.##",
+                "#.###I.##",
+                "####I#.##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            },
+            "speed": {
+              "startMs": 600
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 4000
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 7500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 12000
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Zadnji spratovi! Sve prepreke, a komadi padaju brže.",
+                "en": "The last floors! Every obstacle, and the pieces fall faster."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bl-vrh-7",
+          "version": 2,
+          "name": {
+            "bs": "Munja",
+            "en": "Lightning"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                "..I.###.#",
+                "..K####.#",
+                ".####L#.#",
+                ".#L##B###"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 32
+            },
+            "speed": {
+              "startMs": 600
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 11
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2500
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 115000
+            }
+          ]
+        },
+        {
+          "id": "bl-vrh-8",
+          "version": 2,
+          "name": {
+            "bs": "Orlovo gnijezdo",
+            "en": "Eagle’s Nest"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                ".G###..##",
+                ".#I#I..##",
+                ".#G##..##",
+                ".I####.#I",
+                ".#####.G#",
+                ".I###I###"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            },
+            "speed": {
+              "startMs": 550
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 7000
+            },
+            {
+              "metric": "timeLeftMs",
+              "op": "gte",
+              "value": 70000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 21
+            }
+          ]
+        },
+        {
+          "id": "bl-vrh-9",
+          "version": 2,
+          "name": {
+            "bs": "Krov",
+            "en": "The Roof"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                ".##.#.#.#",
+                ".K#.#.#.G",
+                ".##.#.##L",
+                "###.#.##L",
+                "#I###.L##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true
+            },
+            "speed": {
+              "startMs": 550
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 2500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 8500
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 12000
+            }
+          ]
+        },
+        {
+          "id": "bl-vrh-10",
+          "version": 3,
+          "name": {
+            "bs": "Do oblaka",
+            "en": "To the Clouds"
+          },
+          "rules": {
+            "target": {
+              "lines": 0
+            },
+            "time": {
+              "limitSec": 150
+            },
+            "start": {
+              "rows": [
+                ".G..####.",
+                ".#..##K#.",
+                "##..#I#L.",
+                "##.##L##.",
+                "##.#B#L##"
+              ],
+              "garbageRows": 0
+            },
+            "obstacles": {
+              "clearToWin": true,
+              "bombPieces": 36
+            },
+            "speed": {
+              "startMs": 550
+            },
+            "boss": {
+              "riseSec": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "cleared",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 3000
+            },
+            {
+              "metric": "pieces",
+              "op": "lte",
+              "value": 26
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Plima kamenja: Svakih 25 s odozdo izađe red kamenja sa jednom rupom i digne cijelu tablu.",
+                "en": "Boss level! Rising stone: Every 25 s a row of stone with one gap rises from below and lifts the whole board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 600,
+        "xp": 300,
+        "hints": 6,
+        "theme": "night"
+      }
+    }
+  ]
+}

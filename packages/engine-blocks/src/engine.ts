@@ -2,14 +2,36 @@ import type { ActionResult } from '@peakspin/engine-core';
 import { createRng } from '@peakspin/rng';
 import type { BlocksRules } from '@peakspin/rules-schema';
 import { boxSize, kindValue, pieceAt, pieceCells, ROTATE_KICKS } from './pieces';
-import { GARBAGE_CELL, type ActivePiece, BlockKind, BlocksAction, BlocksEndReason, BlocksEvent, BlocksRejectionCode, BlocksResult, BlocksState } from './types';
+import { BOMB_CELL, CRACKED_ICE_CELL, GARBAGE_CELL, GOLD_CELL, ICE_CELL, isObstacle, KEY_CELL, LOCK_CELL, STONE_CELL, type ActivePiece, BlockKind, BlocksAction, BlocksEndReason, BlocksEvent, BlocksRejectionCode, BlocksResult, BlocksState } from './types';
 
 type Result = ActionResult<BlocksState, BlocksEvent>;
 
 const reject = (state: BlocksState, code: BlocksRejectionCode, message: string = code): Result => ({ ok: false, state, error: { code, message } });
 
+/** Znak početnog reda → polje table. */
+const START_CELLS: Record<string, number> = { '.': 0, '#': STONE_CELL, I: ICE_CELL, B: BOMB_CELL, G: GOLD_CELL, K: KEY_CELL, L: LOCK_CELL };
+
+/**
+ * Početna tabla: `start.rows` poravnati na dno (red kraći od table se dopuni prazninom, duži se skrati),
+ * a ispod njih `start.garbageRows` redova kamenja sa jednom rupom iz seeda.
+ */
+export function startBoard(rules: BlocksRules, seed: string): number[] {
+  const { cols, rows } = rules.board;
+  const lines: number[][] = rules.start.rows.map((r) => Array.from({ length: cols }, (_, x) => START_CELLS[r[x] ?? '.'] ?? 0));
+  for (let i = 0; i < rules.start.garbageRows; i++) {
+    const hole = createRng(seed, 'blocks', 'start', i).int(0, cols - 1);
+    lines.push(Array.from({ length: cols }, (_, x) => (x === hole ? 0 : STONE_CELL)));
+  }
+  const used = lines.slice(-rows);
+  return [...new Array<number>((rows - used.length) * cols).fill(0), ...used.flat()];
+}
+
+export const obstaclesLeft = (board: readonly number[]) => board.filter(isObstacle).length;
+
 export function createBlocks(rules: BlocksRules, seed: string): BlocksState {
   const { cols, rows } = rules.board;
+  const board = startBoard(rules, seed);
+  const bombs = board.some((c) => c === BOMB_CELL);
   return {
     rules,
     seed,
@@ -19,7 +41,7 @@ export function createBlocks(rules: BlocksRules, seed: string): BlocksState {
     timeLimitMs: rules.time.limitSec * 1000,
     cols,
     rows,
-    board: new Array<number>(cols * rows).fill(0),
+    board,
     active: null,
     pieceIndex: 0,
     hold: null,
@@ -39,6 +61,12 @@ export function createBlocks(rules: BlocksRules, seed: string): BlocksState {
     garbageBatches: 0,
     sent: 0,
     received: 0,
+    bombLeft: bombs && rules.obstacles.bombPieces > 0 ? rules.obstacles.bombPieces : null,
+    goldCollected: 0,
+    goldTotal: board.filter((c) => c === GOLD_CELL).length,
+    obstaclesStart: obstaclesLeft(board),
+    riseAt: rules.boss.riseSec > 0 ? rules.boss.riseSec * 1000 : null,
+    rises: 0,
   };
 }
 
@@ -104,6 +132,11 @@ export function buildBlocksResult(s: BlocksState): BlocksResult | null {
     sent: s.sent,
     received: s.received,
     targetReached: s.rules.target.lines > 0 && s.lines >= s.rules.target.lines,
+    cleared: s.endReason === 'cleared',
+    obstaclesLeft: obstaclesLeft(s.board),
+    goldCollected: s.goldCollected,
+    goldTotal: s.goldTotal,
+    timeLeftMs: s.timeLimitMs > 0 ? Math.max(0, s.timeLimitMs - s.nowMs) : 0,
     endReason: s.endReason,
     durationMs: s.timeLimitMs > 0 ? Math.min(s.nowMs, s.timeLimitMs) : s.nowMs,
   };
@@ -160,6 +193,87 @@ function addGarbage(s: BlocksState, events: BlocksEvent[]): boolean {
   return !pushedOut;
 }
 
+/**
+ * Obriše pune redove. Red sa lokotom nije pun dok je lokot zaključan. Pun red sa ledom se ne briše: led
+ * napukne i odbaci kocke komada iz tog reda (rupe se ponovo otvore), pa se red popunjava još jednom.
+ * Zlato i ključ se skupe, bomba se ugasi. Ključ pretvori lokote u kamen, pa se provjera ponovi
+ * (otključani redovi se obrišu u istom potezu). `rows` = obrisani redovi prvog prolaza (odozgo).
+ */
+function clearRows(s: BlocksState, events: BlocksEvent[]): { rows: number[]; count: number } {
+  const { cols } = s;
+  let first: number[] | null = null;
+  let count = 0;
+  for (let pass = 0; pass < 4; pass++) {
+    const full: number[] = [];
+    const cracked: number[] = [];
+    for (let y = 0; y < s.rows; y++) {
+      const row = s.board.slice(y * cols, (y + 1) * cols);
+      if (!row.every((c) => c !== 0 && c !== LOCK_CELL)) continue;
+      if (row.includes(ICE_CELL)) {
+        // led napukne i odbaci kocke komada (1–7) iz reda; kamen i prepreke ostaju
+        cracked.push(y);
+        for (let x = 0; x < cols; x++) {
+          const c = row[x]!;
+          s.board[y * cols + x] = c === ICE_CELL ? CRACKED_ICE_CELL : c >= 1 && c <= 7 ? 0 : c;
+        }
+      } else full.push(y);
+    }
+    if (cracked.length) events.push({ type: 'iceCracked', count: cracked.length, rows: cracked });
+    if (full.length === 0) break;
+    first ??= full;
+    count += full.length;
+    let gold = 0;
+    let key = false;
+    const out: number[][] = [];
+    for (let y = 0; y < s.rows; y++) {
+      const row = s.board.slice(y * cols, (y + 1) * cols);
+      if (!full.includes(y)) {
+        out.push(row);
+        continue;
+      }
+      gold += row.filter((c) => c === GOLD_CELL).length;
+      if (row.includes(KEY_CELL)) key = true;
+    }
+    s.board = [...new Array<number>(full.length * cols).fill(0), ...out.flat()];
+    if (gold > 0) {
+      const points = gold * s.rules.obstacles.goldPoints * s.level;
+      s.goldCollected += gold;
+      s.score += points;
+      events.push({ type: 'goldCollected', count: gold, points });
+    }
+    if (s.bombLeft !== null && !s.board.includes(BOMB_CELL)) {
+      s.bombLeft = null;
+      events.push({ type: 'bombDefused' });
+    }
+    if (!key) break;
+    const locks = s.board.filter((c) => c === LOCK_CELL).length;
+    if (locks === 0) break;
+    s.board = s.board.map((c) => (c === LOCK_CELL ? STONE_CELL : c));
+    events.push({ type: 'unlocked', locks });
+  }
+  // bomba bez odbrojavanja (bombPieces 0) se gasi i bez bombLeft
+  return { rows: first ?? [], count };
+}
+
+/** Boss: red kamenja odozdo digne tablu (i komad ako mu smeta); ono što izađe preko vrha = kraj. */
+function rise(s: BlocksState, at: number, events: BlocksEvent[]) {
+  s.nowMs = at;
+  s.riseAt = at + s.rules.boss.riseSec * 1000;
+  const hole = createRng(s.seed, 'blocks', 'rise', s.rises++).int(0, s.cols - 1);
+  const pushedOut = s.board.slice(0, s.cols).some((c) => c !== 0);
+  s.board = [...s.board.slice(s.cols), ...Array.from({ length: s.cols }, (_, x) => (x === hole ? 0 : STONE_CELL))];
+  events.push({ type: 'rose', hole });
+  if (pushedOut) return finish(s, 'topOut', events);
+  const p = s.active;
+  if (p && !fits(s, p)) {
+    const up = { ...p, y: p.y - 1 };
+    if (!fits(s, up)) return finish(s, 'topOut', events);
+    s.active = up;
+  }
+  if (grounded(s)) s.lockAt ??= at + s.rules.lock.delayMs;
+  else s.lockAt = null;
+}
+
 function lineBase(r: BlocksRules, count: number): number {
   return count === 1 ? r.scoring.single : count === 2 ? r.scoring.double : count === 3 ? r.scoring.triple : count >= 4 ? r.scoring.quad : 0;
 }
@@ -181,31 +295,23 @@ function lockPiece(s: BlocksState, at: number, events: BlocksEvent[]) {
   events.push({ type: 'locked', kind: p.kind, cells });
   if (above) return finish(s, 'topOut', events);
 
-  const full: number[] = [];
-  for (let y = 0; y < s.rows; y++) {
-    let ok = true;
-    for (let x = 0; x < s.cols; x++) if (s.board[y * s.cols + x] === 0) ok = false;
-    if (ok) full.push(y);
-  }
-  if (full.length > 0) {
-    const keep: number[] = [];
-    for (let y = 0; y < s.rows; y++) if (!full.includes(y)) keep.push(...s.board.slice(y * s.cols, (y + 1) * s.cols));
-    s.board = [...new Array<number>(full.length * s.cols).fill(0), ...keep];
+  const { rows: full, count } = clearRows(s, events);
+  if (count > 0) {
     s.combo += 1;
     s.maxCombo = Math.max(s.maxCombo, s.combo);
     const perfect = s.board.every((c) => c === 0);
-    let points = lineBase(s.rules, full.length) * s.level;
+    let points = lineBase(s.rules, count) * s.level;
     if (s.combo > 0) points += s.rules.scoring.comboStep * s.combo * s.level;
     if (perfect) {
       points += s.rules.scoring.perfectClear * s.level;
       s.perfectClears += 1;
     }
-    if (full.length >= 4) s.quads += 1;
+    if (count >= 4) s.quads += 1;
     s.score += points;
-    s.lines += full.length;
-    events.push({ type: 'cleared', rows: full, count: full.length, points, combo: s.combo, perfect });
+    s.lines += count;
+    events.push({ type: 'cleared', rows: full, count, points, combo: s.combo, perfect });
     if (s.rules.versus.enabled) {
-      let attack = attackLines(s.rules, full.length, s.combo, perfect);
+      let attack = attackLines(s.rules, count, s.combo, perfect);
       // svoje brisanje prvo poništi redove koji čekaju, ostatak ide protivnicima
       const cancel = Math.min(attack, s.incoming);
       if (cancel > 0) {
@@ -224,10 +330,20 @@ function lockPiece(s: BlocksState, at: number, events: BlocksEvent[]) {
       events.push({ type: 'levelUp', level });
     }
     if (s.rules.target.lines > 0 && s.lines >= s.rules.target.lines) return finish(s, 'target', events);
+    if (s.rules.obstacles.clearToWin && s.obstaclesStart > 0 && obstaclesLeft(s.board) === 0) return finish(s, 'cleared', events);
   } else {
     s.combo = -1;
     // dvoboj: komad bez brisanja pusti sive redove koji čekaju
     if (s.incoming > 0 && !addGarbage(s, events)) return finish(s, 'topOut', events);
+  }
+  // bomba odbrojava svaki zaključan komad (obrisana je ugašena u clearRows)
+  if (s.bombLeft !== null) {
+    s.bombLeft -= 1;
+    events.push({ type: 'bombTick', left: s.bombLeft });
+    if (s.bombLeft <= 0) {
+      events.push({ type: 'bombExploded' });
+      return finish(s, 'exploded', events);
+    }
   }
 
   s.holdUsed = false;
@@ -243,13 +359,20 @@ function advance(s: BlocksState, to: number, events: BlocksEvent[]) {
   const limit = s.timeLimitMs > 0 ? s.timeLimitMs : Infinity;
   const end = Math.min(to, limit);
   while (s.status === 'playing' && s.active) {
-    if (grounded(s)) {
-      if (s.lockAt === null) s.lockAt = s.nowMs + s.rules.lock.delayMs;
-      if (s.lockAt > end) break;
-      lockPiece(s, s.lockAt, events);
+    const g = grounded(s);
+    if (g && s.lockAt === null) s.lockAt = s.nowMs + s.rules.lock.delayMs;
+    // boss: red kamenja dolazi prije pada ili zaključavanja koji su u isto vrijeme ili kasnije
+    const next = g ? s.lockAt! : Math.max(s.fallAt, s.nowMs);
+    if (s.riseAt !== null && s.riseAt <= next && s.riseAt <= end) {
+      rise(s, Math.max(s.riseAt, s.nowMs), events);
       continue;
     }
-    const t = Math.max(s.fallAt, s.nowMs);
+    if (g) {
+      if (s.lockAt! > end) break;
+      lockPiece(s, s.lockAt!, events);
+      continue;
+    }
+    const t = next;
     if (t > end) break;
     s.nowMs = t;
     s.active.y += 1;

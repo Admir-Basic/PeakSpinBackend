@@ -23,7 +23,8 @@
         "freecell",
         "spider",
         "kockice",
-        "spinyamb"
+        "spinyamb",
+        "blocks"
       ]
     },
     "version": {
@@ -242,7 +243,13 @@
                     "straight",
                     "reelHold",
                     "spins",
-                    "reelWild"
+                    "reelWild",
+                    "blStone",
+                    "blIce",
+                    "blGold",
+                    "blKey",
+                    "blBomb",
+                    "blRise"
                   ]
                 }
               },
@@ -342,7 +349,13 @@
                     "straight",
                     "reelHold",
                     "spins",
-                    "reelWild"
+                    "reelWild",
+                    "blStone",
+                    "blIce",
+                    "blGold",
+                    "blKey",
+                    "blBomb",
+                    "blRise"
                   ]
                 }
               },
@@ -482,7 +495,12 @@
                           "bestTurn",
                           "hotDice",
                           "totalScore",
-                          "goalsReached"
+                          "goalsReached",
+                          "lines",
+                          "goldCollected",
+                          "obstaclesLeft",
+                          "quads",
+                          "pieces"
                         ],
                         "title": "Metric",
                         "label": {
@@ -557,7 +575,12 @@
                           "bestTurn",
                           "hotDice",
                           "totalScore",
-                          "goalsReached"
+                          "goalsReached",
+                          "lines",
+                          "goldCollected",
+                          "obstaclesLeft",
+                          "quads",
+                          "pieces"
                         ],
                         "title": "Metric",
                         "label": {
@@ -702,7 +725,13 @@
                           "straight",
                           "reelHold",
                           "spins",
-                          "reelWild"
+                          "reelWild",
+                          "blStone",
+                          "blIce",
+                          "blGold",
+                          "blKey",
+                          "blBomb",
+                          "blRise"
                         ]
                       }
                     },

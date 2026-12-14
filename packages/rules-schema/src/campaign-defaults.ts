@@ -151,10 +151,58 @@ export const SPINYAMB_STARTER_CAMPAIGN: Campaign = {
   ],
 };
 
+/**
+ * Padajući blokovi (PLAN A16 faza 4): prvo poglavlje su samo redovi (cilj redova u zadanom vremenu).
+ * Ostala poglavlja (kamen, led, zlato, ključ i lokot, bomba, finale) pravi generator (`pnpm gen:campaign`).
+ */
+export const BLOCKS_STARTER_CAMPAIGN: Campaign = {
+  id: 'blocks-toranj',
+  game: 'blocks',
+  version: 1,
+  name: t('Toranj do oblaka', 'Tower to the Clouds'),
+  guide: CAMPAIGN_GUIDES.blocks,
+  chapters: [
+    {
+      id: 'gradiliste',
+      name: t('Gradilište', 'Building Site'),
+      starsToUnlock: 0,
+      intro: [
+        { text: t('Zdravo! Ja sam Zidarka Ciglica. Gradimo toranj do oblaka, a za to treba mnogo pospremljenih redova.', 'Hi! I’m Bricky the Builder. We’re building a tower to the clouds, and that takes lots of tidy rows.') },
+        { text: t('Kad je red pun, nestane. Obriši zadani broj redova prije nego istekne vrijeme.', 'When a row is full, it disappears. Clear the target lines before the time runs out.') },
+      ],
+      outro: [{ text: t('Temelji stoje! Sljedeće: kamenolom, gdje tabla ne počinje prazna.', 'The foundations stand! Next: the quarry, where the board doesn’t start empty.') }],
+      levels: (
+        [
+          [5, 180, 800],
+          [8, 180, 800],
+          [10, 180, 750],
+          [12, 180, 700],
+          [15, 180, 650],
+          [15, 150, 600],
+          [20, 180, 550],
+          [20, 150, 500],
+        ] as const
+      ).map(
+        ([lines, sec, startMs], i): CampaignLevel => ({
+          id: `bl-gradiliste-${i + 1}`,
+          version: 1,
+          name: t(`Sprat ${i + 1}`, `Floor ${i + 1}`),
+          rules: { target: { lines }, time: { limitSec: sec }, speed: { startMs } },
+          win: [gte('lines', lines)],
+          goals: [gte('timeLeftMs', 30_000), gte('score', lines * 150), gte('timeLeftMs', 60_000)],
+          ...(i === 2 ? { story: [{ text: t('Čuvaj pomaže: ostavi komad sa strane i uzmi ga kad mu nađeš mjesto.', 'Hold helps: set a piece aside and take it back when you find its spot.') }] } : {}),
+        }),
+      ),
+      reward: { coins: 150, xp: 80, hints: 2 },
+    },
+  ],
+};
+
 /** Ugrađene kampanje po igri (Peaks i Mahjong nastaju iz rasporeda: campaignFromLayouts). */
 export const STARTER_CAMPAIGNS = {
   freecell: FREECELL_STARTER_CAMPAIGN,
   spider: SPIDER_STARTER_CAMPAIGN,
   kockice: KOCKICE_STARTER_CAMPAIGN,
   spinyamb: SPINYAMB_STARTER_CAMPAIGN,
+  blocks: BLOCKS_STARTER_CAMPAIGN,
 } as const;

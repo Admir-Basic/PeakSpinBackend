@@ -10,6 +10,7 @@ import {
   attackLines,
   dropDistance,
   garbageHole,
+  obstaclesLeft,
   fallInterval,
   pieceCells,
   pieceSequence,
@@ -19,6 +20,7 @@ import {
 } from '@peakspin/engine-blocks';
 
 const R = BLOCKS_DEFAULT_RULES;
+const obstaclesLeftOf = (s: BlocksState) => obstaclesLeft(s.board);
 
 function act(s: BlocksState, a: BlocksAction) {
   const r = BlocksEngine.applyAction(s, a);
@@ -230,4 +232,91 @@ test('blokovi dvoboj: sivi redovi koji izguraju kocke preko vrha završe partiju
   const r = act(w, { type: 'hardDrop', at: 2 });
   assert.equal(r.s.endReason, 'topOut');
   assert.ok(has(r.ev, 'garbageAdded'));
+});
+
+// ─────────────── prepreke (faza 4, kampanja) ───────────────
+
+const withStart = (rows: string[], extra: Partial<BlocksRules> = {}): BlocksRules => ({ ...R, ...extra, start: { rows, garbageRows: 0 } });
+/** I vodoravno u kolone 3–6 i baci dole */
+const dropI = (s: BlocksState, at = 5) => act({ ...s, active: { kind: 'I', rot: 0, x: 3, y: -1 } }, { type: 'hardDrop', at });
+const cell = (s: BlocksState, x: number, fromBottom: number) => s.board[(s.rows - 1 - fromBottom) * s.cols + x];
+
+test('blokovi prepreke: početna tabla na dnu, kamen sa rupom iz seeda', () => {
+  const r = { ...R, start: { rows: ['G.......B'], garbageRows: 2 } };
+  const a = BlocksEngine.createGame({ rules: r, seed: 'st', setup: {} });
+  const b = BlocksEngine.createGame({ rules: r, seed: 'st', setup: {} });
+  assert.deepEqual(a.board, b.board);
+  assert.equal(cell(a, 0, 2), 12);
+  assert.equal(cell(a, 8, 2), 11);
+  for (const y of [0, 1]) assert.equal(Array.from({ length: a.cols }, (_, x) => cell(a, x, y)).filter((c) => c === 0).length, 1, 'jedna rupa');
+  assert.equal(a.goldTotal, 1);
+  assert.equal(a.obstaclesStart, 2);
+  assert.equal(a.bombLeft, R.obstacles.bombPieces);
+});
+
+test('blokovi prepreke: led napukne i odbaci kocke komada, drugo popunjavanje obriše red', () => {
+  const r = dropI(started(withStart(['###....#I']), 'ice'));
+  assert.equal(has(r.ev, 'iceCracked')!.count, 1);
+  assert.equal(has(r.ev, 'cleared'), undefined, 'red nije obrisan');
+  assert.equal(r.s.lines, 0);
+  assert.equal(cell(r.s, 8, 0), 10, 'napukao led');
+  assert.equal(cell(r.s, 0, 0), 8, 'kamen ostaje');
+  for (const x of [3, 4, 5, 6]) assert.equal(cell(r.s, x, 0), 0, 'rupe su ponovo otvorene');
+  const r2 = dropI(r.s, 10);
+  assert.equal(has(r2.ev, 'iceCracked'), undefined);
+  assert.equal(has(r2.ev, 'cleared')!.count, 1);
+  assert.equal(obstaclesLeftOf(r2.s), 0);
+  assert.equal(r2.s.lines, 1);
+});
+
+test('blokovi prepreke: zlato daje bonus, bomba se gasi brisanjem ili eksplodira', () => {
+  const g = dropI(started(withStart(['###....#G']), 'gold'));
+  assert.equal(has(g.ev, 'goldCollected')!.points, R.obstacles.goldPoints);
+  assert.equal(g.s.goldCollected, 1);
+
+  const d = dropI(started(withStart(['B##....##']), 'bomb'));
+  assert.ok(has(d.ev, 'bombDefused'));
+  assert.equal(d.s.bombLeft, null);
+  assert.equal(has(d.ev, 'bombTick'), undefined);
+
+  let s = started(withStart(['B.......#'], { obstacles: { ...R.obstacles, bombPieces: 2 } }), 'boom');
+  const t1 = act(s, { type: 'hardDrop', at: 1 });
+  assert.equal(has(t1.ev, 'bombTick')!.left, 1);
+  s = t1.s;
+  const t2 = act(s, { type: 'hardDrop', at: 2 });
+  assert.ok(has(t2.ev, 'bombExploded'));
+  assert.equal(t2.s.endReason, 'exploded');
+  assert.equal(BlocksEngine.getResult(t2.s)!.cleared, false);
+});
+
+test('blokovi prepreke: lokot drži red, ključ ga otvori i red se obriše u istom potezu', () => {
+  const rules = withStart(['###....#K', 'L########'], { obstacles: { ...R.obstacles, clearToWin: true } });
+  const r = dropI(started(rules, 'key'));
+  assert.equal(has(r.ev, 'unlocked')!.locks, 1);
+  assert.equal(r.s.lines, 2, 'red sa ključem i otključan red');
+  assert.equal(r.s.endReason, 'cleared');
+  const res = BlocksEngine.getResult(r.s)!;
+  assert.equal(res.cleared, true);
+  assert.equal(res.obstaclesLeft, 0);
+
+  // bez ključa red sa lokotom nije pun
+  const l = dropI(started(withStart(['###....#L']), 'lock'));
+  assert.equal(has(l.ev, 'cleared'), undefined);
+});
+
+test('blokovi boss: red kamenja izlazi odozdo svakih riseSec i digne tablu', () => {
+  const rules = { ...R, boss: { riseSec: 2 } };
+  let s = started(rules, 'rise');
+  const r = act(s, { type: 'tick', at: 2000 });
+  const e = has(r.ev, 'rose')!;
+  assert.ok(e);
+  s = r.s;
+  for (let x = 0; x < s.cols; x++) assert.equal(cell(s, x, 0), x === e.hole ? 0 : 8);
+  assert.equal(s.riseAt, 4000);
+  // isto stanje bez obzira koliko često sat kuca
+  let a = started(rules, 'rise');
+  for (let t = 100; t <= 9000; t += 100) a = act(a, { type: 'tick', at: t }).s;
+  const b = act(started(rules, 'rise'), { type: 'tick', at: 9000 }).s;
+  assert.deepEqual(a.board, b.board);
+  assert.equal(a.rises, b.rises);
 });

@@ -78,6 +78,36 @@ export const BlocksRulesSchema = z.object({
     ),
   }),
 
+  /**
+   * Početna tabla (kampanja, PLAN A16 faza 4): redovi odozgo prema dnu, zadnji je najdonji red. Znakovi:
+   * `.` prazno, `#` kamen, `I` led (treba dva brisanja), `B` bomba, `G` zlatna kocka, `K` ključ, `L` lokot.
+   */
+  start: z
+    .object({
+      rows: z
+        .array(z.string().regex(/^[.#IBGKL]{1,12}$/))
+        .max(20)
+        .meta(m('Početni redovi', 'Starting rows', { helpBs: 'Odozgo prema dnu. . prazno, # kamen, I led, B bomba, G zlato, K ključ, L lokot.', helpEn: 'Top to bottom. . empty, # stone, I ice, B bomb, G gold, K key, L lock.' })),
+      garbageRows: z.number().int().min(0).max(12).meta(m('Kamenih redova ispod', 'Stone rows below', { unit: 'count', helpBs: 'Redovi kamenja sa jednom rupom (iz seeda) ispod početnih redova.', helpEn: 'Rows of stone with one gap (from the seed) below the starting rows.' })),
+    })
+    .default({ rows: [], garbageRows: 0 }),
+
+  /** prepreke na tabli */
+  obstacles: z
+    .object({
+      bombPieces: z.number().int().min(0).max(99).meta(m('Bomba: komada do eksplozije', 'Bomb: pieces until it explodes', { unit: 'count', helpBs: 'Svaki zaključan komad odbroji jedan; obriši red sa bombom prije nule. 0 = bomba ne odbrojava.', helpEn: 'Every locked piece counts one down; clear the bomb row before zero. 0 = no countdown.' })),
+      goldPoints: points('Zlatna kocka (× nivo)', 'Gold block (× level)'),
+      clearToWin: z.boolean().meta(m('Kraj kad nestanu prepreke', 'End when obstacles are gone', { helpBs: 'Kampanja: partija je pobijeđena kad nestanu sve prepreke (led, bomba, zlato, ključ, lokot).', helpEn: 'Campaign: the game is won once every obstacle is gone (ice, bomb, gold, key, lock).' })),
+    })
+    .default({ bombPieces: 12, goldPoints: 500, clearToWin: false }),
+
+  /** boss nivo kampanje (PLAN A11): odozdo izlazi red kamenja svakih `riseSec` sekundi */
+  boss: z
+    .object({
+      riseSec: z.number().int().min(0).max(120).meta(m('Boss: red kamenja svakih', 'Boss: stone row every', { unit: 's', helpBs: '0 = isključeno. Odozdo izađe red kamenja sa jednom rupom i digne sve.', helpEn: '0 = off. A row of stone with one gap rises from below and lifts everything.' })),
+    })
+    .default({ riseSec: 0 }),
+
   room: RoomRulesSchema,
 });
 
@@ -94,6 +124,9 @@ export const BLOCKS_DEFAULT_RULES: BlocksRules = {
   time: { limitSec: 180 },
   versus: { enabled: false, single: 0, double: 1, triple: 2, quad: 4, perfectClear: 4, comboEvery: 2 },
   race: { endMode: 'timer' },
+  start: { rows: [], garbageRows: 0 },
+  obstacles: { bombPieces: 12, goldPoints: 500, clearToWin: false },
+  boss: { riseSec: 0 },
   room: DEFAULT_ROOM,
 };
 

@@ -1,6 +1,6 @@
 import { createRng } from '@peakspin/rng';
 import type { BlocksRules } from '@peakspin/rules-schema';
-import { BlocksEngine, activeCells, dropDistance, fits, type ActivePiece, type BlocksAction, type BlocksResult, type BlocksState } from '@peakspin/engine-blocks';
+import { BlocksEngine, ROTATE_KICKS, CRACKED_ICE_CELL, ICE_CELL, LOCK_CELL, activeCells, dropDistance, fits, isObstacle, type ActivePiece, type BlocksAction, type BlocksResult, type BlocksState } from '@peakspin/engine-blocks';
 import type { BotRun } from './peaks';
 
 /** Potez bota bez vremena (vrijeme dodaje onaj ko ga izvršava). */
@@ -15,9 +15,9 @@ export interface BlocksPlacement {
 }
 
 /** Težine heuristike (PLAN A16.3: visina, rupe, neravnina); veća vrijednost = bolje. */
-const W = { lines: 0.76, height: -0.51, holes: -0.36, bump: -0.18 };
+const W = { lines: 0.76, height: -0.51, holes: -0.36, bump: -0.18, obstacles: 2 };
 
-function evaluate(board: number[], cols: number, rows: number, cleared: number): number {
+function evaluate(board: number[], cols: number, rows: number, cleared: number, removed = 0): number {
   const heights = new Array<number>(cols).fill(0);
   let holes = 0;
   for (let x = 0; x < cols; x++) {
@@ -32,11 +32,14 @@ function evaluate(board: number[], cols: number, rows: number, cleared: number):
   let bump = 0;
   for (let x = 0; x + 1 < cols; x++) bump += Math.abs(heights[x]! - heights[x + 1]!);
   const agg = heights.reduce((a, b) => a + b, 0);
-  return W.lines * cleared + W.height * agg + W.holes * holes + W.bump * bump;
+  return W.lines * cleared + W.height * agg + W.holes * holes + W.bump * bump + W.obstacles * removed;
 }
 
-/** Tabla poslije spuštanja komada (bez bodova i sivih redova) i broj obrisanih redova; null = ne staje. */
-function dropOn(s: BlocksState, p: ActivePiece): { board: number[]; cleared: number } | null {
+/**
+ * Tabla poslije spuštanja komada (bez bodova i sivih redova), broj obrisanih redova i skinutih prepreka
+ * (red sa lokotom nije pun, led napukne i drži red; ključ se ne računa unaprijed); null = ne staje.
+ */
+function dropOn(s: BlocksState, p: ActivePiece): { board: number[]; cleared: number; removed: number } | null {
   if (!fits(s, p)) return null;
   const landed = { ...p, y: p.y + dropDistance(s, p) };
   const board = [...s.board];
@@ -46,12 +49,34 @@ function dropOn(s: BlocksState, p: ActivePiece): { board: number[]; cleared: num
   }
   const keep: number[] = [];
   let cleared = 0;
+  let removed = 0;
   for (let y = 0; y < s.rows; y++) {
     const row = board.slice(y * s.cols, (y + 1) * s.cols);
-    if (row.every((c) => c !== 0)) cleared++;
-    else keep.push(...row);
+    if (!row.every((c) => c !== 0 && c !== LOCK_CELL)) {
+      keep.push(...row);
+      continue;
+    }
+    // led napukne i odbaci kocke komada (bot ih piše kao 1): pola prepreke
+    if (row.includes(ICE_CELL)) {
+      removed += 0.5;
+      keep.push(...row.map((c) => (c === ICE_CELL ? CRACKED_ICE_CELL : c >= 1 && c <= 7 ? 0 : c)));
+      continue;
+    }
+    cleared++;
+    removed += row.filter(isObstacle).length;
   }
-  return { board: [...new Array<number>(cleared * s.cols).fill(0), ...keep], cleared };
+  const gone = s.rows - keep.length / s.cols;
+  return { board: [...new Array<number>(gone * s.cols).fill(0), ...keep], cleared, removed };
+}
+
+/** Jedan okret u smjeru kazaljke kao u engineu: prvi pomak (kick) koji stane; null = ne može. */
+function rotateStep(s: BlocksState, p: ActivePiece): ActivePiece | null {
+  const rot = (p.rot + 1) % 4;
+  for (const [kx, ky] of ROTATE_KICKS) {
+    const next = { ...p, rot, x: p.x + kx, y: p.y + ky };
+    if (fits(s, next)) return next;
+  }
+  return null;
 }
 
 /**
@@ -64,16 +89,17 @@ export function bestBlocksPlacement(s: BlocksState): BlocksPlacement | null {
   let best: BlocksPlacement | null = null;
   const rots = p.kind === 'O' ? 1 : 4;
   for (let r = 0; r < rots; r++) {
-    // okret na mjestu (bez pomaka zida): ako ne stane, ovaj okret se preskače
-    const rotated: ActivePiece = { ...p, rot: (p.rot + r) % 4 };
-    if (!fits(s, rotated)) continue;
+    // okreti korak po korak, sa istim pomacima kao engine (okret uz zid ili kamen pomakne komad)
+    let rotated: ActivePiece | null = p;
+    for (let i = 0; i < r && rotated; i++) rotated = rotateStep(s, rotated);
+    if (!rotated) continue;
     for (const dir of [-1, 1] as const) {
       let q = rotated;
       for (let steps = 0; ; steps++) {
         if (steps > 0 || dir === -1) {
           const res = dropOn(s, q);
           if (res) {
-            const score = evaluate(res.board, s.cols, s.rows, res.cleared);
+            const score = evaluate(res.board, s.cols, s.rows, res.cleared, res.removed);
             if (!best || score > best.score) {
               const inputs: BlocksBotInput[] = [];
               for (let i = 0; i < r; i++) inputs.push({ type: 'rotate', dir: 1 });

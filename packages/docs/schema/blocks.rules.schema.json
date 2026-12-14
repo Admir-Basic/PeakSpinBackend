@@ -436,6 +436,130 @@
         "endMode"
       ]
     },
+    "start": {
+      "default": {
+        "rows": [],
+        "garbageRows": 0
+      },
+      "type": "object",
+      "properties": {
+        "rows": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[.#IBGKL]{1,12}$"
+          },
+          "title": "Starting rows",
+          "label": {
+            "bs": "Početni redovi",
+            "en": "Starting rows"
+          },
+          "help": {
+            "bs": "Odozgo prema dnu. . prazno, # kamen, I led, B bomba, G zlato, K ključ, L lokot.",
+            "en": "Top to bottom. . empty, # stone, I ice, B bomb, G gold, K key, L lock."
+          }
+        },
+        "garbageRows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12,
+          "title": "Stone rows below",
+          "label": {
+            "bs": "Kamenih redova ispod",
+            "en": "Stone rows below"
+          },
+          "help": {
+            "bs": "Redovi kamenja sa jednom rupom (iz seeda) ispod početnih redova.",
+            "en": "Rows of stone with one gap (from the seed) below the starting rows."
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "rows",
+        "garbageRows"
+      ]
+    },
+    "obstacles": {
+      "default": {
+        "bombPieces": 12,
+        "goldPoints": 500,
+        "clearToWin": false
+      },
+      "type": "object",
+      "properties": {
+        "bombPieces": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99,
+          "title": "Bomb: pieces until it explodes",
+          "label": {
+            "bs": "Bomba: komada do eksplozije",
+            "en": "Bomb: pieces until it explodes"
+          },
+          "help": {
+            "bs": "Svaki zaključan komad odbroji jedan; obriši red sa bombom prije nule. 0 = bomba ne odbrojava.",
+            "en": "Every locked piece counts one down; clear the bomb row before zero. 0 = no countdown."
+          },
+          "unit": "count"
+        },
+        "goldPoints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Gold block (× level)",
+          "label": {
+            "bs": "Zlatna kocka (× nivo)",
+            "en": "Gold block (× level)"
+          },
+          "unit": "pts"
+        },
+        "clearToWin": {
+          "type": "boolean",
+          "title": "End when obstacles are gone",
+          "label": {
+            "bs": "Kraj kad nestanu prepreke",
+            "en": "End when obstacles are gone"
+          },
+          "help": {
+            "bs": "Kampanja: partija je pobijeđena kad nestanu sve prepreke (led, bomba, zlato, ključ, lokot).",
+            "en": "Campaign: the game is won once every obstacle is gone (ice, bomb, gold, key, lock)."
+          }
+        }
+      },
+      "required": [
+        "bombPieces",
+        "goldPoints",
+        "clearToWin"
+      ]
+    },
+    "boss": {
+      "default": {
+        "riseSec": 0
+      },
+      "type": "object",
+      "properties": {
+        "riseSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "title": "Boss: stone row every",
+          "label": {
+            "bs": "Boss: red kamenja svakih",
+            "en": "Boss: stone row every"
+          },
+          "help": {
+            "bs": "0 = isključeno. Odozdo izađe red kamenja sa jednom rupom i digne sve.",
+            "en": "0 = off. A row of stone with one gap rises from below and lifts everything."
+          },
+          "unit": "s"
+        }
+      },
+      "required": [
+        "riseSec"
+      ]
+    },
     "room": {
       "type": "object",
       "properties": {
