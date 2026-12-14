@@ -1,7 +1,7 @@
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { playFreeCell, playPeaks, playSpinYamb } from '@peakspin/bots';
-import { DEFAULT_REWARD_RULES, FREECELL_DEFAULT_RULES, PEAKS_DEFAULT_RULES, SPINYAMB_DEFAULT_RULES } from '@peakspin/rules-schema';
+import { playBlocks, playFreeCell, playPeaks, playSpinYamb } from '@peakspin/bots';
+import { BLOCKS_DEFAULT_RULES, DEFAULT_REWARD_RULES, FREECELL_DEFAULT_RULES, PEAKS_DEFAULT_RULES, SPINYAMB_DEFAULT_RULES } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { periodStart } from '../src/rewards';
 import { testDatabase } from './db';
@@ -163,6 +163,27 @@ test('FreeCell: karta sa servera, replay, nagrada za riješenu partiju i rang li
   // podmetnut potez se odbija
   const bad = { ...body, token: undefined, actions: [...run.actions.slice(0, 2), { type: 'move', at: run.actions[1]!.at + 10, from: { kind: 'cell', i: 3 }, to: { kind: 'home' } }] };
   assert.equal((await call('POST', '/solo/results', bad, g.accessToken)).status, 422);
+});
+
+test('Blokovi (PLAN A16 faza 5): karta, replay, nagrada po 10 redova, rang lista blocks, misija redova', async () => {
+  const g = await guest();
+  const start = (await call('POST', '/solo/start', { gameId: 'blocks' }, g.accessToken)).body;
+  assert.ok(start.token && start.seed);
+  const rs = content.rules.blocks.quick;
+  const run = playBlocks(BLOCKS_DEFAULT_RULES, start.seed, { msPerPiece: 1800 });
+  assert.ok(run.result.lines >= 10, `bot obrisao ${run.result.lines}`);
+  const body = { token: start.token, gameId: 'blocks', ruleSetId: rs.id, rulesVersion: rs.version, seed: start.seed, actions: run.actions };
+  const res = await call('POST', '/solo/results', body, g.accessToken);
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  assert.equal(res.body.score, run.result.score);
+  assert.equal(res.body.leaderboard, true);
+  assert.ok(res.body.granted.reasons.includes(`lines×${Math.floor(run.result.lines / 10) * 10}`), JSON.stringify(res.body.granted));
+  const board = (await call('GET', '/leaderboard?game=blocks&period=all')).body;
+  assert.ok(board.rows.some((r: any) => r.playerId === g.player.id && r.score === run.result.score));
+  const prog = await server.db.statCounter.findMany({ where: { playerId: g.player.id, periodKey: 'all' } });
+  assert.ok(prog.some((p: any) => p.key.startsWith('blocksLines') && p.value === run.result.lines), JSON.stringify(prog));
+  // nedovršena partija se odbija
+  assert.equal((await call('POST', '/solo/results', { ...body, token: undefined, actions: run.actions.slice(0, -1) }, g.accessToken)).body.error, 'NOT_FINISHED');
 });
 
 test('periodStart: dan i sedmica (ponedjeljak) u UTC', () => {

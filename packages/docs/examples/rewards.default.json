@@ -39,6 +39,10 @@
     "coins": 100,
     "xp": 35
   },
+  "blocksLines10": {
+    "coins": 10,
+    "xp": 4
+  },
   "dailyPlayed": {
     "coins": 40,
     "xp": 20

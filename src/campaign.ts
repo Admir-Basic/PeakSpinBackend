@@ -50,7 +50,8 @@ export const CampaignResultSchema = z
     ruleSetId: z.string().min(1).max(80),
     rulesVersion: z.number().int().min(0),
     seed: z.string().min(1).max(64),
-    actions: z.array(WireActionSchema).min(1).max(3000),
+    // blokovi: držanje ◀ ▶ ▼ daje mnogo akcija (ponavljanje svakih ~50 ms)
+  actions: z.array(WireActionSchema).min(1).max(8000),
     /** potrošene pomoći "pokaži potez" (PLAN A8.6); server ih oduzme iz novčanika */
     hintsUsed: z.number().int().min(0).max(20).optional(),
     /** karte energije pređenih pokušaja tog nivoa (PLAN A9.1): uz pređen nivo server vrati ⚡ za svaku (jednom) */
@@ -89,6 +90,7 @@ function missionFacts(engine: GameId, r: AnyResult): GameFacts {
   if (engine === 'peaks') return { gameId: 'peaks', score: x.score as number, cleared: !!x.cleared, maxStreak: x.maxStreak as number };
   if (engine === 'spinyamb') return { gameId: 'spinyamb', score: x.totalScore as number, goalsReached: x.goalsReached as number };
   if (engine === 'kockice') return { gameId: 'kockice', score: x.score as number, targetReached: !!x.targetReached };
+  if (engine === 'blocks') return { gameId: 'blocks', score: x.score as number, lines: x.lines as number };
   return { gameId: engine, score: x.score as number, solved: !!x.solved };
 }
 

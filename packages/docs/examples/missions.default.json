@@ -94,6 +94,21 @@
       "period": "weekly"
     },
     {
+      "id": "w-lines40",
+      "name": {
+        "bs": "Obriši 40 redova u Blokovima",
+        "en": "Clear 40 lines in Blocks"
+      },
+      "metric": "blocksLines",
+      "target": 40,
+      "reward": {
+        "coins": 150,
+        "xp": 60
+      },
+      "enabled": true,
+      "period": "weekly"
+    },
+    {
       "id": "w-race3",
       "name": {
         "bs": "Pobijedi u 3 online utrke",
@@ -278,6 +293,22 @@
       "icon": "🕸️"
     },
     {
+      "id": "a-bl50",
+      "name": {
+        "bs": "Zidar: 50 redova u Blokovima",
+        "en": "Bricklayer: 50 lines in Blocks"
+      },
+      "metric": "blocksLines",
+      "target": 50,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🧱"
+    },
+    {
       "id": "a-kk10",
       "name": {
         "bs": "Bacač: 10 ciljeva u Kockicama",
@@ -442,6 +473,22 @@
       "icon": "🗃️"
     },
     {
+      "id": "a-bl500",
+      "name": {
+        "bs": "Graditelj: 500 redova",
+        "en": "Builder: 500 lines"
+      },
+      "metric": "blocksLines",
+      "target": 500,
+      "reward": {
+        "coins": 400,
+        "xp": 150
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🏗️"
+    },
+    {
       "id": "a-kk50",
       "name": {
         "bs": "Majstor kocki: 50 ciljeva",
@@ -588,6 +635,22 @@
       "enabled": true,
       "tier": "gold",
       "icon": "🐲"
+    },
+    {
+      "id": "a-bl2000",
+      "name": {
+        "bs": "Toranj do oblaka: 2.000 redova",
+        "en": "Tower to the clouds: 2,000 lines"
+      },
+      "metric": "blocksLines",
+      "target": 2000,
+      "reward": {
+        "coins": 1500,
+        "xp": 500
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🗼"
     },
     {
       "id": "a-sp25",

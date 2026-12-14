@@ -28,6 +28,8 @@ export interface GameFacts {
   /** Spider i FreeCell brza igra: izabrana težina (nagrada po težini); bez nje = srednja */
   difficulty?: Difficulty;
   maxStreak?: number;
+  /** Blokovi: obrisani redovi u partiji */
+  lines?: number;
   goalsReached?: number;
   yambs?: number;
   yambFirstRoll?: number;
@@ -63,6 +65,7 @@ export function contribution(g: Goal, f: GameFacts): number {
     campaignPerfect: f.perfectLevels ?? 0,
     solved: f.countsAsGame !== false && f.solved ? 1 : 0,
     kockiceTarget: f.countsAsGame !== false && f.gameId === 'kockice' && f.targetReached ? 1 : 0,
+    blocksLines: f.countsAsGame !== false && f.gameId === 'blocks' ? (f.lines ?? 0) : 0,
   };
   return m[g.metric];
 }

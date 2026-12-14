@@ -28,6 +28,8 @@ export const RewardRulesSchema = z.object({
   /** brza igra po težini: Lako (1 boja) manje, Teško (4 boje) više; Srednje (2) = spiderSolved */
   spiderSolvedEasy: pair('Spider lako (1 boja): riješena partija', 'Spider easy (1 suit): game solved').default({ coins: 15, xp: 6 }),
   spiderSolvedHard: pair('Spider teško (4 boje): riješena partija', 'Spider hard (4 suits): game solved').default({ coins: 100, xp: 35 }),
+  /** Blokovi (PLAN A16 faza 5): za svakih 10 obrisanih redova u partiji */
+  blocksLines10: pair('Blokovi: svakih 10 obrisanih redova', 'Blocks: every 10 lines cleared').default({ coins: 10, xp: 4 }),
   dailyPlayed: pair('Dnevni izazov: odigran', 'Daily challenge: played').default({ coins: 40, xp: 20 }),
   raceFinished: pair('Završena online utrka', 'Finished online race'),
   raceWin: z
@@ -97,6 +99,7 @@ export const DEFAULT_REWARD_RULES: RewardRules = {
   spiderSolved: { coins: 40, xp: 15 },
   spiderSolvedEasy: { coins: 15, xp: 6 },
   spiderSolvedHard: { coins: 100, xp: 35 },
+  blocksLines10: { coins: 10, xp: 4 },
   dailyPlayed: { coins: 40, xp: 20 },
   raceFinished: { coins: 20, xp: 10 },
   raceWin: { coinsByPlayers: [40, 60, 60, 80, 80], xp: 25 },

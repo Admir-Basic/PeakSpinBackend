@@ -277,7 +277,7 @@ export class RewardService {
   }
 
   /** Nagrade za završenu partiju (solo, kampanja). */
-  gameItems(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks', r: { cleared?: boolean; solved?: boolean; goalsReached?: number; targetReached?: boolean; difficulty?: 'easy' | 'medium' | 'hard' }): RewardItem[] {
+  gameItems(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks', r: { cleared?: boolean; solved?: boolean; goalsReached?: number; targetReached?: boolean; difficulty?: 'easy' | 'medium' | 'hard'; lines?: number }): RewardItem[] {
     const R = this.rules;
     const items: RewardItem[] = [{ ...R.soloFinished, reason: 'finished' }];
     if (gameId === 'peaks' && r.cleared) items.push({ ...R.peaksCleared, reason: 'cleared' });
@@ -285,6 +285,9 @@ export class RewardService {
     if (gameId === 'freecell' && r.solved) items.push({ ...(r.difficulty === 'easy' ? R.freecellSolvedEasy : r.difficulty === 'hard' ? R.freecellSolvedHard : R.freecellSolved), reason: 'solved' });
     if (gameId === 'kockice' && r.targetReached) items.push({ ...R.kockiceTarget, reason: 'target' });
     if (gameId === 'spider' && r.solved) items.push({ ...(r.difficulty === 'easy' ? R.spiderSolvedEasy : r.difficulty === 'hard' ? R.spiderSolvedHard : R.spiderSolved), reason: 'solved' });
+    // Blokovi (PLAN A16 faza 5): za svakih 10 obrisanih redova
+    const tens = gameId === 'blocks' ? Math.floor((r.lines ?? 0) / 10) : 0;
+    if (tens > 0) items.push({ coins: R.blocksLines10.coins * tens, xp: R.blocksLines10.xp * tens, reason: `lines×${tens * 10}` });
     if (gameId === 'spinyamb' && r.goalsReached) items.push({ coins: R.spinGoalReached.coins * r.goalsReached, xp: R.spinGoalReached.xp * r.goalsReached, reason: `goals×${r.goalsReached}` });
     return items;
   }

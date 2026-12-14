@@ -390,6 +390,46 @@
         "en": "Spider hard (4 suits): game solved"
       }
     },
+    "blocksLines10": {
+      "default": {
+        "coins": 10,
+        "xp": 4
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Blocks: every 10 lines cleared: coins",
+          "label": {
+            "bs": "Blokovi: svakih 10 obrisanih redova: coinsi",
+            "en": "Blocks: every 10 lines cleared: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Blocks: every 10 lines cleared: XP",
+          "label": {
+            "bs": "Blokovi: svakih 10 obrisanih redova: XP",
+            "en": "Blocks: every 10 lines cleared: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Blocks: every 10 lines cleared",
+      "label": {
+        "bs": "Blokovi: svakih 10 obrisanih redova",
+        "en": "Blocks: every 10 lines cleared"
+      }
+    },
     "dailyPlayed": {
       "default": {
         "coins": 40,

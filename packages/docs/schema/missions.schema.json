@@ -49,7 +49,8 @@
               "campaignChapters",
               "campaignPerfect",
               "solved",
-              "kockiceTarget"
+              "kockiceTarget",
+              "blocksLines"
             ],
             "title": "Metric",
             "label": {
@@ -79,7 +80,8 @@
               "spinyamb",
               "freecell",
               "kockice",
-              "spider"
+              "spider",
+              "blocks"
             ]
           },
           "target": {
@@ -224,7 +226,8 @@
               "campaignChapters",
               "campaignPerfect",
               "solved",
-              "kockiceTarget"
+              "kockiceTarget",
+              "blocksLines"
             ],
             "title": "Metric",
             "label": {
@@ -254,7 +257,8 @@
               "spinyamb",
               "freecell",
               "kockice",
-              "spider"
+              "spider",
+              "blocks"
             ]
           },
           "target": {
@@ -408,7 +412,8 @@
             "campaignChapters",
             "campaignPerfect",
             "solved",
-            "kockiceTarget"
+            "kockiceTarget",
+            "blocksLines"
           ],
           "title": "Metric",
           "label": {
@@ -438,7 +443,8 @@
             "spinyamb",
             "freecell",
             "kockice",
-            "spider"
+            "spider",
+            "blocks"
           ]
         },
         "target": {

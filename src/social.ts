@@ -134,7 +134,7 @@ export class SocialService {
 
   // ─────────────────────────── pozivi u sobu ───────────────────────────
 
-  async invite(me: string, friendId: string, gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider', roomCode: string) {
+  async invite(me: string, friendId: string, gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks', roomCode: string) {
     const f = await this.pair(me, friendId);
     if (f?.status !== 'accepted') throw new SocialError('NOT_FRIENDS');
     // jedan aktivan poziv po paru: novi zamijeni stari
@@ -344,7 +344,7 @@ export async function socialRoutes(app: FastifyInstance, social: SocialService, 
   });
   app.post<Id>('/friends/:id/invite', async (req, reply) => {
     const c = await auth(req, reply);
-    const b = c && parse(z.object({ gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider']), roomCode: z.string().regex(/^[A-Z0-9]{4,8}$/) }), req.body, reply);
+    const b = c && parse(z.object({ gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks']), roomCode: z.string().regex(/^[A-Z0-9]{4,8}$/) }), req.body, reply);
     if (c && b && Uuid.safeParse(req.params.id).success) return run(reply, () => social.invite(c.sub, req.params.id, b.gameId, b.roomCode));
   });
   app.get('/invites', async (req, reply) => {
