@@ -28,7 +28,7 @@ Za sada je PeakSpin na poddomeni `peakspin.spillthegames.com` (kad se odluči no
 peakspin          A  <IP servera>     → peakspin.spillthegames.com (web)
 api.peakspin      A  <IP servera>     → api.peakspin.spillthegames.com (REST)
 play.peakspin     A  <IP servera>     → play.peakspin.spillthegames.com (sobe, wss)
-admin.peakspin    A  <IP servera>     → admin.peakspin.spillthegames.com (dashboard)
+dashboard.peakspin  A  <IP servera>   → dashboard.peakspin.spillthegames.com (dashboard)
 ```
 (ili `peakspin` + `*.peakspin` umjesto četiri zapisa). Ostali zapisi domene (landing `spillthegames.com`, email) ostaju kako jesu.
 Ako je DNS na Cloudflareu: ovi zapisi moraju biti **DNS only** (siva oblačić), ne "Proxied". Besplatni Cloudflare certifikat ne pokriva poddomene drugog nivoa (`api.peakspin...`), a Caddy ionako sam uzme certifikat.

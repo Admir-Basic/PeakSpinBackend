@@ -5,6 +5,8 @@ name: Test i deploy
 on:
   push:
     branches: [main]
+    # samo dokumentacija (CLAUDE.md, DEPLOY.md, ...) ne restartuje server
+    paths-ignore: ['**.md']
   workflow_dispatch:
 
 concurrency:
