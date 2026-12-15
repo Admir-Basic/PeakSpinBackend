@@ -1,0 +1,28 @@
+# Caddy sam uzme i obnavlja https certifikate (Let's Encrypt) za sve adrese ispod.
+# Adrese su u /opt/peakspin/.env; DNS (A zapis) svake adrese mora pokazivati na IP servera.
+{
+	email {$ACME_EMAIL}
+}
+
+# web stranica
+{$WEB_HOST} {
+	encode zstd gzip
+	reverse_proxy website:80
+}
+
+# REST (aplikacija, dashboard, kontakt forma, AdMob SSV, RevenueCat webhook)
+{$API_HOST} {
+	encode zstd gzip
+	reverse_proxy backend:2568
+}
+
+# Colyseus sobe (websocket, aplikacija ga dobije iz /client-config kao wss://PLAY_HOST)
+{$PLAY_HOST} {
+	reverse_proxy backend:2567
+}
+
+# admin panel
+{$DASH_HOST} {
+	encode zstd gzip
+	reverse_proxy dashboard:3100
+}

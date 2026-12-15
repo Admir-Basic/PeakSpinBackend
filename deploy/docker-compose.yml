@@ -1,0 +1,105 @@
+# Produkcija PeakSpina na jednom serveru (uputstvo: deploy/DEPLOY.md).
+# Na serveru su tri repozitorija jedan pored drugog, a tajne su u /opt/peakspin/.env:
+#   /opt/peakspin/.env   /opt/peakspin/backend   /opt/peakspin/dashboard   /opt/peakspin/website
+# Pokreće se kroz deploy.sh (isto rade GitHub Actions poslije svakog pusha na main).
+# Napolje gleda samo Caddy (80, 443, automatski https); baza, backend i dashboard su samo u docker mreži.
+name: peakspin
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: peakspin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD nije postavljen u /opt/peakspin/.env}
+      POSTGRES_DB: peakspin
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U peakspin"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build: ..
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # sve iz /opt/peakspin/.env (SMTP, RevenueCat, AdMob, glas...), pa ispod ono što mora biti ovako
+    env_file: ../../.env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://peakspin:${POSTGRES_PASSWORD}@postgres:5432/peakspin?schema=public
+      PUBLIC_GAME_URL: wss://${PLAY_HOST}
+      # ispred servera je samo Caddy (portovi backenda nisu otvoreni napolje), pa IP igrača dolazi iz X-Forwarded-For
+      TRUST_PROXY: "true"
+    volumes:
+      # baza država (pnpm geo:update) ostaje i poslije novog builda
+      - backend-data:/app/data
+
+  dashboard:
+    build: ../../dashboard
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      NODE_ENV: production
+      GAME_SERVER_HTTP: http://backend:2568
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?ADMIN_TOKEN nije postavljen}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:?DASHBOARD_PASSWORD nije postavljen}
+      DASHBOARD_SECRET: ${DASHBOARD_SECRET:-}
+
+  website:
+    build:
+      context: ../../website
+      args:
+        NEXT_PUBLIC_API_URL: https://${API_HOST}
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL nije postavljen}
+      WEB_HOST: ${WEB_HOST:?WEB_HOST nije postavljen}
+      API_HOST: ${API_HOST:?API_HOST nije postavljen}
+      PLAY_HOST: ${PLAY_HOST:?PLAY_HOST nije postavljen}
+      DASH_HOST: ${DASH_HOST:?DASH_HOST nije postavljen}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  # kopija baze svaki dan u /opt/peakspin/backups (čuva se 14 dana); kopiraj je i van servera
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ../../backups:/backups
+    entrypoint:
+      - sh
+      - -c
+      - |
+        while true; do
+          f=/backups/peakspin-$$(date -u +%Y-%m-%d_%H%M).sql.gz
+          pg_dump -h postgres -U peakspin peakspin | gzip > "$$f" && echo "backup: $$f"
+          find /backups -name 'peakspin-*.sql.gz' -mtime +14 -delete
+          sleep 86400
+        done
+
+volumes:
+  pgdata:
+  backend-data:
+  caddy-data:
+  caddy-config:

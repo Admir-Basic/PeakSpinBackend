@@ -1,0 +1,51 @@
+# Push na main: testovi (sa Postgresom), pa deploy na server (uputstvo: deploy/DEPLOY.md).
+# Deploy radi tek kad u repozitoriju postoji varijabla DEPLOY_ENABLED = true i tajne SSH_HOST, SSH_USER, SSH_KEY, SSH_KNOWN_HOSTS.
+name: Test i deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: peakspin
+          POSTGRES_PASSWORD: peakspin
+          POSTGRES_DB: peakspin_test
+        ports: ["5440:5432"]
+        options: --health-cmd "pg_isready -U peakspin" --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  deploy:
+    needs: test
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SSH ključ
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+      - name: Kopiraj kod na server
+        run: rsync -az --delete --exclude .git --exclude node_modules --exclude .env --exclude data -e "ssh -i ~/.ssh/id_deploy" ./ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/opt/peakspin/backend/"
+      - name: Build i restart
+        run: ssh -i ~/.ssh/id_deploy "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" "sh /opt/peakspin/backend/deploy/deploy.sh backend"
