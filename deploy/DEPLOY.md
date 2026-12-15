@@ -73,9 +73,9 @@ sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd
 su - deploy
 nano /opt/peakspin/.env      # sadržaj iz backend/deploy/env.production.example, popuni
 chmod 600 /opt/peakspin/.env
-openssl rand -hex 32         # za POSTGRES_PASSWORD, JWT_SECRET, ADMIN_TOKEN, DASHBOARD_SECRET (svaki svoj)
+openssl rand -hex 32         # za POSTGRES_PASSWORD, JWT_SECRET, ADMIN_TOKEN, DASHBOARD_PASSWORD (svaki svoj)
 ```
-`DASHBOARD_PASSWORD` izaberi sam (dugačka). `ADMIN_TOKEN` koristi i dashboard (sam ga uzme iz istog fajla).
+`DASHBOARD_PASSWORD` izaberi sam (dugačka): to je početna lozinka vlasnika `admir` (admir.basic.dev@gmail.com) za dashboard; poslije prve prijave promijeni je u "Admini i pristup". `ADMIN_TOKEN` koristi i dashboard (sam ga uzme iz istog fajla).
 
 ## 4. GitHub (u svakom od tri repozitorija: backend, dashboard, website)
 Settings → Secrets and variables → Actions:

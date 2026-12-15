@@ -38,6 +38,7 @@ pnpm lan:bot join 127.0.0.1 KOD   # bot igra LAN utrku; `online KOD` za online s
 pnpm shared:check / shared:push
 pnpm geo:update    # baza država DB-IP Lite → data/geo/country.mmdb (PLAN A14.1; na serveru mjesečno iz crona)
 pnpm admob:auth    # jednom: refresh token za AdMob izvještaj (PLAN A14.2)
+ADMIN_NEW_PASSWORD=... pnpm admin:password admir   # hitna promjena lozinke admin naloga (odjavi sve sesije)
 ```
 Docker compose ima `name: peakspin`, pa volumen baze ostaje isti kao prije premještanja u `backend/`.
 
@@ -48,6 +49,7 @@ Docker compose ima `name: peakspin`, pa volumen baze ostaje isti kao prije premj
 - `src/content.ts`: RuleSetovi i nivoi (Postgres), `resolveRuleSet`, `GET /content` (ETag).
 - `src/solo.ts`, `campaign.ts`, `tournaments.ts`, `results.ts`: replay verifikacija i rezultati.
 - `src/rewards.ts` (nagrade, rang liste), `progress.ts` (misije, dostignuća, grupni izazov), `leagues.ts`, `seasons.ts`, `social.ts` (prijatelji, grupe, pozivi).
+- `src/admin-auth.ts` (2026-12-15): admin nalozi za dashboard. Tabele `AdminUser` (username, email, scrypt hash, `role` owner | admin, `disabled`), `AdminSession`, `AdminRefreshToken` (sha256, rotacija; stari token u 30 s se prihvati zbog paralelnih zahtjeva, kasnije ponovna upotreba gasi sesiju), `AdminAudit`. Access token je HMAC (ključ iz `ADMIN_TOKEN`), 15 min. Rute pod `/admin` (sve uz `x-admin-token`): `auth/status|login|refresh|logout`, `me`, `me/password`, `sessions/:id`, `admins` (samo vlasnik), `audit`. Ostale admin rute traže `Authorization: Bearer` kad je `config.adminAccounts.required` (produkcija). Vlasnik je jedan, pravi ga `bootstrap()` pri startu kad nema naloga (`ADMIN_OWNER_USERNAME`/`EMAIL`/`PASSWORD`, lozinka inače `DASHBOARD_PASSWORD`); zaštićen je (409 `OWNER_PROTECTED`). Limit: 8 grešaka po imenu / 20 po IP u 15 min. Hitna lozinka: `ADMIN_NEW_PASSWORD=… pnpm admin:password <ime|email>` (`scripts/admin-password.ts`). Test: `test/admin-accounts.test.ts`.
 - `src/contact.ts`: kontakt forma web stranice. `POST /contact` (javno, Zod, zamka `website` za botove, 5 poruka po IP na sat), poruke u `ContactMessage`; admin `GET/PATCH/DELETE /admin/contact`. Email adminu na `CONTACT_EMAIL` (treba SMTP), inače samo konzola.
 - `prisma/schema.prisma`, `prisma/migrations`, klijent u `src/generated/prisma` (Prisma 7, adapter `@prisma/adapter-pg`, `src/db.ts`).
 

@@ -22,7 +22,8 @@
     "postinstall": "prisma generate",
     "gen:campaign": "tsx --tsconfig tsconfig.json packages/scripts/gen-campaign.ts",
     "geo:update": "tsx --tsconfig tsconfig.json scripts/geo-update.ts",
-    "admob:auth": "tsx --tsconfig tsconfig.json scripts/admob-auth.ts"
+    "admob:auth": "tsx --tsconfig tsconfig.json scripts/admob-auth.ts",
+    "admin:password": "tsx --tsconfig tsconfig.json scripts/admin-password.ts"
   },
   "dependencies": {
     "@colyseus/core": "^0.18.29",

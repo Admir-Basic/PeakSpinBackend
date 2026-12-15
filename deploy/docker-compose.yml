@@ -59,7 +59,6 @@ services:
       GAME_SERVER_HTTP: http://backend:2568
       ADMIN_TOKEN: ${ADMIN_TOKEN:?ADMIN_TOKEN nije postavljen}
       DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:?DASHBOARD_PASSWORD nije postavljen}
-      DASHBOARD_SECRET: ${DASHBOARD_SECRET:-}
 
   website:
     build:

@@ -28,6 +28,7 @@ import { TournamentError, TournamentInputSchema, TournamentService, tournamentRo
 import { SeasonService, seasonRoutes } from './seasons';
 import { defaultConfig, type ServerConfig } from './config';
 import { createPrisma, type Db } from './db';
+import { AdminAuthService, adminAccountRoutes } from './admin-auth';
 import { ContactService, contactAdminRoutes, contactRoutes, createContactNotifier, type ContactNotifier } from './contact';
 import { themeAssetRoutes } from './theme-assets';
 import { ContentError, ContentStore, RuleSetInputSchema } from './content';
@@ -141,6 +142,9 @@ export async function createServer(
   await seasons.load();
   await seasonRoutes(http, seasons, tokens, (me, scope, groupId) => boards.scopeIds(me, scope, groupId));
   const contact = new ContactService(db, deps.contactNotifier ?? createContactNotifier(config));
+  const adminAuth = new AdminAuthService(db, { adminToken: config.adminToken, owner: config.adminAccounts.owner });
+  const boot = await adminAuth.bootstrap();
+  if (boot === 'created') console.log(`[admin] napravljen vlasnik dashboarda: ${config.adminAccounts.owner.username}`);
   await contactRoutes(http, contact);
 
   /** Javne sobe koje čekaju igrače (za listu "brzi meč" u aplikaciji). */
@@ -210,6 +214,8 @@ export async function createServer(
     admin.addHook('onRequest', async (req, reply) => {
       if (req.headers['x-admin-token'] !== config.adminToken) return reply.code(401).send({ error: 'UNAUTHORIZED' });
     });
+    // nalozi za dashboard: prijava, refresh, vlasnik i admini, dnevnik (src/admin-auth.ts)
+    await adminAccountRoutes(admin, adminAuth, config.adminAccounts.required);
     admin.setErrorHandler((err, _req, reply) => {
       if (err instanceof ContentError) {
         const status = err.code === 'NOT_FOUND' ? 404 : err.code === 'INVALID' ? 422 : 409;
@@ -324,6 +330,7 @@ export async function createServer(
   return {
     config,
     db,
+    adminAuth,
     auth,
     tokens,
     results,

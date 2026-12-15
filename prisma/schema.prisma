@@ -598,3 +598,65 @@ model AdmobReportDay {
   @@id([day, country, format, platform])
   @@index([day])
 }
+
+/// Nalog za dashboard (2026-12-15). Tačno jedan `owner`: njega niko ne može obrisati, ugasiti ni promijeniti mu ulogu.
+model AdminUser {
+  id                String         @id @default(uuid()) @db.Uuid
+  username          String         @unique
+  email             String         @unique
+  /// scrypt$N$r$p$sol$hash
+  passwordHash      String
+  /// owner | admin
+  role              String         @default("admin")
+  disabled          Boolean        @default(false)
+  createdAt         DateTime       @default(now())
+  /// ko ga je napravio (username; prazno = napravljen pri prvom pokretanju)
+  createdBy         String?
+  lastLoginAt       DateTime?
+  passwordChangedAt DateTime       @default(now())
+  sessions          AdminSession[]
+}
+
+/// Prijava u dashboard (jedan uređaj / browser). Refresh tokeni se rotiraju, access token traje 15 min.
+model AdminSession {
+  id         String              @id @default(uuid()) @db.Uuid
+  adminId    String              @db.Uuid
+  admin      AdminUser           @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  createdAt  DateTime            @default(now())
+  lastUsedAt DateTime            @default(now())
+  /// najkasnije tada se mora ponovo prijaviti, bez obzira na refresh
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  ip         String?
+  userAgent  String?
+  tokens     AdminRefreshToken[]
+
+  @@index([adminId])
+}
+
+/// Refresh token sesije (u bazi samo sha256). Iskorišten token važi još kratko (paralelni zahtjevi), kasnije = krađa, sesija se gasi.
+model AdminRefreshToken {
+  hash      String       @id
+  sessionId String       @db.Uuid
+  session   AdminSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  createdAt DateTime     @default(now())
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  @@index([sessionId])
+}
+
+/// Ko je šta radio u dashboardu (prijave i sve izmjene preko /admin).
+model AdminAudit {
+  id       String   @id @default(uuid()) @db.Uuid
+  at       DateTime @default(now())
+  adminId  String?  @db.Uuid
+  username String
+  /// login | login-failed | logout | "<METHOD> <putanja>"
+  action   String
+  status   Int?
+  ip       String?
+
+  @@index([at])
+  @@index([adminId, at])
+}

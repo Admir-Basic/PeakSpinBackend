@@ -84,6 +84,11 @@ export interface ServerConfig {
    * Bez svih četiri vrijednosti izvještaj se ne čita.
    */
   admobReport?: { publisherId: string; clientId: string; clientSecret: string; refreshToken: string };
+  /**
+   * Nalozi za dashboard: `required` = svaka /admin ruta traži prijavljenog admina (produkcija); `owner` = vlasnik koji se
+   * napravi pri prvom pokretanju kad nema nijednog naloga (lozinka `ADMIN_OWNER_PASSWORD`, inače dosadašnja `DASHBOARD_PASSWORD`).
+   */
+  adminAccounts: { required: boolean; owner: { username: string; email: string; password?: string } };
 }
 
 const list = (v: string | undefined) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -172,6 +177,14 @@ export function defaultConfig(over: Partial<ServerConfig> = {}): ServerConfig {
     geoDbPath: process.env.GEOIP_DB || DEFAULT_GEO_DB,
     geoHeader: process.env.GEO_HEADER?.trim().toLowerCase() || undefined,
     admobReport: admobReportConfig(process.env),
+    adminAccounts: {
+      required: process.env.NODE_ENV === 'production',
+      owner: {
+        username: process.env.ADMIN_OWNER_USERNAME || 'admir',
+        email: process.env.ADMIN_OWNER_EMAIL || 'admir.basic.dev@gmail.com',
+        password: process.env.ADMIN_OWNER_PASSWORD || process.env.DASHBOARD_PASSWORD || undefined,
+      },
+    },
     ...over,
   };
 }
