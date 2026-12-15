@@ -5,10 +5,18 @@
 # Napolje gleda samo Caddy (80, 443, automatski https); baza, backend i dashboard su samo u docker mreži.
 name: peakspin
 
+# logovi kontejnera imaju ograničenu veličinu (politika privatnosti: stariji zapisi se sami brišu)
+x-logging: &logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
+    logging: *logs
     environment:
       POSTGRES_USER: peakspin
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD nije postavljen u /opt/peakspin/.env}
@@ -24,6 +32,7 @@ services:
   backend:
     build: ..
     restart: unless-stopped
+    logging: *logs
     depends_on:
       postgres:
         condition: service_healthy
@@ -42,6 +51,7 @@ services:
   dashboard:
     build: ../../dashboard
     restart: unless-stopped
+    logging: *logs
     depends_on:
       - backend
     environment:
@@ -57,10 +67,12 @@ services:
       args:
         NEXT_PUBLIC_API_URL: https://${API_HOST}
     restart: unless-stopped
+    logging: *logs
 
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
+    logging: *logs
     ports:
       - "80:80"
       - "443:443"
@@ -80,6 +92,7 @@ services:
   backup:
     image: postgres:16-alpine
     restart: unless-stopped
+    logging: *logs
     depends_on:
       postgres:
         condition: service_healthy
