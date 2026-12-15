@@ -29,6 +29,7 @@ import { SeasonService, seasonRoutes } from './seasons';
 import { defaultConfig, type ServerConfig } from './config';
 import { createPrisma, type Db } from './db';
 import { AdminAuthService, adminAccountRoutes } from './admin-auth';
+import { AppVersionService, appVersionAdminRoutes, appVersionRoutes } from './app-version';
 import { ContactService, contactAdminRoutes, contactRoutes, createContactNotifier, type ContactNotifier } from './contact';
 import { themeAssetRoutes } from './theme-assets';
 import { ContentError, ContentStore, RuleSetInputSchema } from './content';
@@ -106,6 +107,11 @@ export async function createServer(
     gameUrl: config.publicGameUrl ?? `ws://${req.hostname.replace(/:\d+$/, '')}:${config.gamePort}`,
     providers: { email: true, google: config.googleClientIds.length > 0, apple: config.appleClientIds.length > 0 },
   }));
+
+  // verzija aplikacije: nova verzija u storu i najmanja dozvoljena (dashboard → Verzija aplikacije)
+  const appVersion = new AppVersionService(db);
+  await appVersion.load();
+  await appVersionRoutes(http, appVersion);
 
   // slike tema koje aplikacija preuzima (PLAN A12.4)
   await themeAssetRoutes(http, deps.themeAssetsDir);
@@ -302,6 +308,8 @@ export async function createServer(
     });
     // poruke sa kontakt forme web stranice
     await contactAdminRoutes(admin, contact);
+    // verzija aplikacije (najnovija i minimalna po platformi)
+    await appVersionAdminRoutes(admin, appVersion);
     // ekonomija (PLAN A9 faza 4): igrači, istorija, poklon, statistika
     await economyAdminRoutes(admin, db, ads);
     // statistika (pregled, igrači): aktivnost, partije, web, reklame i kupovine
@@ -341,6 +349,7 @@ export async function createServer(
     solo,
     tournaments,
     seasons,
+    appVersion,
     game,
     http,
     admobReport,
