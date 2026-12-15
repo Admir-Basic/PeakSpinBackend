@@ -23,13 +23,15 @@ Na serveru:
 Deploy: push na `main` u bilo kojem od tri repozitorija → GitHub Actions pusti testove → ako prođu, kopira kod na server (`rsync`) i pokrene `deploy/deploy.sh <servis>` (novi build tog servisa i restart). Baza i podaci ostaju u docker volumenima.
 
 ## 1. Domena i DNS
-Treba domena (npr. `peakspin.ba` ili poddomene na `spillthegames.com`). Kod registrara dodaj **A zapise** na IP servera:
+Za sada je PeakSpin na poddomeni `peakspin.spillthegames.com` (kad se odluči novo ime igre, mijenjaju se samo adrese u `.env` i u aplikaciji). U DNS-u domene `spillthegames.com` dodaj **A zapise** na IP servera:
 ```
-peakspin.example         A  <IP servera>
-api.peakspin.example     A  <IP servera>
-play.peakspin.example    A  <IP servera>
-admin.peakspin.example   A  <IP servera>
+peakspin          A  <IP servera>     → peakspin.spillthegames.com (web)
+api.peakspin      A  <IP servera>     → api.peakspin.spillthegames.com (REST)
+play.peakspin     A  <IP servera>     → play.peakspin.spillthegames.com (sobe, wss)
+admin.peakspin    A  <IP servera>     → admin.peakspin.spillthegames.com (dashboard)
 ```
+(ili `peakspin` + `*.peakspin` umjesto četiri zapisa). Ostali zapisi domene (landing `spillthegames.com`, email) ostaju kako jesu.
+Ako je DNS na Cloudflareu: ovi zapisi moraju biti **DNS only** (siva oblačić), ne "Proxied". Besplatni Cloudflare certifikat ne pokriva poddomene drugog nivoa (`api.peakspin...`), a Caddy ionako sam uzme certifikat.
 Caddy uzima certifikat tek kad adresa pokazuje na server.
 
 ## 2. Prvo podešavanje servera (jednom)
