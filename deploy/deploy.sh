@@ -6,6 +6,10 @@
 #   deploy.sh website       samo web stranica
 set -eu
 cd "$(dirname "$0")"
+# dva deploya u isto vrijeme (npr. push backenda i dashboarda) bi se sudarila u docker compose (dashboard zavisi od
+# backenda, pa ga oba diraju): drugi čeka da prvi završi
+exec 9>/tmp/peakspin-deploy.lock
+flock 9
 ROOT=$(cd ../.. && pwd)
 ENV_FILE="$ROOT/.env"
 [ -f "$ENV_FILE" ] || { echo "Nema $ENV_FILE (vidi env.production.example)"; exit 1; }
