@@ -258,6 +258,98 @@
         "mode"
       ]
     },
+    "powers": {
+      "default": {
+        "enabled": false,
+        "fields": 4,
+        "pocket": 2,
+        "list": [
+          "shield",
+          "reroll",
+          "exit",
+          "freeze"
+        ]
+      },
+      "title": "Fun",
+      "label": {
+        "bs": "Zabava",
+        "en": "Fun"
+      },
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Fun: \"?\" fields and power-ups",
+          "label": {
+            "bs": "Zabava: \"?\" polja i pojačanja",
+            "en": "Fun: \"?\" fields and power-ups"
+          },
+          "help": {
+            "bs": "Figura koja stane na \"?\" polje dobije pojačanje u džep.",
+            "en": "A piece that stops on a \"?\" field gets a power-up in the pocket."
+          },
+          "lockedInRanked": true
+        },
+        "fields": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "title": "\"?\" fields on the board",
+          "label": {
+            "bs": "\"?\" polja na tabli",
+            "en": "\"?\" fields on the board"
+          },
+          "help": {
+            "bs": "Koliko \"?\" polja stoji na stazi u isto vrijeme.",
+            "en": "How many \"?\" fields are on the track at the same time."
+          },
+          "unit": "count"
+        },
+        "pocket": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "title": "Pocket size",
+          "label": {
+            "bs": "Mjesta u džepu",
+            "en": "Pocket size"
+          },
+          "help": {
+            "bs": "Sa punim džepom figura ne uzima \"?\" polje (ono ostaje).",
+            "en": "With a full pocket the piece leaves the \"?\" field where it is."
+          },
+          "unit": "count"
+        },
+        "list": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "shield",
+              "reroll",
+              "exit",
+              "freeze"
+            ]
+          },
+          "title": "Power-ups",
+          "label": {
+            "bs": "Pojačanja",
+            "en": "Power-ups"
+          },
+          "help": {
+            "bs": "shield = štit figuri do tvog sljedećeg poteza, reroll = baci ponovo, exit = izvedi figuru bez šestice, freeze = protivnik preskače potez.",
+            "en": "shield = a piece is safe until your next turn, reroll = roll again, exit = bring a piece out without a six, freeze = an opponent skips a turn."
+          }
+        }
+      },
+      "required": [
+        "enabled",
+        "fields",
+        "pocket",
+        "list"
+      ]
+    },
     "room": {
       "type": "object",
       "properties": {

@@ -1,5 +1,5 @@
 import type { ActionRejection } from '@peakspin/engine-core';
-import type { LudoRules } from '@peakspin/rules-schema';
+import type { LudoPower, LudoRules } from '@peakspin/rules-schema';
 
 /**
  * Ko sjedi za stolom: boja svakog mjesta (0 zelena, 1 ljubičasta, 2 žuta, 3 plava; na plusu startovi 0, 10, 20, 30).
@@ -29,6 +29,10 @@ export interface LudoSeatStats {
   captures: number;
   /** koliko puta su ovom igraču pojeli figuru */
   captured: number;
+  /** uzeta "?" polja (Zabava) */
+  picked: number;
+  /** iskorištena pojačanja */
+  powers: number;
 }
 
 export interface LudoState {
@@ -60,6 +64,23 @@ export interface LudoState {
   stats: LudoSeatStats[];
   /** broj poteza (svaka promjena igrača na potezu) */
   turns: number;
+
+  // ── Zabava (faza 4): sve je prazno kad `rules.powers.enabled` nije uključeno ──
+  /** apsolutna polja staze sa "?" */
+  powerFields: number[];
+  /** pojačanja u džepu po mjestu */
+  pockets: LudoPower[][];
+  /** figura pod štitom po mjestu (do sljedećeg poteza tog igrača), ili null */
+  shield: (number | null)[];
+  /** mjesto preskače svoj sljedeći potez */
+  frozen: boolean[];
+  /** mjesto je preskočilo zadnji potez (ne može ponovo biti zaleđeno dok ne odigra) */
+  skipped: boolean[];
+  /** igrač na potezu je već iskoristio pojačanje u ovom potezu */
+  powerUsed: boolean;
+  /** brojači za rng: izvučena pojačanja i nova "?" polja */
+  powerDraws: number;
+  fieldSpawns: number;
 }
 
 export type LudoAction =
@@ -69,7 +90,9 @@ export type LudoAction =
   /** sat poteza je istekao: engine sam odigra tekuću fazu (baci ili zadani potez) */
   | { type: 'timeout'; at: number; seat: number }
   /** igrač je napustio partiju (u sobi ga obično preuzme bot, pa ovo dolazi samo kad bota nema) */
-  | { type: 'resign'; at: number; seat: number };
+  | { type: 'resign'; at: number; seat: number }
+  /** Zabava: iskoristi pojačanje iz džepa (`piece` za štit i izlazak, `target` = protivnik za zaleđivanje) */
+  | { type: 'power'; at: number; seat: number; power: LudoPower; piece?: number; target?: number };
 
 export type LudoRejectionCode =
   | 'NOT_STARTED'
@@ -82,7 +105,11 @@ export type LudoRejectionCode =
   | 'ILLEGAL_MOVE'
   | 'TOO_EARLY'
   | 'NO_TIMER'
-  | 'BAD_SEAT';
+  | 'BAD_SEAT'
+  | 'NO_POWERS'
+  | 'NO_POWER'
+  | 'POWER_USED'
+  | 'BAD_TARGET';
 
 export type LudoRejection = ActionRejection<LudoRejectionCode>;
 
@@ -102,7 +129,16 @@ export type LudoEvent =
   | { type: 'turn'; seat: number }
   | { type: 'timedOut'; seat: number; phase: LudoPhase }
   | { type: 'resigned'; seat: number }
-  | { type: 'ended'; reason: LudoEndReason };
+  | { type: 'ended'; reason: LudoEndReason }
+  /** Zabava: figura je stala na "?" i uzela pojačanje */
+  | { type: 'powerPicked'; seat: number; piece: number; field: number; power: LudoPower }
+  /** novo "?" polje na stazi */
+  | { type: 'powerSpawned'; field: number }
+  | { type: 'powerUsed'; seat: number; power: LudoPower; piece?: number; target?: number }
+  /** štit je istekao (počeo je sljedeći potez vlasnika) */
+  | { type: 'shieldEnded'; seat: number; piece: number }
+  /** zaleđeno mjesto je preskočilo potez */
+  | { type: 'skipped'; seat: number };
 
 export interface LudoResult {
   /** mjesta po plasmanu (prvi = pobjednik) */

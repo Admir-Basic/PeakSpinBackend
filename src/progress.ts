@@ -33,6 +33,9 @@ export interface GameFacts {
   perfectClears?: number;
   /** Blokovi: obrisani redovi u partiji */
   lines?: number;
+  /** Ne ljuti se (PLAN A16.8 faza 5): pobjeda (prvo mjesto) i pojedene tuđe figure */
+  ludoWin?: boolean;
+  captures?: number;
   goalsReached?: number;
   yambs?: number;
   yambFirstRoll?: number;
@@ -72,6 +75,8 @@ export function contribution(g: Goal, f: GameFacts): number {
     blockfitLines: f.countsAsGame !== false && f.gameId === 'blockfit' ? (f.lines ?? 0) : 0,
     blockfitCombo: f.countsAsGame !== false && f.gameId === 'blockfit' && (f.maxStreak ?? 0) >= p ? 1 : 0,
     blockfitPerfect: f.countsAsGame !== false && f.gameId === 'blockfit' ? (f.perfectClears ?? 0) : 0,
+    ludoWins: f.countsAsGame !== false && f.gameId === 'ludo' && f.ludoWin ? 1 : 0,
+    ludoCaptures: f.countsAsGame !== false && f.gameId === 'ludo' ? (f.captures ?? 0) : 0,
   };
   return m[g.metric];
 }

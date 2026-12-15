@@ -1,4 +1,4 @@
-import { BoardIdSchema, DEFAULT_REWARD_RULES, RewardRulesSchema, boostersTotal, energyNow, isThemeKey, levelFromXp, setThemeCatalog, themeDef, type BoardId, type RewardRules, type WalletBooster } from '@peakspin/rules-schema';
+import { BoardIdSchema, boardSums, DEFAULT_REWARD_RULES, RewardRulesSchema, boostersTotal, energyNow, isThemeKey, levelFromXp, setThemeCatalog, themeDef, type BoardId, type RewardRules, type WalletBooster } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { displayName, type TokenService } from './auth/tokens';
@@ -277,13 +277,14 @@ export class RewardService {
   }
 
   /** Nagrade za završenu partiju (solo, kampanja). */
-  gameItems(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo', r: { cleared?: boolean; solved?: boolean; goalsReached?: number; targetReached?: boolean; difficulty?: 'easy' | 'medium' | 'hard'; lines?: number }): RewardItem[] {
+  gameItems(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo', r: { cleared?: boolean; solved?: boolean; goalsReached?: number; targetReached?: boolean; difficulty?: 'easy' | 'medium' | 'hard'; lines?: number; ludoWin?: boolean }): RewardItem[] {
     const R = this.rules;
     const items: RewardItem[] = [{ ...R.soloFinished, reason: 'finished' }];
     if (gameId === 'peaks' && r.cleared) items.push({ ...R.peaksCleared, reason: 'cleared' });
     // Spider i FreeCell: nagrada po težini brze igre (lako manje, teško više)
     if (gameId === 'freecell' && r.solved) items.push({ ...(r.difficulty === 'easy' ? R.freecellSolvedEasy : r.difficulty === 'hard' ? R.freecellSolvedHard : R.freecellSolved), reason: 'solved' });
     if (gameId === 'kockice' && r.targetReached) items.push({ ...R.kockiceTarget, reason: 'target' });
+    if (gameId === 'ludo' && r.ludoWin) items.push({ ...R.ludoWin, reason: 'win' });
     if (gameId === 'spider' && r.solved) items.push({ ...(r.difficulty === 'easy' ? R.spiderSolvedEasy : r.difficulty === 'hard' ? R.spiderSolvedHard : R.spiderSolved), reason: 'solved' });
     // Blokovi (PLAN A16 faza 5): za svakih 10 obrisanih redova
     const tens = gameId === 'blocks' ? Math.floor((r.lines ?? 0) / 10) : 0;
@@ -336,6 +337,15 @@ export interface LeaderboardRow {
 export class LeaderboardService {
   constructor(private readonly db: Db) {}
 
+  /** Upis rezultata (isti seed drugi put se zanemari). */
+  async add(playerId: string, board: BoardId, score: number, seed: string): Promise<void> {
+    try {
+      await this.db.scoreEntry.create({ data: { playerId, gameId: board, score, seed } });
+    } catch (e) {
+      if ((e as { code?: string }).code !== 'P2002') throw e;
+    }
+  }
+
   /** Igrači u opsegu (null = svi); i za sezone. */
   async scopeIds(me: string | null, scope: Scope, groupId?: string): Promise<string[] | null> {
     if (scope === 'global') return null;
@@ -353,21 +363,25 @@ export class LeaderboardService {
     const since = periodStart(input.period);
     const ids = await this.scopeIds(input.me, input.scope, input.groupId);
     const where: Prisma.ScoreEntryWhereInput = { gameId: input.gameId, ...(since ? { createdAt: { gte: since } } : {}), ...(ids ? { playerId: { in: ids } } : {}) };
-    const best = await this.db.scoreEntry.groupBy({ by: ['playerId'], where, _max: { score: true }, orderBy: { _max: { score: 'desc' } }, take: input.limit ?? 50 });
+    // Ne ljuti se (`boardSums`): zbir bodova u periodu; ostale liste: najbolji rezultat
+    const sum = boardSums(input.gameId);
+    const best = sum
+      ? (await this.db.scoreEntry.groupBy({ by: ['playerId'], where, _sum: { score: true }, orderBy: { _sum: { score: 'desc' } }, take: input.limit ?? 50 })).map((b) => ({ playerId: b.playerId, score: b._sum.score ?? 0 }))
+      : (await this.db.scoreEntry.groupBy({ by: ['playerId'], where, _max: { score: true }, orderBy: { _max: { score: 'desc' } }, take: input.limit ?? 50 })).map((b) => ({ playerId: b.playerId, score: b._max.score ?? 0 }));
     const players = await this.db.player.findMany({ where: { id: { in: best.map((b) => b.playerId) } } });
     const byId = new Map(players.map((p) => [p.id, p]));
     // isti rezultat = isto mjesto
     const rows: LeaderboardRow[] = best
-      .map((b) => ({ rank: 0, playerId: b.playerId, name: displayName(byId.get(b.playerId)!), score: b._max.score ?? 0 }))
+      .map((b) => ({ rank: 0, playerId: b.playerId, name: displayName(byId.get(b.playerId)!), score: b.score }))
       .sort((x, y) => y.score - x.score || x.name.localeCompare(y.name)); // stabilan redoslijed kod istog rezultata
     rows.forEach((r, i) => (r.rank = i > 0 && rows[i - 1]!.score === r.score ? rows[i - 1]!.rank : i + 1));
 
     let me: LeaderboardRow | null = rows.find((r) => r.playerId === input.me) ?? null;
     if (!me && input.me) {
-      const mine = await this.db.scoreEntry.aggregate({ where: { ...where, playerId: input.me }, _max: { score: true } });
-      const myBest = mine._max.score;
+      const mine = await this.db.scoreEntry.aggregate({ where: { ...where, playerId: input.me }, _max: { score: true }, _sum: { score: true } });
+      const myBest = sum ? mine._sum.score : mine._max.score;
       if (myBest !== null) {
-        const better = await this.db.scoreEntry.groupBy({ by: ['playerId'], where, having: { score: { _max: { gt: myBest } } } });
+        const better = await this.db.scoreEntry.groupBy({ by: ['playerId'], where, having: { score: sum ? { _sum: { gt: myBest } } : { _max: { gt: myBest } } } });
         const p = await this.db.player.findUniqueOrThrow({ where: { id: input.me } });
         me = { rank: better.length + 1, playerId: input.me, name: displayName(p), score: myBest };
       }

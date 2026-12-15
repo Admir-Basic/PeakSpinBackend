@@ -37,7 +37,7 @@ import {
   type SeriesTable,
   type WireAction,
 } from '@peakspin/protocol';
-import { ludoColors, playerSeed, seriesGameSettings, seriesGames, type RoomSettings } from '@peakspin/rules-schema';
+import { LUDO_POWERS, ludoColors, playerSeed, type LudoOpponentKind, type LudoPower, seriesGameSettings, seriesGames, type RoomSettings } from '@peakspin/rules-schema';
 import type { Clock } from './clock';
 
 /** Veza prema jednom klijentu (TCP socket, loopback, kasnije Colyseus klijent). */
@@ -136,6 +136,10 @@ export function ludoAnimMs(events: readonly { type: string; path?: readonly numb
     if (e.type === 'rolled') ms += 650;
     if (e.type === 'moved') ms += Math.max(1, e.path?.length ?? 1) * 150 + 120;
     if (e.type === 'captured') ms += 560;
+    // Zabava: uzeto pojačanje, iskorišteno pojačanje, preskočen potez
+    if (e.type === 'powerPicked') ms += 500;
+    if (e.type === 'powerUsed') ms += 600;
+    if (e.type === 'skipped') ms += 700;
   }
   return ms;
 }
@@ -624,6 +628,15 @@ export class RoomHost {
     let a: LudoAction;
     if (action.type === 'roll') a = { type: 'roll', at: this.ludoAt(), seat };
     else if (action.type === 'move' && typeof action.piece === 'number') a = { type: 'move', at: this.ludoAt(), seat, piece: action.piece };
+    else if (action.type === 'power' && typeof action.power === 'string' && (LUDO_POWERS as readonly string[]).includes(action.power))
+      a = {
+        type: 'power',
+        at: this.ludoAt(),
+        seat,
+        power: action.power as LudoPower,
+        ...(typeof action.piece === 'number' ? { piece: action.piece } : {}),
+        ...(typeof action.target === 'number' ? { target: action.target } : {}),
+      };
     else return reject('HOST_ONLY', `${action.type} šalje samo domaćin`);
     const r = this.applyLudo(a);
     if (!r.ok) reject(r.code, r.message);
@@ -686,6 +699,21 @@ export class RoomHost {
         return { playerId: x.playerId, name: x.name, place, score: 10 * (n - place) + st.captures, detail: res?.home[seat] ?? 0 };
       })
       .sort((a, b) => a.place - b.place);
+  }
+
+  /**
+   * Ishod završene partije Ne ljuti se za rang listu (PLAN A16.8 faza 5): po mjestu plasman, pojedene figure i ko je
+   * sjedio (bot sa težinom ili čovjek), i da li je bila Zabava. Uzima se odmah u `onEnd`, prije sljedeće partije.
+   */
+  get ludoOutcome(): { seats: { playerId: string; place: number; captures: number }[]; kinds: LudoOpponentKind[]; fun: boolean } | null {
+    const s = this.ludo;
+    const res = s && s.status === 'ended' ? LudoEngine.getResult(s) : null;
+    if (!s || !res) return null;
+    return {
+      seats: this.ludoSeats.map((x, seat) => ({ playerId: x.playerId, place: res.places[seat] ?? seat + 1, captures: s.stats[seat]?.captures ?? 0 })),
+      kinds: this.ludoSeats.map((x) => x.bot ?? 'human'),
+      fun: !!s.rules.powers?.enabled,
+    };
   }
 
   /** igrač je završio (dovodi figure, ili cijela partija gotova); za zabavni mod */

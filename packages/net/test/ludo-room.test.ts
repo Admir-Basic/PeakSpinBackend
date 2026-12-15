@@ -63,9 +63,13 @@ class LudoClient {
     if (this.idle || !this.handle || this.clock.now() < Math.max(this.due, this.startWall) || !this.myTurn()) return;
     this.due = Infinity;
     const s = this.state!;
-    if (s.phase === 'roll') return this.handle.receive({ t: 'action', action: { type: 'roll', at: 0 } });
-    // telefon zna legalne poteze iz stanja (pravila su u stanju), bira kao srednji bot
+    // telefon zna legalne poteze iz stanja (pravila su u stanju), bira kao srednji bot (i pojačanja u Zabavi)
     const a = ludoBotAction({ ...s, seed: 'x' }, 'medium', 0, 'client');
+    if (a.type === 'power') {
+      const { seat: _seat, ...wire } = a;
+      return this.handle.receive({ t: 'action', action: { ...wire, at: 0 } });
+    }
+    if (s.phase === 'roll') return this.handle.receive({ t: 'action', action: { type: 'roll', at: 0 } });
     assert.ok(ludoMoves(s, this.seat, s.dice!).includes((a as { piece: number }).piece));
     this.handle.receive({ t: 'action', action: { type: 'move', at: 0, piece: (a as { piece: number }).piece } });
   }
@@ -131,6 +135,15 @@ test('Ne ljuti se soba: dva čovjeka i dva bota, isto stanje svima, poredak i za
   // bodovi: 10 po igraču iza + pojedene figure
   const first = a.ranking[0]!;
   assert.ok(first.score >= 30);
+  // ishod za rang listu (faza 5): plasman po mjestu, ko sjedi, Klasik
+  const out = room.ludoOutcome!;
+  assert.equal(out.fun, false);
+  assert.deepEqual(out.kinds, ['human', 'human', 'medium', 'medium']);
+  assert.deepEqual(
+    out.seats.map((x) => x.place).sort(),
+    [1, 2, 3, 4],
+  );
+  assert.equal(out.seats.find((x) => x.place === 1)!.playerId, first.playerId);
 
   const replays = room.replays();
   assert.deepEqual(
@@ -202,4 +215,23 @@ test('Ne ljuti se soba: povratak u meč dobije trenutno stanje bez animacije, Ig
   assert.equal(room.rematch(), null);
   assert.equal(room.status, 'lobby');
   assert.equal(room.seats.length, 0);
+});
+
+test('Ne ljuti se soba, Zabava: "?" polja, pojačanja od telefona i botova, replay', () => {
+  const clock = new ManualClock();
+  const room = makeRoom(clock, { ...defaultRoomSettings('ludo', LUDO_RACE_RULES), powers: true }, 'LUD4');
+  const a = new LudoClient(room, clock, 'a');
+  const b = new LudoClient(room, clock, 'b');
+  a.connect();
+  b.connect();
+  assert.equal(room.start(), null);
+  assert.equal(room.match.gameId === 'ludo' && room.match.rules.powers.enabled, true);
+  run(clock, [a, b], () => !!(a.ranking && b.ranking));
+  assert.ok(a.ranking, 'partija završena');
+  const used = a.inbox.flatMap((m) => (m.t === 'shared' ? m.events : [])).filter((e) => e.type === 'powerUsed') as unknown as { seat: number }[];
+  assert.ok(used.length > 0, 'pojačanja su korištena');
+  assert.ok(used.some((e) => e.seat < 2), 'i telefoni su ih koristili');
+  assert.equal(room.ludoOutcome!.fun, true, 'Zabava ne ide na rang listu');
+  const verdicts = verifyMatch({ matchId: room.matchId, seed: room.seed, rulesVersion: 1, match: room.match }, room.replays());
+  for (const v of verdicts) assert.equal(v.verdict.valid, true, `${v.playerId}: ${JSON.stringify(v.verdict)}`);
 });

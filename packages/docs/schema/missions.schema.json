@@ -53,7 +53,9 @@
               "blocksLines",
               "blockfitLines",
               "blockfitCombo",
-              "blockfitPerfect"
+              "blockfitPerfect",
+              "ludoWins",
+              "ludoCaptures"
             ],
             "title": "Metric",
             "label": {
@@ -85,7 +87,8 @@
               "kockice",
               "spider",
               "blocks",
-              "blockfit"
+              "blockfit",
+              "ludo"
             ]
           },
           "target": {
@@ -234,7 +237,9 @@
               "blocksLines",
               "blockfitLines",
               "blockfitCombo",
-              "blockfitPerfect"
+              "blockfitPerfect",
+              "ludoWins",
+              "ludoCaptures"
             ],
             "title": "Metric",
             "label": {
@@ -266,7 +271,8 @@
               "kockice",
               "spider",
               "blocks",
-              "blockfit"
+              "blockfit",
+              "ludo"
             ]
           },
           "target": {
@@ -424,7 +430,9 @@
             "blocksLines",
             "blockfitLines",
             "blockfitCombo",
-            "blockfitPerfect"
+            "blockfitPerfect",
+            "ludoWins",
+            "ludoCaptures"
           ],
           "title": "Metric",
           "label": {
@@ -456,7 +464,8 @@
             "kockice",
             "spider",
             "blocks",
-            "blockfit"
+            "blockfit",
+            "ludo"
           ]
         },
         "target": {

@@ -8,6 +8,16 @@ import { m } from './meta';
  * Osnovna tabla je plus (krst od 40 polja); drugi oblici (krug, šestougao, planinska staza) dolaze kasnije
  * kroz `board.shape`, a engine radi sa opštim opisom table (`ludoBoard`).
  */
+/**
+ * Pojačanja iz "?" polja (PLAN A16.8 faza 4). Koristi se jedno po potezu:
+ * - `shield`: izabrana figura na stazi se ne može pojesti do tvog sljedećeg poteza (prije ili poslije bacanja);
+ * - `reroll`: poslije bacanja baciš ponovo (staro bacanje se ne igra);
+ * - `exit`: prije bacanja izvedeš figuru iz kolibe na start bez šestice (jede ko tu stoji);
+ * - `freeze`: prije bacanja izabrani protivnik preskače svoj sljedeći potez (ne isti igrač dva puta zaredom).
+ */
+export const LUDO_POWERS = ['shield', 'reroll', 'exit', 'freeze'] as const;
+export type LudoPower = (typeof LUDO_POWERS)[number];
+
 export const LudoRulesSchema = z.object({
   board: z.object({
     shape: z.enum(['plus']).meta(
@@ -123,6 +133,23 @@ export const LudoRulesSchema = z.object({
     ),
   }),
 
+  /**
+   * Zabava (PLAN A16.8 faza 4): zlatna "?" polja na stazi. Figura koja stane na "?" uzme pojačanje u džep;
+   * na mjesto uzetog polja odmah nikne novo (isti seed = ista polja). Rangirano je uvijek bez ovoga.
+   */
+  powers: z
+    .object({
+      enabled: z.boolean().meta(m('Zabava: "?" polja i pojačanja', 'Fun: "?" fields and power-ups', { helpBs: 'Figura koja stane na "?" polje dobije pojačanje u džep.', helpEn: 'A piece that stops on a "?" field gets a power-up in the pocket.', lockedInRanked: true })),
+      fields: z.number().int().min(1).max(8).meta(m('"?" polja na tabli', '"?" fields on the board', { unit: 'count', helpBs: 'Koliko "?" polja stoji na stazi u isto vrijeme.', helpEn: 'How many "?" fields are on the track at the same time.' })),
+      pocket: z.number().int().min(1).max(3).meta(m('Mjesta u džepu', 'Pocket size', { unit: 'count', helpBs: 'Sa punim džepom figura ne uzima "?" polje (ono ostaje).', helpEn: 'With a full pocket the piece leaves the "?" field where it is.' })),
+      list: z
+        .array(z.enum(LUDO_POWERS))
+        .min(1)
+        .meta(m('Pojačanja', 'Power-ups', { helpBs: 'shield = štit figuri do tvog sljedećeg poteza, reroll = baci ponovo, exit = izvedi figuru bez šestice, freeze = protivnik preskače potez.', helpEn: 'shield = a piece is safe until your next turn, reroll = roll again, exit = bring a piece out without a six, freeze = an opponent skips a turn.' })),
+    })
+    .default({ enabled: false, fields: 4, pocket: 2, list: [...LUDO_POWERS] })
+    .meta(m('Zabava', 'Fun')),
+
   /** soba na poteze (faza 3): 2–4 mjesta; prazna mjesta mogu popuniti botovi (postavke sobe) */
   room: RoomRulesSchema,
 });
@@ -140,11 +167,17 @@ export const LUDO_DEFAULT_RULES: LudoRules = {
   home: { exactRoll: true, jumpInHome: false },
   turn: { timeSec: 15 },
   end: { mode: 'ranking' },
+  powers: { enabled: false, fields: 4, pocket: 2, list: [...LUDO_POWERS] },
   room: { ...DEFAULT_ROOM, maxPlayers: 4, reconnectGraceSec: 60 },
 };
 
 /** Solo protiv botova i Zen: bez sata poteza. */
 export const LUDO_SOLO_RULES: LudoRules = { ...LUDO_DEFAULT_RULES, turn: { timeSec: 0 } };
+
+/** Zabava: klasična pravila sa "?" poljima i pojačanjima. */
+export function withLudoPowers(r: LudoRules, on = true): LudoRules {
+  return { ...r, powers: { ...r.powers, enabled: on } };
+}
 
 /** Soba (online i LAN): klasična pravila sa satom poteza 15 s. */
 export const LUDO_RACE_RULES: LudoRules = LUDO_DEFAULT_RULES;
@@ -154,4 +187,21 @@ export const LudoRuleSetSchema = ruleSetSchema('ludo', LudoRulesSchema);
 /** Mjesta za stolom po broju igrača: dva sjede jedan naspram drugog (zelena i žuta). */
 export function ludoColors(n: number): number[] {
   return n <= 2 ? [0, 2] : n === 3 ? [0, 1, 2] : [0, 1, 2, 3];
+}
+
+/**
+ * Rang lista Ne ljuti se (PLAN A16.8 faza 5, Admir 2026-12-15): ZBIR bodova u periodu, ne najbolja partija.
+ * Bodovi partije: za svakog protivnika koji je završio iza tebe, po težini (lak bot 5, srednji 10, težak 15, čovjek 15).
+ * Pobjeda protiv tri teška bota = 45. Samo Klasik (bez "?" polja) ide na listu.
+ */
+export const LUDO_POINTS = { easy: 5, medium: 10, hard: 15, human: 15 } as const;
+export type LudoOpponentKind = keyof typeof LUDO_POINTS;
+
+/** `places[seat]` = plasman (1 = prvi), `kinds[seat]` = ko sjedi na mjestu. */
+export function ludoPoints(places: readonly number[], kinds: readonly LudoOpponentKind[], seat: number): number {
+  const mine = places[seat];
+  if (!mine) return 0;
+  let sum = 0;
+  for (let i = 0; i < places.length; i++) if (i !== seat && (places[i] ?? 0) > mine) sum += LUDO_POINTS[kinds[i] ?? 'human'];
+  return sum;
 }

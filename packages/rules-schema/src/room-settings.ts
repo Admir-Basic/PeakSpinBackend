@@ -5,7 +5,7 @@ import { BLOCKFIT_DEFAULT_RULES, type BlockFitRules } from './blockfit';
 import type { BlocksRules } from './blocks';
 import type { FreeCellRules } from './freecell';
 import type { KockiceRules } from './kockice';
-import type { LudoRules } from './ludo';
+import { LUDO_DEFAULT_RULES, type LudoRules } from './ludo';
 import type { PeaksRules } from './peaks';
 import type { SpiderRules } from './spider';
 import type { SpinYambRules } from './spinyamb';
@@ -76,6 +76,8 @@ export const RoomSettingsSchema = z.object({
   seats: z.number().int().min(2).max(4).optional(),
   /** Ne ljuti se: prazna mjesta popune botovi ove težine (bez polja = igraju samo ljudi) */
   bots: z.enum(['easy', 'medium', 'hard']).optional(),
+  /** Ne ljuti se, Zabava (faza 4): "?" polja i pojačanja (bez polja = kako kažu pravila) */
+  powers: z.boolean().optional(),
 });
 export type RoomSettings = z.infer<typeof RoomSettingsSchema>;
 export type RoomVisibility = NonNullable<RoomSettings['visibility']>;
@@ -186,7 +188,7 @@ export function defaultRoomSettings(game: RoomGame, rules: unknown, sub?: string
     case 'ludo': {
       // Ne ljuti se: vrijeme = sat poteza, "prvi završi" = prvi koji dovede sve figure pobjeđuje; 4 mjesta, prazna popune botovi
       const r = rules as LudoRules;
-      return { ...base, timeSec: r.turn.timeSec || 15, firstEnds: r.end.mode === 'firstFinish', seats: 4, bots: 'medium' };
+      return { ...base, timeSec: r.turn.timeSec || 15, firstEnds: r.end.mode === 'firstFinish', seats: 4, bots: 'medium', powers: !!r.powers?.enabled };
     }
   }
 }
@@ -265,7 +267,8 @@ export function applyRoomSettings<R>(game: RoomGame, rules: R, s: RoomSettings):
     }
     case 'ludo': {
       const r = rules as unknown as LudoRules;
-      return { ...r, turn: { ...r.turn, timeSec: clampTime(s.timeSec, 5, 120) }, end: { ...r.end, mode: s.firstEnds ? 'firstFinish' : 'ranking' } } as unknown as R;
+      const powers = { ...LUDO_DEFAULT_RULES.powers, ...r.powers, ...(s.powers !== undefined ? { enabled: s.powers } : {}) };
+      return { ...r, turn: { ...r.turn, timeSec: clampTime(s.timeSec, 5, 120) }, end: { ...r.end, mode: s.firstEnds ? 'firstFinish' : 'ranking' }, powers } as unknown as R;
     }
   }
 }

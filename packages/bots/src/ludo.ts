@@ -7,6 +7,7 @@ import {
   boardOf,
   ludoCaptures,
   ludoMoves,
+  ludoPowerOptions,
   ludoTarget,
   type LudoAction,
   type LudoResult,
@@ -94,9 +95,80 @@ export function ludoBotMove(s: LudoState, level: LudoBotLevel, botSeed = s.seed)
   return best;
 }
 
-/** Sljedeća akcija bota na potezu (baci ili pomjeri). */
+/** Napredak mjesta (figure u kućici i pređena polja); za izbor protivnika koga zalediti. */
+function seatProgress(s: LudoState, seat: number): number {
+  return s.pieces[seat]!.reduce((a, p) => a + (p + 1), 0);
+}
+
+/**
+ * Zabava (faza 4): pojačanje koje bot sada koristi, ili null. Lak bot koristi nasumično, srednji po jednostavnim
+ * pravilima, težak gleda opasnost i vodećeg protivnika. Sve je determinističko (stanje + botSeed).
+ */
+export function ludoBotPower(s: LudoState, level: LudoBotLevel, at: number, botSeed = s.seed): LudoAction | null {
+  const options = ludoPowerOptions(s);
+  if (options.length === 0) return null;
+  const seat = s.current;
+  const b = boardOf(s);
+  const own = s.pieces[seat]!;
+  const color = s.colors[seat]!;
+  const rng = createRng(botSeed, 'ludo-bot-power', s.rollCount, seat, s.turns);
+  const has = (p: string) => options.find((o) => o.power === p);
+  if (level === 'easy') {
+    if (rng.next() < 0.6) return null;
+    const o = rng.pick(options);
+    return { type: 'power', at, seat, power: o.power, ...(o.pieces ? { piece: rng.pick(o.pieces) } : {}), ...(o.targets ? { target: rng.pick(o.targets) } : {}) };
+  }
+  const onTrack = own.filter((p) => p >= 0 && p < b.track).length;
+  if (s.phase === 'move') {
+    const re = has('reroll');
+    if (!re) return null;
+    const moves = ludoMoves(s, seat, s.dice!);
+    if (level === 'medium') {
+      const good = moves.some((pc) => {
+        const to = ludoTarget(s, seat, pc, s.dice!)!;
+        return ludoCaptures(s, seat, to) || own[pc] === IN_BASE || (to >= b.track && own[pc]! < b.track);
+      });
+      return !good && s.dice! <= 2 ? { type: 'power', at, seat, power: 'reroll' } : null;
+    }
+    const best = Math.max(...moves.map((pc) => scoreMove(s, seat, pc, s.dice!, 'hard')));
+    return best < 2 ? { type: 'power', at, seat, power: 'reroll' } : null;
+  }
+  // faza roll: izlazak, štit, zaleđivanje
+  const ex = has('exit');
+  if (ex) {
+    const start = absField(b, color, 0);
+    const capture = s.pieces.some((ps, other) => other !== seat && ps.some((p) => p >= 0 && p < b.track && absField(b, s.colors[other]!, p) === start));
+    if (onTrack === 0 || capture || (level === 'hard' && own.filter((p) => p === IN_BASE).length >= 2)) return { type: 'power', at, seat, power: 'exit', piece: ex.pieces![0]! };
+  }
+  const sh = has('shield');
+  if (sh) {
+    let best: number | null = null;
+    let bestScore = 0;
+    for (const pc of sh.pieces!) {
+      const p = own[pc]!;
+      const danger = ludoDanger(s, seat, absField(b, color, p));
+      const sc = danger * (level === 'hard' ? 4 + p : p >= 10 ? 1 : 0);
+      if (sc > bestScore) {
+        bestScore = sc;
+        best = pc;
+      }
+    }
+    if (best !== null) return { type: 'power', at, seat, power: 'shield', piece: best };
+  }
+  const fr = has('freeze');
+  if (fr) {
+    const mine = seatProgress(s, seat);
+    const target = [...fr.targets!].sort((a, c) => seatProgress(s, c) - seatProgress(s, a) || a - c)[0]!;
+    if (level === 'medium' || seatProgress(s, target) >= mine - 4) return { type: 'power', at, seat, power: 'freeze', target };
+  }
+  return null;
+}
+
+/** Sljedeća akcija bota na potezu (pojačanje, baci ili pomjeri). */
 export function ludoBotAction(s: LudoState, level: LudoBotLevel, at: number, botSeed?: string): LudoAction {
   const seat = s.current;
+  const power = ludoBotPower(s, level, at, botSeed);
+  if (power) return power;
   if (s.phase === 'roll') return { type: 'roll', at, seat };
   return { type: 'move', at, seat, piece: ludoBotMove(s, level, botSeed) };
 }

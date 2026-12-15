@@ -4,7 +4,7 @@ import { ONLINE_MESSAGE, RoomHost, randomRoomCode, systemClock, type PeerHandle 
 import { ClientMessageSchema, VOICE_MESSAGE, VoiceClientMessageSchema, type ClientMessage, type MatchSetup, type RoomInfo, type VoiceHostMessage } from '@peakspin/protocol';
 import { generateSeed } from '@peakspin/rng';
 import { seriesLayout, type SeriesVariant } from '@peakspin/engine-peaks';
-import { applyRoomSettings, defaultRoomSettings, seriesMahjongLayout, seriesRampGame, validRoomSub, type PeaksVariant, type RoomSettings } from '@peakspin/rules-schema';
+import { applyRoomSettings, defaultRoomSettings, ludoPoints, seriesMahjongLayout, seriesRampGame, validRoomSub, type PeaksVariant, type RoomSettings } from '@peakspin/rules-schema';
 import type { ServerConfig } from './config';
 import type { ContentStore } from './content';
 import type { ResultStore } from './results';
@@ -72,6 +72,8 @@ export interface RaceRoomDeps {
   voice?: VoiceService;
   /** pozivi u sobu: pozvani ulazi u zaključanu sobu bez šifre */
   social?: { invitedTo(toId: string, roomCode: string, fromIds: string[]): Promise<boolean> };
+  /** rang lista Ne ljuti se (zbir bodova): upis bodova online partije; bez njega (testovi) nema upisa */
+  scores?: { add(playerId: string, board: 'ludo', score: number, seed: string): Promise<void> };
 }
 
 /** Deps se postavljaju jednom pri pokretanju servera (Colyseus sam pravi instance soba). */
@@ -176,6 +178,8 @@ export class RaceRoom extends Room {
       onEnd: (ranking, replays) => {
         // vrijednosti meča odmah: u seriji (A13.2) sljedeća partija mijenja meč dok se ovaj još upisuje
         const h = { matchId: this.host.matchId, seed: this.host.seed, rulesVersion: this.host.rulesVersion, match: this.host.match };
+        // Ne ljuti se (PLAN A16.8 faza 5): bodovi za rang listu po plasmanu i protivnicima, samo Klasik
+        const ludo = h.match.gameId === 'ludo' ? this.host.ludoOutcome : null;
         void results
           .record({ matchId: h.matchId, seed: h.seed, rulesVersion: h.rulesVersion, ruleSetId: ruleSet.id, match: h.match }, 'online', ranking, replays, this.accounts)
           .then(async (rec) => {
@@ -188,8 +192,14 @@ export class RaceRoom extends Room {
               for (const r of rows) if (r.place === 1 && r.valid) await deps!.energy?.refundOnline(r.playerId, h.matchId).catch((e) => console.error('[energy]', e));
             for (const r of rows) {
               if (!r.valid || !this.accounts.has(r.playerId)) continue;
-              const score = ranking.find((x) => x.playerId === r.playerId)?.score;
-              await deps!.progress.record(r.playerId, { gameId: h.match.gameId, score, raceWin: r.place === 1 && rows.length > 1 });
+              let score = ranking.find((x) => x.playerId === r.playerId)?.score;
+              const seat = ludo ? ludo.seats.findIndex((x) => x.playerId === r.playerId) : -1;
+              if (ludo && seat >= 0) {
+                score = ludoPoints(ludo.seats.map((x) => x.place), ludo.kinds, seat);
+                if (!ludo.fun) await deps!.scores?.add(r.playerId, 'ludo', score, `ludo:${h.matchId}:${r.playerId}`).catch((e) => console.error('[race] ludo rang lista', e));
+              }
+              const ludoFacts = ludo && seat >= 0 ? { ludoWin: ludo.seats[seat]!.place === 1, captures: ludo.seats[seat]!.captures } : {};
+              await deps!.progress.record(r.playerId, { gameId: h.match.gameId, score, raceWin: r.place === 1 && rows.length > 1, ...ludoFacts });
               const layoutVariant = (h.match.setup as { layout?: { variant?: string } }).layout?.variant;
               await deps!.activity?.played(r.playerId, { game: playGame(h.match.gameId, layoutVariant), mode: 'race', won: r.place === 1 && rows.length > 1, score: score ?? 0, ref: `race:${h.matchId}` });
             }

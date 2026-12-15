@@ -470,6 +470,46 @@
         "en": "Block Fit: every 10 lines cleared"
       }
     },
+    "ludoWin": {
+      "default": {
+        "coins": 25,
+        "xp": 10
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Don't Get Mad: win against bots: coins",
+          "label": {
+            "bs": "Ne ljuti se: pobjeda protiv botova: coinsi",
+            "en": "Don't Get Mad: win against bots: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Don't Get Mad: win against bots: XP",
+          "label": {
+            "bs": "Ne ljuti se: pobjeda protiv botova: XP",
+            "en": "Don't Get Mad: win against bots: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Don't Get Mad: win against bots",
+      "label": {
+        "bs": "Ne ljuti se: pobjeda protiv botova",
+        "en": "Don't Get Mad: win against bots"
+      }
+    },
     "dailyPlayed": {
       "default": {
         "coins": 40,

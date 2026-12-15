@@ -5,10 +5,10 @@ import type { LudoAction, LudoEvent, LudoResult, LudoSetup, LudoState } from './
 
 export * from './types';
 export * from './board';
-export { applyLudoAction, boardOf, buildLudoResult, createLudo, defaultMove, ludoCaptures, ludoDie, ludoLegalActions, ludoMoves, ludoTarget, occupant, seatHome } from './engine';
+export { applyLudoAction, boardOf, buildLudoResult, createLudo, defaultMove, ludoCaptures, ludoDie, ludoLegalActions, ludoMoves, ludoPowerOptions, ludoTarget, occupant, powerProblem, seatHome } from './engine';
 
 /** Ne ljuti se čovječe (PLAN A16.4, A16.8). Svaka izmjena logike povećava verziju. */
-export const LUDO_ENGINE_VERSION = 1;
+export const LUDO_ENGINE_VERSION = 2;
 
 export const LudoEngine: GameEngine<LudoRules, LudoSetup, LudoState, LudoAction, LudoEvent, LudoResult> = {
   gameId: 'ludo',

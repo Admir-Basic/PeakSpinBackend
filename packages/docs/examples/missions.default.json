@@ -124,6 +124,36 @@
       "period": "weekly"
     },
     {
+      "id": "d-ludo1",
+      "name": {
+        "bs": "Pobijedi u igri Ne ljuti se",
+        "en": "Win a game of Don't Get Mad"
+      },
+      "metric": "ludoWins",
+      "target": 1,
+      "reward": {
+        "coins": 40,
+        "xp": 20
+      },
+      "enabled": true,
+      "period": "daily"
+    },
+    {
+      "id": "w-ludocap15",
+      "name": {
+        "bs": "Pojedi 15 figura u igri Ne ljuti se",
+        "en": "Capture 15 pawns in Don't Get Mad"
+      },
+      "metric": "ludoCaptures",
+      "target": 15,
+      "reward": {
+        "coins": 150,
+        "xp": 60
+      },
+      "enabled": true,
+      "period": "weekly"
+    },
+    {
       "id": "w-race3",
       "name": {
         "bs": "Pobijedi u 3 online utrke",
@@ -357,6 +387,38 @@
       "icon": "🔗"
     },
     {
+      "id": "a-ludo1",
+      "name": {
+        "bs": "Prva pobjeda u igri Ne ljuti se",
+        "en": "First Don't Get Mad win"
+      },
+      "metric": "ludoWins",
+      "target": 1,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "♟️"
+    },
+    {
+      "id": "a-ludocap20",
+      "name": {
+        "bs": "Lovac: 20 pojedenih figura",
+        "en": "Hunter: 20 pawns captured"
+      },
+      "metric": "ludoCaptures",
+      "target": 20,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "💥"
+    },
+    {
       "id": "a-kk10",
       "name": {
         "bs": "Bacač: 10 ciljeva u Kockicama",
@@ -567,6 +629,40 @@
       "enabled": true,
       "tier": "silver",
       "icon": "🫧"
+    },
+    {
+      "id": "a-ludo25",
+      "name": {
+        "bs": "Uvijek kući: 25 pobjeda u igri Ne ljuti se",
+        "en": "Always home: 25 Don't Get Mad wins"
+      },
+      "metric": "ludoWins",
+      "target": 25,
+      "reward": {
+        "coins": 400,
+        "xp": 150
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🏠"
+    },
+    {
+      "id": "a-ludo45",
+      "name": {
+        "bs": "Bez milosti: pobjeda protiv tri teška protivnika",
+        "en": "No mercy: beat three hard opponents"
+      },
+      "metric": "score",
+      "param": 45,
+      "gameId": "ludo",
+      "target": 1,
+      "reward": {
+        "coins": 400,
+        "xp": 150
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "😤"
     },
     {
       "id": "a-kk50",
@@ -780,6 +876,38 @@
       "enabled": true,
       "tier": "gold",
       "icon": "✨"
+    },
+    {
+      "id": "a-ludo100",
+      "name": {
+        "bs": "Kralj table: 100 pobjeda u igri Ne ljuti se",
+        "en": "King of the board: 100 Don't Get Mad wins"
+      },
+      "metric": "ludoWins",
+      "target": 100,
+      "reward": {
+        "coins": 1500,
+        "xp": 500
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🎩"
+    },
+    {
+      "id": "a-ludocap250",
+      "name": {
+        "bs": "Proždrljivac: 250 pojedenih figura",
+        "en": "Devourer: 250 pawns captured"
+      },
+      "metric": "ludoCaptures",
+      "target": 250,
+      "reward": {
+        "coins": 1200,
+        "xp": 400
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🦖"
     },
     {
       "id": "a-sp25",

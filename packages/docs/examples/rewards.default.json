@@ -47,6 +47,10 @@
     "coins": 8,
     "xp": 3
   },
+  "ludoWin": {
+    "coins": 25,
+    "xp": 10
+  },
   "dailyPlayed": {
     "coins": 40,
     "xp": 20

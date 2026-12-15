@@ -23,6 +23,8 @@ export const METRICS = [
   'blockfitLines', //    Slagalica: očišćene linije (PLAN A17 faza 3)
   'blockfitCombo', //    Slagalica: partije sa nizom (combo) ≥ param
   'blockfitPerfect', //  Slagalica: prazne table (sve očišćeno)
+  'ludoWins', //         Ne ljuti se: pobjede (solo protiv botova i online; PLAN A16.8 faza 5)
+  'ludoCaptures', //     Ne ljuti se: pojedene tuđe figure
 ] as const;
 export const MetricSchema = z.enum(METRICS);
 export type Metric = z.infer<typeof MetricSchema>;
@@ -42,7 +44,7 @@ const goal = {
   metric: MetricSchema.meta(m('Šta se broji', 'Metric')),
   /** prag za peaksStreak i score */
   param: z.number().int().min(0).max(10_000_000).optional().meta(m('Prag (niz / bodovi)', 'Threshold (streak / score)')),
-  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit']).optional().meta(m('Samo za igru', 'Game only')),
+  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo']).optional().meta(m('Samo za igru', 'Game only')),
   target: z.number().int().min(1).max(1_000_000).meta(m('Cilj', 'Target', { unit: 'count' })),
   reward,
   enabled: z.boolean().meta(m('Uključeno', 'Enabled')),
@@ -73,7 +75,7 @@ export const GroupChallengeSchema = z.object({
   name: LocalizedTextSchema,
   metric: MetricSchema.meta(m('Šta grupa skuplja', 'Metric')),
   param: z.number().int().min(0).max(10_000_000).optional().meta(m('Prag (niz / bodovi)', 'Threshold (streak / score)')),
-  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit']).optional().meta(m('Samo za igru', 'Game only')),
+  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo']).optional().meta(m('Samo za igru', 'Game only')),
   target: z.number().int().min(1).max(10_000_000).meta(m('Cilj grupe', 'Group target', { unit: 'count' })),
   minContribution: z
     .number()
@@ -103,6 +105,8 @@ export const DEFAULT_MISSION_RULES: MissionRules = {
     { id: 'w-stars15', period: 'weekly', name: t('Osvoji 15 zvjezdica u kampanjama', 'Earn 15 campaign stars'), metric: 'campaignStars', target: 15, reward: { coins: 150, xp: 60, hints: 1 }, enabled: true },
     { id: 'w-lines40', period: 'weekly', name: t('Obriši 40 redova u Blokovima', 'Clear 40 lines in Blocks'), metric: 'blocksLines', target: 40, reward: { coins: 150, xp: 60 }, enabled: true },
     { id: 'w-bf60', period: 'weekly', name: t('Očisti 60 linija u Slagalici', 'Clear 60 lines in Block Fit'), metric: 'blockfitLines', target: 60, reward: { coins: 150, xp: 60 }, enabled: true },
+    { id: 'd-ludo1', period: 'daily', name: t('Pobijedi u igri Ne ljuti se', 'Win a game of Don\'t Get Mad'), metric: 'ludoWins', target: 1, reward: { coins: 40, xp: 20 }, enabled: true },
+    { id: 'w-ludocap15', period: 'weekly', name: t('Pojedi 15 figura u igri Ne ljuti se', 'Capture 15 pawns in Don\'t Get Mad'), metric: 'ludoCaptures', target: 15, reward: { coins: 150, xp: 60 }, enabled: true },
     { id: 'w-race3', period: 'weekly', name: t('Pobijedi u 3 online utrke', 'Win 3 online races'), metric: 'raceWins', target: 3, reward: { coins: 200, xp: 80 }, enabled: true },
   ],
   achievements: [
@@ -120,6 +124,8 @@ export const DEFAULT_MISSION_RULES: MissionRules = {
     { id: 'a-bl50', tier: 'bronze', icon: '🧱', name: t('Zidar: 50 redova u Blokovima', 'Bricklayer: 50 lines in Blocks'), metric: 'blocksLines', target: 50, reward: { coins: 100, xp: 50 }, enabled: true },
     { id: 'a-bf100', tier: 'bronze', icon: '🧩', name: t('Slagač: 100 linija u Slagalici', 'Fitter: 100 lines in Block Fit'), metric: 'blockfitLines', target: 100, reward: { coins: 100, xp: 50 }, enabled: true },
     { id: 'a-bfcombo5', tier: 'bronze', icon: '🔗', name: t('Lančanik: niz ×5 u Slagalici', 'Chain maker: ×5 combo in Block Fit'), metric: 'blockfitCombo', param: 5, target: 1, reward: { coins: 100, xp: 50 }, enabled: true },
+    { id: 'a-ludo1', tier: 'bronze', icon: '♟️', name: t('Prva pobjeda u igri Ne ljuti se', 'First Don\'t Get Mad win'), metric: 'ludoWins', target: 1, reward: { coins: 100, xp: 50 }, enabled: true },
+    { id: 'a-ludocap20', tier: 'bronze', icon: '💥', name: t('Lovac: 20 pojedenih figura', 'Hunter: 20 pawns captured'), metric: 'ludoCaptures', target: 20, reward: { coins: 100, xp: 50 }, enabled: true },
     { id: 'a-kk10', tier: 'bronze', icon: '🎲', name: t('Bacač: 10 ciljeva u Kockicama', 'Roller: 10 Kockice targets'), metric: 'kockiceTarget', target: 10, reward: { coins: 100, xp: 50 }, enabled: true },
     // srebro: redovan igrač
     { id: 'a-games100', tier: 'silver', icon: '🎖️', name: t('Veteran: 100 partija', 'Veteran: 100 games'), metric: 'gamesPlayed', target: 100, reward: { coins: 500, xp: 200 }, enabled: true },
@@ -134,6 +140,8 @@ export const DEFAULT_MISSION_RULES: MissionRules = {
     { id: 'a-bl500', tier: 'silver', icon: '🏗️', name: t('Graditelj: 500 redova', 'Builder: 500 lines'), metric: 'blocksLines', target: 500, reward: { coins: 400, xp: 150 }, enabled: true },
     { id: 'a-bf1000', tier: 'silver', icon: '🟧', name: t('Majstor slaganja: 1.000 linija', 'Fit master: 1,000 lines'), metric: 'blockfitLines', target: 1000, reward: { coins: 400, xp: 150 }, enabled: true },
     { id: 'a-bfclean1', tier: 'silver', icon: '🫧', name: t('Čista tabla: sve očišćeno u Slagalici', 'Clean board: everything cleared in Block Fit'), metric: 'blockfitPerfect', target: 1, reward: { coins: 300, xp: 120 }, enabled: true },
+    { id: 'a-ludo25', tier: 'silver', icon: '🏠', name: t('Uvijek kući: 25 pobjeda u igri Ne ljuti se', 'Always home: 25 Don\'t Get Mad wins'), metric: 'ludoWins', target: 25, reward: { coins: 400, xp: 150 }, enabled: true },
+    { id: 'a-ludo45', tier: 'silver', icon: '😤', name: t('Bez milosti: pobjeda protiv tri teška protivnika', 'No mercy: beat three hard opponents'), metric: 'score', gameId: 'ludo', param: 45, target: 1, reward: { coins: 400, xp: 150 }, enabled: true },
     { id: 'a-kk50', tier: 'silver', icon: '🎳', name: t('Majstor kocki: 50 ciljeva', 'Dice master: 50 targets'), metric: 'kockiceTarget', target: 50, reward: { coins: 400, xp: 150 }, enabled: true },
     // zlato: posvećen igrač
     { id: 'a-yamb1st', tier: 'gold', icon: '✨', name: t('Jamb u prvoj vrtnji', 'Yamb on the first roll'), metric: 'spinYambFirstRoll', target: 1, reward: { coins: 250, xp: 100 }, enabled: true },
@@ -148,6 +156,8 @@ export const DEFAULT_MISSION_RULES: MissionRules = {
     { id: 'a-bf4000', tier: 'gold', icon: '🏆', name: t('Tabla bez mrlje: 4.000 linija', 'Spotless board: 4,000 lines'), metric: 'blockfitLines', target: 4000, reward: { coins: 1500, xp: 500 }, enabled: true },
     { id: 'a-bfcombo10', tier: 'gold', icon: '⛓️', name: t('Neprekinut lanac: niz ×10', 'Unbroken chain: ×10 combo'), metric: 'blockfitCombo', param: 10, target: 1, reward: { coins: 800, xp: 300 }, enabled: true },
     { id: 'a-bfclean10', tier: 'gold', icon: '✨', name: t('Uredna radionica: 10 čistih tabli', 'Tidy workshop: 10 clean boards'), metric: 'blockfitPerfect', target: 10, reward: { coins: 1200, xp: 400 }, enabled: true },
+    { id: 'a-ludo100', tier: 'gold', icon: '🎩', name: t('Kralj table: 100 pobjeda u igri Ne ljuti se', 'King of the board: 100 Don\'t Get Mad wins'), metric: 'ludoWins', target: 100, reward: { coins: 1500, xp: 500 }, enabled: true },
+    { id: 'a-ludocap250', tier: 'gold', icon: '🦖', name: t('Proždrljivac: 250 pojedenih figura', 'Devourer: 250 pawns captured'), metric: 'ludoCaptures', target: 250, reward: { coins: 1200, xp: 400 }, enabled: true },
     { id: 'a-sp25', tier: 'gold', icon: '🕷️', name: t('Paukova mreža: 25 Spidera', 'Spider\'s web: 25 Spiders'), metric: 'solved', gameId: 'spider', target: 25, reward: { coins: 1500, xp: 500 }, enabled: true },
     { id: 'a-games500', tier: 'gold', icon: '⛰️', name: t('Planinar: 500 partija', 'Mountaineer: 500 games'), metric: 'gamesPlayed', target: 500, reward: { coins: 1500, xp: 500, hints: 5 }, enabled: true },
     { id: 'a-race50', tier: 'gold', icon: '🥇', name: t('Neuhvatljivi: 50 pobjeda u utrci', 'Untouchable: 50 race wins'), metric: 'raceWins', target: 50, reward: { coins: 1500, xp: 500 }, enabled: true },

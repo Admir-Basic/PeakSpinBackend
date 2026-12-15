@@ -97,7 +97,7 @@ export async function createServer(
     friendAccepted: (by, to) => void push.notify([to], (l) => PUSH_TEXTS.friendAccepted(l, displayName(by))).catch(() => {}),
     invite: (from, to, game) => void push.notify([to], (l) => PUSH_TEXTS.invite(l, displayName(from), game)).catch(() => {}),
   };
-  setRaceRoomDeps({ config, results, content, tokens, rewards, progress, energy, activity, voice, social });
+  setRaceRoomDeps({ config, results, content, tokens, rewards, progress, energy, activity, voice, social, scores: new LeaderboardService(db) });
 
   const game = new Server({ transport: new WebSocketTransport(), presence: new LocalPresence(), driver: new LocalDriver(), greet: false, gracefullyShutdown: false });
   game.define(ONLINE_ROOM, RaceRoom).filterBy(['gameId', 'mode', 'variant']);
