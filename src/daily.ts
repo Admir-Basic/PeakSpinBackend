@@ -17,13 +17,16 @@ import { SoloError, type SoloService } from './solo';
  * replay na serveru, dnevna rang lista i nagrada `dailyPlayed` uz obične nagrade partije.
  * Seed nastaje iz tajne servera, pa se izazov sutrašnjeg dana ne može izračunati unaprijed.
  */
-/** Izazov dana samo na osnovnoj listi: Spider i FreeCell srednje, Spin Yamb Sprint (liste po težini i Klasik su samo za brzu igru). */
+/**
+ * Izazov dana samo na osnovnoj listi: Spider i FreeCell srednje, Spin Yamb Sprint (liste po težini i Klasik su samo za brzu igru).
+ * Slagalica ima izazov dana (PLAN A17, pravila brze igre bez boostera), Blokovi još nemaju.
+ */
 export const DAILY_BOARDS: readonly BoardId[] = BOARD_IDS.filter((b) => !b.endsWith('-easy') && !b.endsWith('-hard') && b !== 'spinyamb-classic' && b !== 'blocks');
 const DailyBoardSchema = BoardIdSchema.refine((b) => DAILY_BOARDS.includes(b));
 
 /** Igra i način (Peaks) iza rang liste. */
-export function boardGame(board: BoardId): { gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider'; variant?: PeaksVariant } {
-  if (board === 'spinyamb' || board === 'freecell' || board === 'kockice' || board === 'spider') return { gameId: board };
+export function boardGame(board: BoardId): { gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blockfit'; variant?: PeaksVariant } {
+  if (board === 'spinyamb' || board === 'freecell' || board === 'kockice' || board === 'spider' || board === 'blockfit') return { gameId: board };
   return { gameId: 'peaks', variant: board === 'peaks' ? 'tripeaks' : (board.slice('peaks-'.length) as PeaksVariant) };
 }
 

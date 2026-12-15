@@ -3,6 +3,7 @@ import { SpinYambEngine, type SpinYambAction } from '@peakspin/engine-spinyamb';
 import { FreeCellEngine, type FreeCellAction } from '@peakspin/engine-freecell';
 import { KockiceEngine, type KockiceAction } from '@peakspin/engine-kockice';
 import { SpiderEngine, type SpiderAction } from '@peakspin/engine-spider';
+import { BlockFitEngine, type BlockFitAction } from '@peakspin/engine-blockfit';
 import { BlocksEngine, type BlocksAction } from '@peakspin/engine-blocks';
 import { hashJson, timingReport } from '@peakspin/net';
 import { WireActionSchema } from '@peakspin/protocol';
@@ -16,6 +17,8 @@ import {
   SpiderRulesSchema,
   BlocksRulesSchema,
   type BlocksRules,
+  BlockFitRulesSchema,
+  type BlockFitRules,
   DifficultySchema,
   SpinYambPlayModeSchema,
   spinYambBoard,
@@ -51,7 +54,7 @@ export { SOLO_STREAM };
 export const SoloResultSchema = z.object({
   /** iz POST /solo/start; bez tokena (igrano bez interneta): nagrade do dnevnog limita, bez rang liste */
   token: z.string().max(2000).optional(),
-  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks']),
+  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit']),
   ruleSetId: z.string().min(1).max(80),
   rulesVersion: z.number().int().min(0),
   seed: z.string().min(1).max(64),
@@ -94,7 +97,7 @@ export class SoloService {
   ) {}
 
   /** `variant` (Peaks): igrač bira način, server bira nivo iz skupa tog načina. */
-  async start(playerId: string, gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks', variant: PeaksVariant = 'tripeaks') {
+  async start(playerId: string, gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit', variant: PeaksVariant = 'tripeaks') {
     const seed = generateSeed();
     let layout: { id: string; version: number } | undefined;
     if (gameId === 'peaks') {
@@ -113,7 +116,8 @@ export class SoloService {
   private rules(gameId: 'kockice', id: string, v: number, mode?: GameMode): KockiceRules;
   private rules(gameId: 'spider', id: string, v: number, mode?: GameMode): SpiderRules;
   private rules(gameId: 'blocks', id: string, v: number, mode?: GameMode): BlocksRules;
-  private rules(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks', id: string, version: number, mode: GameMode = 'quick'): PeaksRules | SpinYambRules | FreeCellRules | KockiceRules | SpiderRules | BlocksRules {
+  private rules(gameId: 'blockfit', id: string, v: number, mode?: GameMode): BlockFitRules;
+  private rules(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit', id: string, version: number, mode: GameMode = 'quick'): PeaksRules | SpinYambRules | FreeCellRules | KockiceRules | SpiderRules | BlocksRules | BlockFitRules {
     // blokovi nemaju boostere (PLAN A16)
     if (gameId === 'blocks') {
       if (id === 'builtin') return builtinRules('blocks', mode) as BlocksRules;
@@ -121,6 +125,17 @@ export class SoloService {
         const rs = this.content.getRuleSet(id, version);
         if (rs.game !== 'blocks') throw new Error();
         return BlocksRulesSchema.parse(rs.rules);
+      } catch {
+        throw new SoloError('UNKNOWN_RULES', `Nema pravila ${id} v${version}`);
+      }
+    }
+    // Slagalica (PLAN A17): boosteri (↶ 🔨 🔄) samo u brzoj igri (faza 5)
+    if (gameId === 'blockfit') {
+      if (id === 'builtin') return withBoosters(builtinRules('blockfit', mode) as BlockFitRules, mode);
+      try {
+        const rs = this.content.getRuleSet(id, version);
+        if (rs.game !== 'blockfit') throw new Error();
+        return withBoosters(BlockFitRulesSchema.parse(rs.rules), mode);
       } catch {
         throw new SoloError('UNKNOWN_RULES', `Nema pravila ${id} v${version}`);
       }
@@ -217,6 +232,21 @@ export class SoloService {
       if (!res) throw new SoloError('NOT_FINISHED');
       return { gameId: 'blocks', board: 'blocks', score: res.score, lines: res.lines };
     }
+    if (input.gameId === 'blockfit') {
+      // Slagalica (PLAN A17 faza 3): partija je seed i niz postavljenih komada; kraj = nijedan komad ne staje (ili sat)
+      let s = BlockFitEngine.createGame({ rules: this.rules('blockfit', input.ruleSetId, input.rulesVersion, mode), seed: input.seed, setup: {} });
+      let last = 0;
+      for (const [i, a] of input.actions.entries()) {
+        check(i, a.at, last);
+        last = a.at;
+        const r = BlockFitEngine.applyAction(s, a as BlockFitAction);
+        if (!r.ok) throw new SoloError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
+        s = r.state;
+      }
+      const res = BlockFitEngine.getResult(s);
+      if (!res) throw new SoloError('NOT_FINISHED');
+      return { gameId: 'blockfit', board: 'blockfit', score: res.score, lines: res.lines, maxStreak: res.maxCombo, perfectClears: res.perfectClears };
+    }
     if (input.gameId === 'spider') {
       // težinu bira igrač samo u brzoj igri; izazov dana, turnir i kampanja igraju pravila kakva jesu
       const base = this.rules('spider', input.ruleSetId, input.rulesVersion, mode);
@@ -295,7 +325,7 @@ export async function soloRoutes(app: FastifyInstance, solo: SoloService, tokens
   app.post('/solo/start', async (req, reply) => {
     const id = await playerOf(req.headers.authorization);
     if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
-    const b = z.object({ gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks']), variant: PeaksVariantSchema.optional() }).safeParse(req.body);
+    const b = z.object({ gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit']), variant: PeaksVariantSchema.optional() }).safeParse(req.body);
     if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST' });
     try {
       return await solo.start(id, b.data.gameId, b.data.variant);

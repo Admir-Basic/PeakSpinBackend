@@ -1,3 +1,4 @@
+import { BlockFitEngine, type BlockFitAction, type BlockFitEvent, type BlockFitState } from '@peakspin/engine-blockfit';
 import { BlocksEngine, columnHeights, type BlocksAction, type BlocksEvent, type BlocksState } from '@peakspin/engine-blocks';
 import { FreeCellEngine, homeCards, type FreeCellAction, type FreeCellState } from '@peakspin/engine-freecell';
 import { KockiceEngine, type KockiceAction, type KockiceState } from '@peakspin/engine-kockice';
@@ -49,7 +50,7 @@ export interface PeerHandle {
   closed(): void;
 }
 
-type GameState = PeaksState | SpinYambState | FreeCellState | KockiceState | SpiderState | BlocksState;
+type GameState = PeaksState | SpinYambState | FreeCellState | KockiceState | SpiderState | BlocksState | BlockFitState;
 
 interface Slot {
   playerId: string;
@@ -535,6 +536,12 @@ export class RoomHost {
       if (!r.ok) throw new Error(r.error.code);
       return r.state;
     }
+    if (m.gameId === 'blockfit') {
+      const s = BlockFitEngine.createGame({ rules: m.rules, seed: this.seedFor(playerId), setup: {} });
+      const r = BlockFitEngine.applyAction(s, { type: 'start', at: 0 });
+      if (!r.ok) throw new Error(r.error.code);
+      return r.state;
+    }
     const s = SpinYambEngine.createGame({ rules: m.rules, seed: this.seedFor(playerId), setup: m.setup });
     const r = SpinYambEngine.applyAction(s, { type: 'start', at: 0 });
     if (!r.ok) throw new Error(r.error.code);
@@ -574,25 +581,28 @@ export class RoomHost {
               ? SpiderEngine.applyAction(st as SpiderState, action as SpiderAction)
               : this.match.gameId === 'blocks'
                 ? BlocksEngine.applyAction(st as BlocksState, action as BlocksAction)
-                : SpinYambEngine.applyAction(st as SpinYambState, action as SpinYambAction);
+                : this.match.gameId === 'blockfit'
+                  ? BlockFitEngine.applyAction(st as BlockFitState, action as BlockFitAction)
+                  : SpinYambEngine.applyAction(st as SpinYambState, action as SpinYambAction);
     if (!res.ok) return { ok: false, code: res.error.code, message: res.error.message };
     slot.state = res.state;
     slot.log.push(action);
-    if (this.match.gameId === 'blocks') this.relayAttacks(slot, res.events as BlocksEvent[]);
+    if (this.match.gameId === 'blocks' || this.match.gameId === 'blockfit') this.relayAttacks(slot, res.events as (BlocksEvent | BlockFitEvent)[]);
     return { ok: true };
   }
 
   /**
-   * Blokovi dvoboj: napad (izračunat ovdje iz poteza onoga ko briše) ide svakom protivniku koji još igra.
+   * Dvoboj (Blokovi: sivi redovi, Slagalica: kamenje u `lines`): napad (izračunat ovdje iz poteza onoga ko briše) ide svakom protivniku koji još igra.
    * Host ga ne upisuje u tuđe stanje: primalac ga vrati kao svoju akciju `garbage`, pa redoslijed sa
    * njegovim potezima ostaje isti kod hosta i na telefonu.
    */
-  private relayAttacks(from: Slot, events: BlocksEvent[]) {
+  private relayAttacks(from: Slot, events: (BlocksEvent | BlockFitEvent)[]) {
     for (const e of events) {
       if (e.type !== 'attack') continue;
+      const lines = Math.min(40, 'stones' in e ? e.stones : e.lines);
       for (const s of this.slots.values()) {
         if (s === from || s.state?.status !== 'playing') continue;
-        s.peer?.link.send({ t: 'attack', from: from.playerId, lines: e.lines });
+        s.peer?.link.send({ t: 'attack', from: from.playerId, lines });
       }
     }
   }
@@ -758,6 +768,7 @@ export class RoomHost {
     if (this.match.gameId === 'spider') return (st as SpiderState).timeLimitMs;
     // blokovi bez vremena (0): nema roka, partija traje dok se table ne napune
     if (this.match.gameId === 'blocks') return (st as BlocksState).timeLimitMs || null;
+    if (this.match.gameId === 'blockfit') return (st as BlockFitState).timeLimitMs || null;
     const s = st as SpinYambState;
     return s.phase === 'roundOver' ? null : timerDeadline(s);
   }
@@ -920,7 +931,9 @@ export class RoomHost {
                   ? SpiderEngine.getResult(s.state as SpiderState)
                   : this.match.gameId === 'blocks'
                     ? BlocksEngine.getResult(s.state as BlocksState)
-                    : SpinYambEngine.getResult(s.state as SpinYambState),
+                    : this.match.gameId === 'blockfit'
+                      ? BlockFitEngine.getResult(s.state as BlockFitState)
+                      : SpinYambEngine.getResult(s.state as SpinYambState),
       }));
   }
 
@@ -981,6 +994,11 @@ export class RoomHost {
         const sp = s.state as SpiderState;
         return { playerId: s.playerId, name: s.name, score: SpiderEngine.getResult(sp)?.score ?? sp.score, detail: sp.runs };
       }
+      if (m.gameId === 'blockfit') {
+        // Slagalica: bodovi, pa linije (ko ostane bez mjesta zadržava svoje bodove)
+        const b = s.state as BlockFitState;
+        return { playerId: s.playerId, name: s.name, score: b.score, detail: b.lines };
+      }
       const r = PeaksEngine.getResult(s.state as PeaksState);
       return { playerId: s.playerId, name: s.name, score: r?.score ?? 0, detail: r?.tilesCleared ?? 0 };
     });
@@ -1027,6 +1045,12 @@ export class RoomHost {
       // napredak = proteklo vrijeme (bez vremena: redovi do 40); visine kolona za malu tablu protivnika
       const progress = b.timeLimitMs > 0 ? Math.min(1, b.nowMs / b.timeLimitMs) : Math.min(1, b.lines / 40);
       return { playerId: s.playerId, score: b.score, progress, ended: b.status === 'ended', heights: columnHeights(b) };
+    }
+    if (this.match.gameId === 'blockfit') {
+      const b = st as BlockFitState;
+      // napredak = proteklo vrijeme (bez vremena: linije do 60)
+      const progress = b.timeLimitMs > 0 ? Math.min(1, b.nowMs / b.timeLimitMs) : Math.min(1, b.lines / 60);
+      return { playerId: s.playerId, score: b.score, progress, ended: b.status === 'ended' };
     }
     const y = st as SpinYambState;
     const roundOpen = y.phase !== 'roundOver' && y.status === 'playing';

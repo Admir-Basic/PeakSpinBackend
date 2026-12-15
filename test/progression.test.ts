@@ -1,7 +1,7 @@
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { playPeaks, playSpinYamb } from '@peakspin/bots';
-import { DEFAULT_MISSION_RULES, PEAKS_DEFAULT_RULES, SPINYAMB_DEFAULT_RULES, periodKey } from '@peakspin/rules-schema';
+import { playBlockFitBot, playPeaks, playSpinYamb } from '@peakspin/bots';
+import { BlockFitRulesSchema, DEFAULT_MISSION_RULES, PEAKS_DEFAULT_RULES, SPINYAMB_DEFAULT_RULES, periodKey } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { contribution, counterKey } from '../src/progress';
 import { testDatabase } from './db';
@@ -54,6 +54,11 @@ test('misije: doprinos partije po metrici (prag, igra)', () => {
   assert.equal(contribution({ metric: 'peaksStreak', param: 8 }, { gameId: 'peaks', maxStreak: 7 }), 0);
   assert.equal(contribution({ metric: 'score', param: 100, gameId: 'spinyamb' }, { gameId: 'peaks', score: 500 }), 0);
   assert.equal(contribution({ metric: 'spinGoals' }, { gameId: 'spinyamb', goalsReached: 3 }), 3);
+  // Slagalica: niz (combo) i prazne table; niz u Peaksu se ne broji
+  assert.equal(contribution({ metric: 'blockfitCombo', param: 5 }, { gameId: 'blockfit', maxStreak: 6 }), 1);
+  assert.equal(contribution({ metric: 'blockfitCombo', param: 5 }, { gameId: 'blockfit', maxStreak: 4 }), 0);
+  assert.equal(contribution({ metric: 'blockfitCombo', param: 5 }, { gameId: 'peaks', maxStreak: 9 }), 0);
+  assert.equal(contribution({ metric: 'blockfitPerfect' }, { gameId: 'blockfit', perfectClears: 2 }), 2);
   assert.equal(contribution({ metric: 'gamesPlayed' }, { gameId: 'peaks', countsAsGame: false, newStars: 1 }), 0);
   assert.equal(contribution({ metric: 'campaignChapters' }, { gameId: 'freecell', countsAsGame: false, chaptersCompleted: 1 }), 1);
   assert.equal(contribution({ metric: 'campaignPerfect', gameId: 'spider' }, { gameId: 'freecell', perfectLevels: 1 }), 0, 'misija samo za Spider');
@@ -145,6 +150,23 @@ test('lige: XP → bodovi u grupi lige; obračun sedmice: promocija i nagrade', 
   assert.equal(l.joined, true);
   assert.equal(l.tierName, 'silver');
   assert.ok(l.rows[0].points > 0);
+});
+
+test('turnir Slagalice: pravila utrke (3 min), isti seed, replay verifikovan', async () => {
+  const now = Date.now();
+  const t = await call('POST', '/admin/tournaments', { id: 'slagalica-kup', name: { bs: 'Slagalica kup', en: 'Block Fit cup' }, gameId: 'blockfit', attempts: 1, startsAt: new Date(now - 60_000).toISOString(), endsAt: new Date(now + 3600_000).toISOString(), prizes: [100] }, undefined, true);
+  assert.equal(t.status, 200, JSON.stringify(t.body));
+  const u = await user('Tur_Fit');
+  const s = (await call('POST', '/tournaments/slagalica-kup/start', {}, u.token)).body;
+  const rules = BlockFitRulesSchema.parse(s.rules);
+  assert.equal(rules.time.limitSec, 180);
+  assert.equal(rules.boosters.enabled, false);
+  // nekoliko komada brzo, pa odustajanje (vrijeme mora stati u stvarno vrijeme pokušaja)
+  const run = playBlockFitBot(rules, s.seed, { maxMoves: 8, stepMs: 50 });
+  const actions = run.result ? run.actions : [...run.actions, { type: 'forfeit', at: run.state.nowMs + 10 }];
+  const res = await call('POST', '/tournaments/slagalica-kup/results', { attempt: s.attempt, actions }, u.token);
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  assert.equal(res.body.score, run.state.score);
 });
 
 test('turniri: admin zakaže, isti seed za sve, limit pokušaja, najbolji rezultat, nagrade na kraju', async () => {

@@ -24,7 +24,8 @@
         "spider",
         "kockice",
         "spinyamb",
-        "blocks"
+        "blocks",
+        "blockfit"
       ]
     },
     "version": {
@@ -249,7 +250,13 @@
                     "blGold",
                     "blKey",
                     "blBomb",
-                    "blRise"
+                    "blRise",
+                    "bfStone",
+                    "bfIce",
+                    "bfGold",
+                    "bfKey",
+                    "bfBomb",
+                    "bfLimit"
                   ]
                 }
               },
@@ -355,7 +362,13 @@
                     "blGold",
                     "blKey",
                     "blBomb",
-                    "blRise"
+                    "blRise",
+                    "bfStone",
+                    "bfIce",
+                    "bfGold",
+                    "bfKey",
+                    "bfBomb",
+                    "bfLimit"
                   ]
                 }
               },
@@ -500,7 +513,9 @@
                           "goldCollected",
                           "obstaclesLeft",
                           "quads",
-                          "pieces"
+                          "pieces",
+                          "perfectClears",
+                          "placed"
                         ],
                         "title": "Metric",
                         "label": {
@@ -580,7 +595,9 @@
                           "goldCollected",
                           "obstaclesLeft",
                           "quads",
-                          "pieces"
+                          "pieces",
+                          "perfectClears",
+                          "placed"
                         ],
                         "title": "Metric",
                         "label": {
@@ -731,7 +748,13 @@
                           "blGold",
                           "blKey",
                           "blBomb",
-                          "blRise"
+                          "blRise",
+                          "bfStone",
+                          "bfIce",
+                          "bfGold",
+                          "bfKey",
+                          "bfBomb",
+                          "bfLimit"
                         ]
                       }
                     },

@@ -18,7 +18,7 @@ import type { RewardService } from './rewards';
 
 /** Šta se desilo u jednoj provjerenoj partiji (iz replaya ili rezultata utrke). */
 export interface GameFacts {
-  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks';
+  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit';
   score?: number;
   cleared?: boolean;
   /** FreeCell: sve karte u kućama */
@@ -27,7 +27,10 @@ export interface GameFacts {
   targetReached?: boolean;
   /** Spider i FreeCell brza igra: izabrana težina (nagrada po težini); bez nje = srednja */
   difficulty?: Difficulty;
+  /** Peaks: najduži niz karata; Slagalica: najduži niz (combo) */
   maxStreak?: number;
+  /** Slagalica: prazne table u partiji */
+  perfectClears?: number;
   /** Blokovi: obrisani redovi u partiji */
   lines?: number;
   goalsReached?: number;
@@ -66,6 +69,9 @@ export function contribution(g: Goal, f: GameFacts): number {
     solved: f.countsAsGame !== false && f.solved ? 1 : 0,
     kockiceTarget: f.countsAsGame !== false && f.gameId === 'kockice' && f.targetReached ? 1 : 0,
     blocksLines: f.countsAsGame !== false && f.gameId === 'blocks' ? (f.lines ?? 0) : 0,
+    blockfitLines: f.countsAsGame !== false && f.gameId === 'blockfit' ? (f.lines ?? 0) : 0,
+    blockfitCombo: f.countsAsGame !== false && f.gameId === 'blockfit' && (f.maxStreak ?? 0) >= p ? 1 : 0,
+    blockfitPerfect: f.countsAsGame !== false && f.gameId === 'blockfit' ? (f.perfectClears ?? 0) : 0,
   };
   return m[g.metric];
 }

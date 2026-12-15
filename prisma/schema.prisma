@@ -39,6 +39,9 @@ model Player {
   boostAddTime Int     @default(0)
   boostUndo    Int     @default(0)
   boostWild    Int     @default(0)
+  /// PLAN A17 faza 5 (Slagalica): 🔨 čekić i 🔄 nova tri
+  boostHammer  Int     @default(0)
+  boostShuffle Int     @default(0)
   /// PLAN A12: kupljene teme (izgled igre; osnovna `classic` se ne upisuje) i izabrana tema
   themes       String[] @default([])
   theme        String   @default("classic")
@@ -307,7 +310,7 @@ model RewardLedger {
   hints     Int      @default(0)
   /// energija: + povrat, kupovina; − potrošeno (PLAN A9)
   energy    Int      @default(0)
-  /// boosteri (PLAN A10): { addTime, undo, wildToPile }, + dobijeni, − potrošeni; null = bez boostera
+  /// boosteri (PLAN A10): { addTime, undo, wildToPile, hammer, shuffle }, + dobijeni, − potrošeni; null = bez boostera
   boosters  Json?
   reason    String
   createdAt DateTime @default(now())

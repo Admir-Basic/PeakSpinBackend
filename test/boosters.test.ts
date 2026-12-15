@@ -35,7 +35,7 @@ test('boosteri (A10): početni, potrošnja iz replaya, bez rang liste, prodavnic
   const token = g.accessToken as string;
   const me = (await call('GET', '/me', undefined, token)).body;
   const start = R.boostersStart;
-  assert.deepEqual(me.wallet.boosters, { addTime: start, undo: start, wildToPile: start });
+  assert.deepEqual(me.wallet.boosters, { addTime: start, undo: start, wildToPile: start, hammer: start, shuffle: start });
 
   // brza igra sa boosterom: server ga izbroji u replayu i skine, partija ne ide na rang listu
   const st = (await call('POST', '/solo/start', { gameId: 'freecell' }, token)).body;

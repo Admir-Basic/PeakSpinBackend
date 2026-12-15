@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { THEME_KEY_RE } from './cosmetics';
 import { DifficultySchema, withFreeCellDifficulty, withSpiderDifficulty, withSpinYambMode, type SpinYambPlayMode } from './difficulty';
+import { BLOCKFIT_DEFAULT_RULES, type BlockFitRules } from './blockfit';
 import type { BlocksRules } from './blocks';
 import type { FreeCellRules } from './freecell';
 import type { KockiceRules } from './kockice';
@@ -71,7 +72,7 @@ export type RoomVisibility = NonNullable<RoomSettings['visibility']>;
 /** Šifra zaključane sobe (PLAN A13.1): 4–12 znakova, bez razmaka na krajevima. */
 export const RoomPasswordSchema = z.string().trim().min(4).max(12);
 
-export type RoomGame = 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks';
+export type RoomGame = 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit';
 
 /** Ponuđene vrijednosti u lobiju (trenutna vrijednost se doda ako je nema, npr. admin je postavio drugačije). */
 export const ROOM_TIME_OPTIONS: Record<RoomGame | 'mahjong', number[]> = {
@@ -82,6 +83,7 @@ export const ROOM_TIME_OPTIONS: Record<RoomGame | 'mahjong', number[]> = {
   kockice: [120, 180, 300, 480, 600],
   spinyamb: [20, 30, 40, 60, 90],
   blocks: [60, 120, 180, 300, 600],
+  blockfit: [60, 120, 180, 300, 600],
 };
 export const ROOM_ROUND_OPTIONS = [1, 3, 5, 7, 10];
 /** serija (A13.2): broj partija i skraćivanje vremena po partiji */
@@ -136,6 +138,11 @@ export function defaultRoomSettings(game: RoomGame, rules: unknown, sub?: string
     case 'blocks': {
       const r = rules as BlocksRules;
       return { ...base, timeSec: r.time.limitSec || 120, firstEnds: r.race.endMode === 'lastStanding', versus: r.versus.enabled };
+    }
+    case 'blockfit': {
+      // Slagalica (PLAN A17): utrka traje do kraja sata; ko ostane bez mjesta čeka ostale sa svojim bodovima
+      const r = rules as BlockFitRules;
+      return { ...base, timeSec: r.time.limitSec || 180, firstEnds: false, versus: !!r.versus?.enabled };
     }
   }
 }
@@ -207,6 +214,11 @@ export function applyRoomSettings<R>(game: RoomGame, rules: R, s: RoomSettings):
         race: { ...r.race, endMode: s.firstEnds ? 'lastStanding' : 'timer' },
       } as unknown as R;
     }
+    case 'blockfit': {
+      const r = rules as unknown as BlockFitRules;
+      const versus = r.versus ?? BLOCKFIT_DEFAULT_RULES.versus;
+      return { ...r, time: { ...r.time, limitSec: clampTime(s.timeSec, 30, 1800) }, versus: { ...versus, enabled: s.versus ?? versus.enabled } } as unknown as R;
+    }
   }
 }
 
@@ -215,7 +227,7 @@ export const playerSeed = (seed: string, playerId: string, sameDeal: boolean | u
 
 /** Da li je `sub` poznat način ili težina za igru (server ne vjeruje klijentu). */
 export function validRoomSub(game: RoomGame, sub: string | undefined): boolean {
-  if (sub === undefined) return game === 'kockice' || game === 'blocks';
+  if (sub === undefined) return game === 'kockice' || game === 'blocks' || game === 'blockfit';
   if (game === 'peaks') return PEAKS_SUBS.includes(sub);
   if (game === 'freecell' || game === 'spider') return DifficultySchema.safeParse(sub).success;
   if (game === 'spinyamb') return sub === 'sprint' || sub === 'classic';

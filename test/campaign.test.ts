@@ -1,7 +1,7 @@
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { playFreeCell, playKockice, playPeaks } from '@peakspin/bots';
-import { FREECELL_DEFAULT_RULES, KOCKICE_DEFAULT_RULES, PEAKS_DEFAULT_RULES, campaignFacts, campaignStars, mergeRules, type Campaign, type CampaignLevel } from '@peakspin/rules-schema';
+import { playBlockFitBot, playFreeCell, playKockice, playPeaks } from '@peakspin/bots';
+import { BLOCKFIT_DEFAULT_RULES, FREECELL_DEFAULT_RULES, KOCKICE_DEFAULT_RULES, PEAKS_DEFAULT_RULES, campaignFacts, withBoosters, campaignStars, mergeRules, type Campaign, type CampaignLevel } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { testDatabase } from './db';
 
@@ -84,7 +84,7 @@ test('kampanja: server odigra replay, čuva najbolji, odbija podmetnut i zastari
 test('kampanje svih igara (PLAN A8): FreeCell fiksno dijeljenje, zvjezdice po ciljevima, nagrada za poglavlje', async () => {
   const g = (await call('POST', '/auth/guest', {})).body;
   const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
-  assert.deepEqual(content.campaigns.map((c: any) => c.game).sort(), ['blocks', 'freecell', 'kockice', 'mahjong', 'peaks', 'spider', 'spinyamb']);
+  assert.deepEqual(content.campaigns.map((c: any) => c.game).sort(), ['blockfit', 'blocks', 'freecell', 'kockice', 'mahjong', 'peaks', 'spider', 'spinyamb']);
   // generisane kampanje (pnpm gen:campaign) su objavljene: više poglavlja, prvo isto kao ugrađeno
   assert.ok(content.campaigns.every((c: any) => c.chapters.length >= 2), 'svaka igra ima bar 2 poglavlja');
   assert.ok(content.layouts.some((l: any) => l.id.startsWith('c-')), 'rasporedi kampanja su u sadržaju');
@@ -145,6 +145,34 @@ test('kampanje svih igara (PLAN A8): FreeCell fiksno dijeljenje, zvjezdice po ci
   const kr = await call('POST', '/campaign/results', { game: 'kockice', levelId: kl.id, levelVersion: kl.version, ruleSetId: content.rules.kockice.campaign.id, rulesVersion: content.rules.kockice.campaign.version, seed: 'telefon-1', actions: krun.actions }, g.accessToken);
   assert.equal(kr.status, 200);
   assert.equal(kr.body.stars, campaignStars(kl, campaignFacts('kockice', krun.result)));
+});
+
+test('Slagalica (PLAN A17 faza 5): server odigra nivo sa ciljem i boosterom, zvjezdice iste, ↶ skinut iz novčanika', async () => {
+  const g = (await call('POST', '/auth/guest', {})).body;
+  const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
+  const bf = content.campaigns.find((c: any) => c.game === 'blockfit') as Campaign;
+  assert.equal(bf.chapters.length, 7);
+  const level = bf.chapters[0]!.levels[0]!;
+  const base = content.rules.blockfit.campaign;
+  const rules = withBoosters(mergeRules({ ...BLOCKFIT_DEFAULT_RULES, ...base.rules }, level.rules), 'campaign');
+  assert.ok(rules.target.lines > 0 && rules.limits.pieces > 0, 'prvi nivo: cilj linija i ograničenje komada');
+  // seed sa pobjedom bota (nivo uzima nov seed u svakom pokušaju)
+  let seed = '';
+  let run: ReturnType<typeof playBlockFitBot> | null = null;
+  for (let i = 1; i <= 30 && !run?.result?.targetReached; i++) run = playBlockFitBot(rules, (seed = `bf-test-${i}`));
+  assert.ok(run?.result?.targetReached, 'bot pređe prvi nivo');
+  // ↶ odmah poslije prvog komada, pa isti potez ponovo: ista partija, jedan booster u replayu
+  const i = run!.actions.findIndex((a) => a.type === 'place');
+  const place = run!.actions[i]!;
+  const actions = [...run!.actions.slice(0, i + 1), { type: 'useBooster', at: place.at, booster: 'undo' }, place, ...run!.actions.slice(i + 1)];
+  const me0 = (await call('GET', '/me', undefined, g.accessToken)).body;
+  const r = await call('POST', '/campaign/results', { game: 'blockfit', levelId: level.id, levelVersion: level.version, ruleSetId: base.id, rulesVersion: base.version, seed, actions }, g.accessToken);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.passed, true);
+  assert.equal(r.body.stars, campaignStars(level, campaignFacts('blockfit', run!.result!)), 'server izračunao iste zvjezdice');
+  const me1 = (await call('GET', '/me', undefined, g.accessToken)).body;
+  assert.equal(me1.wallet.boosters.undo, me0.wallet.boosters.undo - 1);
+  assert.equal(me1.wallet.boosters.hammer, me0.wallet.boosters.hammer);
 });
 
 test('admin kampanje: provjera pravila nivoa, nacrt → objava, novo poglavlje u /content', async () => {

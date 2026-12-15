@@ -19,7 +19,7 @@ import { SoloError, type SoloService } from './solo';
 export const TournamentInputSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]{3,40}$/),
   name: LocalizedTextSchema,
-  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider']),
+  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blockfit']),
   /** Peaks: način igre (nivoi iz skupa tog načina) */
   variant: PeaksVariantSchema.optional(),
   attempts: z.number().int().min(1).max(10),
@@ -152,7 +152,7 @@ export class TournamentService {
     let facts;
     try {
       facts = this.solo.replay(
-        { gameId: t.gameId as 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider', ruleSetId: t.ruleSetId, rulesVersion: t.rulesVersion, seed: s.seed, layoutId: s.layout?.id, layoutVersion: s.layout?.version, actions },
+        { gameId: t.gameId as 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blockfit', ruleSetId: t.ruleSetId, rulesVersion: t.rulesVersion, seed: s.seed, layoutId: s.layout?.id, layoutVersion: s.layout?.version, actions },
         s.layout,
         'tournament',
       );

@@ -43,6 +43,10 @@
     "coins": 10,
     "xp": 4
   },
+  "blockfitLines10": {
+    "coins": 8,
+    "xp": 3
+  },
   "dailyPlayed": {
     "coins": 40,
     "xp": 20
@@ -88,7 +92,9 @@
         "boosters": {
           "addTime": 0,
           "undo": 0,
-          "wildToPile": 0
+          "wildToPile": 0,
+          "hammer": 0,
+          "shuffle": 0
         }
       },
       "energyRefill": {
@@ -101,7 +107,9 @@
         "boosters": {
           "addTime": 0,
           "undo": 0,
-          "wildToPile": 0
+          "wildToPile": 0,
+          "hammer": 0,
+          "shuffle": 0
         }
       },
       "hints3": {
@@ -114,7 +122,9 @@
         "boosters": {
           "addTime": 0,
           "undo": 0,
-          "wildToPile": 0
+          "wildToPile": 0,
+          "hammer": 0,
+          "shuffle": 0
         }
       },
       "unlimited1h": {
@@ -127,7 +137,9 @@
         "boosters": {
           "addTime": 0,
           "undo": 0,
-          "wildToPile": 0
+          "wildToPile": 0,
+          "hammer": 0,
+          "shuffle": 0
         }
       },
       "nameChange": {
@@ -140,7 +152,9 @@
         "boosters": {
           "addTime": 0,
           "undo": 0,
-          "wildToPile": 0
+          "wildToPile": 0,
+          "hammer": 0,
+          "shuffle": 0
         }
       },
       "boostTime": {
@@ -153,7 +167,9 @@
         "boosters": {
           "addTime": 3,
           "undo": 0,
-          "wildToPile": 0
+          "wildToPile": 0,
+          "hammer": 0,
+          "shuffle": 0
         }
       },
       "boostUndo": {
@@ -166,7 +182,9 @@
         "boosters": {
           "addTime": 0,
           "undo": 3,
-          "wildToPile": 0
+          "wildToPile": 0,
+          "hammer": 0,
+          "shuffle": 0
         }
       },
       "boostWild": {
@@ -179,7 +197,39 @@
         "boosters": {
           "addTime": 0,
           "undo": 0,
-          "wildToPile": 3
+          "wildToPile": 3,
+          "hammer": 0,
+          "shuffle": 0
+        }
+      },
+      "boostHammer": {
+        "coins": 200,
+        "energy": 0,
+        "hints": 0,
+        "refill": false,
+        "unlimitedMinutes": 0,
+        "nameChanges": 0,
+        "boosters": {
+          "addTime": 0,
+          "undo": 0,
+          "wildToPile": 0,
+          "hammer": 3,
+          "shuffle": 0
+        }
+      },
+      "boostShuffle": {
+        "coins": 150,
+        "energy": 0,
+        "hints": 0,
+        "refill": false,
+        "unlimitedMinutes": 0,
+        "nameChanges": 0,
+        "boosters": {
+          "addTime": 0,
+          "undo": 0,
+          "wildToPile": 0,
+          "hammer": 0,
+          "shuffle": 3
         }
       }
     },

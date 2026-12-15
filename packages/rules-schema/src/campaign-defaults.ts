@@ -198,6 +198,56 @@ export const BLOCKS_STARTER_CAMPAIGN: Campaign = {
   ],
 };
 
+/**
+ * Slagalica (PLAN A17 faza 5): prvo poglavlje je samo čišćenje linija sa ograničenim brojem komada.
+ * Ostala poglavlja (kamen, led, zlato, ključ i lokot, bomba, finale) pravi generator (`pnpm gen:campaign`).
+ */
+export const BLOCKFIT_STARTER_CAMPAIGN: Campaign = {
+  id: 'blockfit-radionica',
+  game: 'blockfit',
+  // 2: vodič se zove Drvoslav (Admir 2026-12-15)
+  version: 2,
+  name: t('Majstorska radionica', 'The Master’s Workshop'),
+  guide: CAMPAIGN_GUIDES.blockfit,
+  chapters: [
+    {
+      id: 'radionica',
+      name: t('Radionica', 'The Workshop'),
+      starsToUnlock: 0,
+      intro: [
+        { text: t('Dobro došao u radionicu! Ja sam Drvoslav, majstor stolar. Ovdje se svaki komad slaže na svoje mjesto.', 'Welcome to the workshop! I’m Timber, the master carpenter. Here every piece goes in its place.') },
+        { text: t('Popuni red ili kolonu i ona nestane. Na svakom nivou imaš zadatak i ograničen broj komada.', 'Fill a row or a column and it disappears. Each level has a task and a limited number of pieces.'), show: 'bfLimit' },
+      ],
+      outro: [{ text: t('Ruke su ti spretne! Sljedeće: kamenolom, gdje tabla ne počinje prazna.', 'You have skilled hands! Next: the quarry, where the board doesn’t start empty.') }],
+      levels: (
+        [
+          [3, 0, 18],
+          [4, 0, 20],
+          [5, 0, 22],
+          [0, 150, 25],
+          [6, 0, 26],
+          [8, 0, 30],
+          [0, 250, 32],
+          [10, 0, 36],
+          [12, 0, 40],
+          [0, 400, 45],
+        ] as const
+      ).map(
+        ([lines, score, pieces], i): CampaignLevel => ({
+          id: `bf-radionica-${i + 1}`,
+          version: 1,
+          name: t(`Komad ${i + 1}`, `Piece ${i + 1}`),
+          rules: { target: { score, lines, obstacles: false }, limits: { pieces } },
+          ...(lines > 0 ? { win: [gte('lines', lines)] } : { win: [gte('score', score)] }),
+          goals: [gte('score', (lines || score / 25) * 25), gte('maxCombo', 2), { metric: 'placed', op: 'lte', value: Math.round(pieces * 0.8) }],
+          ...(i === 3 ? { story: [{ text: t('Sad brojim bodove! Više linija odjednom i čišćenje zaredom donose najviše.', 'Now I count points! Several lines at once and clears in a row bring the most.') }] } : {}),
+        }),
+      ),
+      reward: { coins: 150, xp: 80, hints: 2 },
+    },
+  ],
+};
+
 /** Ugrađene kampanje po igri (Peaks i Mahjong nastaju iz rasporeda: campaignFromLayouts). */
 export const STARTER_CAMPAIGNS = {
   freecell: FREECELL_STARTER_CAMPAIGN,
@@ -205,4 +255,5 @@ export const STARTER_CAMPAIGNS = {
   kockice: KOCKICE_STARTER_CAMPAIGN,
   spinyamb: SPINYAMB_STARTER_CAMPAIGN,
   blocks: BLOCKS_STARTER_CAMPAIGN,
+  blockfit: BLOCKFIT_STARTER_CAMPAIGN,
 } as const;

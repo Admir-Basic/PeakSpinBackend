@@ -14,9 +14,9 @@ import { boosterIncrement, currentRewardRules, walletOf, type Wallet } from './r
  * Vrste (`custom_data`): `energy` (+`ads.energyAmount` ⚡), `hints` (+1 💡), `coins2x` (udvostruči coinse zadnje solo / kampanjske
  * partije u 15 min; jednom po partiji).
  */
-export const AD_KINDS = ['energy', 'hints', 'coins2x', 'boostTime', 'boostUndo', 'boostWild'] as const;
+export const AD_KINDS = ['energy', 'hints', 'coins2x', 'boostTime', 'boostUndo', 'boostWild', 'boostHammer', 'boostShuffle'] as const;
 /** reklama za booster (PLAN A10): +1 izabrani booster; sve tri vrste dijele `ads.boostersPerDay` */
-const BOOST_AD: Partial<Record<AdKind, WalletBooster>> = { boostTime: 'addTime', boostUndo: 'undo', boostWild: 'wildToPile' };
+const BOOST_AD: Partial<Record<AdKind, WalletBooster>> = { boostTime: 'addTime', boostUndo: 'undo', boostWild: 'wildToPile', boostHammer: 'hammer', boostShuffle: 'shuffle' };
 export type AdKind = (typeof AD_KINDS)[number];
 
 type Tx = Prisma.TransactionClient;
@@ -86,7 +86,7 @@ export class AdService {
   private async usedToday(tx: Tx | Db, playerId: string, kind: AdKind) {
     const since = dayStart();
     if (kind === 'coins2x') return tx.rewardLedger.count({ where: { playerId, source: 'ad-double', createdAt: { gte: since } } });
-    if (BOOST_AD[kind]) return tx.rewardLedger.count({ where: { playerId, source: 'ad', reason: { in: ['ad:boostTime', 'ad:boostUndo', 'ad:boostWild'] }, createdAt: { gte: since } } });
+    if (BOOST_AD[kind]) return tx.rewardLedger.count({ where: { playerId, source: 'ad', reason: { in: ['ad:boostTime', 'ad:boostUndo', 'ad:boostWild', 'ad:boostHammer', 'ad:boostShuffle'] }, createdAt: { gte: since } } });
     return tx.rewardLedger.count({ where: { playerId, source: 'ad', reason: `ad:${kind}`, createdAt: { gte: since } } });
   }
 

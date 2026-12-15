@@ -11,6 +11,8 @@ import {
   KOCKICE_DEFAULT_RULES,
   BLOCKS_RACE_RULES,
   type BlocksRules,
+  BLOCKFIT_RACE_RULES,
+  type BlockFitRules,
   SPIDER_MULTIPLAYER_RULES,
   type FreeCellRules,
   type KockiceRules,
@@ -31,7 +33,7 @@ export interface ServerConfig {
   gamePort: number;
   httpPort: number;
   host: string;
-  rules: { peaks: PeaksRules; spinyamb: SpinYambRules; freecell: FreeCellRules; kockice: KockiceRules; spider: SpiderRules; blocks: BlocksRules };
+  rules: { peaks: PeaksRules; spinyamb: SpinYambRules; freecell: FreeCellRules; kockice: KockiceRules; spider: SpiderRules; blocks: BlocksRules; blockfit: BlockFitRules };
   rulesVersion: number;
   /** layouti za utrku (skup "quick") */
   layouts: PeaksLayout[];
@@ -142,7 +144,7 @@ export function defaultConfig(over: Partial<ServerConfig> = {}): ServerConfig {
     gamePort: Number(process.env.GAME_PORT ?? 2567),
     httpPort: Number(process.env.HTTP_PORT ?? 2568),
     host: process.env.HOST ?? '0.0.0.0',
-    rules: { peaks: PEAKS_DEFAULT_RULES, spinyamb: SPINYAMB_MULTIPLAYER_RULES, freecell: FREECELL_MULTIPLAYER_RULES, kockice: KOCKICE_DEFAULT_RULES, spider: SPIDER_MULTIPLAYER_RULES, blocks: BLOCKS_RACE_RULES },
+    rules: { peaks: PEAKS_DEFAULT_RULES, spinyamb: SPINYAMB_MULTIPLAYER_RULES, freecell: FREECELL_MULTIPLAYER_RULES, kockice: KOCKICE_DEFAULT_RULES, spider: SPIDER_MULTIPLAYER_RULES, blocks: BLOCKS_RACE_RULES, blockfit: BLOCKFIT_RACE_RULES },
     rulesVersion: 1,
     layouts: loadLayouts(),
     campaignSeed: loadCampaignSeed(),

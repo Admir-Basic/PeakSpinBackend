@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  BLOCKFIT_DEFAULT_RULES,
+  BlockFitRulesSchema,
   BLOCKS_DEFAULT_RULES,
   BlocksRulesSchema,
   CampaignSchema,
@@ -36,7 +38,7 @@ import {
 } from '../src/index';
 
 test('kampanje: ugrađene prolaze šemu, a pravila svakog nivoa prolaze šemu igre', () => {
-  const base = { freecell: [FREECELL_DEFAULT_RULES, FreeCellRulesSchema], spider: [SPIDER_DEFAULT_RULES, SpiderRulesSchema], kockice: [KOCKICE_DEFAULT_RULES, KockiceRulesSchema], spinyamb: [SPINYAMB_DEFAULT_RULES, SpinYambRulesSchema], blocks: [BLOCKS_DEFAULT_RULES, BlocksRulesSchema] } as const;
+  const base = { freecell: [FREECELL_DEFAULT_RULES, FreeCellRulesSchema], spider: [SPIDER_DEFAULT_RULES, SpiderRulesSchema], kockice: [KOCKICE_DEFAULT_RULES, KockiceRulesSchema], spinyamb: [SPINYAMB_DEFAULT_RULES, SpinYambRulesSchema], blocks: [BLOCKS_DEFAULT_RULES, BlocksRulesSchema], blockfit: [BLOCKFIT_DEFAULT_RULES, BlockFitRulesSchema] } as const;
   for (const [game, c] of Object.entries(STARTER_CAMPAIGNS)) {
     const p = CampaignSchema.safeParse(c);
     assert.ok(p.success, `${game}: ${JSON.stringify(!p.success && p.error.issues)}`);

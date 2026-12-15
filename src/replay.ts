@@ -1,3 +1,4 @@
+import { BlockFitEngine, type BlockFitResult } from '@peakspin/engine-blockfit';
 import { BlocksEngine, type BlocksResult } from '@peakspin/engine-blocks';
 import { FreeCellEngine, type FreeCellResult } from '@peakspin/engine-freecell';
 import { KockiceEngine, type KockiceResult } from '@peakspin/engine-kockice';
@@ -9,7 +10,7 @@ import type { GameId, PeaksLayout } from '@peakspin/rules-schema';
 /** Stream rolni u solo Spin Yambu (isto kao SpinYambSession u aplikaciji). */
 export const SOLO_STREAM = 'solo';
 
-export type AnyResult = PeaksResult | FreeCellResult | KockiceResult | SpiderResult | SpinYambResult | BlocksResult;
+export type AnyResult = PeaksResult | FreeCellResult | KockiceResult | SpiderResult | SpinYambResult | BlocksResult | BlockFitResult;
 
 export class ReplayError extends Error {
   constructor(
@@ -32,6 +33,7 @@ const ENGINES: Record<GameId, AnyEngine> = {
   spider: SpiderEngine as unknown as AnyEngine,
   spinyamb: SpinYambEngine as unknown as AnyEngine,
   blocks: BlocksEngine as unknown as AnyEngine,
+  blockfit: BlockFitEngine as unknown as AnyEngine,
 };
 
 /**

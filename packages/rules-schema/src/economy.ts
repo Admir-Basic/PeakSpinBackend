@@ -15,10 +15,10 @@ const count = (min: number, max: number, bs: string, en: string, help?: [string,
     .max(max)
     .meta(m(bs, en, { unit: 'count', ...(help ? { helpBs: help[0], helpEn: help[1] } : {}) }));
 
-const NO_BOOSTERS = { addTime: 0, undo: 0, wildToPile: 0 };
+const NO_BOOSTERS = { addTime: 0, undo: 0, wildToPile: 0, hammer: 0, shuffle: 0 };
 const boosterPack = (coins: number, b: Partial<typeof NO_BOOSTERS>) => ({ coins, energy: 0, hints: 0, refill: false, unlimitedMinutes: 0, nameChanges: 0, boosters: { ...NO_BOOSTERS, ...b } });
 /** paketi boostera za coinse (PLAN A10) */
-export const DEFAULT_SHOP_BOOSTERS = { boostTime: boosterPack(150, { addTime: 3 }), boostUndo: boosterPack(200, { undo: 3 }), boostWild: boosterPack(250, { wildToPile: 3 }) };
+export const DEFAULT_SHOP_BOOSTERS = { boostTime: boosterPack(150, { addTime: 3 }), boostUndo: boosterPack(200, { undo: 3 }), boostWild: boosterPack(250, { wildToPile: 3 }), boostHammer: boosterPack(200, { hammer: 3 }), boostShuffle: boosterPack(150, { shuffle: 3 }) };
 
 /** Stavka prodavnice; labele nose naziv stavke, jer dashboard ugniježđene objekte crta bez podnaslova. */
 const shopItem = (bs: string, en: string) =>
@@ -39,8 +39,11 @@ const shopItem = (bs: string, en: string) =>
           addTime: count(0, 99, `${bs}: daje ⏱ +vrijeme`, `${en}: gives ⏱ add time`),
           undo: count(0, 99, `${bs}: daje ↶ drugu šansu`, `${en}: gives ↶ second chance`),
           wildToPile: count(0, 99, `${bs}: daje 🃏 džoker`, `${en}: gives 🃏 joker`),
+          /** Slagalica (PLAN A17 faza 5); dodano poslije: default 0 */
+          hammer: count(0, 99, `${bs}: daje 🔨 čekić`, `${en}: gives 🔨 hammer`).default(0),
+          shuffle: count(0, 99, `${bs}: daje 🔄 nova tri`, `${en}: gives 🔄 new three`).default(0),
         })
-        .default({ addTime: 0, undo: 0, wildToPile: 0 }),
+        .default(NO_BOOSTERS),
     })
     .meta(m(bs, en));
 export const ShopCoinItemSchema = shopItem('Stavka prodavnice', 'Shop item');
@@ -176,7 +179,7 @@ export const DEFAULT_THEME_PRICES = { picture: 3000, ice: 4000, forge: 3500, spr
 export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, boostersPerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
 
 /** Stavke prodavnice za coinse (id je stabilan: aplikacija i server ga koriste). */
-export const SHOP_COIN_ITEM_IDS = ['energy1', 'energyRefill', 'hints3', 'unlimited1h', 'nameChange', 'boostTime', 'boostUndo', 'boostWild'] as const;
+export const SHOP_COIN_ITEM_IDS = ['energy1', 'energyRefill', 'hints3', 'unlimited1h', 'nameChange', 'boostTime', 'boostUndo', 'boostWild', 'boostHammer', 'boostShuffle'] as const;
 export type ShopCoinItemId = (typeof SHOP_COIN_ITEM_IDS)[number];
 
 export const EconomyRulesSchema = z
@@ -207,6 +210,9 @@ export const EconomyRulesSchema = z
         boostTime: shopItem('Prodavnica 3 × ⏱', 'Shop 3 × ⏱').default(DEFAULT_SHOP_BOOSTERS.boostTime),
         boostUndo: shopItem('Prodavnica 3 × ↶', 'Shop 3 × ↶').default(DEFAULT_SHOP_BOOSTERS.boostUndo),
         boostWild: shopItem('Prodavnica 3 × 🃏', 'Shop 3 × 🃏').default(DEFAULT_SHOP_BOOSTERS.boostWild),
+        /** Slagalica (PLAN A17 faza 5); dodano poslije: default za stara snimljena pravila */
+        boostHammer: shopItem('Prodavnica 3 × 🔨', 'Shop 3 × 🔨').default(DEFAULT_SHOP_BOOSTERS.boostHammer),
+        boostShuffle: shopItem('Prodavnica 3 × 🔄', 'Shop 3 × 🔄').default(DEFAULT_SHOP_BOOSTERS.boostShuffle),
       })
       .meta(m('Prodavnica za coinse', 'Coin shop')),
     /** PLAN A9.3: reklame (AdMob); nagradu za nagrađenu reklamu upisuje server (SSV) */

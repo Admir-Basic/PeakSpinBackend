@@ -66,7 +66,7 @@ pnpm lan:bot online KOD              # bot ulazi u online sobu (SERVER_URL=ws://
 pnpm lan:bot online quick spinyamb   # bot traži brzi meč
 ```
 
-- **Soba `race`** (`RaceRoom.ts`): `filterBy(['gameId', 'mode', 'variant'])`. Opcije su `{ gameId: 'peaks' | 'spinyamb' | 'freecell', mode: 'quick' | 'private', variant? }` (Peaks: `variant` = `mahjong` | `classic`). FreeCell utrka radi kao Peaks: svako igra svoje stanje istog seeda, napredak = karte u kućama / 52, `race.endMode` = `timer` | `firstSolve`. `PROTOCOL_VERSION = 13` (5: prepreke u rasporedu i nova pravila; 6: Kockice; 7: Spider; 8: glas na LAN-u; 9: postavke sobe; 10: zaključana soba; 11: serija partija i tema domaćina; 12: zabavni mod; 13: padajući blokovi i dvoboj). Spider utrka radi kao FreeCell (napredak = nizovi / 8, `race.endMode` timer | firstSolve). Kockice utrka radi kao FreeCell: svako igra svoje stanje istog seeda, napredak = upisani bodovi / cilj, `race.endMode` = `timer` | `firstTarget`.
+- **Soba `race`** (`RaceRoom.ts`): `filterBy(['gameId', 'mode', 'variant'])`. Opcije su `{ gameId: 'peaks' | 'spinyamb' | 'freecell', mode: 'quick' | 'private', variant? }` (Peaks: `variant` = `mahjong` | `classic`). FreeCell utrka radi kao Peaks: svako igra svoje stanje istog seeda, napredak = karte u kućama / 52, `race.endMode` = `timer` | `firstSolve`. `PROTOCOL_VERSION = 14` (5: prepreke u rasporedu i nova pravila; 6: Kockice; 7: Spider; 8: glas na LAN-u; 9: postavke sobe; 10: zaključana soba; 11: serija partija i tema domaćina; 12: zabavni mod; 13: padajući blokovi i dvoboj; 14: Slagalica). Spider utrka radi kao FreeCell (napredak = nizovi / 8, `race.endMode` timer | firstSolve). Kockice utrka radi kao FreeCell: svako igra svoje stanje istog seeda, napredak = upisani bodovi / cilj, `race.endMode` = `timer` | `firstTarget`.
   - `quick`: `joinOrCreate` spaja igrače. Kreće sama kad je soba puna, ili `quickStartMs` (10 s) poslije što ih je dovoljno.
   - `private`: `create` pa `joinById(KOD)`. **Kod sobe je `roomId`** (5 znakova). Pokreće je vlasnik (prvi igrač) porukom `{ t: 'start' }`. Ako ne može, dobije `startFailed`.
   - Kad meč počne, soba se zaključa. Pravila bira server (`config.ts`), nikad klijent.
@@ -156,6 +156,13 @@ pnpm lan:bot online quick spinyamb   # bot traži brzi meč
 - Primaoci: drugi povezani igrači čije stanje je `playing` (i odgovara `to`) i koji nisu dobili efekt u zadnjih `TEASE_RECIPIENT_GAP_MS` (2 s). Svaki dobije `{ t: 'teased', from, name, kind, pick? }`.
 - Brojači se nuliraju sa svakim `start` (i svakom partijom serije). Efekti nisu akcije: ne ulaze u stanje, replay ni provjeru rezultata.
 - Aplikacija: `sendTease` / `teaseEvents` / `MatchStore.teaseLeft` u `match.ts`, crtež u `components/race/Tease.tsx` (`TeaseBar` u `RankingOverlay` dok se čeka, `TeaseLayer` i `TeaseShake` u `App.tsx`; ništa ne hvata dodir).
+
+## Slagalica: utrka (protokol v14, 2026-12-15, PLAN A17)
+- `MatchSetup` `{ gameId: 'blockfit', rules: BlockFitRules, setup: {} }`. Pravila utrke `blockfit-race`: isti komadi za sve (seed), bez pomoći table (`pieces.assist: false`), 3 min. Postavke sobe: samo `timeSec` (1–10 min) i isti / svoj raspored; kraja "prvi" nema (`firstEnds` je uvijek false, lobi ne nudi red Kraj).
+- Klijent šalje svako postavljanje (`place`) i tick kad mu istekne vrijeme; domaćin tiče igrače koji to nisu sami poslali (`deadlineOf` = `timeLimitMs`). Ko ostane bez mjesta (`noMoves`) završi svoju partiju i čeka ostale sa svojim bodovima.
+- `progress`: `score`, `progress` = proteklo vrijeme / rok. Poredak: bodovi, pa linije (`detail`).
+- Dvoboj (2026-12-15, bez nove verzije protokola): postavka sobe `versus` = `versus.enabled`. Domaćin šalje događaj `attack{stones}` isto kao kod Blokova (`relayAttacks`, poruka `{ t: 'attack', from, lines }`, `lines` = broj kamena, najviše 40), a primalac ga upiše kao svoju akciju `stones{count}` (rng tok `versus`, pa replay ostaje deterministički).
+- Aplikacija: `BlockFitScreen` mode `race` (`BlockFitRace`), `OpponentsBar` iznad table, `useBottomRow` stavlja 👥 i mikrofon ispod ladice, ⚔️ Dvoboj u HUD-u i popupi za poslano / primljeno kamenje. LAN bot: `pnpm lan:bot host blockfit` (backend; dvoboj uključen, `BOT_VERSUS=0` ga gasi).
 
 ## Padajući blokovi: utrka i dvoboj (protokol v13, 2026-12-14, PLAN A16)
 - `MatchSetup` `{ gameId: 'blocks', rules: BlocksRules, setup: {} }`. Postavke sobe: `timeSec` (1–10 min), `firstEnds` = `race.endMode` `lastStanding` (kad igra još samo jedan, domaćin pošalje `raceEnd`), `versus` = `versus.enabled` (dvoboj, bira vlasnik privatne i LAN sobe).

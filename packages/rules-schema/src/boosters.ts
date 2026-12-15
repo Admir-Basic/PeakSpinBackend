@@ -5,8 +5,10 @@ import type { GameMode } from './common';
  * - addTime: +N s na satu (Spin Yamb: na satu runde)
  * - undo: druga šansa (vrati potez; Kockice: poništi pad; Spin Yamb: +1 vrtnja u potezu)
  * - wildToPile: džoker na odlagalište (samo TriPeaks, Golf i Piramida)
+ * - hammer: čekić, ukloni jednu kocku (samo Slagalica, PLAN A17 faza 5)
+ * - shuffle: nova tri komada (samo Slagalica)
  */
-export const WALLET_BOOSTERS = ['addTime', 'undo', 'wildToPile'] as const;
+export const WALLET_BOOSTERS = ['addTime', 'undo', 'wildToPile', 'hammer', 'shuffle'] as const;
 export type WalletBooster = (typeof WALLET_BOOSTERS)[number];
 
 /** Modovi u kojima boosteri rade: brza igra i kampanja (utrka, izazov i turnir su fer igra bez pomagala). */
@@ -22,14 +24,15 @@ export function withBoosters<R extends { boosters: { enabled: boolean; maxPerMat
 
 /** Potrošeni boosteri iz replaya (server ne vjeruje broju sa telefona). */
 export function countBoosters(actions: readonly { type: string; booster?: unknown }[]): Record<WalletBooster, number> {
-  const out: Record<WalletBooster, number> = { addTime: 0, undo: 0, wildToPile: 0 };
+  const out: Record<WalletBooster, number> = { addTime: 0, undo: 0, wildToPile: 0, hammer: 0, shuffle: 0 };
   for (const a of actions) if (a.type === 'useBooster' && typeof a.booster === 'string' && a.booster in out) out[a.booster as WalletBooster] += 1;
   return out;
 }
 
 export const boostersTotal = (b: Partial<Record<WalletBooster, number>>) => WALLET_BOOSTERS.reduce((n, k) => n + (b[k] ?? 0), 0);
 
-/** Koje boostere igra nudi (džoker samo Peaks bez Mahjonga). */
-export function boostersFor(game: 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb'): readonly WalletBooster[] {
-  return game === 'peaks' ? WALLET_BOOSTERS : ['addTime', 'undo'];
+/** Koje boostere igra nudi (džoker samo Peaks bez Mahjonga, čekić i nova tri samo Slagalica). */
+export function boostersFor(game: 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blockfit'): readonly WalletBooster[] {
+  if (game === 'blockfit') return ['undo', 'hammer', 'shuffle'];
+  return game === 'peaks' ? ['addTime', 'undo', 'wildToPile'] : ['addTime', 'undo'];
 }

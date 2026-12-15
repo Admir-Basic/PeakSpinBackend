@@ -50,7 +50,10 @@
               "campaignPerfect",
               "solved",
               "kockiceTarget",
-              "blocksLines"
+              "blocksLines",
+              "blockfitLines",
+              "blockfitCombo",
+              "blockfitPerfect"
             ],
             "title": "Metric",
             "label": {
@@ -81,7 +84,8 @@
               "freecell",
               "kockice",
               "spider",
-              "blocks"
+              "blocks",
+              "blockfit"
             ]
           },
           "target": {
@@ -227,7 +231,10 @@
               "campaignPerfect",
               "solved",
               "kockiceTarget",
-              "blocksLines"
+              "blocksLines",
+              "blockfitLines",
+              "blockfitCombo",
+              "blockfitPerfect"
             ],
             "title": "Metric",
             "label": {
@@ -258,7 +265,8 @@
               "freecell",
               "kockice",
               "spider",
-              "blocks"
+              "blocks",
+              "blockfit"
             ]
           },
           "target": {
@@ -413,7 +421,10 @@
             "campaignPerfect",
             "solved",
             "kockiceTarget",
-            "blocksLines"
+            "blocksLines",
+            "blockfitLines",
+            "blockfitCombo",
+            "blockfitPerfect"
           ],
           "title": "Metric",
           "label": {
@@ -444,7 +455,8 @@
             "freecell",
             "kockice",
             "spider",
-            "blocks"
+            "blocks",
+            "blockfit"
           ]
         },
         "target": {

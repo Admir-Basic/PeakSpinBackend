@@ -1,0 +1,4121 @@
+{
+  "id": "blockfit-radionica",
+  "game": "blockfit",
+  "version": 9,
+  "name": {
+    "bs": "Majstorska radionica",
+    "en": "The Master’s Workshop"
+  },
+  "guide": {
+    "id": "stolar",
+    "name": {
+      "bs": "Drvoslav",
+      "en": "Timber"
+    }
+  },
+  "chapters": [
+    {
+      "id": "radionica",
+      "name": {
+        "bs": "Radionica",
+        "en": "The Workshop"
+      },
+      "starsToUnlock": 0,
+      "intro": [
+        {
+          "text": {
+            "bs": "Dobro došao u radionicu! Ja sam Drvoslav, majstor stolar. Ovdje se svaki komad slaže na svoje mjesto.",
+            "en": "Welcome to the workshop! I’m Timber, the master carpenter. Here every piece goes in its place."
+          }
+        },
+        {
+          "text": {
+            "bs": "Popuni red ili kolonu i ona nestane. Na svakom nivou imaš zadatak i ograničen broj komada.",
+            "en": "Fill a row or a column and it disappears. Each level has a task and a limited number of pieces."
+          },
+          "show": "bfLimit"
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Ruke su ti spretne! Sljedeće: kamenolom, gdje tabla ne počinje prazna.",
+            "en": "You have skilled hands! Next: the quarry, where the board doesn’t start empty."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bf-radionica-1",
+          "version": 2,
+          "name": {
+            "bs": "Komad 1",
+            "en": "Piece 1"
+          },
+          "rules": {
+            "target": {
+              "score": 0,
+              "lines": 3,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 18
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            }
+          ]
+        },
+        {
+          "id": "bf-radionica-2",
+          "version": 2,
+          "name": {
+            "bs": "Komad 2",
+            "en": "Piece 2"
+          },
+          "rules": {
+            "target": {
+              "score": 0,
+              "lines": 4,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 20
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-radionica-3",
+          "version": 2,
+          "name": {
+            "bs": "Komad 3",
+            "en": "Piece 3"
+          },
+          "rules": {
+            "target": {
+              "score": 0,
+              "lines": 5,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 22
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 19
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-radionica-4",
+          "version": 2,
+          "name": {
+            "bs": "Komad 4",
+            "en": "Piece 4"
+          },
+          "rules": {
+            "target": {
+              "score": 150,
+              "lines": 0,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 19
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad brojim bodove! Više linija odjednom i čišćenje zaredom donose najviše.",
+                "en": "Now I count points! Several lines at once and clears in a row bring the most."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bf-radionica-5",
+          "version": 2,
+          "name": {
+            "bs": "Komad 5",
+            "en": "Piece 5"
+          },
+          "rules": {
+            "target": {
+              "score": 0,
+              "lines": 6,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 26
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 6
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 22
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-radionica-6",
+          "version": 2,
+          "name": {
+            "bs": "Komad 6",
+            "en": "Piece 6"
+          },
+          "rules": {
+            "target": {
+              "score": 0,
+              "lines": 8,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 30
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 25
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-radionica-7",
+          "version": 2,
+          "name": {
+            "bs": "Komad 7",
+            "en": "Piece 7"
+          },
+          "rules": {
+            "target": {
+              "score": 250,
+              "lines": 0,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 32
+            }
+          },
+          "win": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 250
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 27
+            }
+          ]
+        },
+        {
+          "id": "bf-radionica-8",
+          "version": 2,
+          "name": {
+            "bs": "Komad 8",
+            "en": "Piece 8"
+          },
+          "rules": {
+            "target": {
+              "score": 0,
+              "lines": 10,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 36
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 10
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 30
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-radionica-9",
+          "version": 2,
+          "name": {
+            "bs": "Komad 9",
+            "en": "Piece 9"
+          },
+          "rules": {
+            "target": {
+              "score": 0,
+              "lines": 12,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 40
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 12
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 34
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 250
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-radionica-10",
+          "version": 2,
+          "name": {
+            "bs": "Komad 10",
+            "en": "Piece 10"
+          },
+          "rules": {
+            "target": {
+              "score": 400,
+              "lines": 0,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 45
+            }
+          },
+          "win": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 400
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 13
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 40
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 150,
+        "xp": 80,
+        "hints": 2
+      }
+    },
+    {
+      "id": "kamenolom-slagalica",
+      "name": {
+        "bs": "Kamenolom",
+        "en": "The Quarry"
+      },
+      "starsToUnlock": 13,
+      "intro": [
+        {
+          "text": {
+            "bs": "U kamenolomu tabla ne počinje prazna: po njoj je razbacano kamenje.",
+            "en": "In the quarry the board doesn’t start empty: stones are scattered over it."
+          },
+          "show": "bfStone"
+        },
+        {
+          "text": {
+            "bs": "Kamen nije prepreka, samo zauzima mjesto. Popuni njegov red ili kolonu i nestane.",
+            "en": "Stone is not an obstacle, it only takes up space. Fill its row or column and it’s gone."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Kamen je očišćen! Ali u ledari iza kamenoloma sve se zaledilo.",
+            "en": "The stone is cleared! But in the icehouse beyond the quarry everything is frozen."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bf-kamen-1",
+          "version": 2,
+          "name": {
+            "bs": "Prvi kamen",
+            "en": "First Stone"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "#....#.#",
+                "........",
+                "........",
+                "........",
+                ".....#..",
+                ".....##.",
+                "........",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 3,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 17
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            }
+          ]
+        },
+        {
+          "id": "bf-kamen-2",
+          "version": 2,
+          "name": {
+            "bs": "Klesar",
+            "en": "Stonecutter"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".#......",
+                ".....#..",
+                "........",
+                ".#....#.",
+                "#..#....",
+                "#.#.....",
+                "..#.....",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 4,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 18
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-kamen-3",
+          "version": 2,
+          "name": {
+            "bs": "Kamena ploča",
+            "en": "Stone Slab"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "...#.#..",
+                "..#.....",
+                "..##...#",
+                "......#.",
+                "..#.#.#.",
+                "..#.....",
+                "........",
+                ".....#.."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 5,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 19
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-kamen-4",
+          "version": 2,
+          "name": {
+            "bs": "Usjek",
+            "en": "The Cut"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".#...###",
+                ".#.#...#",
+                "..#.....",
+                "#.......",
+                ".......#",
+                "........",
+                "...#.#..",
+                ".#....#."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 6,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 22
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 6
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 17
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-kamen-5",
+          "version": 2,
+          "name": {
+            "bs": "Duboki sloj",
+            "en": "Deep Layer"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "....#...",
+                "##.#....",
+                "..#..#..",
+                ".##.##..",
+                "#.#...#.",
+                "..#...#.",
+                "...#....",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 7,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 7
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 19
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-kamen-6",
+          "version": 2,
+          "name": {
+            "bs": "Teretna kola",
+            "en": "Cart Load"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "......#.",
+                "...###..",
+                ".......#",
+                "...#....",
+                "#.#..#..",
+                ".#.#....",
+                ".......#",
+                "...#.#.."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 8,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 29
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 22
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Isti kamen, a duži zadatak. Linija kroz kamen se čisti kao i svaka druga.",
+                "en": "Same stone, longer task. A line through stone clears like any other."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bf-kamen-7",
+          "version": 2,
+          "name": {
+            "bs": "Kran",
+            "en": "The Crane"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "..#.....",
+                "....#.##",
+                ".##...#.",
+                "#......#",
+                ".....###",
+                "#....#..",
+                "..#.....",
+                "....#..."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 9,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 30
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 9
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 25
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-kamen-8",
+          "version": 2,
+          "name": {
+            "bs": "Zid od kamena",
+            "en": "Stone Wall"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".#.#...#",
+                ".#......",
+                "....#...",
+                "..#.##..",
+                "..####..",
+                "#....##.",
+                ".....#..",
+                "..#...#."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 10,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 32
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 10
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 25
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-kamen-9",
+          "version": 2,
+          "name": {
+            "bs": "Mramor",
+            "en": "Marble"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "...#.#..",
+                ".#...#.#",
+                "#.#...#.",
+                "....#...",
+                ".##.#..#",
+                "#.....##",
+                "#...#...",
+                "....#.#."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 11,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 32
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 11
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 26
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-kamen-10",
+          "version": 3,
+          "name": {
+            "bs": "Majstor klesar",
+            "en": "Master Mason"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "#.##...#",
+                "#......#",
+                "....##..",
+                "....#..#",
+                "##.##..#",
+                "...#....",
+                "...#.##.",
+                ".#..#..#"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 12,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 32
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 2
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 12
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 25
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Kamena kiša: Poslije svakog 4. komada na tablu padne 2 kamena.",
+                "en": "Boss level! Stone rain: After every 4th piece, 2 stones fall onto the board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "xp": 100,
+        "hints": 2
+      }
+    },
+    {
+      "id": "ledara",
+      "name": {
+        "bs": "Ledara",
+        "en": "The Icehouse"
+      },
+      "starsToUnlock": 27,
+      "intro": [
+        {
+          "text": {
+            "bs": "Led je tvrdoglav: kad očistiš liniju kroz njega, led samo napukne i ostane na mjestu.",
+            "en": "Ice is stubborn: when you clear a line through it, the ice only cracks and stays in place."
+          },
+          "show": "bfIce"
+        },
+        {
+          "text": {
+            "bs": "Očisti liniju kroz napukao led još jednom i nestane. Ukloni sav led i nivo je pređen.",
+            "en": "Clear a line through the cracked ice once more and it’s gone. Remove all the ice and the level is won."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Ledara se otopila! Iza nje svjetluca nešto žuto...",
+            "en": "The icehouse has melted! Behind it something yellow glitters..."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bf-led-1",
+          "version": 2,
+          "name": {
+            "bs": "Inje",
+            "en": "Frost"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "...34...",
+                "........",
+                "........",
+                "........",
+                "........",
+                "6.I4....",
+                "........",
+                "I......."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 43
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 9
+            }
+          ]
+        },
+        {
+          "id": "bf-led-2",
+          "version": 2,
+          "name": {
+            "bs": "Ledenica",
+            "en": "Icicle"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".....6..",
+                "........",
+                "........",
+                "........",
+                ".1......",
+                ".4...I4I",
+                "......I.",
+                "..1....."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 47
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 13
+            }
+          ]
+        },
+        {
+          "id": "bf-led-3",
+          "version": 2,
+          "name": {
+            "bs": "Zaleđen potok",
+            "en": "Frozen Brook"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                "........",
+                "4.....2.",
+                "........",
+                ".....I3.",
+                "..7..6..",
+                "..I.7..I",
+                ".....I.."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 48
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 37
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-led-4",
+          "version": 2,
+          "name": {
+            "bs": "Santa",
+            "en": "Ice Floe"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "...2..5.",
+                "..I..6..",
+                ".......5",
+                "6...II..",
+                "........",
+                "......7.",
+                "..4..I3.",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 61
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "placed",
+              "op": "gte",
+              "value": 29
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-led-5",
+          "version": 2,
+          "name": {
+            "bs": "Ledeni zid",
+            "en": "Ice Wall"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".5.5...5",
+                "I.6.....",
+                ".......I",
+                "........",
+                "I.......",
+                ".26.....",
+                "I.1....3",
+                ".......I"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 65
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 49
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "bf-led-6",
+          "version": 2,
+          "name": {
+            "bs": "Kristal",
+            "en": "Crystal"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                "..I.I...",
+                "........",
+                "..I..#..",
+                "#.#..I..",
+                ".#....I.",
+                "....#...",
+                "...#...."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 56
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 40
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad je leda više, a između njega kamen. Čisti linije koje prolaze kroz led.",
+                "en": "Now there’s more ice, with stone in between. Clear the lines that run through ice."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bf-led-7",
+          "version": 2,
+          "name": {
+            "bs": "Mećava",
+            "en": "Blizzard"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "...#.#..",
+                "#.......",
+                "I...#..I",
+                "I.......",
+                "......I.",
+                ".I..#..I",
+                "....#...",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 61
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": "bf-led-8",
+          "version": 2,
+          "name": {
+            "bs": "Ledeni most",
+            "en": "Ice Bridge"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".3..II..",
+                ".....II.",
+                "........",
+                "........",
+                "....2...",
+                "..1.1I..",
+                "1.6.....",
+                ".....I.."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 54
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 12
+            }
+          ]
+        },
+        {
+          "id": "bf-led-9",
+          "version": 2,
+          "name": {
+            "bs": "Srce leda",
+            "en": "Heart of Ice"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "..##....",
+                "........",
+                "........",
+                "I.#II...",
+                ".II.....",
+                ".#..#.#.",
+                "..I.....",
+                ".......I"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 58
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 46
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-led-10",
+          "version": 3,
+          "name": {
+            "bs": "Ledena kraljica",
+            "en": "Ice Queen"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                ".I...3..",
+                ".4.7....",
+                "I...I...",
+                "..I.I...",
+                "5.......",
+                "....II..",
+                "I......."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 59
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 2
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Kamena kiša: Poslije svakog 4. komada na tablu padne 2 kamena.",
+                "en": "Boss level! Stone rain: After every 4th piece, 2 stones fall onto the board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 230,
+        "xp": 110,
+        "hints": 3
+      }
+    },
+    {
+      "id": "zlatna-zila",
+      "name": {
+        "bs": "Zlatna žila",
+        "en": "The Golden Vein"
+      },
+      "starsToUnlock": 40,
+      "intro": [
+        {
+          "text": {
+            "bs": "Zlatne kocke su prepreka koja se isplati: očisti liniju kroz zlato i dobiješ bonus bodove.",
+            "en": "Gold blocks are an obstacle worth having: clear a line through gold and you get bonus points."
+          },
+          "show": "bfGold"
+        },
+        {
+          "text": {
+            "bs": "Skupi svo zlato i nivo je pređen. Što manje komada potrošiš, to bolje.",
+            "en": "Collect all the gold and the level is won. The fewer pieces you use, the better."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Džepovi puni! Ali kovčeg sa alatom je pod lokotom.",
+            "en": "Pockets full! But the toolbox is under a lock."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bf-zlato-1",
+          "version": 2,
+          "name": {
+            "bs": "Grumen",
+            "en": "Nugget"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                "........",
+                "........",
+                "........",
+                "......6.",
+                ".G.7....",
+                "...7..4.",
+                "....G..."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 26
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 19
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-zlato-2",
+          "version": 2,
+          "name": {
+            "bs": "Žila",
+            "en": "The Vein"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                "...7....",
+                "........",
+                "........",
+                ".G.4....",
+                "...G....",
+                ".4...6..",
+                "...G65.."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 30
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 22
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 250
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-zlato-3",
+          "version": 2,
+          "name": {
+            "bs": "Kolica",
+            "en": "Mine Cart"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "..G.....",
+                "..2.....",
+                "........",
+                ".G1.....",
+                "3....4..",
+                "........",
+                ".....5..",
+                ".G..1.G."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 34
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 25
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 400
+            }
+          ]
+        },
+        {
+          "id": "bf-zlato-4",
+          "version": 2,
+          "name": {
+            "bs": "Okno",
+            "en": "The Shaft"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "....#...",
+                "....G.G.",
+                "#....#..",
+                "#.......",
+                "..#.G...",
+                "G#....##",
+                "..#..#..",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 26
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "placed",
+              "op": "gte",
+              "value": 19
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-zlato-5",
+          "version": 2,
+          "name": {
+            "bs": "Zlatna žila",
+            "en": "Golden Vein"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "......G.",
+                "1....3..",
+                "........",
+                "2G....G.",
+                "3.......",
+                "....G1G1",
+                "......5.",
+                "..7.75.."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 30
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": "bf-zlato-6",
+          "version": 2,
+          "name": {
+            "bs": "Rudar",
+            "en": "The Miner"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "...3....",
+                ".G...5..",
+                "........",
+                "I.......",
+                ".1.6...G",
+                "....2...",
+                "........",
+                "I..12.2."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 38
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 9
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno! Prije svakog komada pogledaj koja je prepreka najbliža.",
+                "en": "Now all together! Before every piece, look which obstacle is closest."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bf-zlato-7",
+          "version": 2,
+          "name": {
+            "bs": "Lampa",
+            "en": "Miner’s Lamp"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "......34",
+                "......7.",
+                "....G.7.",
+                "..7.....",
+                ".I...6.5",
+                "..I.1.GG",
+                "4.......",
+                "......4."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 47
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 12
+            }
+          ]
+        },
+        {
+          "id": "bf-zlato-8",
+          "version": 2,
+          "name": {
+            "bs": "Duboko okno",
+            "en": "Deep Shaft"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "..I#....",
+                ".G......",
+                "......#.",
+                "..#.#...",
+                ".I..G...",
+                "....#...",
+                "..G..##.",
+                ".#...I.."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 54
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 44
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 300
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-zlato-9",
+          "version": 2,
+          "name": {
+            "bs": "Riznica",
+            "en": "The Vault"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                "I.....G.",
+                "..I.1...",
+                "G....4..",
+                "........",
+                "...7.G..",
+                "5.G.4.I.",
+                "...3...."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 61
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 43
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-zlato-10",
+          "version": 3,
+          "name": {
+            "bs": "Zlatna dvorana",
+            "en": "Golden Hall"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "....##.G",
+                "#...I...",
+                ".##.I...",
+                "........",
+                "..G.....",
+                "........",
+                ".I....I.",
+                "G...#.G."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 50
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 2
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 250
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 37
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Kamena kiša: Poslije svakog 4. komada na tablu padne 2 kamena.",
+                "en": "Boss level! Stone rain: After every 4th piece, 2 stones fall onto the board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 260,
+        "xp": 120,
+        "hints": 3
+      }
+    },
+    {
+      "id": "kljucareva-radionica",
+      "name": {
+        "bs": "Ključareva radionica",
+        "en": "The Locksmith’s Shop"
+      },
+      "starsToUnlock": 54,
+      "intro": [
+        {
+          "text": {
+            "bs": "Lokot se ne može očistiti dok je ključ na tabli. Prvo očisti liniju kroz ključ.",
+            "en": "A lock can’t be cleared while the key is on the board. First clear a line through the key."
+          },
+          "show": "bfKey"
+        },
+        {
+          "text": {
+            "bs": "Kad nestane zadnji ključ, lokoti postanu obično kamenje. Ukloni sve i nivo je pređen.",
+            "en": "When the last key is gone, the locks turn into plain stone. Remove everything and the level is won."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Kovčeg je otvoren! U njemu... barut? Pažljivo sa ovim.",
+            "en": "The chest is open! Inside... gunpowder? Careful with this."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bf-kljuc-1",
+          "version": 2,
+          "name": {
+            "bs": "Brava",
+            "en": "The Latch"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                ".......6",
+                "........",
+                "........",
+                "....K...",
+                "1....5..",
+                ".......4",
+                ".......L"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 18
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            }
+          ]
+        },
+        {
+          "id": "bf-kljuc-2",
+          "version": 2,
+          "name": {
+            "bs": "Dvije brave",
+            "en": "Two Latches"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "...1....",
+                "........",
+                "........",
+                "........",
+                "........",
+                "...4..5.",
+                ".1.K.2..",
+                "L.....L."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 14
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-kljuc-3",
+          "version": 2,
+          "name": {
+            "bs": "Svežanj",
+            "en": "Key Ring"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "....L.L.",
+                "........",
+                ".....3.7",
+                "..5L....",
+                "K.62....",
+                ".....5..",
+                "........",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 25
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-kljuc-4",
+          "version": 2,
+          "name": {
+            "bs": "Dva ključa",
+            "en": "Two Keys"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                "....K...",
+                ".L....L.",
+                "2.2....1",
+                ".K......",
+                "..1....2",
+                "........",
+                "...36..6"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 32
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 13
+            }
+          ]
+        },
+        {
+          "id": "bf-kljuc-5",
+          "version": 2,
+          "name": {
+            "bs": "Kovčeg",
+            "en": "The Chest"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "#.#.....",
+                "...#...L",
+                "....#...",
+                "K...L...",
+                "......#.",
+                "......#.",
+                ".#...#..",
+                "..L...K."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 26
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "id": "bf-kljuc-6",
+          "version": 2,
+          "name": {
+            "bs": "Zaleđena brava",
+            "en": "Frozen Latch"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".LI.7...",
+                ".....I..",
+                ".....4.L",
+                ".1.....3",
+                ".......6",
+                "........",
+                "...K.2..",
+                "......21"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 42
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 13
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno! Prije svakog komada pogledaj koja je prepreka najbliža.",
+                "en": "Now all together! Before every piece, look which obstacle is closest."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bf-kljuc-7",
+          "version": 2,
+          "name": {
+            "bs": "Zlatni ključ",
+            "en": "Golden Key"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".....5L.",
+                "......6.",
+                "...5....",
+                "....6...",
+                "......4.",
+                "....L.G.",
+                "...1G.K4",
+                "2....42."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 22
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-kljuc-8",
+          "version": 2,
+          "name": {
+            "bs": "Tajna vrata",
+            "en": "Secret Door"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".L..I...",
+                "#.L#.#..",
+                "#.......",
+                "#..L..#.",
+                "...#....",
+                ".K...#..",
+                ".....K..",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 40
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 28
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-kljuc-9",
+          "version": 2,
+          "name": {
+            "bs": "Riznica pod ključem",
+            "en": "Locked Vault"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "4.L.....",
+                "......3.",
+                "..G...K.",
+                "........",
+                "....3..G",
+                "...L..I.",
+                "...1...3",
+                "...K..3."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 40
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 31
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "bf-kljuc-10",
+          "version": 3,
+          "name": {
+            "bs": "Majstor ključar",
+            "en": "Master Locksmith"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".L.5.G2.",
+                ".6....I.",
+                "......K6",
+                "........",
+                "........",
+                "...1....",
+                "L..L...3",
+                "...I.K.."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 40
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 2
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 17
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Kamena kiša: Poslije svakog 4. komada na tablu padne 2 kamena.",
+                "en": "Boss level! Stone rain: After every 4th piece, 2 stones fall onto the board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 280,
+        "xp": 130,
+        "hints": 3
+      }
+    },
+    {
+      "id": "barutana",
+      "name": {
+        "bs": "Barutana",
+        "en": "The Powder Room"
+      },
+      "starsToUnlock": 67,
+      "intro": [
+        {
+          "text": {
+            "bs": "Bomba broji komade. Svaki postavljen komad je jedan manje; na nuli nivo je izgubljen.",
+            "en": "A bomb counts pieces. Every piece you place is one less; at zero the level is lost."
+          },
+          "show": "bfBomb"
+        },
+        {
+          "text": {
+            "bs": "Očisti liniju kroz bombu i bomba je ugašena. Kad ih ima više, sve dijele isto odbrojavanje.",
+            "en": "Clear a line through the bomb and it’s defused. With several bombs, they share one countdown."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Barutana je sigurna! Ostao je još samo majstorski ispit.",
+            "en": "The powder room is safe! Only the master’s exam is left."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bf-bomba-1",
+          "version": 2,
+          "name": {
+            "bs": "Fitilj",
+            "en": "The Fuse"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".......5",
+                "......2.",
+                "......4.",
+                ".6......",
+                "........",
+                "....B...",
+                "........",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 17
+            },
+            "obstacles": {
+              "bombMoves": 18,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            }
+          ]
+        },
+        {
+          "id": "bf-bomba-2",
+          "version": 2,
+          "name": {
+            "bs": "Iskra",
+            "en": "The Spark"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                "..B....7",
+                "........",
+                "........",
+                "........",
+                "..7..2..",
+                "37......",
+                "7..6..3."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 22
+            },
+            "obstacles": {
+              "bombMoves": 23,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 15
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-bomba-3",
+          "version": 2,
+          "name": {
+            "bs": "Dva fitilja",
+            "en": "Two Fuses"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                "........",
+                ".....7..",
+                "B....6..",
+                ".....2..",
+                "........",
+                ".......2",
+                "..7.B.5."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 22
+            },
+            "obstacles": {
+              "bombMoves": 23,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "bf-bomba-4",
+          "version": 2,
+          "name": {
+            "bs": "Bure baruta",
+            "en": "Powder Keg"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "...#....",
+                "...#B.##",
+                "..#.#...",
+                "........",
+                "...#....",
+                "...B...#",
+                ".....##.",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 19
+            },
+            "obstacles": {
+              "bombMoves": 21,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 11
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-bomba-5",
+          "version": 2,
+          "name": {
+            "bs": "Kratak fitilj",
+            "en": "Short Fuse"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".......5",
+                "3....1..",
+                ".B57.6..",
+                ".......B",
+                "..7.....",
+                ".......6",
+                "..7.....",
+                ".3......"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 18
+            },
+            "obstacles": {
+              "bombMoves": 19,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-bomba-6",
+          "version": 2,
+          "name": {
+            "bs": "Zaleđeni barut",
+            "en": "Frozen Powder"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "....22B7",
+                "I....I..",
+                "4......4",
+                "........",
+                "..35....",
+                "........",
+                ".......5",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 40
+            },
+            "obstacles": {
+              "bombMoves": 15,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 28
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno! Prije svakog komada pogledaj koja je prepreka najbliža.",
+                "en": "Now all together! Before every piece, look which obstacle is closest."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bf-bomba-7",
+          "version": 2,
+          "name": {
+            "bs": "Zlatni fitilj",
+            "en": "Golden Fuse"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "..G.....",
+                "........",
+                ".2.4..4.",
+                "........",
+                ".I1....3",
+                "2.B....3",
+                "2.6.G.5.",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 40
+            },
+            "obstacles": {
+              "bombMoves": 13,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 22
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 350
+            }
+          ]
+        },
+        {
+          "id": "bf-bomba-8",
+          "version": 2,
+          "name": {
+            "bs": "Zaključana bomba",
+            "en": "Locked Bomb"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".1.....B",
+                "......3.",
+                "56.4....",
+                "7.....L.",
+                "........",
+                ".5......",
+                "......6.",
+                "43.K...."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 19
+            },
+            "obstacles": {
+              "bombMoves": 15,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "bf-bomba-9",
+          "version": 2,
+          "name": {
+            "bs": "Vatromet",
+            "en": "Fireworks"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "7.....2.",
+                ".6...4..",
+                "..3....7",
+                "........",
+                "....3G..",
+                ".B.I....",
+                "....6..B",
+                "....I..."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 47
+            },
+            "obstacles": {
+              "bombMoves": 39,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 23
+            }
+          ]
+        },
+        {
+          "id": "bf-bomba-10",
+          "version": 3,
+          "name": {
+            "bs": "Velika eksplozija",
+            "en": "The Big Bang"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "...G..#.",
+                "..##B...",
+                "I.......",
+                "........",
+                "#.#.....",
+                "........",
+                "..K....B",
+                "#.L....."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 37
+            },
+            "obstacles": {
+              "bombMoves": 27,
+              "goldPoints": 50
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 2
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 250
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 12
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Kamena kiša: Poslije svakog 4. komada na tablu padne 2 kamena.",
+                "en": "Boss level! Stone rain: After every 4th piece, 2 stones fall onto the board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 300,
+        "xp": 140,
+        "hints": 4
+      },
+      "theme": "fire"
+    },
+    {
+      "id": "majstorski-ispit",
+      "name": {
+        "bs": "Majstorski ispit",
+        "en": "The Master’s Exam"
+      },
+      "starsToUnlock": 81,
+      "intro": [
+        {
+          "text": {
+            "bs": "Majstorski ispit: sve što si naučio, na jednoj tabli. Polako i pametno.",
+            "en": "The master’s exam: everything you’ve learned, on one board. Slowly and wisely."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Položio si! Sad si pravi majstor slaganja. Radionica je tvoja.",
+            "en": "You passed! Now you’re a true master of fitting. The workshop is yours."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "bf-ispit-1",
+          "version": 2,
+          "name": {
+            "bs": "Prvi zadatak",
+            "en": "First Task"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "......#.",
+                "........",
+                "...I..##",
+                "......#.",
+                ".....G..",
+                "#...G...",
+                "#.#.....",
+                "......#I"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 43
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 300
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 27
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "bf-ispit-2",
+          "version": 2,
+          "name": {
+            "bs": "Hladno zlato",
+            "en": "Cold Gold"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "I...G..G",
+                "6.....I.",
+                "........",
+                "........",
+                "...7....",
+                ".....1..",
+                "1..G....",
+                ".4..1..I"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 7
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 31
+            }
+          ]
+        },
+        {
+          "id": "bf-ispit-3",
+          "version": 2,
+          "name": {
+            "bs": "Ključ u ledu",
+            "en": "Key in Ice"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "I..L.K.7",
+                "........",
+                "...7222.",
+                "....2...",
+                "......I.",
+                "..2...23",
+                "........",
+                "...LI.2."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 46
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 250
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 18
+            }
+          ]
+        },
+        {
+          "id": "bf-ispit-4",
+          "version": 2,
+          "name": {
+            "bs": "Tihi fitilj",
+            "en": "Quiet Fuse"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "....15..",
+                "3.....B5",
+                "...G4...",
+                ".....3..",
+                "......5.",
+                "....I...",
+                "....I7.G",
+                "..6.1..."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 40
+            },
+            "obstacles": {
+              "bombMoves": 21,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "placed",
+              "op": "gte",
+              "value": 24
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 11
+            }
+          ]
+        },
+        {
+          "id": "bf-ispit-5",
+          "version": 2,
+          "name": {
+            "bs": "Pola puta",
+            "en": "Halfway"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".##..#..",
+                "#.#..###",
+                "....###.",
+                ".#....#.",
+                "......##",
+                ".......#",
+                "###.....",
+                "..##.#.."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 14,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 41
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 14
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 32
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 300
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "bf-ispit-6",
+          "version": 2,
+          "name": {
+            "bs": "Sve brave",
+            "en": "All the Locks"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                "....G.L.",
+                ".5......",
+                "L.7.....",
+                ".....L.3",
+                "K24..5..",
+                "3....L..",
+                "1.K....."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 34
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 19
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 300
+            }
+          ]
+        },
+        {
+          "id": "bf-ispit-7",
+          "version": 2,
+          "name": {
+            "bs": "Ledena bomba",
+            "en": "Ice Bomb"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "B5..B...",
+                "2.......",
+                "5..4....",
+                "I2.I....",
+                "3.6.....",
+                ".......6",
+                "....I.5.",
+                "3I......"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 47
+            },
+            "obstacles": {
+              "bombMoves": 19,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 31
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "bf-ispit-8",
+          "version": 2,
+          "name": {
+            "bs": "Zlatna brava",
+            "en": "Golden Lock"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                "........",
+                "..#.....",
+                "......##",
+                "........",
+                "L.L..#.#",
+                ".K....G.",
+                "GG......",
+                "#......I"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 38
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 7
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 17
+            }
+          ]
+        },
+        {
+          "id": "bf-ispit-9",
+          "version": 2,
+          "name": {
+            "bs": "Pred kraj",
+            "en": "Almost There"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".I...K..",
+                ".6......",
+                "..L...6.",
+                "2..4.G..",
+                "B.L.....",
+                "......4.",
+                "..I.I...",
+                "..7....."
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 50
+            },
+            "obstacles": {
+              "bombMoves": 21,
+              "goldPoints": 50
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 11
+            }
+          ]
+        },
+        {
+          "id": "bf-ispit-10",
+          "version": 3,
+          "name": {
+            "bs": "Majstorsko djelo",
+            "en": "Masterpiece"
+          },
+          "rules": {
+            "start": {
+              "rows": [
+                ".B..G...",
+                ".K...G..",
+                "#.......",
+                "......K.",
+                ".IIL.L..",
+                "......#.",
+                "#.#....B",
+                "........"
+              ]
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "obstacles": true
+            },
+            "limits": {
+              "pieces": 43
+            },
+            "obstacles": {
+              "bombMoves": 28,
+              "goldPoints": 50
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 2
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 15
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Kamena kiša: Poslije svakog 4. komada na tablu padne 2 kamena.",
+                "en": "Boss level! Stone rain: After every 4th piece, 2 stones fall onto the board."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 400,
+        "xp": 200,
+        "hints": 5,
+        "theme": "night"
+      }
+    }
+  ]
+}

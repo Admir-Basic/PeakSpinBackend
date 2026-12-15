@@ -109,6 +109,21 @@
       "period": "weekly"
     },
     {
+      "id": "w-bf60",
+      "name": {
+        "bs": "Očisti 60 linija u Slagalici",
+        "en": "Clear 60 lines in Block Fit"
+      },
+      "metric": "blockfitLines",
+      "target": 60,
+      "reward": {
+        "coins": 150,
+        "xp": 60
+      },
+      "enabled": true,
+      "period": "weekly"
+    },
+    {
       "id": "w-race3",
       "name": {
         "bs": "Pobijedi u 3 online utrke",
@@ -309,6 +324,39 @@
       "icon": "🧱"
     },
     {
+      "id": "a-bf100",
+      "name": {
+        "bs": "Slagač: 100 linija u Slagalici",
+        "en": "Fitter: 100 lines in Block Fit"
+      },
+      "metric": "blockfitLines",
+      "target": 100,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🧩"
+    },
+    {
+      "id": "a-bfcombo5",
+      "name": {
+        "bs": "Lančanik: niz ×5 u Slagalici",
+        "en": "Chain maker: ×5 combo in Block Fit"
+      },
+      "metric": "blockfitCombo",
+      "param": 5,
+      "target": 1,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🔗"
+    },
+    {
       "id": "a-kk10",
       "name": {
         "bs": "Bacač: 10 ciljeva u Kockicama",
@@ -489,6 +537,38 @@
       "icon": "🏗️"
     },
     {
+      "id": "a-bf1000",
+      "name": {
+        "bs": "Majstor slaganja: 1.000 linija",
+        "en": "Fit master: 1,000 lines"
+      },
+      "metric": "blockfitLines",
+      "target": 1000,
+      "reward": {
+        "coins": 400,
+        "xp": 150
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🟧"
+    },
+    {
+      "id": "a-bfclean1",
+      "name": {
+        "bs": "Čista tabla: sve očišćeno u Slagalici",
+        "en": "Clean board: everything cleared in Block Fit"
+      },
+      "metric": "blockfitPerfect",
+      "target": 1,
+      "reward": {
+        "coins": 300,
+        "xp": 120
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🫧"
+    },
+    {
       "id": "a-kk50",
       "name": {
         "bs": "Majstor kocki: 50 ciljeva",
@@ -651,6 +731,55 @@
       "enabled": true,
       "tier": "gold",
       "icon": "🗼"
+    },
+    {
+      "id": "a-bf4000",
+      "name": {
+        "bs": "Tabla bez mrlje: 4.000 linija",
+        "en": "Spotless board: 4,000 lines"
+      },
+      "metric": "blockfitLines",
+      "target": 4000,
+      "reward": {
+        "coins": 1500,
+        "xp": 500
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🏆"
+    },
+    {
+      "id": "a-bfcombo10",
+      "name": {
+        "bs": "Neprekinut lanac: niz ×10",
+        "en": "Unbroken chain: ×10 combo"
+      },
+      "metric": "blockfitCombo",
+      "param": 10,
+      "target": 1,
+      "reward": {
+        "coins": 800,
+        "xp": 300
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "⛓️"
+    },
+    {
+      "id": "a-bfclean10",
+      "name": {
+        "bs": "Uredna radionica: 10 čistih tabli",
+        "en": "Tidy workshop: 10 clean boards"
+      },
+      "metric": "blockfitPerfect",
+      "target": 10,
+      "reward": {
+        "coins": 1200,
+        "xp": 400
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "✨"
     },
     {
       "id": "a-sp25",

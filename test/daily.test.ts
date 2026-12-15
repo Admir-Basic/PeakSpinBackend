@@ -1,7 +1,7 @@
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { playFreeCell, playKockice, playPeaks, playSpider } from '@peakspin/bots';
-import { DEFAULT_REWARD_RULES, FreeCellRulesSchema, KockiceRulesSchema, PeaksRulesSchema, SpiderRulesSchema } from '@peakspin/rules-schema';
+import { playBlockFitBot, playFreeCell, playKockice, playPeaks, playSpider } from '@peakspin/bots';
+import { BlockFitRulesSchema, DEFAULT_REWARD_RULES, FreeCellRulesSchema, KockiceRulesSchema, PeaksRulesSchema, SpiderRulesSchema } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { boardGame, dayKey } from '../src/daily';
 import { testDatabase } from './db';
@@ -35,6 +35,7 @@ test('boardGame: rang lista → igra i način', () => {
   assert.deepEqual(boardGame('peaks'), { gameId: 'peaks', variant: 'tripeaks' });
   assert.deepEqual(boardGame('peaks-mahjong'), { gameId: 'peaks', variant: 'mahjong' });
   assert.deepEqual(boardGame('freecell'), { gameId: 'freecell' });
+  assert.deepEqual(boardGame('blockfit'), { gameId: 'blockfit' });
 });
 
 test('dnevni izazov: isti seed i nivo za sve, jedan pokušaj, rang lista i nagrada', async () => {
@@ -51,7 +52,7 @@ test('dnevni izazov: isti seed i nivo za sve, jedan pokušaj, rang lista i nagra
 
   const ov = await call('GET', '/daily', undefined, a.accessToken);
   assert.equal(ov.body.items.find((i: any) => i.board === 'peaks').status, 'started');
-  assert.equal(ov.body.items.length, 8); // sve rang liste, i Kockice i Spider
+  assert.equal(ov.body.items.length, 9); // sve rang liste, i Kockice, Spider i Slagalica
 
   const rules = PeaksRulesSchema.parse(sa.body.ruleSet.rules);
   const runA = playPeaks(rules, sa.body.layout, sa.body.seed, { mistakeRate: 0 });
@@ -87,6 +88,26 @@ test('dnevni izazov Kockice: bot igra, replay verifikovan', async () => {
   const r = await call('POST', '/daily/results', { token: s.body.token, actions: run.actions }, g.accessToken);
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.equal(r.body.score, run.result.score);
+});
+
+test('dnevni izazov Slagalice: pravila brze igre bez boostera, bot igra, replay verifikovan', async () => {
+  const g = await guest();
+  const s = await call('POST', '/daily/start', { board: 'blockfit' }, g.accessToken);
+  assert.equal(s.status, 200, JSON.stringify(s.body));
+  assert.equal(s.body.gameId, 'blockfit');
+  const rules = BlockFitRulesSchema.parse(s.body.ruleSet.rules);
+  assert.equal(rules.boosters.enabled, false);
+  const run = playBlockFitBot(rules, s.body.seed, { maxMoves: 60, stepMs: 300 });
+  // bot ne mora napuniti tablu: odustajanje se isto šalje (pokušaj je potrošen)
+  const actions = run.result ? run.actions : [...run.actions, { type: 'forfeit', at: run.state.nowMs + 100 }];
+  const r = await call('POST', '/daily/results', { token: s.body.token, actions }, g.accessToken);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.score, run.state.score);
+  // useBooster u izazovu dana ne prolazi
+  const g2 = await guest();
+  const s2 = await call('POST', '/daily/start', { board: 'blockfit' }, g2.accessToken);
+  const cheat = [{ type: 'start', at: 0 }, { type: 'useBooster', at: 10, booster: 'shuffle' }, { type: 'forfeit', at: 20 }];
+  assert.equal((await call('POST', '/daily/results', { token: s2.body.token, actions: cheat }, g2.accessToken)).status, 422);
 });
 
 test('dnevni izazov Spider: bot igra, replay verifikovan', async () => {

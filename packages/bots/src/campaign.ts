@@ -1,5 +1,6 @@
 import { FreeCellEngine } from '@peakspin/engine-freecell';
-import type { BlocksRules, CampaignGoal, FreeCellRules, KockiceRules, PeaksLayout, PeaksRules, SpiderRules, SpinYambRules } from '@peakspin/rules-schema';
+import type { BlockFitRules, BlocksRules, CampaignGoal, FreeCellRules, KockiceRules, PeaksLayout, PeaksRules, SpiderRules, SpinYambRules } from '@peakspin/rules-schema';
+import { playBlockFitBot } from './blockfit';
 import { playBlocks } from './blocks';
 import { planFreeCell } from './freecell';
 import { playKockice } from './kockice';
@@ -357,5 +358,62 @@ export function suggestBlocksGoals(rules: BlocksRules, runs = 40, seedPrefix = '
     winRate,
     goals,
     summary: [`bot pobijedi u ${pct(winRate)} partija (${runs})`, `p50 komada: ${q(res.map((x) => x.pieces), 0.5)}, p50 redova: ${q(res.map((x) => x.lines), 0.5)}`],
+  };
+}
+
+/**
+ * Slagalica (PLAN A17 faza 5): uslov pobjede je cilj nivoa (`target`: bodovi, linije, prepreke), a ciljevi za
+ * zvjezdice su bodovi, malo komada (samo uz ispunjen cilj), niz, zlato i prazna tabla iz bot partija.
+ */
+export function suggestBlockFitGoals(rules: BlockFitRules, runs = 40, seedPrefix = 'cal-blockfit', opts: GoalMixOptions = {}): GoalSuggestion {
+  const res = Array.from({ length: runs }, (_, i) => playBlockFitBot(rules, `${seedPrefix}-${i}`, { maxMoves: 400 }).result).filter((x): x is NonNullable<typeof x> => !!x);
+  const won = res.filter((x) => x.targetReached);
+  const winRate = won.length / Math.max(1, runs);
+  const enough = won.length >= runs * 0.2;
+  const t = rules.target;
+  const makers: Record<string, Maker> = {
+    score: (p) => (t.score > 0 ? null : gte('score', down(q(res.map((x) => x.score), p), 50))),
+    pieces: (p) => {
+      if (!enough) return null;
+      const v = q(won.map((x) => x.placed), 1 - p);
+      return v > 3 ? lte('placed', v) : null;
+    },
+    combo: (p) => {
+      const v = q(res.map((x) => x.maxCombo), p);
+      return v >= 2 ? gte('maxCombo', v) : null;
+    },
+    lines: (p) => (t.lines > 0 ? null : gte('lines', Math.max(2, q(res.map((x) => x.lines), p)))),
+    gold: (p) => {
+      const v = q(res.map((x) => x.goldCollected), p);
+      return v >= 2 ? gte('goldCollected', v) : null;
+    },
+  };
+  const combos = [
+    ['score', 'pieces', 'combo'],
+    ['lines', 'combo', 'pieces'],
+    ['gold', 'score', 'pieces'],
+    ['score', 'combo', 'lines'],
+    ['pieces', 'score', 'combo'],
+    ['combo', 'pieces', 'score'],
+  ];
+  let goals = mix(makers, combos, opts);
+  for (let i = 1; i < goals.length; i++) {
+    const a = goals[i - 1]!;
+    const b = goals[i]!;
+    if (a.metric === b.metric && a.op === b.op && b.value <= a.value && a.op === 'gte') goals[i] = { ...b, value: a.value + (a.metric === 'score' ? 50 : 1) };
+  }
+  if (opts.twist === 'star' && !goals.some((g, i) => i !== 1 && g.metric === 'placed')) {
+    const many = Math.ceil(q(res.map((x) => x.placed), 0.5) * 1.1);
+    goals = withTwist(goals, gte('placed', Math.max(8, many)));
+  }
+  const win: CampaignGoal[] = [];
+  if (t.obstacles) win.push(lte('obstaclesLeft', 0));
+  if (t.lines > 0) win.push(gte('lines', t.lines));
+  if (t.score > 0) win.push(gte('score', t.score));
+  return {
+    ...(win.length ? { win } : {}),
+    winRate,
+    goals,
+    summary: [`bot pobijedi u ${pct(winRate)} partija (${runs})`, `p50 komada: ${q(res.map((x) => x.placed), 0.5)}, p50 linija: ${q(res.map((x) => x.lines), 0.5)}`],
   };
 }

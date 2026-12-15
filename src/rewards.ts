@@ -52,7 +52,7 @@ export interface RewardItem {
 
 /** Boosteri u novčaniku (PLAN A10). */
 export type WalletBoosters = Record<WalletBooster, number>;
-const BOOST_COLUMN = { addTime: 'boostAddTime', undo: 'boostUndo', wildToPile: 'boostWild' } as const;
+const BOOST_COLUMN = { addTime: 'boostAddTime', undo: 'boostUndo', wildToPile: 'boostWild', hammer: 'boostHammer', shuffle: 'boostShuffle' } as const;
 /** Prisma `increment` za kolone boostera (prazno kad nema ničega). */
 export function boosterIncrement(b: Partial<Record<WalletBooster, number>> | undefined, sign = 1): Record<string, { increment: number }> {
   const out: Record<string, { increment: number }> = {};
@@ -98,7 +98,7 @@ export const currentRewardRules = () => current;
 /** boosteri novog igrača (PLAN A10): `boostersStart` od svake vrste */
 export const startBoosters = () => {
   const n = current.boostersStart;
-  return { boostAddTime: n, boostUndo: n, boostWild: n };
+  return { boostAddTime: n, boostUndo: n, boostWild: n, boostHammer: n, boostShuffle: n };
 };
 
 /** probe tema iz baze ({ tema: kraj u ms }; PLAN A12.3) */
@@ -114,7 +114,7 @@ export function hasTheme(p: { themes: string[]; themeTrials?: unknown }, theme: 
 }
 
 export const walletOf = (
-  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean; nameChanges?: number; boostAddTime?: number; boostUndo?: number; boostWild?: number; themes?: string[]; theme?: string; themeTrials?: unknown },
+  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean; nameChanges?: number; boostAddTime?: number; boostUndo?: number; boostWild?: number; boostHammer?: number; boostShuffle?: number; themes?: string[]; theme?: string; themeTrials?: unknown },
   rules: RewardRules = current,
 ): Wallet => {
   const now = Date.now();
@@ -131,7 +131,7 @@ export const walletOf = (
     energyUnlimitedMs: until ? until - now : null,
     noAds: p.noAds ?? false,
     nameChanges: p.nameChanges ?? 1,
-    boosters: { addTime: p.boostAddTime ?? 0, undo: p.boostUndo ?? 0, wildToPile: p.boostWild ?? 0 },
+    boosters: { addTime: p.boostAddTime ?? 0, undo: p.boostUndo ?? 0, wildToPile: p.boostWild ?? 0, hammer: p.boostHammer ?? 0, shuffle: p.boostShuffle ?? 0 },
     themes: p.themes ?? [],
     // izabrana tema čija je proba istekla (a nije kupljena) crta se kao osnovna
     theme: p.theme && hasTheme({ themes: p.themes ?? [], themeTrials: p.themeTrials }, p.theme, now) ? p.theme : 'classic',
@@ -199,7 +199,7 @@ export class RewardService {
     let coins = items.reduce((n, i) => n + i.coins, 0);
     const xp = items.reduce((n, i) => n + i.xp, 0);
     const hints = items.reduce((n, i) => n + (i.hints ?? 0), 0);
-    const boosters: WalletBoosters = { addTime: 0, undo: 0, wildToPile: 0 };
+    const boosters: WalletBoosters = { addTime: 0, undo: 0, wildToPile: 0, hammer: 0, shuffle: 0 };
     for (const i of items) for (const k of Object.keys(boosters) as WalletBooster[]) boosters[k] += i.boosters?.[k] ?? 0;
     const hasBoosters = boostersTotal(boosters) > 0;
     const reasons = items.filter((i) => i.coins || i.xp || i.hints || (i.boosters && boostersTotal(i.boosters) > 0) || i.themes?.length).map((i) => i.reason);
@@ -260,8 +260,8 @@ export class RewardService {
     try {
       const player = await this.db.$transaction(async (tx) => {
         const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
-        const have: WalletBoosters = { addTime: p.boostAddTime, undo: p.boostUndo, wildToPile: p.boostWild };
-        const take: WalletBoosters = { addTime: 0, undo: 0, wildToPile: 0 };
+        const have: WalletBoosters = { addTime: p.boostAddTime, undo: p.boostUndo, wildToPile: p.boostWild, hammer: p.boostHammer, shuffle: p.boostShuffle };
+        const take: WalletBoosters = { addTime: 0, undo: 0, wildToPile: 0, hammer: 0, shuffle: 0 };
         for (const k of Object.keys(take) as WalletBooster[]) take[k] = Math.min(used[k] ?? 0, have[k]);
         const neg = Object.fromEntries(Object.entries(take).map(([k, v]) => [k, -v]));
         // manjak (telefon je imao boostere koje server još nije upisao) ostaje zabilježen u razlogu
@@ -277,7 +277,7 @@ export class RewardService {
   }
 
   /** Nagrade za završenu partiju (solo, kampanja). */
-  gameItems(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks', r: { cleared?: boolean; solved?: boolean; goalsReached?: number; targetReached?: boolean; difficulty?: 'easy' | 'medium' | 'hard'; lines?: number }): RewardItem[] {
+  gameItems(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit', r: { cleared?: boolean; solved?: boolean; goalsReached?: number; targetReached?: boolean; difficulty?: 'easy' | 'medium' | 'hard'; lines?: number }): RewardItem[] {
     const R = this.rules;
     const items: RewardItem[] = [{ ...R.soloFinished, reason: 'finished' }];
     if (gameId === 'peaks' && r.cleared) items.push({ ...R.peaksCleared, reason: 'cleared' });
@@ -288,6 +288,9 @@ export class RewardService {
     // Blokovi (PLAN A16 faza 5): za svakih 10 obrisanih redova
     const tens = gameId === 'blocks' ? Math.floor((r.lines ?? 0) / 10) : 0;
     if (tens > 0) items.push({ coins: R.blocksLines10.coins * tens, xp: R.blocksLines10.xp * tens, reason: `lines×${tens * 10}` });
+    // Slagalica (PLAN A17 faza 3): za svakih 10 očišćenih linija
+    const fitTens = gameId === 'blockfit' ? Math.floor((r.lines ?? 0) / 10) : 0;
+    if (fitTens > 0) items.push({ coins: R.blockfitLines10.coins * fitTens, xp: R.blockfitLines10.xp * fitTens, reason: `lines×${fitTens * 10}` });
     if (gameId === 'spinyamb' && r.goalsReached) items.push({ coins: R.spinGoalReached.coins * r.goalsReached, xp: R.spinGoalReached.xp * r.goalsReached, reason: `goals×${r.goalsReached}` });
     return items;
   }

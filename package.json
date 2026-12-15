@@ -31,6 +31,7 @@
     "@peakspin/engine-core": "workspace:*",
     "@peakspin/engine-freecell": "workspace:*",
     "@peakspin/engine-blocks": "workspace:*",
+    "@peakspin/engine-blockfit": "workspace:*",
     "@peakspin/engine-kockice": "workspace:*",
     "@peakspin/engine-peaks": "workspace:*",
     "@peakspin/engine-spider": "workspace:*",

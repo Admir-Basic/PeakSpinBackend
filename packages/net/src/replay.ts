@@ -3,6 +3,7 @@ import { FreeCellEngine } from '@peakspin/engine-freecell';
 import { BlocksEngine } from '@peakspin/engine-blocks';
 import { KockiceEngine } from '@peakspin/engine-kockice';
 import { SpiderEngine } from '@peakspin/engine-spider';
+import { BlockFitEngine } from '@peakspin/engine-blockfit';
 import { PeaksEngine } from '@peakspin/engine-peaks';
 import { SpinYambEngine } from '@peakspin/engine-spinyamb';
 import type { MatchSetup, WireAction } from '@peakspin/protocol';
@@ -34,7 +35,7 @@ export interface MatchInfo {
 
 export function buildReplay(info: MatchInfo, p: { playerId: string; actions: WireAction[]; claimedResult: unknown; seed?: string }): Replay<TimedAction, unknown> {
   const g = info.match.gameId;
-  const engine = g === 'peaks' ? PeaksEngine : g === 'freecell' ? FreeCellEngine : g === 'kockice' ? KockiceEngine : g === 'spider' ? SpiderEngine : g === 'blocks' ? BlocksEngine : SpinYambEngine;
+  const engine = g === 'peaks' ? PeaksEngine : g === 'freecell' ? FreeCellEngine : g === 'kockice' ? KockiceEngine : g === 'spider' ? SpiderEngine : g === 'blocks' ? BlocksEngine : g === 'blockfit' ? BlockFitEngine : SpinYambEngine;
   return {
     gameId: info.match.gameId,
     engineVersion: engine.engineVersion,
@@ -112,7 +113,9 @@ export function verifyMatch(info: MatchInfo, players: readonly { playerId: strin
               ? verifyReplay(SpiderEngine as never, replay as never, info.match.rules, same)
               : info.match.gameId === 'blocks'
                 ? verifyReplay(BlocksEngine as never, replay as never, info.match.rules, same)
-                : verifyReplay(SpinYambEngine as never, replay as never, info.match.rules, same);
+                : info.match.gameId === 'blockfit'
+                  ? verifyReplay(BlockFitEngine as never, replay as never, info.match.rules, same)
+                  : verifyReplay(SpinYambEngine as never, replay as never, info.match.rules, same);
     return { playerId: p.playerId, verdict: verdict as ReplayVerdict<unknown>, timing };
   });
 }

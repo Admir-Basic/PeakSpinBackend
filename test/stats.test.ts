@@ -155,7 +155,7 @@ test('partije: broje se jednom po otisku; pregled po igri i najaktivniji igrači
   const p = (await admin(`/stats/players/${g.id}`)).body;
   assert.equal(p.games.length, 2);
   assert.equal(p.recent[0].game, 'peaks-golf');
-  assert.equal(p.campaigns.length, 7);
+  assert.equal(p.campaigns.length, 8); // sve igre sa kampanjom, i Slagalica
   assert.ok(p.campaigns.every((c: any) => c.cleared === 0 && c.levels > 0));
 
   const search = (await admin(`/stats/players?q=guest${p.guestNumber}`)).body;

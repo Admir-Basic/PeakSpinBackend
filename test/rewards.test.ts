@@ -1,7 +1,7 @@
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { playBlocks, playFreeCell, playPeaks, playSpinYamb } from '@peakspin/bots';
-import { BLOCKS_DEFAULT_RULES, DEFAULT_REWARD_RULES, FREECELL_DEFAULT_RULES, PEAKS_DEFAULT_RULES, SPINYAMB_DEFAULT_RULES } from '@peakspin/rules-schema';
+import { playBlockFitBot, playBlocks, playFreeCell, playPeaks, playSpinYamb } from '@peakspin/bots';
+import { BLOCKFIT_DEFAULT_RULES, BLOCKS_DEFAULT_RULES, DEFAULT_REWARD_RULES, FREECELL_DEFAULT_RULES, PEAKS_DEFAULT_RULES, SPINYAMB_DEFAULT_RULES, withBoosters } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { periodStart } from '../src/rewards';
 import { testDatabase } from './db';
@@ -182,6 +182,33 @@ test('Blokovi (PLAN A16 faza 5): karta, replay, nagrada po 10 redova, rang lista
   assert.ok(board.rows.some((r: any) => r.playerId === g.player.id && r.score === run.result.score));
   const prog = await server.db.statCounter.findMany({ where: { playerId: g.player.id, periodKey: 'all' } });
   assert.ok(prog.some((p: any) => p.key.startsWith('blocksLines') && p.value === run.result.lines), JSON.stringify(prog));
+  // nedovršena partija se odbija
+  assert.equal((await call('POST', '/solo/results', { ...body, token: undefined, actions: run.actions.slice(0, -1) }, g.accessToken)).body.error, 'NOT_FINISHED');
+});
+
+test('Slagalica (PLAN A17 faza 3): karta, replay, nagrada po 10 linija, rang lista blockfit, misija linija', async () => {
+  const g = await guest();
+  const rs = content.rules.blockfit.quick;
+  // server igra brzu igru sa boosterima: bez mjesta, a booster bi pomogao = `stuck`, bot tada šalje `finish`.
+  // Seed je slučajan, pa nova karta dok bot ne očisti bar 10 linija (nagrada po 10).
+  let start: { token: string; seed: string } = { token: '', seed: '' };
+  let run: ReturnType<typeof playBlockFitBot> | undefined;
+  for (let i = 0; i < 6 && !(run?.result && run.result.lines >= 10); i++) {
+    start = (await call('POST', '/solo/start', { gameId: 'blockfit' }, g.accessToken)).body;
+    assert.ok(start.token && start.seed);
+    run = playBlockFitBot(withBoosters(BLOCKFIT_DEFAULT_RULES, 'quick'), start.seed, { stepMs: 900, maxMoves: 300 });
+  }
+  assert.ok(run?.result && run.result.lines >= 10, `bot očistio ${run?.result?.lines}`);
+  const body = { token: start.token, gameId: 'blockfit', ruleSetId: rs.id, rulesVersion: rs.version, seed: start.seed, actions: run.actions };
+  const res = await call('POST', '/solo/results', body, g.accessToken);
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  assert.equal(res.body.score, run.result.score);
+  assert.equal(res.body.leaderboard, true);
+  assert.ok(res.body.granted.reasons.includes(`lines×${Math.floor(run.result.lines / 10) * 10}`), JSON.stringify(res.body.granted));
+  const board = (await call('GET', '/leaderboard?game=blockfit&period=all')).body;
+  assert.ok(board.rows.some((r: any) => r.playerId === g.player.id && r.score === run.result!.score));
+  const prog = await server.db.statCounter.findMany({ where: { playerId: g.player.id, periodKey: 'all' } });
+  assert.ok(prog.some((p: any) => p.key.startsWith('blockfitLines') && p.value === run.result!.lines), JSON.stringify(prog));
   // nedovršena partija se odbija
   assert.equal((await call('POST', '/solo/results', { ...body, token: undefined, actions: run.actions.slice(0, -1) }, g.accessToken)).body.error, 'NOT_FINISHED');
 });
