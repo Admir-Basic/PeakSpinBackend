@@ -27,7 +27,7 @@ import {
   FREECELL_DEFAULT_RULES,
   FREECELL_MULTIPLAYER_RULES,
   FreeCellRuleSetSchema,
-  FreeCellRulesSchema, KOCKICE_DEFAULT_RULES, KockiceRulesSchema, KockiceRuleSetSchema, SPIDER_DEFAULT_RULES, SPIDER_MULTIPLAYER_RULES, SpiderRulesSchema, SpiderRuleSetSchema, CampaignSchema, BLOCKS_DEFAULT_RULES, BlocksRulesSchema } from '@peakspin/rules-schema';
+  FreeCellRulesSchema, KOCKICE_DEFAULT_RULES, KockiceRulesSchema, KockiceRuleSetSchema, SPIDER_DEFAULT_RULES, SPIDER_MULTIPLAYER_RULES, SpiderRulesSchema, SpiderRuleSetSchema, CampaignSchema, BLOCKS_DEFAULT_RULES, BlocksRulesSchema, LUDO_DEFAULT_RULES, LudoRulesSchema } from '@peakspin/rules-schema';
 
 // putanje ispod su relativne na folder packages/
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
@@ -45,6 +45,7 @@ write('docs/examples/kockice.rules.default.json', KockiceRulesSchema.parse(KOCKI
 write('docs/examples/spider.rules.default.json', SpiderRulesSchema.parse(SPIDER_DEFAULT_RULES));
 write('docs/examples/spider.rules.multiplayer.json', SpiderRulesSchema.parse(SPIDER_MULTIPLAYER_RULES));
 write('docs/examples/blocks.rules.default.json', BlocksRulesSchema.parse(BLOCKS_DEFAULT_RULES));
+write('docs/examples/ludo.rules.default.json', LudoRulesSchema.parse(LUDO_DEFAULT_RULES));
 
 const opts = { unrepresentable: 'any', io: 'input' } as const;
 write('docs/schema/peaks.rules.schema.json', z.toJSONSchema(PeaksRulesSchema, opts));
@@ -58,6 +59,7 @@ write('docs/schema/kockice.rules.schema.json', z.toJSONSchema(KockiceRulesSchema
 write('docs/schema/kockice.ruleset.schema.json', z.toJSONSchema(KockiceRuleSetSchema, opts));
 write('docs/schema/spider.rules.schema.json', z.toJSONSchema(SpiderRulesSchema, opts));
 write('docs/schema/spider.ruleset.schema.json', z.toJSONSchema(SpiderRuleSetSchema, opts));
+write('docs/schema/ludo.rules.schema.json', z.toJSONSchema(LudoRulesSchema, opts));
 write('docs/schema/blocks.rules.schema.json', z.toJSONSchema(BlocksRulesSchema, opts));
 
 write('docs/examples/rewards.default.json', RewardRulesSchema.parse(DEFAULT_REWARD_RULES));

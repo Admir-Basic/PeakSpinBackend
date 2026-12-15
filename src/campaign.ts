@@ -93,6 +93,7 @@ function missionFacts(engine: GameId, r: AnyResult): GameFacts {
   if (engine === 'kockice') return { gameId: 'kockice', score: x.score as number, targetReached: !!x.targetReached };
   if (engine === 'blocks') return { gameId: 'blocks', score: x.score as number, lines: x.lines as number };
   if (engine === 'blockfit') return { gameId: 'blockfit', score: x.score as number, lines: x.lines as number, maxStreak: x.maxCombo as number, perfectClears: x.perfectClears as number };
+  if (engine === 'ludo') return { gameId: 'ludo', score: 0 };
   return { gameId: engine, score: x.score as number, solved: !!x.solved };
 }
 

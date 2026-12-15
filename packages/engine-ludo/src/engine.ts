@@ -1,0 +1,382 @@
+import type { ActionResult } from '@peakspin/engine-core';
+import { createRng } from '@peakspin/rng';
+import type { LudoRules } from '@peakspin/rules-schema';
+import { absField, ludoBoard, type LudoBoard } from './board';
+import { IN_BASE, type LudoAction, type LudoEvent, type LudoRejectionCode, type LudoResult, type LudoSetup, type LudoState } from './types';
+
+type Result = ActionResult<LudoState, LudoEvent>;
+
+const reject = (state: LudoState, code: LudoRejectionCode, message: string = code): Result => ({ ok: false, state, error: { code, message } });
+
+export const boardOf = (s: Pick<LudoState, 'rules'>): LudoBoard => ludoBoard(s.rules.board.shape);
+
+/** Kocka: zavisi samo od seeda i rednog broja bacanja u partiji. */
+export function ludoDie(seed: string, rollCount: number): number {
+  return createRng(seed, 'ludo', rollCount).int(1, 6);
+}
+
+export function createLudo(rules: LudoRules, seed: string, setup: LudoSetup): LudoState {
+  const board = ludoBoard(rules.board.shape);
+  const colors = [...setup.colors];
+  const ok = colors.length >= 2 && colors.length <= board.colors && new Set(colors).size === colors.length && colors.every((c) => Number.isInteger(c) && c >= 0 && c < board.colors);
+  if (!ok) throw new Error(`neispravna mjesta: ${JSON.stringify(setup.colors)}`);
+  const n = colors.length;
+  return {
+    rules,
+    seed,
+    colors,
+    status: 'ready',
+    endReason: null,
+    nowMs: 0,
+    phaseStartMs: 0,
+    pieces: colors.map(() => Array.from({ length: rules.pieces.count }, () => IN_BASE)),
+    current: 0,
+    phase: 'roll',
+    dice: null,
+    rollCount: 0,
+    triesLeft: 1,
+    sixesInRow: 0,
+    finished: [],
+    resigned: colors.map(() => false),
+    stats: colors.map(() => ({ rolls: 0, sixes: 0, moves: 0, captures: 0, captured: 0 })),
+    turns: 0,
+  };
+}
+
+const draft = (s: LudoState): LudoState => ({
+  ...s,
+  pieces: s.pieces.map((p) => [...p]),
+  finished: [...s.finished],
+  resigned: [...s.resigned],
+  stats: s.stats.map((x) => ({ ...x })),
+});
+
+const exitValue = (r: LudoRules, d: number) => d === 6 || (r.start.exitOn === 'oneOrSix' && d === 1);
+const isDone = (s: LudoState, seat: number) => s.finished.includes(seat) || s.resigned[seat]!;
+
+/** sve figure su u kućici */
+export function seatHome(s: LudoState, seat: number): boolean {
+  const t = boardOf(s).track;
+  return s.pieces[seat]!.every((p) => p >= t);
+}
+
+/** Ko stoji na apsolutnom polju staze (mjesto i figura), ili null. */
+export function occupant(s: LudoState, field: number): { seat: number; piece: number } | null {
+  const b = boardOf(s);
+  for (let seat = 0; seat < s.pieces.length; seat++) {
+    const ps = s.pieces[seat]!;
+    for (let i = 0; i < ps.length; i++) {
+      const p = ps[i]!;
+      if (p >= 0 && p < b.track && absField(b, s.colors[seat]!, p) === field) return { seat, piece: i };
+    }
+  }
+  return null;
+}
+
+/**
+ * Gdje figura stiže za bacanje `d` (napredak), ili null kad potez nije moguć.
+ * Ne gleda obavezne poteze (izlazak, start, jedenje); to radi `ludoMoves`.
+ */
+export function ludoTarget(s: LudoState, seat: number, piece: number, d: number): number | null {
+  const b = boardOf(s);
+  const r = s.rules;
+  const own = s.pieces[seat]!;
+  const p = own[piece];
+  if (p === undefined) return null;
+  const ownAt = (q: number) => own.some((x, i) => i !== piece && x === q);
+  if (p === IN_BASE) {
+    if (!exitValue(r, d) || ownAt(0)) return null;
+    return landingOk(s, seat, 0) ? 0 : null;
+  }
+  const last = b.track + b.home - 1;
+  let to = p + d;
+  if (to > last) {
+    if (r.home.exactRoll) return null;
+    to = last;
+  }
+  if (to >= b.track) {
+    // u kućici: zauzeto mjesto se ne smije zauzeti, a bez preskakanja ni preći
+    const from = Math.max(p + 1, b.track);
+    if (!r.home.exactRoll && p + d > last) {
+      // veći broj staje na zadnje slobodno mjesto do kojeg se može doći
+      let best: number | null = null;
+      for (let q = from; q <= last; q++) {
+        if (ownAt(q)) {
+          if (!r.home.jumpInHome) break;
+          continue;
+        }
+        best = q;
+      }
+      return best !== null && best > p ? best : null;
+    }
+    if (ownAt(to)) return null;
+    if (!r.home.jumpInHome) for (let q = from; q < to; q++) if (ownAt(q)) return null;
+    return to;
+  }
+  if (ownAt(to)) return null;
+  return landingOk(s, seat, to) ? to : null;
+}
+
+/** tuđa figura na sigurnom startu se ne može pojesti, pa se tu ne može ni stati */
+function landingOk(s: LudoState, seat: number, p: number): boolean {
+  const b = boardOf(s);
+  const field = absField(b, s.colors[seat]!, p);
+  const occ = occupant(s, field);
+  if (!occ || occ.seat === seat) return true;
+  if (!s.rules.capture.safeStart) return true;
+  const victimP = s.pieces[occ.seat]![occ.piece]!;
+  return victimP !== 0;
+}
+
+/** da li potez jede tuđu figuru */
+export function ludoCaptures(s: LudoState, seat: number, to: number): { seat: number; piece: number } | null {
+  const b = boardOf(s);
+  if (to < 0 || to >= b.track) return null;
+  const occ = occupant(s, absField(b, s.colors[seat]!, to));
+  return occ && occ.seat !== seat ? occ : null;
+}
+
+/** Dozvoljene figure za bacanje `d` (sa obaveznim potezima iz pravila). */
+export function ludoMoves(s: LudoState, seat: number, d: number): number[] {
+  const r = s.rules;
+  const own = s.pieces[seat]!;
+  const all: { piece: number; to: number }[] = [];
+  own.forEach((_, i) => {
+    const to = ludoTarget(s, seat, i, d);
+    if (to !== null) all.push({ piece: i, to });
+  });
+  if (all.length === 0) return [];
+  let list = all;
+  const inBase = own.some((p) => p === IN_BASE);
+  const exits = list.filter((m) => own[m.piece] === IN_BASE);
+  if (r.start.mustExit && exits.length > 0) list = exits;
+  else if (r.start.mustClearStart && inBase) {
+    const fromStart = list.filter((m) => own[m.piece] === 0);
+    if (fromStart.length > 0) list = fromStart;
+  }
+  if (r.capture.mustCapture) {
+    const caps = all.filter((m) => ludoCaptures(s, seat, m.to));
+    if (caps.length > 0) {
+      const both = caps.filter((m) => list.includes(m));
+      list = both.length > 0 ? both : caps;
+    }
+  }
+  return list.map((m) => m.piece);
+}
+
+/** Igrač nema figuru koja bi se ikad mogla pomjeriti malim brojem: sve su u kolibi ili složene na kraju kućice. */
+function stuck(s: LudoState, seat: number): boolean {
+  const b = boardOf(s);
+  const own = s.pieces[seat]!;
+  if (own.some((p) => p >= 0 && p < b.track)) return false;
+  // figure u kućici moraju biti zbijene na kraju (ne mogu se pomjeriti)
+  const home = own.filter((p) => p >= b.track).sort((a, c) => c - a);
+  return home.every((p, i) => p === b.track + b.home - 1 - i);
+}
+
+const triesFor = (s: LudoState, seat: number) => (s.rules.start.threeTries && stuck(s, seat) ? 3 : 1);
+
+/** Zadani potez (sat poteza istekao): jedenje, pa izlazak, pa figura koja je najdalje. */
+export function defaultMove(s: LudoState, seat: number, d: number): number | null {
+  const moves = ludoMoves(s, seat, d);
+  if (moves.length === 0) return null;
+  const score = (i: number) => {
+    const to = ludoTarget(s, seat, i, d)!;
+    const p = s.pieces[seat]![i]!;
+    return (ludoCaptures(s, seat, to) ? 1000 : 0) + (p === IN_BASE ? 500 : 0) + p;
+  };
+  return [...moves].sort((a, c) => score(c) - score(a) || a - c)[0]!;
+}
+
+export function ludoLegalActions(s: LudoState): LudoAction[] {
+  if (s.status === 'ready') return [{ type: 'start', at: 0 }];
+  if (s.status !== 'playing') return [];
+  const seat = s.current;
+  if (s.phase === 'roll') return [{ type: 'roll', at: s.nowMs, seat }];
+  return ludoMoves(s, seat, s.dice!).map((piece) => ({ type: 'move', at: s.nowMs, seat, piece }));
+}
+
+/** progres za poredak onih koji nisu završili: figure u kućici i pređena polja */
+function progress(s: LudoState, seat: number): number {
+  return s.pieces[seat]!.reduce((a, p) => a + (p + 1), 0);
+}
+
+export function buildLudoResult(s: LudoState): LudoResult | null {
+  if (s.status !== 'ended' || !s.endReason) return null;
+  const n = s.colors.length;
+  const rest = Array.from({ length: n }, (_, i) => i).filter((i) => !s.finished.includes(i));
+  rest.sort((a, c) => Number(s.resigned[a]) - Number(s.resigned[c]) || progress(s, c) - progress(s, a) || a - c);
+  const order = [...s.finished, ...rest];
+  const places = Array.from({ length: n }, (_, i) => order.indexOf(i) + 1);
+  const b = boardOf(s);
+  return {
+    order,
+    places,
+    winner: order[0]!,
+    endReason: s.endReason,
+    durationMs: s.nowMs,
+    turns: s.turns,
+    rolls: s.rollCount,
+    stats: s.stats.map((x) => ({ ...x })),
+    home: s.pieces.map((ps) => ps.filter((p) => p >= b.track).length),
+  };
+}
+
+/** Kraj kad ostane najviše jedan igrač koji igra (ili prvi završi, firstFinish). */
+function checkEnd(s: LudoState, events: LudoEvent[]): boolean {
+  const active = s.colors.map((_, i) => i).filter((i) => !isDone(s, i));
+  const anyResigned = s.resigned.some(Boolean);
+  if ((s.rules.end.mode === 'firstFinish' && s.finished.length > 0) || active.length <= 1) {
+    s.status = 'ended';
+    s.endReason = s.finished.length > 0 || !anyResigned ? 'finished' : 'resigned';
+    s.phase = 'roll';
+    s.dice = null;
+    events.push({ type: 'ended', reason: s.endReason });
+    return true;
+  }
+  return false;
+}
+
+function nextTurn(s: LudoState, at: number, events: LudoEvent[]) {
+  const n = s.colors.length;
+  let seat = s.current;
+  for (let k = 0; k < n; k++) {
+    seat = (seat + 1) % n;
+    if (!isDone(s, seat)) break;
+  }
+  s.current = seat;
+  s.phase = 'roll';
+  s.dice = null;
+  s.sixesInRow = 0;
+  s.triesLeft = triesFor(s, seat);
+  s.phaseStartMs = at;
+  s.turns += 1;
+  events.push({ type: 'turn', seat });
+}
+
+function doRoll(s: LudoState, at: number, events: LudoEvent[]) {
+  const seat = s.current;
+  const value = ludoDie(s.seed, s.rollCount);
+  s.rollCount += 1;
+  s.stats[seat]!.rolls += 1;
+  if (value === 6) {
+    s.stats[seat]!.sixes += 1;
+    s.sixesInRow += 1;
+  }
+  events.push({ type: 'rolled', seat, value, rollCount: s.rollCount });
+  const moves = ludoMoves(s, seat, value);
+  if (moves.length > 0) {
+    s.phase = 'move';
+    s.dice = value;
+    s.phaseStartMs = at;
+    return;
+  }
+  s.triesLeft -= 1;
+  const sixAgain = value === 6 && s.rules.dice.sixAgain && s.sixesInRow < s.rules.dice.sixLimit;
+  const again = s.triesLeft > 0 || sixAgain;
+  events.push({ type: 'noMove', seat, value, again });
+  if (again) {
+    if (sixAgain) s.triesLeft = Math.max(s.triesLeft, 1);
+    s.dice = value;
+    s.phaseStartMs = at;
+    return;
+  }
+  nextTurn(s, at, events);
+}
+
+function doMove(s: LudoState, piece: number, at: number, events: LudoEvent[]) {
+  const seat = s.current;
+  const b = boardOf(s);
+  const d = s.dice!;
+  const from = s.pieces[seat]![piece]!;
+  const to = ludoTarget(s, seat, piece, d)!;
+  const victim = ludoCaptures(s, seat, to);
+  const path: number[] = [];
+  if (from === IN_BASE) path.push(0);
+  else for (let q = from + 1; q <= to; q++) path.push(q);
+  s.pieces[seat]![piece] = to;
+  s.stats[seat]!.moves += 1;
+  events.push({ type: 'moved', seat, piece, from, to, path });
+  if (from === IN_BASE) events.push({ type: 'entered', seat, piece });
+  if (victim) {
+    s.pieces[victim.seat]![victim.piece] = IN_BASE;
+    s.stats[seat]!.captures += 1;
+    s.stats[victim.seat]!.captured += 1;
+    events.push({ type: 'captured', seat, piece, victimSeat: victim.seat, victimPiece: victim.piece, field: absField(b, s.colors[seat]!, to) });
+  }
+  if (to >= b.track && from < b.track) events.push({ type: 'homed', seat, piece, spot: to - b.track });
+  if (seatHome(s, seat) && !s.finished.includes(seat)) {
+    s.finished.push(seat);
+    events.push({ type: 'seatFinished', seat, place: s.finished.length });
+    if (checkEnd(s, events)) return;
+    nextTurn(s, at, events);
+    return;
+  }
+  if (d === 6 && s.rules.dice.sixAgain && s.sixesInRow < s.rules.dice.sixLimit) {
+    s.phase = 'roll';
+    s.dice = null;
+    s.triesLeft = 1;
+    s.phaseStartMs = at;
+    events.push({ type: 'rollAgain', seat });
+    return;
+  }
+  nextTurn(s, at, events);
+}
+
+export function applyLudoAction(state: LudoState, action: LudoAction): Result {
+  if (action.type === 'start') {
+    if (state.status !== 'ready') return reject(state, 'ALREADY_STARTED');
+    const s = draft(state);
+    s.status = 'playing';
+    s.nowMs = 0;
+    s.phaseStartMs = 0;
+    s.triesLeft = triesFor(s, 0);
+    s.turns = 1;
+    return { ok: true, state: s, events: [{ type: 'started' }, { type: 'turn', seat: 0 }] };
+  }
+  if (state.status === 'ready') return reject(state, 'NOT_STARTED');
+  if (state.status === 'ended') return reject(state, 'ENDED');
+  if (action.at < state.nowMs) return reject(state, 'TIME_ORDER');
+  if (!Number.isInteger(action.seat) || action.seat < 0 || action.seat >= state.colors.length) return reject(state, 'BAD_SEAT');
+
+  if (action.type === 'resign') {
+    if (isDone(state, action.seat)) return reject(state, 'BAD_SEAT');
+    const s = draft(state);
+    s.nowMs = action.at;
+    s.resigned[action.seat] = true;
+    s.pieces[action.seat] = s.pieces[action.seat]!.map(() => IN_BASE);
+    const events: LudoEvent[] = [{ type: 'resigned', seat: action.seat }];
+    if (checkEnd(s, events)) return { ok: true, state: s, events };
+    if (s.current === action.seat) nextTurn(s, action.at, events);
+    return { ok: true, state: s, events };
+  }
+
+  if (action.seat !== state.current) return reject(state, 'NOT_YOUR_TURN');
+  const s = draft(state);
+  s.nowMs = action.at;
+  const events: LudoEvent[] = [];
+
+  switch (action.type) {
+    case 'roll':
+      if (state.phase !== 'roll') return reject(state, 'WRONG_PHASE');
+      doRoll(s, action.at, events);
+      break;
+    case 'move': {
+      if (state.phase !== 'move') return reject(state, 'WRONG_PHASE');
+      if (!Number.isInteger(action.piece) || action.piece < 0 || action.piece >= state.pieces[action.seat]!.length) return reject(state, 'BAD_PIECE');
+      if (!ludoMoves(state, action.seat, state.dice!).includes(action.piece)) return reject(state, 'ILLEGAL_MOVE');
+      doMove(s, action.piece, action.at, events);
+      break;
+    }
+    case 'timeout': {
+      const limit = state.rules.turn.timeSec * 1000;
+      if (limit <= 0) return reject(state, 'NO_TIMER');
+      if (action.at < state.phaseStartMs + limit) return reject(state, 'TOO_EARLY');
+      events.push({ type: 'timedOut', seat: action.seat, phase: state.phase });
+      if (state.phase === 'roll') doRoll(s, action.at, events);
+      else doMove(s, defaultMove(state, action.seat, state.dice!)!, action.at, events);
+      break;
+    }
+  }
+  return { ok: true, state: s, events };
+}

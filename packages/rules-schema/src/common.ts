@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { m } from './meta';
 
-export const GameIdSchema = z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit']);
+export const GameIdSchema = z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo']);
 export type GameId = z.infer<typeof GameIdSchema>;
 
 /**
@@ -25,6 +25,8 @@ export const GAME_MODES: Record<GameId, readonly GameMode[]> = {
   blocks: ['quick', 'race'],
   /** Slagalica (PLAN A17): solo sa rang listom i utrka; kampanja faza 5 */
   blockfit: ['quick', 'race'],
+  /** Ne ljuti se (PLAN A16.8): solo protiv botova i soba na poteze (online, LAN); rang liste faza 5 */
+  ludo: ['quick', 'race'],
 };
 
 /** Modovi u kojima se dijele globalne nagrade i rejting: samo uz serversku validaciju. */

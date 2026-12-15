@@ -366,6 +366,20 @@ Paket `engine-freecell`, `gameId: 'freecell'`, `FREECELL_ENGINE_VERSION = 1`. Se
 - **Događaji**: `started`, `trayDealt{tray, refill}`, `placed{slot, x, y, color, cells}`, `cleared{rows, cols, cells, points}`, `combo{combo}`, `perfectClear{points}`, `attack{stones}`, `stonesReceived{cells}`, `iceCracked{cells}`, `goldCollected{cells, points}`, `keyCollected{cells}`, `unlocked{cells}`, `bombTick{left}`, `bombDefused`, `bombExploded`, `stonesDropped{cells}`, `stuck`, `boosterUsed{booster, cells?}`, `ended{reason}`.
 - **Kraj**: `noMoves` (nijedan komad iz ladice ne staje; Zen umjesto toga dijeli nova tri, `refills`), `target`, `outOfPieces`, `exploded`, `timeUp`, `forfeit`, `raceEnded`. Rezultat ima i `targetReached`, `goldCollected`, `obstaclesLeft` (metrike kampanje). `previewClear(board, size, shape, x, y)` daje redove i kolone koje bi potez očistio (prikaz u aplikaciji).
 
+## 7f. Ne ljuti se čovječe: stanje, akcije, događaji (PLAN A16.4, A16.8)
+
+Paket `@peakspin/engine-ludo` (`gameId: 'ludo'`, `LUDO_ENGINE_VERSION = 1`). Prva igra **na poteze**: jedno stanje drži sve igrače.
+
+- Setup: `{ colors: number[] }` = boja svakog mjesta (0 zelena, 1 ljubičasta, 2 žuta, 3 plava), 2–4 mjesta, npr. `[0, 2]` za dva igrača.
+- Tabla: `ludoBoard(shape)` daje opšti opis (`track` polja u krug, `starts` po boji, `home` mjesta u kućici); plus = 40 / [0, 10, 20, 30] / 4. Položaj figure je napredak od svog starta: `-1` (`IN_BASE`) koliba, `0..track-1` staza, `track..track+home-1` kućica. `absField(board, color, p)` = apsolutno polje. Novi oblik table = novi unos u `BOARDS`.
+- Kocka: `ludoDie(seed, rollCount)` (rng po rednom broju bacanja u partiji). U sobi seed drži domaćin u tajnosti do kraja partije.
+- Akcije (sve sa `at` i `seat`): `start`, `roll`, `move { piece }`, `timeout` (sat poteza `turn.timeSec` istekao od `phaseStartMs`: baci ili `defaultMove`: jedenje, izlazak, najdalja figura), `resign` (figure u kolibu, mjesto se preskače, zadnje u poretku).
+- Faze: `roll` → (ima poteza) `move` → sljedeći igrač ili `rollAgain` (šestica, do `dice.sixLimit` zaredom). Bez poteza: `noMove` i ponovo baca dok ima `triesLeft` (3 kad nema figure koja se može pomjeriti, `start.threeTries`).
+- Obavezni potezi (`ludoMoves`): `start.mustExit` (šestica i slobodan start = izlazak), `start.mustClearStart` (figura na startu prva, dok čekaju u kolibi), `capture.mustCapture`. `ludoTarget` = gdje figura stiže ili null (svoja figura, sigurni tuđi start `capture.safeStart`, kućica: `home.exactRoll`, `home.jumpInHome`).
+- Događaji: `started`, `turn`, `rolled`, `noMove { again }`, `moved { from, to, path }`, `entered`, `captured { victimSeat, victimPiece, field }`, `homed`, `seatFinished { place }`, `rollAgain`, `timedOut`, `resigned`, `ended`.
+- Kraj: `end.mode` `ranking` (dok ne ostane jedan) ili `firstFinish`. Rezultat: `order`, `places`, `winner`, `stats` po mjestu (bacanja, šestice, potezi, pojeo, pojeden), `home`.
+- Botovi (`@peakspin/bots`): `ludoBotAction(state, 'easy' | 'medium' | 'hard', at)`, `ludoBotMove`, `ludoDanger` (koliko tuđih figura može stati na polje), `playLudoBots(rules, seed, colors, levels)`. Na 600 partija: težak protiv laganog 86 %, srednji protiv laganog 78 %, težak protiv srednjeg 64 %.
+
 ## 8. Replay i validacija
 
 ```ts

@@ -32,6 +32,9 @@ importers:
       '@peakspin/engine-kockice':
         specifier: workspace:*
         version: link:packages/engine-kockice
+      '@peakspin/engine-ludo':
+        specifier: workspace:*
+        version: link:packages/engine-ludo
       '@peakspin/engine-peaks':
         specifier: workspace:*
         version: link:packages/engine-peaks
@@ -111,6 +114,9 @@ importers:
       '@peakspin/engine-kockice':
         specifier: workspace:*
         version: link:../engine-kockice
+      '@peakspin/engine-ludo':
+        specifier: workspace:*
+        version: link:../engine-ludo
       '@peakspin/engine-peaks':
         specifier: workspace:*
         version: link:../engine-peaks
@@ -177,6 +183,18 @@ importers:
         specifier: workspace:*
         version: link:../rules-schema
 
+  packages/engine-ludo:
+    dependencies:
+      '@peakspin/engine-core':
+        specifier: workspace:*
+        version: link:../engine-core
+      '@peakspin/rng':
+        specifier: workspace:*
+        version: link:../rng
+      '@peakspin/rules-schema':
+        specifier: workspace:*
+        version: link:../rules-schema
+
   packages/engine-peaks:
     dependencies:
       '@peakspin/engine-core':
@@ -215,6 +233,9 @@ importers:
 
   packages/net:
     dependencies:
+      '@peakspin/bots':
+        specifier: workspace:*
+        version: link:../bots
       '@peakspin/engine-blockfit':
         specifier: workspace:*
         version: link:../engine-blockfit
@@ -230,6 +251,9 @@ importers:
       '@peakspin/engine-kockice':
         specifier: workspace:*
         version: link:../engine-kockice
+      '@peakspin/engine-ludo':
+        specifier: workspace:*
+        version: link:../engine-ludo
       '@peakspin/engine-peaks':
         specifier: workspace:*
         version: link:../engine-peaks

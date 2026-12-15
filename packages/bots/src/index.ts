@@ -5,4 +5,5 @@ export * from './kockice';
 export * from './spider';
 export * from './blocks';
 export * from './blockfit';
+export * from './ludo';
 export * from './campaign';

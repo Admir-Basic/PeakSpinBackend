@@ -5,6 +5,7 @@ import { BLOCKFIT_DEFAULT_RULES, type BlockFitRules } from './blockfit';
 import type { BlocksRules } from './blocks';
 import type { FreeCellRules } from './freecell';
 import type { KockiceRules } from './kockice';
+import type { LudoRules } from './ludo';
 import type { PeaksRules } from './peaks';
 import type { SpiderRules } from './spider';
 import type { SpinYambRules } from './spinyamb';
@@ -24,7 +25,11 @@ import type { SpinYambRules } from './spinyamb';
 export const SERIES_OBSTACLES = ['wild', 'ice', 'gold', 'clock', 'keys', 'suitLock', 'group', 'bombs'] as const;
 export type SeriesObstacle = (typeof SERIES_OBSTACLES)[number];
 
-/** Serija partija (Peaks: TriPeaks, Golf, Piramida): više partija zaredom, bodovi se sabiraju, svaka teža. */
+/**
+ * Serija partija (PLAN A13.2; sve igre od 2026-12-15): više partija zaredom, bodovi se sabiraju.
+ * Solitaire: sto raste (`seriesLayout`), Mahjong: raspored po veličini, FreeCell i Spider: `ramp` = težina raste,
+ * ostale igre: novo dijeljenje u svakoj partiji.
+ */
 export const RoomSeriesSchema = z.object({
   /** broj partija (1 = obična utrka) */
   games: z.number().int().min(1).max(10),
@@ -32,6 +37,8 @@ export const RoomSeriesSchema = z.object({
   timeStepSec: z.number().int().min(0).max(30),
   /** izabrane prepreke (prazno = samo karte) */
   obstacles: z.array(z.enum(SERIES_OBSTACLES)).max(SERIES_OBSTACLES.length),
+  /** FreeCell i Spider: svaka sljedeća partija teža (od izabrane težine do Teško u zadnjoj) */
+  ramp: z.boolean().optional(),
 });
 export type RoomSeries = z.infer<typeof RoomSeriesSchema>;
 
@@ -65,6 +72,10 @@ export const RoomSettingsSchema = z.object({
    * nikad ne ulazi u stanje ni replay; samo privatna i LAN soba (`RoomHost` ga u javnom meču ignoriše).
    */
   fun: z.boolean().optional(),
+  /** Ne ljuti se (PLAN A16.8): broj mjesta za stolom (2–4) */
+  seats: z.number().int().min(2).max(4).optional(),
+  /** Ne ljuti se: prazna mjesta popune botovi ove težine (bez polja = igraju samo ljudi) */
+  bots: z.enum(['easy', 'medium', 'hard']).optional(),
 });
 export type RoomSettings = z.infer<typeof RoomSettingsSchema>;
 export type RoomVisibility = NonNullable<RoomSettings['visibility']>;
@@ -72,7 +83,7 @@ export type RoomVisibility = NonNullable<RoomSettings['visibility']>;
 /** Šifra zaključane sobe (PLAN A13.1): 4–12 znakova, bez razmaka na krajevima. */
 export const RoomPasswordSchema = z.string().trim().min(4).max(12);
 
-export type RoomGame = 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit';
+export type RoomGame = 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo';
 
 /** Ponuđene vrijednosti u lobiju (trenutna vrijednost se doda ako je nema, npr. admin je postavio drugačije). */
 export const ROOM_TIME_OPTIONS: Record<RoomGame | 'mahjong', number[]> = {
@@ -84,6 +95,8 @@ export const ROOM_TIME_OPTIONS: Record<RoomGame | 'mahjong', number[]> = {
   spinyamb: [20, 30, 40, 60, 90],
   blocks: [60, 120, 180, 300, 600],
   blockfit: [60, 120, 180, 300, 600],
+  /** Ne ljuti se: sat poteza (s) */
+  ludo: [10, 15, 20, 30, 60],
 };
 export const ROOM_ROUND_OPTIONS = [1, 3, 5, 7, 10];
 /** serija (A13.2): broj partija i skraćivanje vremena po partiji */
@@ -92,17 +105,43 @@ export const ROOM_SERIES_STEP_OPTIONS = [0, 5, 10, 15];
 /** najkraća partija u seriji (s) */
 export const SERIES_MIN_TIME_SEC = 30;
 
-/** Koliko partija ima serija (1 = obična utrka). Za sada samo Peaks bez Mahjonga (ostale igre faza 7). */
-export function seriesGames(game: string, s: RoomSettings | undefined): number {
-  if (game !== 'peaks' || !s?.series || s.sub === 'mahjong') return 1;
+/** Koliko partija ima serija (1 = obična utrka); sve igre (od 2026-12-15). */
+export function seriesGames(_game: string, s: RoomSettings | undefined): number {
+  if (!s?.series) return 1;
   return Math.max(1, Math.min(10, s.series.games));
 }
 
-/** Postavke za partiju `index` (od 0) u seriji: vrijeme kraće za `timeStepSec` po partiji, ne ispod 30 s (ni ispod polaznog). */
-export function seriesGameSettings(s: RoomSettings, index: number): RoomSettings {
-  const step = s.series?.timeStepSec ?? 0;
-  if (!step || index <= 0) return s;
-  return { ...s, timeSec: Math.max(Math.min(SERIES_MIN_TIME_SEC, s.timeSec), s.timeSec - step * index) };
+/**
+ * Mahjong u seriji: rasporedi od manjeg ka većem (broj pločica, pa id), partije ravnomjerno po listi;
+ * prva partija najmanji, zadnja najveći. Isto na serveru i na LAN-u (lista rasporeda može biti različita).
+ */
+export function seriesMahjongLayout<L extends { id: string; tiles: readonly unknown[] }>(layouts: readonly L[], index: number, of: number): L {
+  const sorted = [...layouts].sort((a, b) => a.tiles.length - b.tiles.length || a.id.localeCompare(b.id));
+  const n = sorted.length;
+  return sorted[of <= 1 ? 0 : Math.min(n - 1, Math.round((index * (n - 1)) / (of - 1)))]!;
+}
+
+/** Igre u kojima serija može rasti po težini (`series.ramp`). */
+export const seriesRampGame = (game: string) => game === 'freecell' || game === 'spider';
+
+const SERIES_DIFFS = ['easy', 'medium', 'hard'] as const;
+/** Težina partije `index` od `of` kad raste: od izabrane do Teško u zadnjoj partiji (ravnomjerno). */
+export function seriesDifficulty(sub: string | undefined, index: number, of: number): string | undefined {
+  const start = SERIES_DIFFS.indexOf(sub as (typeof SERIES_DIFFS)[number]);
+  if (start < 0 || of <= 1) return sub;
+  return SERIES_DIFFS[Math.min(2, start + Math.round(((2 - start) * index) / (of - 1)))];
+}
+
+/**
+ * Postavke za partiju `index` (od 0) u seriji: vrijeme kraće za `timeStepSec` po partiji, ne ispod 30 s (ni ispod polaznog);
+ * FreeCell i Spider sa `ramp`: težina raste (`seriesDifficulty`). Spin Yamb vrijeme runde ne skraćuje.
+ */
+export function seriesGameSettings(s: RoomSettings, index: number, game?: string, of?: number): RoomSettings {
+  let out = s;
+  const step = game === 'spinyamb' ? 0 : (s.series?.timeStepSec ?? 0);
+  if (step && index > 0) out = { ...out, timeSec: Math.max(Math.min(SERIES_MIN_TIME_SEC, s.timeSec), s.timeSec - step * index) };
+  if (game && seriesRampGame(game) && s.series?.ramp && of) out = { ...out, sub: seriesDifficulty(s.sub, index, of) };
+  return out;
 }
 export const ROOM_TARGET_OPTIONS = [3000, 5000, 7500, 10_000, 15_000];
 
@@ -143,6 +182,11 @@ export function defaultRoomSettings(game: RoomGame, rules: unknown, sub?: string
       // Slagalica (PLAN A17): utrka traje do kraja sata; ko ostane bez mjesta čeka ostale sa svojim bodovima
       const r = rules as BlockFitRules;
       return { ...base, timeSec: r.time.limitSec || 180, firstEnds: false, versus: !!r.versus?.enabled };
+    }
+    case 'ludo': {
+      // Ne ljuti se: vrijeme = sat poteza, "prvi završi" = prvi koji dovede sve figure pobjeđuje; 4 mjesta, prazna popune botovi
+      const r = rules as LudoRules;
+      return { ...base, timeSec: r.turn.timeSec || 15, firstEnds: r.end.mode === 'firstFinish', seats: 4, bots: 'medium' };
     }
   }
 }
@@ -219,6 +263,10 @@ export function applyRoomSettings<R>(game: RoomGame, rules: R, s: RoomSettings):
       const versus = r.versus ?? BLOCKFIT_DEFAULT_RULES.versus;
       return { ...r, time: { ...r.time, limitSec: clampTime(s.timeSec, 30, 1800) }, versus: { ...versus, enabled: s.versus ?? versus.enabled } } as unknown as R;
     }
+    case 'ludo': {
+      const r = rules as unknown as LudoRules;
+      return { ...r, turn: { ...r.turn, timeSec: clampTime(s.timeSec, 5, 120) }, end: { ...r.end, mode: s.firstEnds ? 'firstFinish' : 'ranking' } } as unknown as R;
+    }
   }
 }
 
@@ -227,7 +275,7 @@ export const playerSeed = (seed: string, playerId: string, sameDeal: boolean | u
 
 /** Da li je `sub` poznat način ili težina za igru (server ne vjeruje klijentu). */
 export function validRoomSub(game: RoomGame, sub: string | undefined): boolean {
-  if (sub === undefined) return game === 'kockice' || game === 'blocks' || game === 'blockfit';
+  if (sub === undefined) return game === 'kockice' || game === 'blocks' || game === 'blockfit' || game === 'ludo';
   if (game === 'peaks') return PEAKS_SUBS.includes(sub);
   if (game === 'freecell' || game === 'spider') return DifficultySchema.safeParse(sub).success;
   if (game === 'spinyamb') return sub === 'sprint' || sub === 'classic';

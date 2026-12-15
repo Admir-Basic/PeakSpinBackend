@@ -1,0 +1,38 @@
+{
+  "board": {
+    "shape": "plus"
+  },
+  "pieces": {
+    "count": 4
+  },
+  "start": {
+    "exitOn": "six",
+    "threeTries": true,
+    "mustExit": true,
+    "mustClearStart": true
+  },
+  "dice": {
+    "sixAgain": true,
+    "sixLimit": 3
+  },
+  "capture": {
+    "mustCapture": false,
+    "safeStart": false
+  },
+  "home": {
+    "exactRoll": true,
+    "jumpInHome": false
+  },
+  "turn": {
+    "timeSec": 15
+  },
+  "end": {
+    "mode": "ranking"
+  },
+  "room": {
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "reconnectGraceSec": 60,
+    "leaveCountsAsLoss": true
+  }
+}

@@ -1,0 +1,120 @@
+import type { ActionRejection } from '@peakspin/engine-core';
+import type { LudoRules } from '@peakspin/rules-schema';
+
+/**
+ * Ko sjedi za stolom: boja svakog mjesta (0 zelena, 1 ljubičasta, 2 žuta, 3 plava; na plusu startovi 0, 10, 20, 30).
+ * Dva igrača obično sjede jedan naspram drugog: [0, 2].
+ */
+export interface LudoSetup {
+  colors: number[];
+}
+
+export type LudoStatus = 'ready' | 'playing' | 'ended';
+/** finished = svi osim jednog (ili prvi, `end.mode = firstFinish`) doveli figure; resigned = ostao jedan igrač */
+export type LudoEndReason = 'finished' | 'resigned';
+/** roll = čeka se bacanje, move = bačeno, čeka se izbor figure */
+export type LudoPhase = 'roll' | 'move';
+
+/**
+ * Položaj figure je napredak od svog starta: -1 = u kolibi, 0..track-1 = na stazi (0 = svoj start),
+ * track..track+home-1 = mjesto u kućici.
+ */
+export const IN_BASE = -1;
+
+export interface LudoSeatStats {
+  rolls: number;
+  sixes: number;
+  moves: number;
+  /** pojedene tuđe figure */
+  captures: number;
+  /** koliko puta su ovom igraču pojeli figuru */
+  captured: number;
+}
+
+export interface LudoState {
+  readonly rules: LudoRules;
+  readonly seed: string;
+  readonly colors: number[];
+  status: LudoStatus;
+  endReason: LudoEndReason | null;
+  nowMs: number;
+  /** početak tekuće faze (sat poteza se mjeri od njega) */
+  phaseStartMs: number;
+  /** položaji figura po mjestu */
+  pieces: number[][];
+  /** mjesto na potezu */
+  current: number;
+  phase: LudoPhase;
+  /** zadnje bacanje (u fazi move = broj koji se igra) */
+  dice: number | null;
+  /** redni broj bacanja u partiji: kocka = rng(seed, broj), pa svi vide isto */
+  rollCount: number;
+  /** preostala bacanja u ovom potezu kad nema figure koja se može pomjeriti (tri bacanja) */
+  triesLeft: number;
+  /** šestice zaredom u ovom potezu */
+  sixesInRow: number;
+  /** mjesta koja su završila, redom */
+  finished: number[];
+  /** mjesta koja su odustala (figure su vraćene u kolibu, preskaču se) */
+  resigned: boolean[];
+  stats: LudoSeatStats[];
+  /** broj poteza (svaka promjena igrača na potezu) */
+  turns: number;
+}
+
+export type LudoAction =
+  | { type: 'start'; at: 0 }
+  | { type: 'roll'; at: number; seat: number }
+  | { type: 'move'; at: number; seat: number; piece: number }
+  /** sat poteza je istekao: engine sam odigra tekuću fazu (baci ili zadani potez) */
+  | { type: 'timeout'; at: number; seat: number }
+  /** igrač je napustio partiju (u sobi ga obično preuzme bot, pa ovo dolazi samo kad bota nema) */
+  | { type: 'resign'; at: number; seat: number };
+
+export type LudoRejectionCode =
+  | 'NOT_STARTED'
+  | 'ALREADY_STARTED'
+  | 'ENDED'
+  | 'TIME_ORDER'
+  | 'NOT_YOUR_TURN'
+  | 'WRONG_PHASE'
+  | 'BAD_PIECE'
+  | 'ILLEGAL_MOVE'
+  | 'TOO_EARLY'
+  | 'NO_TIMER'
+  | 'BAD_SEAT';
+
+export type LudoRejection = ActionRejection<LudoRejectionCode>;
+
+export type LudoEvent =
+  | { type: 'started' }
+  | { type: 'rolled'; seat: number; value: number; rollCount: number }
+  /** nema poteza za ovo bacanje; `again` = igrač baca ponovo */
+  | { type: 'noMove'; seat: number; value: number; again: boolean }
+  /** pomjerena figura; `path` = napredak polje po polje (za animaciju) */
+  | { type: 'moved'; seat: number; piece: number; from: number; to: number; path: number[] }
+  | { type: 'entered'; seat: number; piece: number }
+  | { type: 'captured'; seat: number; piece: number; victimSeat: number; victimPiece: number; field: number }
+  | { type: 'homed'; seat: number; piece: number; spot: number }
+  | { type: 'seatFinished'; seat: number; place: number }
+  /** šestica: isti igrač baca ponovo */
+  | { type: 'rollAgain'; seat: number }
+  | { type: 'turn'; seat: number }
+  | { type: 'timedOut'; seat: number; phase: LudoPhase }
+  | { type: 'resigned'; seat: number }
+  | { type: 'ended'; reason: LudoEndReason };
+
+export interface LudoResult {
+  /** mjesta po plasmanu (prvi = pobjednik) */
+  order: number[];
+  /** plasman po mjestu (1 = prvi) */
+  places: number[];
+  winner: number;
+  endReason: LudoEndReason;
+  durationMs: number;
+  turns: number;
+  rolls: number;
+  stats: LudoSeatStats[];
+  /** figure u kućici po mjestu */
+  home: number[];
+}

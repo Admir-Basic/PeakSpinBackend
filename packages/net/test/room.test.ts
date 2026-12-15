@@ -600,6 +600,53 @@ test('Serija partija (A13.2): 3 partije, tabela poslije svake, pauza ili Dalje, 
   assert.deepEqual(starts()[0]!.series, { game: 1, of: 3 });
 });
 
+test('Serija za ostale igre (2026-12-15): Pickup serija od 2 partije, težina raste u FreeCellu / Spideru, Mahjong od manjeg rasporeda', async () => {
+  const rs = await import('@peakspin/rules-schema');
+  const { SERIES_PAUSE_MS } = await import('../src/index');
+  // težina raste od izabrane do Teško u zadnjoj partiji
+  assert.deepEqual([0, 1, 2].map((i) => rs.seriesDifficulty('easy', i, 3)), ['easy', 'medium', 'hard']);
+  assert.deepEqual([0, 1, 2, 3, 4].map((i) => rs.seriesDifficulty('medium', i, 5)), ['medium', 'medium', 'hard', 'hard', 'hard']);
+  assert.equal(rs.seriesDifficulty('hard', 0, 3), 'hard');
+  const fc = { ...rs.defaultRoomSettings('freecell', rs.FREECELL_DEFAULT_RULES, 'easy'), series: { games: 3, timeStepSec: 0, obstacles: [], ramp: true } };
+  assert.equal(rs.seriesGameSettings(fc, 2, 'freecell', 3).sub, 'hard');
+  assert.equal(rs.seriesGameSettings({ ...fc, series: { ...fc.series, ramp: false } }, 2, 'freecell', 3).sub, 'easy', 'bez ramp težina ostaje');
+  assert.equal(rs.seriesGameSettings(fc, 2, 'kockice', 3).sub, 'easy', 'ramp samo FreeCell i Spider');
+  assert.equal(rs.seriesGames('kockice', { ...fc, series: { ...fc.series, games: 5 } }), 5, 'serija u svim igrama');
+  // Pickup ne skraćuje vrijeme runde u seriji
+  assert.equal(rs.seriesGameSettings({ ...fc, timeSec: 60, series: { ...fc.series, timeStepSec: 15 } }, 2, 'spinyamb', 3).timeSec, 60);
+  // Mahjong: prva partija najmanji, zadnja najveći raspored
+  const ls = [{ id: 'b', tiles: [1, 2, 3, 4] }, { id: 'a', tiles: [1, 2] }, { id: 'c', tiles: [1, 2, 3] }];
+  assert.deepEqual([0, 1, 2].map((i) => rs.seriesMahjongLayout(ls, i, 3).id), ['a', 'c', 'b']);
+  assert.deepEqual([0, 1, 2, 3].map((i) => rs.seriesMahjongLayout(ls.slice(0, 2), i, 4).id), ['a', 'a', 'b', 'b']);
+
+  // Pickup serija kroz RoomHost: 2 partije po jednu rundu, tabela, zbir
+  const clock = new ManualClock();
+  const base = { ...SPINYAMB_DEFAULT_RULES };
+  const build = (s: any): MatchSetup => ({ gameId: 'spinyamb', rules: rs.applyRoomSettings('spinyamb', base, s), setup: { streamKey: 'shared' } });
+  const settings = { ...rs.defaultRoomSettings('spinyamb', base, 'sprint'), rounds: 1, timeSec: 20, series: { games: 2, timeStepSec: 0, obstacles: [] } };
+  const configured: any[] = [];
+  const room = new RoomHost({
+    code: 'K7QX', matchId: 'm1', seed: 'sy-series', rulesVersion: 1, match: build(settings), hostPlayerId: 'host', clock,
+    settings: settings as any, editable: true, configure: (s, g) => (configured.push({ s, g }), build(s)),
+  });
+  const host = new FakeClient(room, clock, 'host');
+  const a = new FakeClient(room, clock, 'a');
+  host.connect();
+  a.connect();
+  assert.equal(room.seriesOf, 2);
+  assert.equal(room.start(), null);
+  const tables = () => host.inbox.filter((m): m is Extract<HostMessage, { t: 'end' }> => m.t === 'end' && !!m.series).map((m) => m.series!);
+  run(clock, [host, a], () => tables().length === 1, 500);
+  assert.equal(tables()[0]!.final, false);
+  clock.advance(SERIES_PAUSE_MS + 10);
+  run(clock, [host, a], () => tables().length === 2, 500);
+  const last = tables()[1]!;
+  assert.equal(last.final, true);
+  assert.deepEqual(configured.map((c) => c.g.index), [0, 1]);
+  assert.equal(room.status, 'ended');
+  assert.ok(last.rows.every((r) => r.total >= r.gameScore));
+});
+
 test('Zabavni mod (A13.5): efekt šalje samo ko je završio, samo onima koji igraju, limiti pošiljaoca i primaoca, bez fun ništa', async () => {
   const { defaultRoomSettings } = await import('@peakspin/rules-schema');
   const { TEASE_MAX_PER_GAME, TEASE_SENDER_GAP_MS } = await import('@peakspin/protocol');

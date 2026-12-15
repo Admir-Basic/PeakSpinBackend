@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "board": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "type": "string",
+          "enum": [
+            "plus"
+          ],
+          "title": "Board shape",
+          "label": {
+            "bs": "Oblik table",
+            "en": "Board shape"
+          },
+          "help": {
+            "bs": "Plus je klasičan krst od 40 polja. Ostali oblici dolaze kao dodaci.",
+            "en": "Plus is the classic cross with 40 fields. Other shapes come later as add-ons."
+          },
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "shape"
+      ]
+    },
+    "pieces": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "title": "Pieces per player",
+          "label": {
+            "bs": "Figura po igraču",
+            "en": "Pieces per player"
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "count"
+      ]
+    },
+    "start": {
+      "type": "object",
+      "properties": {
+        "exitOn": {
+          "type": "string",
+          "enum": [
+            "six",
+            "oneOrSix"
+          ],
+          "title": "Leaving the base",
+          "label": {
+            "bs": "Izlazak iz kolibe",
+            "en": "Leaving the base"
+          },
+          "help": {
+            "bs": "Koji broj izvodi figuru iz kolibe na startno polje.",
+            "en": "Which roll brings a piece out of the base onto the start field."
+          },
+          "lockedInRanked": true
+        },
+        "threeTries": {
+          "type": "boolean",
+          "title": "Three tries with no piece out",
+          "label": {
+            "bs": "Tri bacanja kad nema figure na stazi",
+            "en": "Three tries with no piece out"
+          },
+          "help": {
+            "bs": "Ko nema nijednu figuru koja se može pomjeriti, baca do tri puta da dobije izlazak.",
+            "en": "A player with no movable piece rolls up to three times to get out."
+          },
+          "lockedInRanked": true
+        },
+        "mustExit": {
+          "type": "boolean",
+          "title": "Must leave the base",
+          "label": {
+            "bs": "Izlazak je obavezan",
+            "en": "Must leave the base"
+          },
+          "help": {
+            "bs": "Kad bacanje izvodi figuru, a start je slobodan, igrač mora izvesti figuru.",
+            "en": "When the roll can bring a piece out and the start is free, the player must do it."
+          }
+        },
+        "mustClearStart": {
+          "type": "boolean",
+          "title": "Must clear the start",
+          "label": {
+            "bs": "Start se mora osloboditi",
+            "en": "Must clear the start"
+          },
+          "help": {
+            "bs": "Dok su figure u kolibi, figura na svom startu mora prva krenuti (ako može).",
+            "en": "While pieces wait in the base, a piece on its own start must move first (if it can)."
+          }
+        }
+      },
+      "required": [
+        "exitOn",
+        "threeTries",
+        "mustExit",
+        "mustClearStart"
+      ]
+    },
+    "dice": {
+      "type": "object",
+      "properties": {
+        "sixAgain": {
+          "type": "boolean",
+          "title": "Six rolls again",
+          "label": {
+            "bs": "Šestica baca ponovo",
+            "en": "Six rolls again"
+          },
+          "lockedInRanked": true
+        },
+        "sixLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "title": "Max sixes in a row",
+          "label": {
+            "bs": "Najviše šestica zaredom",
+            "en": "Max sixes in a row"
+          },
+          "help": {
+            "bs": "Poslije ovoliko šestica zaredom igrač odigra zadnju i potez ide dalje.",
+            "en": "After this many sixes in a row the player moves once more and the turn passes."
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "sixAgain",
+        "sixLimit"
+      ]
+    },
+    "capture": {
+      "type": "object",
+      "properties": {
+        "mustCapture": {
+          "type": "boolean",
+          "title": "Capturing is mandatory",
+          "label": {
+            "bs": "Jedenje je obavezno",
+            "en": "Capturing is mandatory"
+          },
+          "help": {
+            "bs": "Kad igrač može pojesti tuđu figuru, mora.",
+            "en": "When a player can capture, they must."
+          }
+        },
+        "safeStart": {
+          "type": "boolean",
+          "title": "Start fields are safe",
+          "label": {
+            "bs": "Startna polja su sigurna",
+            "en": "Start fields are safe"
+          },
+          "help": {
+            "bs": "Figura na svom startnom polju ne može biti pojedena.",
+            "en": "A piece on its own start field cannot be captured."
+          }
+        }
+      },
+      "required": [
+        "mustCapture",
+        "safeStart"
+      ]
+    },
+    "home": {
+      "type": "object",
+      "properties": {
+        "exactRoll": {
+          "type": "boolean",
+          "title": "Exact roll into the home",
+          "label": {
+            "bs": "Tačan broj za kućicu",
+            "en": "Exact roll into the home"
+          },
+          "help": {
+            "bs": "Isključeno: veći broj staje na zadnje slobodno mjesto u kućici.",
+            "en": "Off: a larger roll stops at the last free home spot."
+          }
+        },
+        "jumpInHome": {
+          "type": "boolean",
+          "title": "Jumping inside the home",
+          "label": {
+            "bs": "Preskakanje u kućici",
+            "en": "Jumping inside the home"
+          },
+          "help": {
+            "bs": "Smije li figura u kućici preskočiti svoju figuru.",
+            "en": "Whether a piece in the home may jump over its own piece."
+          }
+        }
+      },
+      "required": [
+        "exactRoll",
+        "jumpInHome"
+      ]
+    },
+    "turn": {
+      "type": "object",
+      "properties": {
+        "timeSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "title": "Turn timer",
+          "label": {
+            "bs": "Sat poteza",
+            "en": "Turn timer"
+          },
+          "help": {
+            "bs": "Kad istekne, igra se sam zadani potez. 0 = bez sata.",
+            "en": "When it runs out, a default move is played. 0 = no timer."
+          },
+          "unit": "s"
+        }
+      },
+      "required": [
+        "timeSec"
+      ]
+    },
+    "end": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "firstFinish",
+            "ranking"
+          ],
+          "title": "Game end",
+          "label": {
+            "bs": "Kraj partije",
+            "en": "Game end"
+          },
+          "help": {
+            "bs": "firstFinish: prvi koji dovede sve figure pobjeđuje i partija staje. ranking: igra se dok svi osim jednog ne završe.",
+            "en": "firstFinish: the first to bring all pieces home wins and the game stops. ranking: play until all but one finish."
+          }
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
+    "room": {
+      "type": "object",
+      "properties": {
+        "minPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Min players per room",
+          "label": {
+            "bs": "Min. igrača u sobi",
+            "en": "Min players per room"
+          },
+          "unit": "players"
+        },
+        "maxPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Max players per room",
+          "label": {
+            "bs": "Max. igrača u sobi",
+            "en": "Max players per room"
+          },
+          "unit": "players"
+        },
+        "reconnectGraceSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300,
+          "title": "Reconnect grace",
+          "label": {
+            "bs": "Vrijeme za povratak",
+            "en": "Reconnect grace"
+          },
+          "help": {
+            "bs": "Koliko sekundi igrač ima da se vrati u sync meč prije nego mu se rezultat zamrzne.",
+            "en": "Seconds a player has to reconnect before their result is frozen."
+          },
+          "unit": "s"
+        },
+        "leaveCountsAsLoss": {
+          "type": "boolean",
+          "title": "Leaving counts as loss",
+          "label": {
+            "bs": "Napuštanje = poraz",
+            "en": "Leaving counts as loss"
+          }
+        }
+      },
+      "required": [
+        "minPlayers",
+        "maxPlayers",
+        "reconnectGraceSec",
+        "leaveCountsAsLoss"
+      ]
+    }
+  },
+  "required": [
+    "board",
+    "pieces",
+    "start",
+    "dice",
+    "capture",
+    "home",
+    "turn",
+    "end",
+    "room"
+  ]
+}

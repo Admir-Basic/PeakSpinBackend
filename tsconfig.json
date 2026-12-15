@@ -32,6 +32,9 @@
       "@peakspin/engine-blockfit": [
         "./packages/engine-blockfit/src/index.ts"
       ],
+      "@peakspin/engine-ludo": [
+        "./packages/engine-ludo/src/index.ts"
+      ],
       "@peakspin/engine-kockice": [
         "./packages/engine-kockice/src/index.ts"
       ],

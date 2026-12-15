@@ -4,12 +4,12 @@ import { compareVersions } from '../src/app-version';
 import { createServer } from '../src/app';
 import { testDatabase } from './db';
 
-const HTTP = 'http://127.0.0.1:26012';
+const HTTP = 'http://127.0.0.1:26032';
 let server: Awaited<ReturnType<typeof createServer>>;
 
 before(async () => {
   const { db } = await testDatabase('app_version');
-  server = await createServer({ gamePort: 26011, httpPort: 26012, host: '127.0.0.1', adminToken: 'test-token' }, { db });
+  server = await createServer({ gamePort: 26031, httpPort: 26032, host: '127.0.0.1', adminToken: 'test-token' }, { db });
   await server.listen();
 });
 after(async () => {

@@ -1,3 +1,5 @@
+import { ludoBotAction, type LudoBotLevel } from '@peakspin/bots';
+import { LudoEngine, boardOf, type LudoAction, type LudoEvent, type LudoState } from '@peakspin/engine-ludo';
 import { BlockFitEngine, type BlockFitAction, type BlockFitEvent, type BlockFitState } from '@peakspin/engine-blockfit';
 import { BlocksEngine, columnHeights, type BlocksAction, type BlocksEvent, type BlocksState } from '@peakspin/engine-blocks';
 import { FreeCellEngine, homeCards, type FreeCellAction, type FreeCellState } from '@peakspin/engine-freecell';
@@ -35,7 +37,7 @@ import {
   type SeriesTable,
   type WireAction,
 } from '@peakspin/protocol';
-import { playerSeed, seriesGameSettings, seriesGames, type RoomSettings } from '@peakspin/rules-schema';
+import { ludoColors, playerSeed, seriesGameSettings, seriesGames, type RoomSettings } from '@peakspin/rules-schema';
 import type { Clock } from './clock';
 
 /** Veza prema jednom klijentu (TCP socket, loopback, kasnije Colyseus klijent). */
@@ -120,6 +122,26 @@ export interface MatchReplay {
 
 const HOST_ONLY = new Set(['start', 'nextRound', 'raceEnd', 'eliminate']);
 
+/** Ne ljuti se: koliko bot čeka prije bacanja / poteza (poslije animacije prethodnog poteza na telefonima). */
+export const LUDO_BOT_ROLL_MS = 900;
+export const LUDO_BOT_MOVE_MS = 700;
+
+/**
+ * Koliko telefoni animiraju događaje jednog poteza (kocka, figura polje po polje, jedenje); domaćin toliko čeka
+ * prije poteza bota ili isteka sata, da igrač vidi šta se desilo. Isti brojevi kao u `LudoScreen`.
+ */
+export function ludoAnimMs(events: readonly { type: string; path?: readonly number[] }[]): number {
+  let ms = 0;
+  for (const e of events) {
+    if (e.type === 'rolled') ms += 650;
+    if (e.type === 'moved') ms += Math.max(1, e.path?.length ?? 1) * 150 + 120;
+    if (e.type === 'captured') ms += 560;
+  }
+  return ms;
+}
+
+type LudoSeat = { playerId: string; name: string; bot?: LudoBotLevel };
+
 /** Serija (A13.2): pauza sa tabelom između partija (vlasnik može ranije, poruka next). */
 export const SERIES_PAUSE_MS = 10_000;
 
@@ -183,6 +205,11 @@ export class RoomHost {
   /** zabavni mod (A13.5): po pošiljaocu zadnji efekt i broj u partiji, po primaocu zadnji primljeni (sat hosta) */
   private teaseSent = new Map<string, { at: number; count: number }>();
   private teasedAt = new Map<string, number>();
+  // Ne ljuti se (PLAN A16.8): jedno zajedničko stanje za sve, mjesta (ljudi i botovi), sat poteza / bot
+  private ludo: LudoState | null = null;
+  private ludoLog: WireAction[] = [];
+  private ludoSeats: LudoSeat[] = [];
+  private ludoTimer: unknown = null;
 
   constructor(o: RoomHostOptions) {
     this.o = o;
@@ -256,14 +283,27 @@ export class RoomHost {
     };
   }
 
+  /**
+   * Najmanje ljudi za start. Ne ljuti se sa botovima u privatnoj / LAN sobi: dovoljan je i jedan (prazna mjesta
+   * popune botovi); javni meč i dalje čeka drugog čovjeka.
+   */
+  private get minPlayers(): number {
+    return this.match.gameId === 'ludo' && this._settings?.bots && this.o.editable ? 1 : this.match.rules.room.minPlayers;
+  }
+
+  /** Ne ljuti se: soba prima najviše onoliko ljudi koliko je mjesta za stolom (`settings.seats`). */
+  private get maxPlayers(): number {
+    const max = this.match.rules.room.maxPlayers;
+    return this.match.gameId === 'ludo' && this._settings?.seats ? Math.min(max, this._settings.seats) : max;
+  }
+
   get info(): RoomInfo {
-    const r = this.match.rules.room;
     return {
       code: this.code,
       gameId: this.match.gameId,
       status: this._status,
-      minPlayers: r.minPlayers,
-      maxPlayers: r.maxPlayers,
+      minPlayers: this.minPlayers,
+      maxPlayers: this.maxPlayers,
       players: [...this.slots.values()].map(
         (s): PlayerInfo => ({ playerId: s.playerId, name: s.name, isHost: s.isHost, ready: s.ready, connected: s.peer !== null, ...(s.left ? { left: true } : {}), ...(s.medal ? { medal: s.medal } : {}) }),
       ),
@@ -367,6 +407,10 @@ export class RoomHost {
     this.pendingNextAt = null;
     this.lastStandings = null;
     this.raceEnded = false;
+    this.ludo = null;
+    this.ludoLog = [];
+    this.ludoSeats = [];
+    this.ludoTimer = null;
     this.resetSeries();
     this._status = 'lobby';
     this.broadcastRoom();
@@ -386,7 +430,7 @@ export class RoomHost {
     let slot = this.slots.get(msg.playerId);
     if (!slot) {
       if (this._status !== 'lobby') return this.fail(peer, 'ALREADY_STARTED', 'Meč je već počeo');
-      if (this.slots.size >= this.match.rules.room.maxPlayers) return this.fail(peer, 'ROOM_FULL', 'Soba je puna');
+      if (this.slots.size >= this.maxPlayers) return this.fail(peer, 'ROOM_FULL', 'Soba je puna');
       const isHost = this.o.hostPlayerId !== undefined ? msg.playerId === this.o.hostPlayerId : this.slots.size === 0;
       if (!isHost) {
         const err = this.checkPassword(msg.playerId, msg.password);
@@ -408,8 +452,13 @@ export class RoomHost {
     slot.medal = msg.medal;
 
     peer.link.send({ t: 'welcome', playerId: slot.playerId, room: this.info });
-    if (this._status !== 'lobby' && slot.state) {
+    if (this._status !== 'lobby' && (slot.state || (this.ludo && this.ludoSeatOf(slot.playerId) >= 0))) {
       peer.link.send(this.startMessage(slot, true));
+      // igra na poteze: trenutno stanje bez animacije; ako je na potezu, bot više ne igra umjesto njega
+      if (this.ludo) {
+        peer.link.send(this.ludoMessage([]));
+        if (this._status === 'playing') this.ludoSchedule([]);
+      }
       peer.link.send({ t: 'progress', players: this.progressAll() });
       if (this.lastStandings && this.pendingNextAt !== null) peer.link.send(this.lastStandings);
       if (this.ranking) peer.link.send(this.lastEnd ?? { t: 'end', ranking: this.ranking });
@@ -427,6 +476,8 @@ export class RoomHost {
     if (this._status === 'lobby') this.removeFromLobby(slot);
     this.broadcastRoom();
     this.checkIntermissionReady();
+    // igra na poteze: bez veze igra bot (dok se ne vrati)
+    if (this.ludo && this._status === 'playing' && this.ludo.current === this.ludoSeatOf(slot.playerId)) this.ludoSchedule([]);
   }
 
   /** U lobiju: igrač izlazi; ako je bio vlasnik (online), vlasništvo prelazi na sljedećeg. */
@@ -449,6 +500,11 @@ export class RoomHost {
     this.broadcastRoom();
   }
 
+  /** mjesta za stolom (Ne ljuti se): ko sjedi gdje, ljudi i botovi */
+  get seats(): readonly LudoSeat[] {
+    return this.ludoSeats;
+  }
+
   private leave(slot: Slot) {
     this.voiceOn.delete(slot.playerId);
     if (this._status !== 'lobby') slot.left = true;
@@ -462,6 +518,8 @@ export class RoomHost {
     }
     if (this._status === 'lobby') this.removeFromLobby(slot);
     this.broadcastRoom();
+    // igra na poteze: mjesto preuzima bot
+    if (this.ludo && this._status === 'playing') return this.ludoSchedule([]);
     this.afterChange();
   }
 
@@ -477,7 +535,7 @@ export class RoomHost {
   start(): string | null {
     if (this._status !== 'lobby') return 'NOT_IN_LOBBY';
     const connected = [...this.slots.values()].filter((s) => s.peer);
-    if (connected.length < this.match.rules.room.minPlayers) return 'NOT_ENOUGH_PLAYERS';
+    if (connected.length < this.minPlayers) return 'NOT_ENOUGH_PLAYERS';
     // serija (A13.2): prva partija po rasporedu serije (seed meča, partija 1 od N)
     this.resetSeries();
     if (this.seriesOf > 1) {
@@ -494,14 +552,152 @@ export class RoomHost {
     for (const s of this.slots.values()) {
       s.ready = false;
       s.log = [];
-      s.state = this.newState(s.playerId);
+      s.state = this.match.gameId === 'ludo' ? null : this.newState(s.playerId);
     }
+    if (this.match.gameId === 'ludo') this.setupLudo();
     this._status = 'playing';
     for (const s of this.slots.values()) s.peer?.link.send(this.startMessage(s, false));
     this.broadcastRoom();
     this.broadcastProgress();
     this.scheduleDeadlineCheck();
+    if (this.match.gameId === 'ludo') this.ludoBegin();
     return null;
+  }
+
+  // ─────────────────────────── Ne ljuti se: igra na poteze ───────────────────────────
+
+  /**
+   * Mjesta za stolom: ljudi redom ulaska, prazna mjesta (do `settings.seats`) popune botovi kad je `settings.bots`.
+   * Boje: dva igrača sjede jedan naspram drugog. Seed ostaje kod domaćina (kocka je tajna do kraja).
+   */
+  private setupLudo() {
+    const m = this.match as Extract<MatchSetup, { gameId: 'ludo' }>;
+    const humans = [...this.slots.values()].slice(0, 4);
+    const level = this._settings?.bots;
+    const n = Math.min(4, Math.max(humans.length, level ? Math.max(2, this._settings?.seats ?? 4) : humans.length));
+    let bot = 0;
+    const seats: LudoSeat[] = Array.from({ length: n }, (_, i) => (humans[i] ? { playerId: humans[i]!.playerId, name: humans[i]!.name } : { playerId: `bot:${i}`, name: `Bot ${++bot}`, bot: level! }));
+    const colors = ludoColors(n);
+    this._match = { ...m, setup: { colors, seats } };
+    this.ludoSeats = seats;
+    const s = LudoEngine.createGame({ rules: m.rules, seed: this._seed, setup: { colors } });
+    const r = LudoEngine.applyAction(s, { type: 'start', at: 0 });
+    if (!r.ok) throw new Error(r.error.code);
+    this.ludo = r.state;
+    this.ludoLog = [];
+  }
+
+  /** Početno stanje svima, pa prvi potez (bot ili sat). */
+  private ludoBegin() {
+    this.broadcast(this.ludoMessage([{ type: 'started' }, { type: 'turn', seat: 0 }]));
+    this.ludoSchedule([]);
+  }
+
+  /** stanje bez seeda (telefon ne smije unaprijed znati kocku) */
+  private ludoMessage(events: readonly LudoEvent[]): HostMessage {
+    const { seed: _seed, ...state } = this.ludo!;
+    return { t: 'shared', i: this.ludoLog.length, state: state as unknown as { status: string }, events: events as unknown as { type: string }[] };
+  }
+
+  private ludoSeatOf(playerId: string): number {
+    return this.ludoSeats.findIndex((x) => x.playerId === playerId);
+  }
+
+  /** mjesto igra bot: bot iz postavki, ili čovjek koji je izašao / nije povezan (bot ga mijenja dok se ne vrati) */
+  private ludoBotFor(seat: number): LudoBotLevel | null {
+    const who = this.ludoSeats[seat];
+    if (!who) return null;
+    if (who.bot) return who.bot;
+    const slot = this.slots.get(who.playerId);
+    return !slot || !slot.peer || slot.left ? 'medium' : null;
+  }
+
+  private ludoAt(): number {
+    return Math.max(this.ludo?.nowMs ?? 0, Math.round(this.elapsed()));
+  }
+
+  private onLudoAction(slot: Slot, action: WireAction) {
+    const reject = (code: string, message: string) => slot.peer?.link.send({ t: 'rejected', code, message, action });
+    const seat = this.ludoSeatOf(slot.playerId);
+    if (!this.ludo || seat < 0) return reject('NOT_SEATED', 'Igrač nema mjesto');
+    if (this.elapsed() < 0) return reject('NOT_STARTED', 'Partija još nije počela');
+    let a: LudoAction;
+    if (action.type === 'roll') a = { type: 'roll', at: this.ludoAt(), seat };
+    else if (action.type === 'move' && typeof action.piece === 'number') a = { type: 'move', at: this.ludoAt(), seat, piece: action.piece };
+    else return reject('HOST_ONLY', `${action.type} šalje samo domaćin`);
+    const r = this.applyLudo(a);
+    if (!r.ok) reject(r.code, r.message);
+  }
+
+  private applyLudo(a: LudoAction): { ok: true } | { ok: false; code: string; message: string } {
+    if (!this.ludo) return { ok: false, code: 'NO_STATE', message: 'Nema partije' };
+    const res = LudoEngine.applyAction(this.ludo, a);
+    if (!res.ok) return { ok: false, code: res.error.code, message: res.error.message };
+    this.ludo = res.state;
+    this.ludoLog.push(a as WireAction);
+    this.broadcast(this.ludoMessage(res.events));
+    this.broadcastProgress();
+    if (res.state.status === 'ended') this.finish();
+    else this.ludoSchedule(res.events);
+    return { ok: true };
+  }
+
+  /**
+   * Sljedeći korak bez čovjeka: bot (poslije animacije) ili istek sata poteza (`timeout`, engine sam baci ili odigra
+   * zadani potez). Čovjek koji je na potezu i povezan igra sam.
+   */
+  private ludoSchedule(events: readonly LudoEvent[]) {
+    if (this.ludoTimer !== null) this.clearTimer(this.ludoTimer);
+    this.ludoTimer = null;
+    const s = this.ludo;
+    if (!s || s.status !== 'playing' || this._status !== 'playing' || this.between) return;
+    const seat = s.current;
+    const wait = Math.max(0, -this.elapsed()) + ludoAnimMs(events as never);
+    const level = this.ludoBotFor(seat);
+    if (level) {
+      this.ludoTimer = this.timer(() => {
+        this.ludoTimer = null;
+        const cur = this.ludo;
+        if (!cur || cur.status !== 'playing' || cur.current !== seat) return;
+        this.applyLudo(ludoBotAction(cur, level, this.ludoAt(), `${this._seed}/bot`));
+      }, wait + (s.phase === 'roll' ? LUDO_BOT_ROLL_MS : LUDO_BOT_MOVE_MS));
+      return;
+    }
+    const limit = s.rules.turn.timeSec * 1000;
+    if (limit <= 0) return;
+    const due = this.matchStartWall + s.phaseStartMs + limit + ludoAnimMs(events as never);
+    this.ludoTimer = this.timer(() => {
+      this.ludoTimer = null;
+      const cur = this.ludo;
+      if (!cur || cur.status !== 'playing' || cur.current !== seat) return;
+      this.applyLudo({ type: 'timeout', at: Math.max(this.ludoAt(), cur.phaseStartMs + limit), seat });
+    }, Math.max(0, due - this.clock.now()));
+  }
+
+  private ludoResultRows(): RankingRow[] {
+    const s = this.ludo!;
+    const res = LudoEngine.getResult(s);
+    const n = s.colors.length;
+    return this.ludoSeats
+      .map((x, seat) => {
+        const place = res?.places[seat] ?? seat + 1;
+        const st = s.stats[seat]!;
+        // bodovi: 10 po igraču iza tebe + pojedene figure (serija sabira)
+        return { playerId: x.playerId, name: x.name, place, score: 10 * (n - place) + st.captures, detail: res?.home[seat] ?? 0 };
+      })
+      .sort((a, b) => a.place - b.place);
+  }
+
+  /** igrač je završio (dovodi figure, ili cijela partija gotova); za zabavni mod */
+  private slotEnded(s: Slot): boolean {
+    if (this.match.gameId !== 'ludo') return s.state?.status === 'ended';
+    const seat = this.ludoSeatOf(s.playerId);
+    return !this.ludo || this.ludo.status === 'ended' || (seat >= 0 && (this.ludo.finished.includes(seat) || this.ludo.resigned[seat] === true));
+  }
+
+  private slotPlaying(s: Slot): boolean {
+    if (this.match.gameId !== 'ludo') return s.state?.status === 'playing';
+    return this.ludoSeatOf(s.playerId) >= 0 && !this.slotEnded(s);
   }
 
   private newState(playerId: string): GameState {
@@ -542,6 +738,7 @@ export class RoomHost {
       if (!r.ok) throw new Error(r.error.code);
       return r.state;
     }
+    if (m.gameId === 'ludo') throw new Error('Ne ljuti se nema stanje po igraču (setupLudo)');
     const s = SpinYambEngine.createGame({ rules: m.rules, seed: this.seedFor(playerId), setup: m.setup });
     const r = SpinYambEngine.applyAction(s, { type: 'start', at: 0 });
     if (!r.ok) throw new Error(r.error.code);
@@ -552,7 +749,8 @@ export class RoomHost {
     return {
       t: 'start',
       matchId: this._matchId,
-      seed: this.seedFor(slot.playerId),
+      // Ne ljuti se: seed (kocka) ostaje kod domaćina; telefon dobija stanje kroz poruke shared
+      seed: this.match.gameId === 'ludo' ? 'hidden' : this.seedFor(slot.playerId),
       rulesVersion: this.o.rulesVersion,
       match: this.match,
       startsInMs: this.matchStartWall - this.clock.now(),
@@ -608,7 +806,9 @@ export class RoomHost {
   }
 
   private onAction(slot: Slot, action: WireAction) {
-    if (this._status !== 'playing' || this.between || !slot.state) return;
+    if (this._status !== 'playing' || this.between) return;
+    if (this.match.gameId === 'ludo') return this.onLudoAction(slot, action);
+    if (!slot.state) return;
     const reject = (code: string, message: string) => slot.peer?.link.send({ t: 'rejected', code, message, action });
     if (HOST_ONLY.has(action.type)) return reject('HOST_ONLY', `${action.type} šalje samo host`);
     const tolerance = this.o.aheadToleranceMs ?? 3000;
@@ -621,7 +821,7 @@ export class RoomHost {
   }
 
   private afterChange() {
-    if (this._status !== 'playing' || this.between) return;
+    if (this._status !== 'playing' || this.between || this.match.gameId === 'ludo') return;
     this.broadcastProgress();
     if (this.match.gameId === 'spinyamb') this.spinAfterChange();
     else this.peaksAfterChange();
@@ -829,7 +1029,7 @@ export class RoomHost {
   /** Partija `index` serije: postavke te partije (kraće vrijeme) i raspored iz seeda partije. */
   private configureGame(index: number): MatchSetup | null {
     if (!this._settings || !this.o.configure) return null;
-    const m = this.o.configure(seriesGameSettings(this._settings, index), { index, of: this.seriesOf, seed: this._seed });
+    const m = this.o.configure(seriesGameSettings(this._settings, index, this.match.gameId, this.seriesOf), { index, of: this.seriesOf, seed: this._seed });
     return m ? RoomHost.normalize(m) : null;
   }
 
@@ -894,25 +1094,41 @@ export class RoomHost {
     this.ranking = null;
     this.lastEnd = null;
     this.raceEnded = false;
+    // Pickup: runde nove partije kreću od prve (bez ovoga serija zapne poslije prve partije)
+    this.round = 1;
+    this.roundHandled = false;
+    this.pendingNextAt = null;
+    this.lastStandings = null;
+    if (this.commitTimer !== null) this.clock.clearTimeout(this.commitTimer);
+    this.commitTimer = null;
     // ko je izašao ne igra dalje (zbir mu ostaje u tabeli); ko je samo bez veze igra (host ga tiče na isteku)
     for (const s of [...this.slots.values()]) if (s.left) this.slots.delete(s.playerId);
     this.teaseSent.clear();
     this.teasedAt.clear();
     this.matchStartWall = this.clock.now() + this.countdownMs;
+    this.ludoTimer = null;
     for (const s of this.slots.values()) {
       s.ready = false;
       s.log = [];
-      s.state = this.newState(s.playerId);
+      s.state = this.match.gameId === 'ludo' ? null : this.newState(s.playerId);
     }
+    if (this.match.gameId === 'ludo') this.setupLudo();
     for (const s of this.slots.values()) s.peer?.link.send(this.startMessage(s, false));
     this.broadcastRoom();
     this.broadcastProgress();
     this.scheduleDeadlineCheck();
+    if (this.match.gameId === 'ludo') this.ludoBegin();
     return null;
   }
 
   /** Replay svakog igrača: start + sve primijenjene akcije, i rezultat koji je host izračunao. */
   replays(): MatchReplay[] {
+    // igra na poteze: jedan zajednički replay (sve akcije, i botova i sata) za svakog čovjeka za stolom
+    if (this.match.gameId === 'ludo') {
+      if (!this.ludo) return [];
+      const claimedResult = LudoEngine.getResult(this.ludo);
+      return this.ludoSeats.filter((x) => !x.bot).map((x) => ({ playerId: x.playerId, name: x.name, actions: [{ type: 'start', at: 0 }, ...this.ludoLog], claimedResult }));
+    }
     return [...this.slots.values()]
       .filter((s) => s.state)
       .map((s) => ({
@@ -956,6 +1172,7 @@ export class RoomHost {
   private computeRanking(): RankingRow[] {
     const name = (id: string) => this.slots.get(id)?.name ?? '?';
     const m = this.match;
+    if (m.gameId === 'ludo') return this.ludo ? this.ludoResultRows() : [];
     if (m.gameId === 'spinyamb') {
       return raceRanking(m.rules, this.racePlayers()).map((r) => ({
         playerId: r.playerId,
@@ -1021,6 +1238,15 @@ export class RoomHost {
   // ─────────────────────────── slanje ───────────────────────────
 
   private progressOf(s: Slot): Progress {
+    if (this.match.gameId === 'ludo') {
+      const seat = this.ludoSeatOf(s.playerId);
+      const l = this.ludo;
+      if (!l || seat < 0) return { playerId: s.playerId, score: 0, progress: 0, ended: false };
+      const t = l.pieces[seat]!.length;
+      const track = boardOf(l).track;
+      const home = l.pieces[seat]!.filter((p) => p >= track).length;
+      return { playerId: s.playerId, score: l.stats[seat]!.captures, progress: t ? home / t : 0, ended: this.slotEnded(s) };
+    }
     const st = s.state;
     if (!st) return { playerId: s.playerId, score: 0, progress: 0, ended: false };
     if (this.match.gameId === 'peaks') {
@@ -1106,7 +1332,7 @@ export class RoomHost {
   private onTease(slot: Slot, msg: Extract<ClientMessage, { t: 'tease' }>) {
     const ack = (sent: number) => slot.peer?.link.send({ t: 'teaseAck', sent, left: Math.max(0, TEASE_MAX_PER_GAME - (this.teaseSent.get(slot.playerId)?.count ?? 0)) });
     if (!this.o.editable || !this._settings?.fun || this._status !== 'playing' || this.between) return ack(0);
-    if (slot.state?.status !== 'ended') return ack(0);
+    if (!this.slotEnded(slot)) return ack(0);
     const now = this.clock.now();
     const mine = this.teaseSent.get(slot.playerId);
     if (mine && (now - mine.at < TEASE_SENDER_GAP_MS || mine.count >= TEASE_MAX_PER_GAME)) return ack(0);
@@ -1114,7 +1340,7 @@ export class RoomHost {
       (s) =>
         s !== slot &&
         s.peer &&
-        s.state?.status === 'playing' &&
+        this.slotPlaying(s) &&
         (msg.to === 'all' || s.playerId === msg.to) &&
         now - (this.teasedAt.get(s.playerId) ?? -Infinity) >= TEASE_RECIPIENT_GAP_MS,
     );

@@ -56,6 +56,8 @@ model Player {
   appVersion  String?
   /// PLAN A14.1: zadnja poznata država (ISO 3166-1 alpha-2) iz IP adrese (IP se ne čuva) ili regije telefona; null = nepoznato
   country     String?
+  /// push (2026-12-15): kad je poslana obavijest "energija je puna" (vrijeme punjenja), da ista ne ide dvaput
+  energyFullPushAt DateTime?
 
   identities    Identity[]
   refreshTokens RefreshToken[]
@@ -77,6 +79,22 @@ model Player {
   purchases     Purchase[]
   shopEvents    ShopEvent[]
   adRevenue     AdRevenueDay[]
+  pushTokens    PushToken[]
+}
+
+/// Push obavijesti (2026-12-15): token uređaja (Android FCM, iOS APNs). Jedan token = jedan uređaj; prijava u drugi nalog ga prebaci.
+model PushToken {
+  token     String   @id
+  playerId  String   @db.Uuid
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  /// android | ios
+  platform  String
+  /// bs | en (jezik teksta obavijesti)
+  lang      String   @default("bs")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([playerId])
 }
 
 /// Način prijave vezan za igrača: email, google, apple. (provider, subject) je jedinstven.

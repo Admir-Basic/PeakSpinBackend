@@ -1,9 +1,9 @@
-import { MedalTierSchema, RoomPasswordSchema, RoomSettingsSchema, BlockFitRulesSchema, BlocksRulesSchema, FreeCellRulesSchema, KockiceRulesSchema, PeaksLayoutSchema, PeaksRulesSchema, SpiderRulesSchema, SpinYambRulesSchema } from '@peakspin/rules-schema';
+import { MedalTierSchema, RoomPasswordSchema, RoomSettingsSchema, BlockFitRulesSchema, LudoRulesSchema, BlocksRulesSchema, FreeCellRulesSchema, KockiceRulesSchema, PeaksLayoutSchema, PeaksRulesSchema, SpiderRulesSchema, SpinYambRulesSchema } from '@peakspin/rules-schema';
 import { z } from 'zod';
 import { VoiceClientMessageSchema, VoiceHostMessageSchema } from './voice';
 
 /** Povećati kad se promijeni oblik poruka (host odbija stariju verziju). */
-export const PROTOCOL_VERSION = 14; // 14: Slagalica (gameId blockfit, PLAN A17), 13: padajući blokovi (gameId blocks, dvoboj: poruka attack, progress.heights), 12: zabavni mod (settings.fun, tease / teased / teaseAck), 11: serija partija (start.series, end.series, next) i tema domaćina (settings.hostTheme), 10: zaključana soba (šifra u join i settings, WRONG_PASSWORD), 9: postavke sobe (settings, seed po igraču) i Igraj opet (rematch), 8: glas na LAN-u (poruka voice), 2: Golf i Piramida (layout.variant, nove Peaks akcije), 3: Mahjong (shuffle), 4: FreeCell, 5: prepreke u rasporedu (A1.11) i nova pravila (A5.8: eliminacija, FreeCell buildBy/emptyColumn, Mahjong pairTimeBonusSec), 6: Kockice, 7: Spider
+export const PROTOCOL_VERSION = 15; // 15: Ne ljuti se, soba na poteze (gameId ludo, poruka shared: zajedničko stanje od domaćina), 14: Slagalica (gameId blockfit, PLAN A17), 13: padajući blokovi (gameId blocks, dvoboj: poruka attack, progress.heights), 12: zabavni mod (settings.fun, tease / teased / teaseAck), 11: serija partija (start.series, end.series, next) i tema domaćina (settings.hostTheme), 10: zaključana soba (šifra u join i settings, WRONG_PASSWORD), 9: postavke sobe (settings, seed po igraču) i Igraj opet (rematch), 8: glas na LAN-u (poruka voice), 2: Golf i Piramida (layout.variant, nove Peaks akcije), 3: Mahjong (shuffle), 4: FreeCell, 5: prepreke u rasporedu (A1.11) i nova pravila (A5.8: eliminacija, FreeCell buildBy/emptyColumn, Mahjong pairTimeBonusSec), 6: Kockice, 7: Spider
 
 /**
  * Poruke između igrača i autoriteta meča (LAN host na telefonu ili online server).
@@ -72,7 +72,7 @@ export type ClientMessage = z.infer<typeof ClientMessageSchema>;
 
 // ─────────────────────────── host → klijent ───────────────────────────
 
-export const GameIdSchema = z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit']);
+export const GameIdSchema = z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo']);
 
 export const PlayerInfoSchema = z.object({
   playerId: Id,
@@ -115,6 +115,19 @@ export const MatchSetupSchema = z.discriminatedUnion('gameId', [
   z.object({ gameId: z.literal('blocks'), rules: BlocksRulesSchema, setup: z.object({}).strict() }),
   /** Slagalica (PLAN A17): partija je samo seed (niz ladica) */
   z.object({ gameId: z.literal('blockfit'), rules: BlockFitRulesSchema, setup: z.object({}).strict() }),
+  /**
+   * Ne ljuti se (PLAN A16.8): igra na poteze sa jednim zajedničkim stanjem kod domaćina. `colors` = boja svakog mjesta,
+   * `seats` = ko sjedi na kojem mjestu (postavlja domaćin pri startu; bot ima `bot` = težinu). Seed se ne šalje
+   * (kocka ostaje tajna do kraja): telefon crta stanje iz poruka `shared`.
+   */
+  z.object({
+    gameId: z.literal('ludo'),
+    rules: LudoRulesSchema,
+    setup: z.object({
+      colors: z.array(z.number().int().min(0).max(3)).min(2).max(4),
+      seats: z.array(z.object({ playerId: Id, name: Name, bot: z.enum(['easy', 'medium', 'hard']).optional() })).max(4).optional(),
+    }),
+  }),
 ]);
 export type MatchSetup = z.infer<typeof MatchSetupSchema>;
 
@@ -212,6 +225,11 @@ export const HostMessageSchema = z.discriminatedUnion('t', [
    * njegovim potezima ostaje isti kod hosta i kod njega).
    */
   z.object({ t: z.literal('attack'), from: Id, lines: z.number().int().min(1).max(40) }),
+  /**
+   * Igra na poteze (Ne ljuti se): stanje partije poslije akcije `i` (od 0 = početno stanje) i događaji te akcije
+   * za animaciju. Stanje je bez seeda. Klijent šalje samo svoje poteze (`action`), domaćin postavlja mjesto i vrijeme.
+   */
+  z.object({ t: z.literal('shared'), i: z.number().int().min(0), state: z.looseObject({ status: z.string() }), events: z.array(z.looseObject({ type: z.string() })) }),
   /** Spin Yamb eliminacija (sync.elimination): ovi igrači su ispali poslije runde (akcija eliminate) */
   z.object({ t: z.literal('eliminated'), at: z.number().int(), playerIds: z.array(Id) }),
   /**

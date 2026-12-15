@@ -66,11 +66,31 @@ const pub = (p: P) => ({ id: p.id, name: displayName(p) });
  * Prijatelji, pozivi u sobu i grupe. Sve traži registrovan nalog (PLAN: gost igra solo).
  * Uloge u grupi: vlasnik (sve), admin (članovi, kod, naziv), član.
  */
+/** događaji za push obavijesti (src/push.ts); pozivaju se poslije upisa, greška se ne vraća igraču */
+export interface SocialEvents {
+  friendRequest?(from: P, toId: string): void;
+  friendAccepted?(by: P, toId: string): void;
+  invite?(from: P, toId: string, gameId: string): void;
+}
+
 export class SocialService {
+  events: SocialEvents = {};
+
   constructor(
     private readonly db: Db,
     readonly limits: SocialLimits = DEFAULT_SOCIAL_LIMITS,
   ) {}
+
+  private async me(id: string) {
+    return this.db.player.findUnique({ where: { id }, select: { id: true, guestNumber: true, nickname: true } });
+  }
+
+  /** push ne smije oboriti zahtjev */
+  private emit(fn: (me: P) => void, meId: string) {
+    void this.me(meId)
+      .then((p) => p && fn(p))
+      .catch(() => {});
+  }
 
   // ─────────────────────────── prijatelji ───────────────────────────
 
@@ -93,9 +113,11 @@ export class SocialService {
     if ((await this.countFriends(me)) >= this.limits.maxFriends) throw new SocialError('FRIEND_LIMIT');
     if (existing) {
       await this.db.friendship.update({ where: { id: existing.id }, data: { status: 'accepted', respondedAt: new Date() } });
+      this.emit((p) => this.events.friendAccepted?.(p, other.id), me);
       return { status: 'accepted' as const, friend: pub(other) };
     }
     await this.db.friendship.create({ data: { requesterId: me, addresseeId: other.id, status: 'pending' } });
+    this.emit((p) => this.events.friendRequest?.(p, other.id), me);
     return { status: 'pending' as const, friend: pub(other) };
   }
 
@@ -105,6 +127,7 @@ export class SocialService {
     if (!accept) return void (await this.db.friendship.delete({ where: { id: f.id } }));
     if ((await this.countFriends(me)) >= this.limits.maxFriends) throw new SocialError('FRIEND_LIMIT');
     await this.db.friendship.update({ where: { id: f.id }, data: { status: 'accepted', respondedAt: new Date() } });
+    this.emit((p) => this.events.friendAccepted?.(p, requesterId), me);
   }
 
   /** Ukloni prijatelja ili otkaži poslani zahtjev. */
@@ -134,12 +157,13 @@ export class SocialService {
 
   // ─────────────────────────── pozivi u sobu ───────────────────────────
 
-  async invite(me: string, friendId: string, gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit', roomCode: string) {
+  async invite(me: string, friendId: string, gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo', roomCode: string) {
     const f = await this.pair(me, friendId);
     if (f?.status !== 'accepted') throw new SocialError('NOT_FRIENDS');
     // jedan aktivan poziv po paru: novi zamijeni stari
     await this.db.roomInvite.deleteMany({ where: { fromId: me, toId: friendId } });
     await this.db.roomInvite.create({ data: { fromId: me, toId: friendId, gameId, roomCode, expiresAt: new Date(Date.now() + this.limits.inviteTtlSec * 1000) } });
+    this.emit((p) => this.events.invite?.(p, friendId, gameId), me);
   }
 
   async invites(me: string) {
@@ -344,7 +368,7 @@ export async function socialRoutes(app: FastifyInstance, social: SocialService, 
   });
   app.post<Id>('/friends/:id/invite', async (req, reply) => {
     const c = await auth(req, reply);
-    const b = c && parse(z.object({ gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit']), roomCode: z.string().regex(/^[A-Z0-9]{4,8}$/) }), req.body, reply);
+    const b = c && parse(z.object({ gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo']), roomCode: z.string().regex(/^[A-Z0-9]{4,8}$/) }), req.body, reply);
     if (c && b && Uuid.safeParse(req.params.id).success) return run(reply, () => social.invite(c.sub, req.params.id, b.gameId, b.roomCode));
   });
   app.get('/invites', async (req, reply) => {

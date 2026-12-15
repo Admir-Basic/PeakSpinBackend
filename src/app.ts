@@ -9,7 +9,7 @@ import { authRoutes } from './auth/routes';
 import { appleVerifier, googleVerifier, type IdTokenVerifier } from './auth/idtoken';
 import { createMailer } from './auth/mailer';
 import { AuthService, type Mailer } from './auth/service';
-import { TokenService } from './auth/tokens';
+import { TokenService, displayName } from './auth/tokens';
 import { CampaignService, campaignRoutes } from './campaign';
 import { EnergyService, energyRoutes } from './energy';
 import { AdService, adRoutes, admobKeys, type KeyProvider } from './ads';
@@ -30,6 +30,7 @@ import { defaultConfig, type ServerConfig } from './config';
 import { createPrisma, type Db } from './db';
 import { AdminAuthService, adminAccountRoutes } from './admin-auth';
 import { AppVersionService, appVersionAdminRoutes, appVersionRoutes } from './app-version';
+import { PUSH_TEXTS, PushService, createPushTransport, pushAdminRoutes, pushRoutes, type PushTransport } from './push';
 import { ContactService, contactAdminRoutes, contactRoutes, createContactNotifier, type ContactNotifier } from './contact';
 import { themeAssetRoutes } from './theme-assets';
 import { ContentError, ContentStore, RuleSetInputSchema } from './content';
@@ -67,6 +68,8 @@ export async function createServer(
     geo?: GeoLookup;
     /** PLAN A14.2: fetch za AdMob API (testovi) */
     admobFetch?: typeof fetch;
+    /** push obavijesti: slanje (testovi ubace svoje) */
+    pushTransport?: PushTransport;
   } = {},
 ) {
   const config = defaultConfig(over);
@@ -87,6 +90,13 @@ export async function createServer(
   // glas u online sobi: server samo spaja igrače iz iste grupe (zvuk ide telefon ↔ telefon)
   const voice = new VoiceService(db, config.voice);
   const social = new SocialService(db);
+  // push obavijesti (src/push.ts): prijatelji, pozivi u sobu, puna energija, obavijest iz dashboarda
+  const push = new PushService(db, deps.pushTransport ?? createPushTransport(config.push));
+  social.events = {
+    friendRequest: (from, to) => void push.notify([to], (l) => PUSH_TEXTS.friendRequest(l, displayName(from))).catch(() => {}),
+    friendAccepted: (by, to) => void push.notify([to], (l) => PUSH_TEXTS.friendAccepted(l, displayName(by))).catch(() => {}),
+    invite: (from, to, game) => void push.notify([to], (l) => PUSH_TEXTS.invite(l, displayName(from), game)).catch(() => {}),
+  };
   setRaceRoomDeps({ config, results, content, tokens, rewards, progress, energy, activity, voice, social });
 
   const game = new Server({ transport: new WebSocketTransport(), presence: new LocalPresence(), driver: new LocalDriver(), greet: false, gracefullyShutdown: false });
@@ -131,6 +141,7 @@ export async function createServer(
   const iap = new IapService(db, config.revenueCatSecretKey);
   await iapRoutes(http, iap, tokens, { webhookAuth: config.revenueCatWebhookAuth, devRewards: config.devRewards });
   await socialRoutes(http, social, tokens);
+  await pushRoutes(http, push, tokens);
   const solo = new SoloService(db, content, tokens, rewards, progress);
   solo.activity = activity;
   await soloRoutes(http, solo, tokens);
@@ -310,6 +321,8 @@ export async function createServer(
     await contactAdminRoutes(admin, contact);
     // verzija aplikacije (najnovija i minimalna po platformi)
     await appVersionAdminRoutes(admin, appVersion);
+    // push obavijesti: stanje i slanje iz dashboarda
+    await pushAdminRoutes(admin, push);
     // ekonomija (PLAN A9 faza 4): igrači, istorija, poklon, statistika
     await economyAdminRoutes(admin, db, ads);
     // statistika (pregled, igrači): aktivnost, partije, web, reklame i kupovine
@@ -350,6 +363,7 @@ export async function createServer(
     tournaments,
     seasons,
     appVersion,
+    push,
     game,
     http,
     admobReport,
@@ -357,10 +371,12 @@ export async function createServer(
       await game.listen(config.gamePort, config.host);
       await http.listen({ port: config.httpPort, host: config.host });
       admobReport.start();
+      push.start();
       return { gamePort: config.gamePort, httpPort: config.httpPort };
     },
     async close() {
       admobReport.stop();
+      push.stop();
       await http.close();
       await game.gracefullyShutdown(false);
       if (!deps.db) await db.$disconnect();

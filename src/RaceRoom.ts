@@ -4,7 +4,7 @@ import { ONLINE_MESSAGE, RoomHost, randomRoomCode, systemClock, type PeerHandle 
 import { ClientMessageSchema, VOICE_MESSAGE, VoiceClientMessageSchema, type ClientMessage, type MatchSetup, type RoomInfo, type VoiceHostMessage } from '@peakspin/protocol';
 import { generateSeed } from '@peakspin/rng';
 import { seriesLayout, type SeriesVariant } from '@peakspin/engine-peaks';
-import { applyRoomSettings, defaultRoomSettings, validRoomSub, type PeaksVariant, type RoomSettings } from '@peakspin/rules-schema';
+import { applyRoomSettings, defaultRoomSettings, seriesMahjongLayout, seriesRampGame, validRoomSub, type PeaksVariant, type RoomSettings } from '@peakspin/rules-schema';
 import type { ServerConfig } from './config';
 import type { ContentStore } from './content';
 import type { ResultStore } from './results';
@@ -15,7 +15,7 @@ import type { RewardService } from './rewards';
 import { pairKey, type VoiceService } from './voice';
 
 export interface RaceRoomOptions {
-  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit';
+  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo';
   /** quick = javni brzi meč (joinOrCreate), private = soba sa kodom (create + joinById) */
   mode: 'quick' | 'private';
   /**
@@ -99,7 +99,7 @@ export class RaceRoom extends Room {
   onCreate(options: RaceRoomOptions) {
     if (!deps) throw new Error('RaceRoom: deps nisu postavljeni');
     const { results, content } = deps;
-    const gameId = options.gameId === 'peaks' || options.gameId === 'freecell' || options.gameId === 'kockice' || options.gameId === 'spider' || options.gameId === 'blocks' || options.gameId === 'blockfit' ? options.gameId : 'spinyamb';
+    const gameId = options.gameId === 'peaks' || options.gameId === 'freecell' || options.gameId === 'kockice' || options.gameId === 'spider' || options.gameId === 'blocks' || options.gameId === 'blockfit' || options.gameId === 'ludo' ? options.gameId : 'spinyamb';
     this.mode = options.mode === 'private' ? 'private' : 'quick';
     const code = randomRoomCode(5);
     this.roomId = code;
@@ -107,7 +107,7 @@ export class RaceRoom extends Room {
     const variant = gameId === 'peaks' && options.variant === 'mahjong' ? 'mahjong' : undefined;
     // način / težina iz opcija (provjeren); stari Peaks klijent šalje 'classic' = bilo koji raspored osim Mahjonga
     const legacyPeaks = gameId === 'peaks' && options.variant === 'classic';
-    const sub = legacyPeaks ? undefined : validRoomSub(gameId, options.variant) ? options.variant : gameId === 'peaks' ? 'tripeaks' : gameId === 'spinyamb' ? 'sprint' : gameId === 'kockice' || gameId === 'blocks' || gameId === 'blockfit' ? undefined : 'medium';
+    const sub = legacyPeaks ? undefined : validRoomSub(gameId, options.variant) ? options.variant : gameId === 'peaks' ? 'tripeaks' : gameId === 'spinyamb' ? 'sprint' : gameId === 'kockice' || gameId === 'blocks' || gameId === 'blockfit' || gameId === 'ludo' ? undefined : 'medium';
     // pravila: objavljeni RuleSet za mod "race" (admin), inače ugrađeni default, pa postavke sobe
     const rs = content.resolve(gameId as 'peaks', 'race');
     const ruleSet: { id: string; version: number } = rs;
@@ -127,17 +127,22 @@ export class RaceRoom extends Room {
       if (gameId === 'peaks') {
         const layouts = layoutsFor(s);
         if (layouts.length === 0) throw new Error('NO_LAYOUT');
+        // Mahjong serija: od manjeg ka većem rasporedu (`seriesMahjongLayout`, isto na LAN-u)
+        if (game && s.sub === 'mahjong') return { gameId, rules, setup: { layout: seriesMahjongLayout(layouts, game.index, game.of) } };
         return { gameId, rules, setup: { layout: layouts[Math.floor(Math.random() * layouts.length)]! } };
       }
       if (gameId === 'spinyamb') return { gameId, rules, setup: { streamKey: 'shared' } };
+      // Ne ljuti se: mjesta i boje postavlja RoomHost pri startu (ko je u sobi, botovi u praznim mjestima)
+      if (gameId === 'ludo') return { gameId, rules, setup: { colors: [0, 2] } };
       return { gameId, rules, setup: {} } as MatchSetup;
     };
     const settings = defaultRoomSettings(gameId, rs.rules, sub);
     const match = buildMatch(settings);
     // privatna soba: vlasnik mijenja postavke (način ostaje u istoj igri: Mahjong soba ostaje Mahjong)
     const configure = (s: RoomSettings, game?: { index: number; of: number; seed: string }): MatchSetup | null => {
-      // serija i tema domaćina samo gdje ih ima (serija: Peaks bez Mahjonga, faza 7 za ostale igre)
-      const series = gameId === 'peaks' && !variant ? s.series : undefined;
+      // serija (sve igre od 2026-12-15): prepreke samo za Solitaire, rast težine samo FreeCell i Spider
+      const series = s.series ? { ...s.series, obstacles: gameId === 'peaks' && !variant ? s.series.obstacles : [], ...(seriesRampGame(gameId) ? {} : { ramp: undefined }) } : undefined;
+      if (series && !series.ramp) delete series.ramp;
       const fixed: RoomSettings = { ...(variant ? { ...s, sub: 'mahjong' } : s), series };
       if (!series) delete fixed.series;
       if (!validRoomSub(gameId, fixed.sub) || (gameId === 'peaks' && !variant && fixed.sub === 'mahjong')) return null;
@@ -285,7 +290,7 @@ export class RaceRoom extends Room {
       visibility: s?.visibility ?? 'code',
       ...(owner ? { hostName: owner.name } : {}),
       ...(s ? { timeSec: s.timeSec, sameDeal: s.sameDeal, firstEnds: s.firstEnds, sub: s.sub } : {}),
-      games: s?.series && s.series.games > 1 && s.sub !== 'mahjong' ? s.series.games : undefined,
+      games: s?.series && s.series.games > 1 ? s.series.games : undefined,
       fun: s?.fun ? true : undefined,
     };
     void this.setMetadata(meta);

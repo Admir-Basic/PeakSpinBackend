@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_DATABASE_URL } from './db';
 import { DEFAULT_GEO_DB } from './geo';
+import { pushConfig, type PushConfig } from './push';
 import {
   PEAKS_DEFAULT_RULES,
   PeaksLayoutSchema,
@@ -70,6 +71,8 @@ export interface ServerConfig {
   revenueCatSecretKey?: string;
   /** glas u online sobi (samo ljudi iz iste grupe): STUN i TURN (coturn use-auth-secret) */
   voice: { stunUrls: string[]; turnUrls: string[]; turnSecret?: string; turnTtlSec: number };
+  /** push obavijesti (src/push.ts): Android preko FCM (servisni nalog Firebase projekta), iOS preko APNs (.p8 ključ) */
+  push: PushConfig;
   /**
    * Fastify `trustProxy` (PLAN A14.1): iza nginxa `req.ip` treba biti IP igrača iz X-Forwarded-For. `TRUST_PROXY`:
    * prazno = ne (server direktno na internetu), `true` / `1`, broj skokova ili lista adresa (`127.0.0.1`, `loopback`).
@@ -177,6 +180,7 @@ export function defaultConfig(over: Partial<ServerConfig> = {}): ServerConfig {
     geoDbPath: process.env.GEOIP_DB || DEFAULT_GEO_DB,
     geoHeader: process.env.GEO_HEADER?.trim().toLowerCase() || undefined,
     admobReport: admobReportConfig(process.env),
+    push: pushConfig(process.env),
     adminAccounts: {
       required: process.env.NODE_ENV === 'production',
       owner: {

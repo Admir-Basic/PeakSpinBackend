@@ -1,4 +1,5 @@
 import { BlockFitEngine, type BlockFitResult } from '@peakspin/engine-blockfit';
+import { LudoEngine } from '@peakspin/engine-ludo';
 import { BlocksEngine, type BlocksResult } from '@peakspin/engine-blocks';
 import { FreeCellEngine, type FreeCellResult } from '@peakspin/engine-freecell';
 import { KockiceEngine, type KockiceResult } from '@peakspin/engine-kockice';
@@ -34,6 +35,7 @@ const ENGINES: Record<GameId, AnyEngine> = {
   spinyamb: SpinYambEngine as unknown as AnyEngine,
   blocks: BlocksEngine as unknown as AnyEngine,
   blockfit: BlockFitEngine as unknown as AnyEngine,
+  ludo: LudoEngine as unknown as AnyEngine,
 };
 
 /**
