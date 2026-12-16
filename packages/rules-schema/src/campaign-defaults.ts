@@ -365,6 +365,63 @@ export const HEXA_STARTER_CAMPAIGN: Campaign = {
   ],
 };
 
+/** Pravila nivoa Turnira kamenčića: protivnici, prepreke i boss (isto koristi generator `packages/scripts/five-campaign.ts`). */
+export function fiveLevelRules(o: {
+  bots?: number;
+  level: 'easy' | 'medium' | 'hard';
+  start?: number;
+  stones?: { x: number; y: number }[];
+  stars?: { x: number; y: number }[];
+  sand?: { x: number; y: number; until: number }[];
+  preset?: { x: number; y: number; seat: number }[];
+  double?: number;
+}): Record<string, unknown> {
+  return {
+    turn: { timeSec: 0 },
+    ...(o.start ? { board: { start: o.start } } : {}),
+    obstacles: { stones: o.stones ?? [], stars: o.stars ?? [], sand: o.sand ?? [], preset: o.preset ?? [] },
+    boss: { doubleEvery: o.double ?? 0 },
+    opponents: { count: o.bots ?? 1, level: o.level },
+  };
+}
+
+/**
+ * Pet u nizu, Turnir kamenčića (PLAN A18.3): prvo poglavlje (Klupa u parku) je čista tabla protiv lakog bota,
+ * od 6. nivoa zvijezde. Ostala poglavlja (kamenje, pijesak, troje za stolom, dupli potez, finale) pravi generator.
+ */
+const STAR_SETS: { x: number; y: number }[][] = [[], [], [], [], [], [{ x: 2, y: -2 }], [{ x: -2, y: 2 }, { x: 2, y: 2 }], [{ x: 0, y: -3 }, { x: 3, y: 0 }], [{ x: -3, y: -3 }, { x: 3, y: 3 }, { x: 0, y: 3 }], [{ x: -2, y: 0 }, { x: 2, y: 0 }, { x: 0, y: -2 }]];
+export const FIVE_STARTER_CAMPAIGN: Campaign = {
+  id: 'five-turnir-kamencica',
+  game: 'five',
+  version: 1,
+  name: t('Turnir kamenčića', 'The Pebble Tournament'),
+  guide: CAMPAIGN_GUIDES.five,
+  chapters: [
+    {
+      id: 'klupa-u-parku',
+      name: t('Klupa u parku', 'The Park Bench'),
+      starsToUnlock: 0,
+      intro: [
+        { text: t('Zdravo! Ja sam Kamenko, najokrugliji kamenčić u parku. Ovdje se igra Pet u nizu, a ja vodim turnir.', 'Hi! I’m Pebble, the roundest stone in the park. We play Five in a Row here, and I run the tournament.'), show: 'fvLine' },
+        { text: t('Stavljaš svoj kamenčić na prazno polje, pa bot svoj. Ko prvi složi pet u nizu, vodoravno, uspravno ili ukoso, pobjeđuje.', 'You place your stone on an empty field, then the bot places its own. The first to line up five, across, down or diagonally, wins.') },
+        { text: t('Tabla nema ivica: kad igraš uz rub, ona sama naraste. Pazi na bota, i on slaže svoj niz!', 'The board has no edge: play near the rim and it grows by itself. Watch the bot, it is building its own line too!'), show: 'fvGrow' },
+      ],
+      outro: [{ text: t('Bravo, prošao si klupu! Sljedeće: kamenjar, gdje stijene zatvaraju puteve.', 'Well done, you beat the bench! Next: the rocky yard, where boulders block the way.') }],
+      levels: STAR_SETS.map(
+        (stars, i): CampaignLevel => ({
+          id: `fv-klupa-${i + 1}`,
+          version: 1,
+          name: t(`Partija ${i + 1}`, `Game ${i + 1}`),
+          rules: fiveLevelRules({ level: 'easy', stars }),
+          goals: stars.length ? [gte('won', 1), gte('starsTaken', stars.length), lte('moves', 14 - Math.min(3, Math.floor(i / 3)))] : [gte('won', 1), lte('moves', 16 - i), lte('moves', 12 - Math.floor(i / 2))],
+          ...(i === 5 ? { story: [{ text: t('Vidiš zvijezdu na tabli? Stavi kamenčić na nju i tvoja je. Zvijezde donose zvjezdice!', 'See the star on the board? Put a stone on it and it’s yours. Stars bring you stars!'), show: 'fvStar' }] } : {}),
+        }),
+      ),
+      reward: { coins: 150, xp: 80, hints: 2 },
+    },
+  ],
+};
+
 /** Ugrađene kampanje po igri (Peaks i Mahjong nastaju iz rasporeda: campaignFromLayouts). */
 export const STARTER_CAMPAIGNS = {
   freecell: FREECELL_STARTER_CAMPAIGN,
@@ -375,4 +432,5 @@ export const STARTER_CAMPAIGNS = {
   blockfit: BLOCKFIT_STARTER_CAMPAIGN,
   ludo: LUDO_STARTER_CAMPAIGN,
   hexa: HEXA_STARTER_CAMPAIGN,
+  five: FIVE_STARTER_CAMPAIGN,
 } as const;

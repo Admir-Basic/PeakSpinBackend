@@ -55,6 +55,10 @@
     "coins": 25,
     "xp": 10
   },
+  "fiveWin": {
+    "coins": 20,
+    "xp": 8
+  },
   "dailyPlayed": {
     "coins": 40,
     "xp": 20

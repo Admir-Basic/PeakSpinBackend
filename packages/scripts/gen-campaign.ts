@@ -19,6 +19,7 @@ import { blockFitChapters, calibrateBlockFit } from './blockfit-campaign';
 import { calibrateHexa, hexaChapters } from './hexa-campaign';
 import { blocksChapters } from './blocks-campaign';
 import { LUDO_BOSS, ludoChapters, suggestLudoGoals } from './ludo-campaign';
+import { FIVE_BOSS, fiveChapters, suggestFiveGoals } from './five-campaign';
 import {
   BLOCKFIT_DEFAULT_RULES,
   BLOCKS_DEFAULT_RULES,
@@ -27,6 +28,8 @@ import {
   HexaRulesSchema,
   LudoRulesSchema,
   LUDO_DEFAULT_RULES,
+  FIVE_DEFAULT_RULES,
+  FiveRulesSchema,
   BlocksRulesSchema,
   CAMPAIGN_GUIDES,
   CampaignSchema,
@@ -65,6 +68,10 @@ process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const RUNS = Number(process.argv[process.argv.indexOf('--runs') + 1] || 200) || 200;
 /** `ONLY=hexa` (ili više igara zarezom): računa i piše samo te kampanje (2026-12-16) */
 const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
+/** igra se računa (bez ONLY sve); preskočena igra dobije brze prazne nivoe i ne piše se (2026-12-16) */
+const DO = (g: string) => !ONLY || ONLY.has(g);
+/** rasporedi Peaksa i Mahjonga se pišu samo kad se te kampanje računaju */
+const DO_LAYOUTS = DO('peaks') || DO('mahjong');
 
 const t = (bs: string, en: string): LocalizedText => ({ bs, en });
 const gte = (metric: string, value: number): CampaignGoal => ({ metric, op: 'gte', value });
@@ -116,7 +123,7 @@ function calibratePeaks(s: Shape) {
     const e = validateLayoutStructure(layout.tiles);
     if (e.length) throw new Error(`${s.id}: ${e.join('; ')}`);
   }
-  if (process.env.COUNT_ONLY) return { layout: { ...layout, stars: [1, 2, 3] as [number, number, number] }, win: 0, stars: [1, 2, 3] as [number, number, number], tiles: layout.tiles.length };
+  if (process.env.COUNT_ONLY || !DO_LAYOUTS) return { layout: { ...layout, stars: [1, 2, 3] as [number, number, number] }, win: 0, stars: [1, 2, 3] as [number, number, number], tiles: layout.tiles.length };
   const rules = PeaksRulesSchema.parse(mergeRules(PEAKS_DEFAULT_RULES, s.rules));
   const { stars, winRate: win = 0 } = suggestPeaksGoals(rules, layout, RUNS, `cal-${s.id}`);
   return { layout: { ...layout, stars }, win, stars, tiles: layout.tiles.length };
@@ -234,8 +241,8 @@ function freecellLevels(prefix: string, nameBs: string, nameEn: string, variants
   let n = 0;
   for (const v of variants) {
     const rules = FreeCellRulesSchema.parse(mergeRules(FREECELL_DEFAULT_RULES, v.rules));
-    const found: { seed: string; len: number }[] = [];
-    for (let i = 1; found.length < v.count * 2 && i < 80; i++) {
+    const found: { seed: string; len: number }[] = DO('freecell') ? [] : Array.from({ length: v.count }, (_, k) => ({ seed: `skip-${k}`, len: 50 }));
+    for (let i = 1; DO('freecell') && found.length < v.count * 2 && i < 80; i++) {
       const seed = `campaign-${prefix}-${out.length + found.length}-${i}`;
       const st = FreeCellEngine.applyAction(FreeCellEngine.createGame({ rules, seed, setup: {} }), { type: 'start', at: 0 });
       if (!st.ok) continue;
@@ -281,6 +288,7 @@ function spiderLevels(prefix: string, nameBs: string, nameEn: string, suits: 1 |
 
 function kockiceLevel(id: string, name: LocalizedText, rules: Record<string, unknown>) {
   const r = KockiceRulesSchema.parse(mergeRules(KOCKICE_DEFAULT_RULES, rules));
+  if (!DO('kockice')) return { id, version: 1, name, rules, goals: [] } as CampaignLevel;
   const sug = suggestKockiceGoals(r, RUNS, `cal-${id}`);
   log(`  ${id}: cilj ${r.target.points} u ${r.turns.count} poteza → ${sug.summary.join(', ')}`);
   const level: CampaignLevel = { id, version: 1, name, rules, goals: sug.goals };
@@ -289,6 +297,7 @@ function kockiceLevel(id: string, name: LocalizedText, rules: Record<string, unk
 
 function spinLevel(id: string, name: LocalizedText, rules: Record<string, unknown>) {
   const r = SpinYambRulesSchema.parse(mergeRules(SPINYAMB_DEFAULT_RULES, rules));
+  if (!DO('spinyamb')) return { id, version: 1, name, rules, goals: [] } as CampaignLevel;
   const sug = suggestSpinYambGoals(r, RUNS, `cal-${id}`);
   log(`  ${id}: ${r.rounds.count} rundi → ciljevi ${sug.goals.map((g) => g.value).join(' / ')} (${sug.summary.join(', ')})`);
   return { id, version: 1, name, rules, goals: sug.goals } as CampaignLevel;
@@ -1287,6 +1296,11 @@ const hexaChapterList = withUnlocks(hexaChapters());
 // generator bez ONLY (ili sa hexa u njemu) računa Saće; ostalo ga preskače (proračun traje)
 const hexa: Campaign | null = !ONLY || ONLY.has('hexa') ? calibrateHexa({ ...STARTER_CAMPAIGNS.hexa, chapters: hexaChapterList }, Math.min(RUNS, 30), (ci, li) => (ci > 0 && li === hexaChapterList[ci]!.levels.length - 1 ? HEXA_BOSS : {})) : null;
 
+// ─────────────────────────── Pet u nizu, Turnir kamenčića (PLAN A18.3, 2026-12-16) ───────────────────────────
+// Prvo poglavlje (Klupa u parku) je ugrađeno, ostala u `five-campaign.ts`; ciljeve predloži bot.
+
+const five: Campaign = { ...STARTER_CAMPAIGNS.five, chapters: withUnlocks([...STARTER_CAMPAIGNS.five.chapters, ...fiveChapters()]) };
+
 // ─────────────────────────── ciljevi (model od 2026-12-01) ───────────────────────────
 //
 // Svaki nivo dobija uslov pobjede (bez `win` = zadani za igru) i tri cilja iz mješavine (bodovi, niz, vrijeme,
@@ -1299,7 +1313,7 @@ const TWIST_WIN_GAMES = new Set(['peaks', 'mahjong', 'kockice']);
 
 function levelGoals(c: Campaign, l: CampaignLevel, ci: number, li: number): Pick<CampaignLevel, 'win' | 'goals'> {
   // boss nivo nema obrnut cilj (dosta mu je njegovo pravilo)
-  const twist: GoalMixOptions['twist'] = ci === 0 || l.boss || c.game === 'ludo' ? undefined : li === 3 ? 'star' : li === 8 && TWIST_WIN_GAMES.has(c.game) ? 'win' : undefined;
+  const twist: GoalMixOptions['twist'] = ci === 0 || l.boss || c.game === 'ludo' || c.game === 'five' ? undefined : li === 3 ? 'star' : li === 8 && TWIST_WIN_GAMES.has(c.game) ? 'win' : undefined;
   // mjesto nivoa u kampanji (0 = prvi, 1 = zadnji): ciljevi rastu od laganih ka težim (2026-12-02)
   const all = c.chapters.flatMap((ch) => ch.levels);
   const level = all.length > 1 ? all.findIndex((x) => x.id === l.id) / (all.length - 1) : 0;
@@ -1315,6 +1329,7 @@ function levelGoals(c: Campaign, l: CampaignLevel, ci: number, li: number): Pick
   else if (c.game === 'kockice') sug = suggestKockiceGoals(KockiceRulesSchema.parse(mergeRules(KOCKICE_DEFAULT_RULES, l.rules)), RUNS, cal, opts);
   else if (c.game === 'blocks') sug = suggestBlocksGoals(BlocksRulesSchema.parse(mergeRules(BLOCKS_DEFAULT_RULES, l.rules)), Math.min(RUNS, 40), cal, opts);
   else if (c.game === 'ludo') sug = ci === 0 ? { goals: l.goals, summary: ['ugrađeno'] } : suggestLudoGoals(l.rules ?? {}, Math.min(RUNS, 40), cal);
+  else if (c.game === 'five') sug = ci === 0 ? { goals: l.goals, summary: ['ugrađeno'] } : suggestFiveGoals(l.rules ?? {}, Math.min(RUNS, 24), cal);
   else if (c.game === 'hexa') sug = ci === 0 ? { ...(l.win ? { win: l.win } : {}), goals: l.goals, summary: ['ugrađeno'] } : suggestHexaGoals(withBoosters(HexaRulesSchema.parse(mergeRules(HEXA_DEFAULT_RULES, l.rules)), 'campaign'), Math.min(RUNS, 30), cal, opts);
   else if (c.game === 'blockfit') sug = suggestBlockFitGoals(withBoosters(BlockFitRulesSchema.parse(mergeRules(BLOCKFIT_DEFAULT_RULES, l.rules)), 'campaign'), Math.min(RUNS, 40), cal, opts);
   else sug = suggestSpinYambGoals(SpinYambRulesSchema.parse(mergeRules(SPINYAMB_DEFAULT_RULES, l.rules)), RUNS, cal, opts);
@@ -1352,6 +1367,7 @@ const BOSS_RULES: Record<Campaign['game'], Record<string, unknown>> = {
   blockfit: BLOCKFIT_BOSS,
   ludo: LUDO_BOSS,
   hexa: HEXA_BOSS,
+  five: FIVE_BOSS,
 };
 
 /** tema poglavlja (PLAN A12.3, kampanja kao izlog): poglavlje se igra u kupovnoj temi */
@@ -1432,7 +1448,7 @@ function withBoss(c: Campaign): Campaign {
 // ─────────────────────────── upis ───────────────────────────
 
 // verzija +5: +1 mješoviti ciljevi, +2 boss nivoi, +3 teme poglavlja (PLAN A12.3), +4 talas 1 tema, +5 talas 2 tema (A12.6)
-const campaigns = ([peaks, mahjong, freecell, spider, kockice, spinyamb, blocks, blockfit, ludo, hexa] as (Campaign | null)[])
+const campaigns = ([peaks, mahjong, freecell, spider, kockice, spinyamb, blocks, blockfit, ludo, hexa, five] as (Campaign | null)[])
   .filter((c): c is Campaign => !!c && (!ONLY || ONLY.has(c.game)))
   .map((c) => withGoals(withBoss({ ...c, version: c.version + 7 })));
 for (const c of campaigns) {
@@ -1440,16 +1456,18 @@ for (const c of campaigns) {
   if (!p.success) throw new Error(`${c.id}: ${JSON.stringify(p.error.issues.slice(0, 5))}`);
 }
 // pravila svakog nivoa moraju proći šemu igre
-const schemas = { peaks: PeaksRulesSchema, mahjong: PeaksRulesSchema, freecell: FreeCellRulesSchema, spider: SpiderRulesSchema, kockice: KockiceRulesSchema, spinyamb: SpinYambRulesSchema, blocks: BlocksRulesSchema, blockfit: BlockFitRulesSchema, ludo: LudoRulesSchema, hexa: HexaRulesSchema } as const;
-const bases = { peaks: PEAKS_DEFAULT_RULES, mahjong: PEAKS_DEFAULT_RULES, freecell: FREECELL_DEFAULT_RULES, spider: SPIDER_DEFAULT_RULES, kockice: KOCKICE_DEFAULT_RULES, spinyamb: SPINYAMB_DEFAULT_RULES, blocks: BLOCKS_DEFAULT_RULES, blockfit: BLOCKFIT_DEFAULT_RULES, ludo: LUDO_DEFAULT_RULES, hexa: HEXA_DEFAULT_RULES } as const;
+const schemas = { peaks: PeaksRulesSchema, mahjong: PeaksRulesSchema, freecell: FreeCellRulesSchema, spider: SpiderRulesSchema, kockice: KockiceRulesSchema, spinyamb: SpinYambRulesSchema, blocks: BlocksRulesSchema, blockfit: BlockFitRulesSchema, ludo: LudoRulesSchema, hexa: HexaRulesSchema, five: FiveRulesSchema } as const;
+const bases = { peaks: PEAKS_DEFAULT_RULES, mahjong: PEAKS_DEFAULT_RULES, freecell: FREECELL_DEFAULT_RULES, spider: SPIDER_DEFAULT_RULES, kockice: KOCKICE_DEFAULT_RULES, spinyamb: SPINYAMB_DEFAULT_RULES, blocks: BLOCKS_DEFAULT_RULES, blockfit: BLOCKFIT_DEFAULT_RULES, ludo: LUDO_DEFAULT_RULES, hexa: HEXA_DEFAULT_RULES, five: FIVE_DEFAULT_RULES } as const;
 for (const c of campaigns)
   for (const l of c.chapters.flatMap((ch) => ch.levels))
     if (!(schemas[c.game] as { safeParse: (x: unknown) => { success: boolean } }).safeParse(mergeRules(bases[c.game], l.rules)).success) throw new Error(`${c.id}/${l.id}: pravila nisu ispravna`);
 
 const layoutDir = 'docs/examples/layouts/campaign';
-rmSync(layoutDir, { recursive: true, force: true });
-mkdirSync(layoutDir, { recursive: true });
-for (const l of generated) writeFileSync(`${layoutDir}/${l.id}.json`, JSON.stringify(l, null, 2) + '\n');
+if (DO_LAYOUTS) {
+  rmSync(layoutDir, { recursive: true, force: true });
+  mkdirSync(layoutDir, { recursive: true });
+  for (const l of generated) writeFileSync(`${layoutDir}/${l.id}.json`, JSON.stringify(l, null, 2) + '\n');
+}
 mkdirSync('docs/examples/campaigns', { recursive: true });
 // ONLY=hexa,ludo: samo te kampanje se pišu, ostale ostaju kakve jesu
 if (!ONLY) for (const f of readdirSync('docs/examples/campaigns')) rmSync(`docs/examples/campaigns/${f}`);

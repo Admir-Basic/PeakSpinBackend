@@ -36,6 +36,8 @@ export const RewardRulesSchema = z.object({
   /** Saće (PLAN A18.2): za svakih 10 očišćenih redova u partiji */
   hexaLines10: pair('Saće: svakih 10 očišćenih redova', 'Honeycomb: every 10 lines cleared').default({ coins: 8, xp: 3 }),
   ludoWin: pair('Ne ljuti se: pobjeda protiv botova', 'Don\'t Get Mad: win against bots').default({ coins: 25, xp: 10 }),
+  /** Pet u nizu (PLAN A18.3): pobjeda u solo partiji protiv botova */
+  fiveWin: pair('Pet u nizu: pobjeda protiv botova', 'Five in a Row: win against bots').default({ coins: 20, xp: 8 }),
   dailyPlayed: pair('Dnevni izazov: odigran', 'Daily challenge: played').default({ coins: 40, xp: 20 }),
   raceFinished: pair('Završena online utrka', 'Finished online race'),
   raceWin: z
@@ -109,6 +111,7 @@ export const DEFAULT_REWARD_RULES: RewardRules = {
   blockfitLines10: { coins: 8, xp: 3 },
   hexaLines10: { coins: 8, xp: 3 },
   ludoWin: { coins: 25, xp: 10 },
+  fiveWin: { coins: 20, xp: 8 },
   dailyPlayed: { coins: 40, xp: 20 },
   raceFinished: { coins: 20, xp: 10 },
   raceWin: { coinsByPlayers: [40, 60, 60, 80, 80], xp: 25 },

@@ -35,6 +35,7 @@
     "@peakspin/engine-blockfit": "workspace:*",
     "@peakspin/engine-ludo": "workspace:*",
     "@peakspin/engine-hexa": "workspace:*",
+    "@peakspin/engine-five": "workspace:*",
     "@peakspin/engine-kockice": "workspace:*",
     "@peakspin/engine-peaks": "workspace:*",
     "@peakspin/engine-spider": "workspace:*",

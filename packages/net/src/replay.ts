@@ -6,6 +6,7 @@ import { SpiderEngine } from '@peakspin/engine-spider';
 import { BlockFitEngine } from '@peakspin/engine-blockfit';
 import { HexaEngine } from '@peakspin/engine-hexa';
 import { LudoEngine } from '@peakspin/engine-ludo';
+import { FiveEngine } from '@peakspin/engine-five';
 import { PeaksEngine } from '@peakspin/engine-peaks';
 import { SpinYambEngine } from '@peakspin/engine-spinyamb';
 import type { MatchSetup, WireAction } from '@peakspin/protocol';
@@ -37,7 +38,7 @@ export interface MatchInfo {
 
 export function buildReplay(info: MatchInfo, p: { playerId: string; actions: WireAction[]; claimedResult: unknown; seed?: string }): Replay<TimedAction, unknown> {
   const g = info.match.gameId;
-  const engine = g === 'peaks' ? PeaksEngine : g === 'freecell' ? FreeCellEngine : g === 'kockice' ? KockiceEngine : g === 'spider' ? SpiderEngine : g === 'blocks' ? BlocksEngine : g === 'blockfit' ? BlockFitEngine : g === 'ludo' ? LudoEngine : g === 'hexa' ? HexaEngine : SpinYambEngine;
+  const engine = g === 'peaks' ? PeaksEngine : g === 'freecell' ? FreeCellEngine : g === 'kockice' ? KockiceEngine : g === 'spider' ? SpiderEngine : g === 'blocks' ? BlocksEngine : g === 'blockfit' ? BlockFitEngine : g === 'ludo' ? LudoEngine : g === 'five' ? FiveEngine : g === 'hexa' ? HexaEngine : SpinYambEngine;
   return {
     gameId: info.match.gameId,
     engineVersion: engine.engineVersion,
@@ -100,7 +101,7 @@ export function verifyMatch(info: MatchInfo, players: readonly { playerId: strin
   return players.map((p) => {
     // blokovi: držano dugme (◀ ▶ ▼) ponavlja potez brže od 80 ms, pa se tempo mjeri samo na dodirima koji se ne ponavljaju
     // Ne ljuti se: zajednički replay sadrži i poteze botova i sata (tempo postavlja domaćin), pa se ne mjeri
-    const timing = info.match.gameId === 'ludo' ? { humanActions: 0, fastestRun: 0, suspicious: false } : timingReport(info.match.gameId === 'blocks' ? p.actions.filter((a) => a.type === 'rotate' || a.type === 'hold' || a.type === 'hardDrop') : p.actions);
+    const timing = info.match.gameId === 'ludo' || info.match.gameId === 'five' ? { humanActions: 0, fastestRun: 0, suspicious: false } : timingReport(info.match.gameId === 'blocks' ? p.actions.filter((a) => a.type === 'rotate' || a.type === 'hold' || a.type === 'hardDrop') : p.actions);
     if (hashes && (hashes.rulesHash !== rulesHash || hashes.setupHash !== setupHash)) {
       return { playerId: p.playerId, verdict: { valid: false, reason: 'HASH_MISMATCH' }, timing };
     }
@@ -120,6 +121,8 @@ export function verifyMatch(info: MatchInfo, players: readonly { playerId: strin
                   ? verifyReplay(BlockFitEngine as never, replay as never, info.match.rules, same)
                   : info.match.gameId === 'ludo'
                     ? verifyReplay(LudoEngine as never, replay as never, info.match.rules, same)
+                    : info.match.gameId === 'five'
+                      ? verifyReplay(FiveEngine as never, replay as never, info.match.rules, same)
                     : info.match.gameId === 'hexa'
                       ? verifyReplay(HexaEngine as never, replay as never, info.match.rules, same)
                       : verifyReplay(SpinYambEngine as never, replay as never, info.match.rules, same);

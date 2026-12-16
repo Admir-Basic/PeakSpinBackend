@@ -154,6 +154,21 @@
       "period": "weekly"
     },
     {
+      "id": "d-five1",
+      "name": {
+        "bs": "Pobijedi u igri Pet u nizu",
+        "en": "Win a game of Five in a Row"
+      },
+      "metric": "fiveWins",
+      "target": 1,
+      "reward": {
+        "coins": 40,
+        "xp": 20
+      },
+      "enabled": true,
+      "period": "daily"
+    },
+    {
       "id": "w-hx60",
       "name": {
         "bs": "Očisti 60 redova u Saću",
@@ -416,6 +431,22 @@
       "enabled": true,
       "tier": "bronze",
       "icon": "🐝"
+    },
+    {
+      "id": "a-five1",
+      "name": {
+        "bs": "Prvi niz: pobjeda u igri Pet u nizu",
+        "en": "First line: a Five in a Row win"
+      },
+      "metric": "fiveWins",
+      "target": 1,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🔵"
     },
     {
       "id": "a-hxcombo5",
@@ -695,6 +726,40 @@
       "icon": "🌼"
     },
     {
+      "id": "a-five25",
+      "name": {
+        "bs": "Majstor kamenčića: 25 pobjeda u igri Pet u nizu",
+        "en": "Pebble master: 25 Five in a Row wins"
+      },
+      "metric": "fiveWins",
+      "target": 25,
+      "reward": {
+        "coins": 400,
+        "xp": 150
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🍬"
+    },
+    {
+      "id": "a-fivehard",
+      "name": {
+        "bs": "Pametniji od bota: pobjeda protiv teškog bota u igri Pet u nizu",
+        "en": "Smarter than the bot: beat the hard bot in Five in a Row"
+      },
+      "metric": "score",
+      "param": 15,
+      "gameId": "five",
+      "target": 1,
+      "reward": {
+        "coins": 300,
+        "xp": 120
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🧠"
+    },
+    {
       "id": "a-hxclean1",
       "name": {
         "bs": "Prazno saće: sve očišćeno u Saću",
@@ -956,6 +1021,22 @@
       "enabled": true,
       "tier": "gold",
       "icon": "✨"
+    },
+    {
+      "id": "a-five100",
+      "name": {
+        "bs": "Velemajstor: 100 pobjeda u igri Pet u nizu",
+        "en": "Grandmaster: 100 Five in a Row wins"
+      },
+      "metric": "fiveWins",
+      "target": 100,
+      "reward": {
+        "coins": 1500,
+        "xp": 500
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🏆"
     },
     {
       "id": "a-hx4000",

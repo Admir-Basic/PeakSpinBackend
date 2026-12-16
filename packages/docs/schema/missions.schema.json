@@ -58,7 +58,8 @@
               "ludoCaptures",
               "hexaLines",
               "hexaCombo",
-              "hexaPerfect"
+              "hexaPerfect",
+              "fiveWins"
             ],
             "title": "Metric",
             "label": {
@@ -92,7 +93,8 @@
               "blocks",
               "blockfit",
               "ludo",
-              "hexa"
+              "hexa",
+              "five"
             ]
           },
           "target": {
@@ -246,7 +248,8 @@
               "ludoCaptures",
               "hexaLines",
               "hexaCombo",
-              "hexaPerfect"
+              "hexaPerfect",
+              "fiveWins"
             ],
             "title": "Metric",
             "label": {
@@ -280,7 +283,8 @@
               "blocks",
               "blockfit",
               "ludo",
-              "hexa"
+              "hexa",
+              "five"
             ]
           },
           "target": {
@@ -443,7 +447,8 @@
             "ludoCaptures",
             "hexaLines",
             "hexaCombo",
-            "hexaPerfect"
+            "hexaPerfect",
+            "fiveWins"
           ],
           "title": "Metric",
           "label": {
@@ -477,7 +482,8 @@
             "blocks",
             "blockfit",
             "ludo",
-            "hexa"
+            "hexa",
+            "five"
           ]
         },
         "target": {

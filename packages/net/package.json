@@ -18,6 +18,7 @@
     "@peakspin/engine-kockice": "workspace:*",
     "@peakspin/engine-ludo": "workspace:*",
     "@peakspin/engine-hexa": "workspace:*",
+    "@peakspin/engine-five": "workspace:*",
     "@peakspin/engine-peaks": "workspace:*",
     "@peakspin/engine-spider": "workspace:*",
     "@peakspin/engine-spinyamb": "workspace:*",

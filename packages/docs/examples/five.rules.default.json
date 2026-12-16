@@ -1,0 +1,36 @@
+{
+  "board": {
+    "start": 9,
+    "max": 19,
+    "margin": 2
+  },
+  "line": {
+    "length": 0,
+    "overline": true
+  },
+  "turn": {
+    "timeSec": 10
+  },
+  "end": {
+    "maxMoves": 200
+  },
+  "obstacles": {
+    "stones": [],
+    "stars": [],
+    "sand": [],
+    "preset": []
+  },
+  "boss": {
+    "doubleEvery": 0
+  },
+  "opponents": {
+    "count": 1,
+    "level": "medium"
+  },
+  "room": {
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "reconnectGraceSec": 60,
+    "leaveCountsAsLoss": true
+  }
+}

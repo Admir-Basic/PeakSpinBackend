@@ -1,0 +1,484 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "board": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 7,
+          "maximum": 15,
+          "title": "Starting board",
+          "label": {
+            "bs": "Početna tabla",
+            "en": "Starting board"
+          },
+          "help": {
+            "bs": "Tabla na početku partije (neparan broj, npr. 9 = 9 × 9).",
+            "en": "Board size at the start (odd, e.g. 9 = 9 × 9)."
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 9,
+          "maximum": 25,
+          "title": "Largest board",
+          "label": {
+            "bs": "Najveća tabla",
+            "en": "Largest board"
+          },
+          "help": {
+            "bs": "Do koliko tabla može narasti (neparan broj).",
+            "en": "How far the board can grow (odd)."
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        },
+        "margin": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "title": "Free space around stones",
+          "label": {
+            "bs": "Slobodno oko kamenčića",
+            "en": "Free space around stones"
+          },
+          "help": {
+            "bs": "Tabla raste tako da oko svakog kamenčića ostane ovoliko polja.",
+            "en": "The board grows so this many fields stay free around every stone."
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "start",
+        "max",
+        "margin"
+      ]
+    },
+    "line": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6,
+          "title": "Line length",
+          "label": {
+            "bs": "Dužina niza",
+            "en": "Line length"
+          },
+          "help": {
+            "bs": "0 = sama: dva igrača pet, tri i četiri igrača četiri.",
+            "en": "0 = automatic: five for two players, four for three or four."
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        },
+        "overline": {
+          "type": "boolean",
+          "title": "Longer lines count",
+          "label": {
+            "bs": "Duži niz se računa",
+            "en": "Longer lines count"
+          },
+          "help": {
+            "bs": "Isključeno: pobjeđuje samo tačno toliko kamenčića.",
+            "en": "Off: only exactly that many stones win."
+          },
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "length",
+        "overline"
+      ]
+    },
+    "turn": {
+      "type": "object",
+      "properties": {
+        "timeSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "title": "Turn timer",
+          "label": {
+            "bs": "Sat poteza",
+            "en": "Turn timer"
+          },
+          "help": {
+            "bs": "Kad istekne, igrač preskače potez. 0 = bez sata.",
+            "en": "When it runs out, the player skips the move. 0 = no timer."
+          },
+          "unit": "s"
+        }
+      },
+      "required": [
+        "timeSec"
+      ]
+    },
+    "end": {
+      "type": "object",
+      "properties": {
+        "maxMoves": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 625,
+          "title": "Max moves",
+          "label": {
+            "bs": "Najviše poteza",
+            "en": "Max moves"
+          },
+          "help": {
+            "bs": "Poslije ovoliko kamenčića bez niza partija je neriješena.",
+            "en": "After this many stones without a line the game is a draw."
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "maxMoves"
+      ]
+    },
+    "obstacles": {
+      "default": {
+        "stones": [],
+        "stars": [],
+        "sand": [],
+        "preset": []
+      },
+      "title": "Obstacles",
+      "label": {
+        "bs": "Prepreke",
+        "en": "Obstacles"
+      },
+      "type": "object",
+      "properties": {
+        "stones": {
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": -12,
+                "maximum": 12,
+                "title": "x from centre",
+                "label": {
+                  "bs": "x od sredine",
+                  "en": "x from centre"
+                }
+              },
+              "y": {
+                "type": "integer",
+                "minimum": -12,
+                "maximum": 12,
+                "title": "y from centre",
+                "label": {
+                  "bs": "y od sredine",
+                  "en": "y from centre"
+                }
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ]
+          },
+          "title": "Rocks (blocked fields)",
+          "label": {
+            "bs": "Kamenje (zauzeta polja)",
+            "en": "Rocks (blocked fields)"
+          }
+        },
+        "stars": {
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": -12,
+                "maximum": 12,
+                "title": "x from centre",
+                "label": {
+                  "bs": "x od sredine",
+                  "en": "x from centre"
+                }
+              },
+              "y": {
+                "type": "integer",
+                "minimum": -12,
+                "maximum": 12,
+                "title": "y from centre",
+                "label": {
+                  "bs": "y od sredine",
+                  "en": "y from centre"
+                }
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ]
+          },
+          "title": "Stars",
+          "label": {
+            "bs": "Zvijezde",
+            "en": "Stars"
+          },
+          "help": {
+            "bs": "Ko stavi kamenčić na zvijezdu, uzme je.",
+            "en": "Whoever places a stone on a star takes it."
+          }
+        },
+        "sand": {
+          "maxItems": 40,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": -12,
+                "maximum": 12,
+                "title": "x from centre",
+                "label": {
+                  "bs": "x od sredine",
+                  "en": "x from centre"
+                }
+              },
+              "y": {
+                "type": "integer",
+                "minimum": -12,
+                "maximum": 12,
+                "title": "y from centre",
+                "label": {
+                  "bs": "y od sredine",
+                  "en": "y from centre"
+                }
+              },
+              "until": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200,
+                "title": "Free from move",
+                "label": {
+                  "bs": "Slobodno od poteza",
+                  "en": "Free from move"
+                },
+                "unit": "count"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "until"
+            ]
+          },
+          "title": "Sand",
+          "label": {
+            "bs": "Pijesak",
+            "en": "Sand"
+          },
+          "help": {
+            "bs": "Polje se ne smije zauzeti prije zadanog poteza.",
+            "en": "The field cannot be taken before the given move."
+          }
+        },
+        "preset": {
+          "maxItems": 30,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": -12,
+                "maximum": 12,
+                "title": "x from centre",
+                "label": {
+                  "bs": "x od sredine",
+                  "en": "x from centre"
+                }
+              },
+              "y": {
+                "type": "integer",
+                "minimum": -12,
+                "maximum": 12,
+                "title": "y from centre",
+                "label": {
+                  "bs": "y od sredine",
+                  "en": "y from centre"
+                }
+              },
+              "seat": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "seat"
+            ]
+          },
+          "title": "Starting stones",
+          "label": {
+            "bs": "Početni kamenčići",
+            "en": "Starting stones"
+          }
+        }
+      },
+      "required": [
+        "stones",
+        "stars",
+        "sand",
+        "preset"
+      ]
+    },
+    "boss": {
+      "default": {
+        "doubleEvery": 0
+      },
+      "title": "Boss",
+      "label": {
+        "bs": "Boss",
+        "en": "Boss"
+      },
+      "type": "object",
+      "properties": {
+        "doubleEvery": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "title": "Bot plays twice every",
+          "label": {
+            "bs": "Bot igra dvaput svakih",
+            "en": "Bot plays twice every"
+          },
+          "help": {
+            "bs": "Svaki n-ti potez bota je dupli. 0 = bez bossa.",
+            "en": "Every n-th bot move is a double move. 0 = no boss."
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "doubleEvery"
+      ]
+    },
+    "opponents": {
+      "default": {
+        "count": 1,
+        "level": "medium"
+      },
+      "title": "Opponents",
+      "label": {
+        "bs": "Protivnici",
+        "en": "Opponents"
+      },
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "title": "Number of bots",
+          "label": {
+            "bs": "Broj botova",
+            "en": "Number of bots"
+          },
+          "unit": "count"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ],
+          "title": "Bot difficulty",
+          "label": {
+            "bs": "Težina botova",
+            "en": "Bot difficulty"
+          }
+        }
+      },
+      "required": [
+        "count",
+        "level"
+      ]
+    },
+    "room": {
+      "type": "object",
+      "properties": {
+        "minPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Min players per room",
+          "label": {
+            "bs": "Min. igrača u sobi",
+            "en": "Min players per room"
+          },
+          "unit": "players"
+        },
+        "maxPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Max players per room",
+          "label": {
+            "bs": "Max. igrača u sobi",
+            "en": "Max players per room"
+          },
+          "unit": "players"
+        },
+        "reconnectGraceSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300,
+          "title": "Reconnect grace",
+          "label": {
+            "bs": "Vrijeme za povratak",
+            "en": "Reconnect grace"
+          },
+          "help": {
+            "bs": "Koliko sekundi igrač ima da se vrati u sync meč prije nego mu se rezultat zamrzne.",
+            "en": "Seconds a player has to reconnect before their result is frozen."
+          },
+          "unit": "s"
+        },
+        "leaveCountsAsLoss": {
+          "type": "boolean",
+          "title": "Leaving counts as loss",
+          "label": {
+            "bs": "Napuštanje = poraz",
+            "en": "Leaving counts as loss"
+          }
+        }
+      },
+      "required": [
+        "minPlayers",
+        "maxPlayers",
+        "reconnectGraceSec",
+        "leaveCountsAsLoss"
+      ]
+    }
+  },
+  "required": [
+    "board",
+    "line",
+    "turn",
+    "end",
+    "room"
+  ]
+}

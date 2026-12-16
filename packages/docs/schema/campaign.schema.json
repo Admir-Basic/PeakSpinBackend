@@ -27,7 +27,8 @@
         "blocks",
         "blockfit",
         "ludo",
-        "hexa"
+        "hexa",
+        "five"
       ]
     },
     "version": {
@@ -275,7 +276,14 @@
                     "hxIce",
                     "hxStone",
                     "hxWasp",
-                    "hxHole"
+                    "hxHole",
+                    "fvLine",
+                    "fvFour",
+                    "fvRock",
+                    "fvStar",
+                    "fvSand",
+                    "fvDouble",
+                    "fvGrow"
                   ]
                 }
               },
@@ -404,7 +412,14 @@
                     "hxIce",
                     "hxStone",
                     "hxWasp",
-                    "hxHole"
+                    "hxHole",
+                    "fvLine",
+                    "fvFour",
+                    "fvRock",
+                    "fvStar",
+                    "fvSand",
+                    "fvDouble",
+                    "fvGrow"
                   ]
                 }
               },
@@ -560,7 +575,10 @@
                           "crystals",
                           "home",
                           "honeyCollected",
-                          "flowersLeft"
+                          "flowersLeft",
+                          "draw",
+                          "starsTaken",
+                          "longest"
                         ],
                         "title": "Metric",
                         "label": {
@@ -651,7 +669,10 @@
                           "crystals",
                           "home",
                           "honeyCollected",
-                          "flowersLeft"
+                          "flowersLeft",
+                          "draw",
+                          "starsTaken",
+                          "longest"
                         ],
                         "title": "Metric",
                         "label": {
@@ -825,7 +846,14 @@
                           "hxIce",
                           "hxStone",
                           "hxWasp",
-                          "hxHole"
+                          "hxHole",
+                          "fvLine",
+                          "fvFour",
+                          "fvRock",
+                          "fvStar",
+                          "fvSand",
+                          "fvDouble",
+                          "fvGrow"
                         ]
                       }
                     },

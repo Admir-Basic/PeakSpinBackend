@@ -26,6 +26,9 @@ importers:
       '@peakspin/engine-core':
         specifier: workspace:*
         version: link:packages/engine-core
+      '@peakspin/engine-five':
+        specifier: workspace:*
+        version: link:packages/engine-five
       '@peakspin/engine-freecell':
         specifier: workspace:*
         version: link:packages/engine-freecell
@@ -111,6 +114,9 @@ importers:
       '@peakspin/engine-blocks':
         specifier: workspace:*
         version: link:../engine-blocks
+      '@peakspin/engine-five':
+        specifier: workspace:*
+        version: link:../engine-five
       '@peakspin/engine-freecell':
         specifier: workspace:*
         version: link:../engine-freecell
@@ -164,6 +170,18 @@ importers:
         version: link:../rules-schema
 
   packages/engine-core: {}
+
+  packages/engine-five:
+    dependencies:
+      '@peakspin/engine-core':
+        specifier: workspace:*
+        version: link:../engine-core
+      '@peakspin/rng':
+        specifier: workspace:*
+        version: link:../rng
+      '@peakspin/rules-schema':
+        specifier: workspace:*
+        version: link:../rules-schema
 
   packages/engine-freecell:
     dependencies:
@@ -263,6 +281,9 @@ importers:
       '@peakspin/engine-core':
         specifier: workspace:*
         version: link:../engine-core
+      '@peakspin/engine-five':
+        specifier: workspace:*
+        version: link:../engine-five
       '@peakspin/engine-freecell':
         specifier: workspace:*
         version: link:../engine-freecell

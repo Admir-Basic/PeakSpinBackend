@@ -1,0 +1,5527 @@
+{
+  "id": "five-turnir-kamencica",
+  "game": "five",
+  "version": 8,
+  "name": {
+    "bs": "Turnir kamenčića",
+    "en": "The Pebble Tournament"
+  },
+  "guide": {
+    "id": "kamenko",
+    "name": {
+      "bs": "Kamenko",
+      "en": "Pebble"
+    }
+  },
+  "chapters": [
+    {
+      "id": "klupa-u-parku",
+      "name": {
+        "bs": "Klupa u parku",
+        "en": "The Park Bench"
+      },
+      "starsToUnlock": 0,
+      "intro": [
+        {
+          "text": {
+            "bs": "Zdravo! Ja sam Kamenko, najokrugliji kamenčić u parku. Ovdje se igra Pet u nizu, a ja vodim turnir.",
+            "en": "Hi! I’m Pebble, the roundest stone in the park. We play Five in a Row here, and I run the tournament."
+          },
+          "show": "fvLine"
+        },
+        {
+          "text": {
+            "bs": "Stavljaš svoj kamenčić na prazno polje, pa bot svoj. Ko prvi složi pet u nizu, vodoravno, uspravno ili ukoso, pobjeđuje.",
+            "en": "You place your stone on an empty field, then the bot places its own. The first to line up five, across, down or diagonally, wins."
+          }
+        },
+        {
+          "text": {
+            "bs": "Tabla nema ivica: kad igraš uz rub, ona sama naraste. Pazi na bota, i on slaže svoj niz!",
+            "en": "The board has no edge: play near the rim and it grows by itself. Watch the bot, it is building its own line too!"
+          },
+          "show": "fvGrow"
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Bravo, prošao si klupu! Sljedeće: kamenjar, gdje stijene zatvaraju puteve.",
+            "en": "Well done, you beat the bench! Next: the rocky yard, where boulders block the way."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "fv-klupa-1",
+          "version": 2,
+          "name": {
+            "bs": "Partija 1",
+            "en": "Game 1"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            }
+          ]
+        },
+        {
+          "id": "fv-klupa-2",
+          "version": 2,
+          "name": {
+            "bs": "Partija 2",
+            "en": "Game 2"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 15
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            }
+          ]
+        },
+        {
+          "id": "fv-klupa-3",
+          "version": 2,
+          "name": {
+            "bs": "Partija 3",
+            "en": "Game 3"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 14
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 11
+            }
+          ]
+        },
+        {
+          "id": "fv-klupa-4",
+          "version": 2,
+          "name": {
+            "bs": "Partija 4",
+            "en": "Game 4"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 11
+            }
+          ]
+        },
+        {
+          "id": "fv-klupa-5",
+          "version": 2,
+          "name": {
+            "bs": "Partija 5",
+            "en": "Game 5"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "fv-klupa-6",
+          "version": 2,
+          "name": {
+            "bs": "Partija 6",
+            "en": "Game 6"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 2,
+                  "y": -2
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 13
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Vidiš zvijezdu na tabli? Stavi kamenčić na nju i tvoja je. Zvijezde donose zvjezdice!",
+                "en": "See the star on the board? Put a stone on it and it’s yours. Stars bring you stars!"
+              },
+              "show": "fvStar"
+            }
+          ]
+        },
+        {
+          "id": "fv-klupa-7",
+          "version": 2,
+          "name": {
+            "bs": "Partija 7",
+            "en": "Game 7"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": -2,
+                  "y": 2
+                },
+                {
+                  "x": 2,
+                  "y": 2
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            }
+          ]
+        },
+        {
+          "id": "fv-klupa-8",
+          "version": 2,
+          "name": {
+            "bs": "Partija 8",
+            "en": "Game 8"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 0,
+                  "y": -3
+                },
+                {
+                  "x": 3,
+                  "y": 0
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            }
+          ]
+        },
+        {
+          "id": "fv-klupa-9",
+          "version": 2,
+          "name": {
+            "bs": "Partija 9",
+            "en": "Game 9"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": -3,
+                  "y": -3
+                },
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 0,
+                  "y": 3
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            }
+          ]
+        },
+        {
+          "id": "fv-klupa-10",
+          "version": 2,
+          "name": {
+            "bs": "Partija 10",
+            "en": "Game 10"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": -2,
+                  "y": 0
+                },
+                {
+                  "x": 2,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": -2
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 11
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 150,
+        "xp": 80,
+        "hints": 2
+      }
+    },
+    {
+      "id": "kamenjar",
+      "name": {
+        "bs": "Kamenjar",
+        "en": "The Rocky Yard"
+      },
+      "starsToUnlock": 13,
+      "intro": [
+        {
+          "text": {
+            "bs": "Kamenjar! Sivo kamenje leži na tabli i tu niko ne može staviti kamenčić.",
+            "en": "The rocky yard! Grey boulders lie on the board and nobody can place a stone there."
+          },
+          "show": "fvRock"
+        },
+        {
+          "text": {
+            "bs": "Niz kroz kamen ne ide. Iskoristi stijene da zatvoriš put botu, a pazi da ne zatvore i tebe.",
+            "en": "A line can’t pass through a boulder. Use the rocks to block the bot, and make sure they don’t block you."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Kamenje te ne plaši! Sljedeće: plaža, gdje je pijesak još mokar.",
+            "en": "Boulders don’t scare you! Next: the beach, where the sand is still wet."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "fv-kamenjar-1",
+          "version": 2,
+          "name": {
+            "bs": "Stijena 1",
+            "en": "Boulder 1"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -1,
+                  "y": 3
+                },
+                {
+                  "x": 1,
+                  "y": 1
+                },
+                {
+                  "x": 2,
+                  "y": 0
+                }
+              ],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 14
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "fv-kamenjar-2",
+          "version": 2,
+          "name": {
+            "bs": "Stijena 2",
+            "en": "Boulder 2"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 1,
+                  "y": 1
+                },
+                {
+                  "x": 2,
+                  "y": 2
+                },
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 2
+                },
+                {
+                  "x": 2,
+                  "y": 3
+                }
+              ],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 14
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "fv-kamenjar-3",
+          "version": 2,
+          "name": {
+            "bs": "Stijena 3",
+            "en": "Boulder 3"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 1,
+                  "y": 2
+                },
+                {
+                  "x": 2,
+                  "y": -1
+                },
+                {
+                  "x": 2,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": -3
+                },
+                {
+                  "x": 1,
+                  "y": -3
+                },
+                {
+                  "x": -4,
+                  "y": -2
+                }
+              ],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 14
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "fv-kamenjar-4",
+          "version": 2,
+          "name": {
+            "bs": "Stijena 4",
+            "en": "Boulder 4"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "x": -1,
+                  "y": 1
+                },
+                {
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "x": 1,
+                  "y": 1
+                }
+              ],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 37
+            }
+          ]
+        },
+        {
+          "id": "fv-kamenjar-5",
+          "version": 2,
+          "name": {
+            "bs": "Stijena 5",
+            "en": "Boulder 5"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 2,
+                  "y": -1
+                },
+                {
+                  "x": 3,
+                  "y": -1
+                },
+                {
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "x": 0,
+                  "y": -3
+                },
+                {
+                  "x": 1,
+                  "y": -4
+                },
+                {
+                  "x": 3,
+                  "y": 1
+                },
+                {
+                  "x": 4,
+                  "y": 2
+                }
+              ],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 37
+            }
+          ]
+        },
+        {
+          "id": "fv-kamenjar-6",
+          "version": 2,
+          "name": {
+            "bs": "Stijena 6",
+            "en": "Boulder 6"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "x": -2,
+                  "y": 3
+                },
+                {
+                  "x": -1,
+                  "y": 4
+                },
+                {
+                  "x": -4,
+                  "y": -2
+                },
+                {
+                  "x": -3,
+                  "y": -3
+                }
+              ],
+              "stars": [
+                {
+                  "x": -3,
+                  "y": -1
+                },
+                {
+                  "x": 4,
+                  "y": 1
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 38
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što si naučio, na jednoj tabli. Prije svakog poteza pogledaj i šta bot sprema.",
+                "en": "Now everything you’ve learned, on one board. Before every move, look at what the bot is planning too."
+              }
+            }
+          ]
+        },
+        {
+          "id": "fv-kamenjar-7",
+          "version": 2,
+          "name": {
+            "bs": "Stijena 7",
+            "en": "Boulder 7"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 3,
+                  "y": -4
+                },
+                {
+                  "x": 4,
+                  "y": -4
+                },
+                {
+                  "x": 3,
+                  "y": -1
+                },
+                {
+                  "x": 3,
+                  "y": 0
+                },
+                {
+                  "x": -2,
+                  "y": -4
+                },
+                {
+                  "x": -1,
+                  "y": -3
+                },
+                {
+                  "x": 0,
+                  "y": -3
+                },
+                {
+                  "x": 0,
+                  "y": -2
+                }
+              ],
+              "stars": [
+                {
+                  "x": -1,
+                  "y": -2
+                },
+                {
+                  "x": 3,
+                  "y": 3
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-kamenjar-8",
+          "version": 2,
+          "name": {
+            "bs": "Stijena 8",
+            "en": "Boulder 8"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 4,
+                  "y": 0
+                },
+                {
+                  "x": -2,
+                  "y": 4
+                },
+                {
+                  "x": -1,
+                  "y": 3
+                },
+                {
+                  "x": 0,
+                  "y": 2
+                },
+                {
+                  "x": 0,
+                  "y": -2
+                },
+                {
+                  "x": 1,
+                  "y": -3
+                },
+                {
+                  "x": 4,
+                  "y": -1
+                },
+                {
+                  "x": -4,
+                  "y": 4
+                }
+              ],
+              "stars": [
+                {
+                  "x": -4,
+                  "y": -1
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 19
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-kamenjar-9",
+          "version": 2,
+          "name": {
+            "bs": "Stijena 9",
+            "en": "Boulder 9"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 4,
+                  "y": 3
+                },
+                {
+                  "x": 1,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": -3
+                },
+                {
+                  "x": 3,
+                  "y": -4
+                },
+                {
+                  "x": -2,
+                  "y": -1
+                },
+                {
+                  "x": -1,
+                  "y": -1
+                },
+                {
+                  "x": -2,
+                  "y": -4
+                },
+                {
+                  "x": -1,
+                  "y": -4
+                },
+                {
+                  "x": -2,
+                  "y": -3
+                }
+              ],
+              "stars": [
+                {
+                  "x": -3,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 2
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-kamenjar-10",
+          "version": 3,
+          "name": {
+            "bs": "Stijena 10",
+            "en": "Boulder 10"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -4,
+                  "y": -2
+                },
+                {
+                  "x": 2,
+                  "y": 3
+                },
+                {
+                  "x": 2,
+                  "y": -1
+                },
+                {
+                  "x": 2,
+                  "y": 0
+                },
+                {
+                  "x": -2,
+                  "y": -4
+                },
+                {
+                  "x": -1,
+                  "y": -3
+                },
+                {
+                  "x": 1,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "x": 1,
+                  "y": -3
+                },
+                {
+                  "x": 2,
+                  "y": -3
+                }
+              ],
+              "stars": [
+                {
+                  "x": -3,
+                  "y": -3
+                },
+                {
+                  "x": -4,
+                  "y": 0
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 4
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 19
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Dupli potez: Svaki 4. potez bot stavi dva kamenčića zaredom. Blokiraj na vrijeme!",
+                "en": "Boss level! Double move: Every 4th turn the bot places two stones in a row. Block early!"
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "xp": 100,
+        "hints": 2
+      }
+    },
+    {
+      "id": "plaza",
+      "name": {
+        "bs": "Plaža",
+        "en": "The Beach"
+      },
+      "starsToUnlock": 27,
+      "intro": [
+        {
+          "text": {
+            "bs": "Plaža! Na mokrom pijesku se ne može stati. Broj na polju kaže od kojeg kamenčića na tabli se osuši.",
+            "en": "The beach! You can’t stand on wet sand. The number on the field says from which stone on the board it dries."
+          },
+          "show": "fvSand"
+        },
+        {
+          "text": {
+            "bs": "Kad se pijesak osuši, polje je kao svako drugo. Planiraj niz koji će tek tada proći!",
+            "en": "Once the sand dries, the field is like any other. Plan a line that only works then!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Talasi su prošli! Za sljedećim stolom igraju trojica.",
+            "en": "The waves have passed! At the next table, three play together."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "fv-plaza-1",
+          "version": 2,
+          "name": {
+            "bs": "Talas 1",
+            "en": "Wave 1"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [
+                {
+                  "x": 2,
+                  "y": -3,
+                  "until": 4
+                },
+                {
+                  "x": 0,
+                  "y": 3,
+                  "until": 10
+                },
+                {
+                  "x": -2,
+                  "y": 0,
+                  "until": 16
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 24
+            }
+          ]
+        },
+        {
+          "id": "fv-plaza-2",
+          "version": 2,
+          "name": {
+            "bs": "Talas 2",
+            "en": "Wave 2"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [
+                {
+                  "x": 4,
+                  "y": 2,
+                  "until": 4
+                },
+                {
+                  "x": 3,
+                  "y": 2,
+                  "until": 9
+                },
+                {
+                  "x": -3,
+                  "y": 1,
+                  "until": 12
+                },
+                {
+                  "x": 2,
+                  "y": -4,
+                  "until": 16
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 19
+            }
+          ]
+        },
+        {
+          "id": "fv-plaza-3",
+          "version": 2,
+          "name": {
+            "bs": "Talas 3",
+            "en": "Wave 3"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [
+                {
+                  "x": -1,
+                  "y": -3,
+                  "until": 5
+                },
+                {
+                  "x": -3,
+                  "y": 3,
+                  "until": 7
+                },
+                {
+                  "x": -1,
+                  "y": 3,
+                  "until": 10
+                },
+                {
+                  "x": 4,
+                  "y": -4,
+                  "until": 11
+                },
+                {
+                  "x": 0,
+                  "y": -3,
+                  "until": 16
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 30
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 19
+            }
+          ]
+        },
+        {
+          "id": "fv-plaza-4",
+          "version": 2,
+          "name": {
+            "bs": "Talas 4",
+            "en": "Wave 4"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 4,
+                  "y": -4
+                }
+              ],
+              "sand": [
+                {
+                  "x": -3,
+                  "y": -2,
+                  "until": 4
+                },
+                {
+                  "x": 3,
+                  "y": -1,
+                  "until": 7
+                },
+                {
+                  "x": 3,
+                  "y": 0,
+                  "until": 9
+                },
+                {
+                  "x": 3,
+                  "y": -3,
+                  "until": 12
+                },
+                {
+                  "x": 4,
+                  "y": 4,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 37
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-plaza-5",
+          "version": 2,
+          "name": {
+            "bs": "Talas 5",
+            "en": "Wave 5"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 2,
+                  "y": -3
+                },
+                {
+                  "x": -2,
+                  "y": -3
+                }
+              ],
+              "sand": [
+                {
+                  "x": 0,
+                  "y": -4,
+                  "until": 3
+                },
+                {
+                  "x": 4,
+                  "y": -2,
+                  "until": 6
+                },
+                {
+                  "x": -2,
+                  "y": 3,
+                  "until": 8
+                },
+                {
+                  "x": 2,
+                  "y": -1,
+                  "until": 11
+                },
+                {
+                  "x": -3,
+                  "y": 1,
+                  "until": 14
+                },
+                {
+                  "x": 1,
+                  "y": 1,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 33
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-plaza-6",
+          "version": 2,
+          "name": {
+            "bs": "Talas 6",
+            "en": "Wave 6"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 1,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "x": 3,
+                  "y": 4
+                },
+                {
+                  "x": -1,
+                  "y": 2
+                }
+              ],
+              "stars": [],
+              "sand": [
+                {
+                  "x": 3,
+                  "y": -3,
+                  "until": 3
+                },
+                {
+                  "x": 3,
+                  "y": -4,
+                  "until": 8
+                },
+                {
+                  "x": -2,
+                  "y": -3,
+                  "until": 11
+                },
+                {
+                  "x": -4,
+                  "y": -3,
+                  "until": 16
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 36
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što si naučio, na jednoj tabli. Prije svakog poteza pogledaj i šta bot sprema.",
+                "en": "Now everything you’ve learned, on one board. Before every move, look at what the bot is planning too."
+              }
+            }
+          ]
+        },
+        {
+          "id": "fv-plaza-7",
+          "version": 2,
+          "name": {
+            "bs": "Talas 7",
+            "en": "Wave 7"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -1,
+                  "y": -3
+                },
+                {
+                  "x": 0,
+                  "y": -2
+                },
+                {
+                  "x": 2,
+                  "y": 2
+                },
+                {
+                  "x": 2,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": -3
+                }
+              ],
+              "stars": [
+                {
+                  "x": 1,
+                  "y": 3
+                }
+              ],
+              "sand": [
+                {
+                  "x": -3,
+                  "y": -1,
+                  "until": 5
+                },
+                {
+                  "x": -3,
+                  "y": 1,
+                  "until": 7
+                },
+                {
+                  "x": -1,
+                  "y": -1,
+                  "until": 9
+                },
+                {
+                  "x": 1,
+                  "y": -4,
+                  "until": 13
+                },
+                {
+                  "x": 2,
+                  "y": 1,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 32
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-plaza-8",
+          "version": 2,
+          "name": {
+            "bs": "Talas 8",
+            "en": "Wave 8"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -2,
+                  "y": 1
+                },
+                {
+                  "x": 2,
+                  "y": 1
+                },
+                {
+                  "x": 3,
+                  "y": 2
+                },
+                {
+                  "x": 4,
+                  "y": 3
+                }
+              ],
+              "stars": [
+                {
+                  "x": -4,
+                  "y": 0
+                },
+                {
+                  "x": 2,
+                  "y": 3
+                }
+              ],
+              "sand": [
+                {
+                  "x": -4,
+                  "y": 1,
+                  "until": 4
+                },
+                {
+                  "x": 0,
+                  "y": -1,
+                  "until": 7
+                },
+                {
+                  "x": -2,
+                  "y": 0,
+                  "until": 9
+                },
+                {
+                  "x": -3,
+                  "y": 4,
+                  "until": 10
+                },
+                {
+                  "x": 2,
+                  "y": 2,
+                  "until": 13
+                },
+                {
+                  "x": 4,
+                  "y": -2,
+                  "until": 14
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-plaza-9",
+          "version": 2,
+          "name": {
+            "bs": "Talas 9",
+            "en": "Wave 9"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -4,
+                  "y": -3
+                },
+                {
+                  "x": -4,
+                  "y": -2
+                },
+                {
+                  "x": 3,
+                  "y": 0
+                },
+                {
+                  "x": 4,
+                  "y": -1
+                },
+                {
+                  "x": -1,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": 1
+                }
+              ],
+              "stars": [
+                {
+                  "x": -2,
+                  "y": 0
+                },
+                {
+                  "x": -1,
+                  "y": -3
+                }
+              ],
+              "sand": [
+                {
+                  "x": -2,
+                  "y": 1,
+                  "until": 4
+                },
+                {
+                  "x": 3,
+                  "y": -4,
+                  "until": 7
+                },
+                {
+                  "x": 3,
+                  "y": -1,
+                  "until": 7
+                },
+                {
+                  "x": -3,
+                  "y": -4,
+                  "until": 11
+                },
+                {
+                  "x": 4,
+                  "y": 4,
+                  "until": 13
+                },
+                {
+                  "x": 0,
+                  "y": 4,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-plaza-10",
+          "version": 3,
+          "name": {
+            "bs": "Talas 10",
+            "en": "Wave 10"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "x": -1,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 2
+                },
+                {
+                  "x": 3,
+                  "y": 2
+                },
+                {
+                  "x": 4,
+                  "y": 2
+                },
+                {
+                  "x": -3,
+                  "y": -2
+                }
+              ],
+              "stars": [
+                {
+                  "x": -3,
+                  "y": -4
+                },
+                {
+                  "x": -2,
+                  "y": -4
+                }
+              ],
+              "sand": [
+                {
+                  "x": -3,
+                  "y": 2,
+                  "until": 3
+                },
+                {
+                  "x": 1,
+                  "y": -1,
+                  "until": 6
+                },
+                {
+                  "x": 2,
+                  "y": -4,
+                  "until": 7
+                },
+                {
+                  "x": 1,
+                  "y": 4,
+                  "until": 11
+                },
+                {
+                  "x": 1,
+                  "y": 2,
+                  "until": 10
+                },
+                {
+                  "x": 0,
+                  "y": 2,
+                  "until": 13
+                },
+                {
+                  "x": 4,
+                  "y": -3,
+                  "until": 14
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 4
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 19
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Dupli potez: Svaki 4. potez bot stavi dva kamenčića zaredom. Blokiraj na vrijeme!",
+                "en": "Boss level! Double move: Every 4th turn the bot places two stones in a row. Block early!"
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 220,
+        "xp": 110,
+        "hints": 2
+      }
+    },
+    {
+      "id": "troje-za-stolom",
+      "name": {
+        "bs": "Troje za stolom",
+        "en": "Three at the Table"
+      },
+      "starsToUnlock": 40,
+      "intro": [
+        {
+          "text": {
+            "bs": "Za ovim stolom igraju trojica! Kad je igrača više, dovoljno je četiri u nizu.",
+            "en": "Three play at this table! With more players, four in a row is enough."
+          },
+          "show": "fvFour"
+        },
+        {
+          "text": {
+            "bs": "Dva bota znače dvije prijetnje. Ponekad je bolje zatvoriti jednog nego graditi svoj niz.",
+            "en": "Two bots mean two threats. Sometimes blocking one is better than building your own line."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Pobijedio si dvojicu odjednom! Sljedeće: partije koje su već počele bez tebe.",
+            "en": "You beat two at once! Next: games that started without you."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "fv-troje-1",
+          "version": 2,
+          "name": {
+            "bs": "Trojka 1",
+            "en": "Trio 1"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 14
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "fv-troje-2",
+          "version": 2,
+          "name": {
+            "bs": "Trojka 2",
+            "en": "Trio 2"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 2,
+                  "y": 1
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-troje-3",
+          "version": 2,
+          "name": {
+            "bs": "Trojka 3",
+            "en": "Trio 3"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -2,
+                  "y": 4
+                },
+                {
+                  "x": -1,
+                  "y": 3
+                },
+                {
+                  "x": 0,
+                  "y": 2
+                }
+              ],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 14
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "fv-troje-4",
+          "version": 2,
+          "name": {
+            "bs": "Trojka 4",
+            "en": "Trio 4"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "fv-troje-5",
+          "version": 2,
+          "name": {
+            "bs": "Trojka 5",
+            "en": "Trio 5"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 1,
+                  "y": -4
+                },
+                {
+                  "x": 3,
+                  "y": -3
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-troje-6",
+          "version": 2,
+          "name": {
+            "bs": "Trojka 6",
+            "en": "Trio 6"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 4,
+                  "y": -3
+                },
+                {
+                  "x": 3,
+                  "y": 1
+                },
+                {
+                  "x": 4,
+                  "y": 0
+                },
+                {
+                  "x": 3,
+                  "y": -1
+                }
+              ],
+              "stars": [],
+              "sand": [
+                {
+                  "x": 2,
+                  "y": 1,
+                  "until": 4
+                },
+                {
+                  "x": -4,
+                  "y": 0,
+                  "until": 9
+                },
+                {
+                  "x": 4,
+                  "y": -1,
+                  "until": 16
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što si naučio, na jednoj tabli. Prije svakog poteza pogledaj i šta bot sprema.",
+                "en": "Now everything you’ve learned, on one board. Before every move, look at what the bot is planning too."
+              }
+            }
+          ]
+        },
+        {
+          "id": "fv-troje-7",
+          "version": 2,
+          "name": {
+            "bs": "Trojka 7",
+            "en": "Trio 7"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -1,
+                  "y": 2
+                },
+                {
+                  "x": 1,
+                  "y": -1
+                },
+                {
+                  "x": 1,
+                  "y": 0
+                },
+                {
+                  "x": 1,
+                  "y": 1
+                }
+              ],
+              "stars": [
+                {
+                  "x": 3,
+                  "y": 4
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-troje-8",
+          "version": 2,
+          "name": {
+            "bs": "Trojka 8",
+            "en": "Trio 8"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 2,
+                  "y": -1
+                },
+                {
+                  "x": 4,
+                  "y": 1
+                }
+              ],
+              "sand": [
+                {
+                  "x": 3,
+                  "y": 3,
+                  "until": 4
+                },
+                {
+                  "x": 4,
+                  "y": 0,
+                  "until": 7
+                },
+                {
+                  "x": -1,
+                  "y": 4,
+                  "until": 10
+                },
+                {
+                  "x": 1,
+                  "y": -4,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 21
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-troje-9",
+          "version": 2,
+          "name": {
+            "bs": "Trojka 9",
+            "en": "Trio 9"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "x": 1,
+                  "y": 2
+                },
+                {
+                  "x": 2,
+                  "y": 3
+                },
+                {
+                  "x": -1,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": -1
+                }
+              ],
+              "stars": [
+                {
+                  "x": 4,
+                  "y": 3
+                }
+              ],
+              "sand": [
+                {
+                  "x": -2,
+                  "y": 4,
+                  "until": 5
+                },
+                {
+                  "x": 4,
+                  "y": -4,
+                  "until": 11
+                },
+                {
+                  "x": 0,
+                  "y": 3,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-troje-10",
+          "version": 3,
+          "name": {
+            "bs": "Trojka 10",
+            "en": "Trio 10"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "x": 1,
+                  "y": 0
+                },
+                {
+                  "x": 2,
+                  "y": -1
+                },
+                {
+                  "x": 2,
+                  "y": 0
+                },
+                {
+                  "x": 3,
+                  "y": 0
+                },
+                {
+                  "x": -4,
+                  "y": 2
+                }
+              ],
+              "stars": [
+                {
+                  "x": -3,
+                  "y": -2
+                },
+                {
+                  "x": 3,
+                  "y": 4
+                }
+              ],
+              "sand": [
+                {
+                  "x": 2,
+                  "y": -3,
+                  "until": 5
+                },
+                {
+                  "x": 4,
+                  "y": -4,
+                  "until": 9
+                },
+                {
+                  "x": -3,
+                  "y": -1,
+                  "until": 11
+                },
+                {
+                  "x": 4,
+                  "y": -1,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 4
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Dupli potez: Svaki 4. potez bot stavi dva kamenčića zaredom. Blokiraj na vrijeme!",
+                "en": "Boss level! Double move: Every 4th turn the bot places two stones in a row. Block early!"
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 240,
+        "xp": 120,
+        "hints": 2
+      }
+    },
+    {
+      "id": "zatecena-partija",
+      "name": {
+        "bs": "Zatečena partija",
+        "en": "A Game Already Going"
+      },
+      "starsToUnlock": 54,
+      "intro": [
+        {
+          "text": {
+            "bs": "Ovdje su partije već počele: na tabli su tvoji kamenčići i botovi. Ti nastavljaš!",
+            "en": "These games have already started: your stones and the bot’s are on the board. You carry on!"
+          },
+          "show": "fvLine"
+        },
+        {
+          "text": {
+            "bs": "Prvo pogledaj šta već imaš. Možda je pobjeda bliže nego što misliš.",
+            "en": "First look at what you already have. The win may be closer than you think."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Sjajno nastavljaš tuđe partije! Sljedeći sto je najveći: četvorica.",
+            "en": "You pick up games beautifully! The next table is the biggest: four players."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "fv-zatecena-1",
+          "version": 2,
+          "name": {
+            "bs": "Nastavak 1",
+            "en": "Resume 1"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": [
+                {
+                  "x": 0,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": 1,
+                  "y": -2,
+                  "seat": 0
+                },
+                {
+                  "x": 4,
+                  "y": 3,
+                  "seat": 1
+                },
+                {
+                  "x": 2,
+                  "y": -1,
+                  "seat": 1
+                }
+              ]
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 21
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": "fv-zatecena-2",
+          "version": 2,
+          "name": {
+            "bs": "Nastavak 2",
+            "en": "Resume 2"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": [
+                {
+                  "x": 0,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": 0,
+                  "y": 1,
+                  "seat": 0
+                },
+                {
+                  "x": 0,
+                  "y": -4,
+                  "seat": 1
+                },
+                {
+                  "x": -2,
+                  "y": -1,
+                  "seat": 1
+                },
+                {
+                  "x": 0,
+                  "y": -2,
+                  "seat": 1
+                }
+              ]
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 23
+            }
+          ]
+        },
+        {
+          "id": "fv-zatecena-3",
+          "version": 2,
+          "name": {
+            "bs": "Nastavak 3",
+            "en": "Resume 3"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 2,
+                  "y": -1
+                }
+              ],
+              "sand": [],
+              "preset": [
+                {
+                  "x": 1,
+                  "y": 1,
+                  "seat": 0
+                },
+                {
+                  "x": 2,
+                  "y": 2,
+                  "seat": 0
+                },
+                {
+                  "x": -2,
+                  "y": -2,
+                  "seat": 1
+                },
+                {
+                  "x": 2,
+                  "y": -4,
+                  "seat": 1
+                },
+                {
+                  "x": -4,
+                  "y": 3,
+                  "seat": 1
+                }
+              ]
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 21
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-zatecena-4",
+          "version": 2,
+          "name": {
+            "bs": "Nastavak 4",
+            "en": "Resume 4"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": [
+                {
+                  "x": -1,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": 0,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": 1,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": 1,
+                  "y": 3,
+                  "seat": 1
+                },
+                {
+                  "x": 1,
+                  "y": 0,
+                  "seat": 1
+                },
+                {
+                  "x": 4,
+                  "y": 0,
+                  "seat": 1
+                },
+                {
+                  "x": 1,
+                  "y": 2,
+                  "seat": 1
+                },
+                {
+                  "x": -4,
+                  "y": 1,
+                  "seat": 0
+                }
+              ]
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 14
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "fv-zatecena-5",
+          "version": 2,
+          "name": {
+            "bs": "Nastavak 5",
+            "en": "Resume 5"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": [
+                {
+                  "x": -1,
+                  "y": 0,
+                  "seat": 0
+                },
+                {
+                  "x": 0,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": 1,
+                  "y": -2,
+                  "seat": 0
+                },
+                {
+                  "x": -1,
+                  "y": 2,
+                  "seat": 1
+                },
+                {
+                  "x": -3,
+                  "y": 4,
+                  "seat": 1
+                },
+                {
+                  "x": 1,
+                  "y": -1,
+                  "seat": 1
+                }
+              ]
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 14
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "fv-zatecena-6",
+          "version": 2,
+          "name": {
+            "bs": "Nastavak 6",
+            "en": "Resume 6"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -3,
+                  "y": 2
+                },
+                {
+                  "x": -2,
+                  "y": 3
+                },
+                {
+                  "x": -1,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                }
+              ],
+              "stars": [],
+              "sand": [],
+              "preset": [
+                {
+                  "x": -1,
+                  "y": 0,
+                  "seat": 0
+                },
+                {
+                  "x": 0,
+                  "y": 1,
+                  "seat": 0
+                },
+                {
+                  "x": 1,
+                  "y": 2,
+                  "seat": 0
+                },
+                {
+                  "x": 3,
+                  "y": -4,
+                  "seat": 1
+                },
+                {
+                  "x": -4,
+                  "y": 4,
+                  "seat": 1
+                },
+                {
+                  "x": 4,
+                  "y": 1,
+                  "seat": 1
+                }
+              ]
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 14
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što si naučio, na jednoj tabli. Prije svakog poteza pogledaj i šta bot sprema.",
+                "en": "Now everything you’ve learned, on one board. Before every move, look at what the bot is planning too."
+              }
+            }
+          ]
+        },
+        {
+          "id": "fv-zatecena-7",
+          "version": 2,
+          "name": {
+            "bs": "Nastavak 7",
+            "en": "Resume 7"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 2,
+                  "y": 3
+                }
+              ],
+              "sand": [
+                {
+                  "x": -4,
+                  "y": -2,
+                  "until": 3
+                },
+                {
+                  "x": 3,
+                  "y": -1,
+                  "until": 10
+                },
+                {
+                  "x": -3,
+                  "y": 3,
+                  "until": 16
+                }
+              ],
+              "preset": [
+                {
+                  "x": 1,
+                  "y": 1,
+                  "seat": 0
+                },
+                {
+                  "x": 2,
+                  "y": 2,
+                  "seat": 0
+                },
+                {
+                  "x": -4,
+                  "y": 2,
+                  "seat": 1
+                },
+                {
+                  "x": 3,
+                  "y": -3,
+                  "seat": 1
+                },
+                {
+                  "x": 0,
+                  "y": -2,
+                  "seat": 1
+                },
+                {
+                  "x": -3,
+                  "y": -1,
+                  "seat": 1
+                },
+                {
+                  "x": 1,
+                  "y": -3,
+                  "seat": 0
+                }
+              ]
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 33
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-zatecena-8",
+          "version": 2,
+          "name": {
+            "bs": "Nastavak 8",
+            "en": "Resume 8"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": [
+                {
+                  "x": 0,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": -3,
+                  "y": 0,
+                  "seat": 1
+                },
+                {
+                  "x": 4,
+                  "y": 2,
+                  "seat": 1
+                },
+                {
+                  "x": 0,
+                  "y": -3,
+                  "seat": 2
+                },
+                {
+                  "x": -1,
+                  "y": -1,
+                  "seat": 2
+                }
+              ]
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "fv-zatecena-9",
+          "version": 2,
+          "name": {
+            "bs": "Nastavak 9",
+            "en": "Resume 9"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 1,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 3
+                },
+                {
+                  "x": 3,
+                  "y": 2
+                },
+                {
+                  "x": 3,
+                  "y": -1
+                }
+              ],
+              "stars": [],
+              "sand": [],
+              "preset": [
+                {
+                  "x": -1,
+                  "y": 0,
+                  "seat": 0
+                },
+                {
+                  "x": 0,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": 1,
+                  "y": -2,
+                  "seat": 0
+                },
+                {
+                  "x": 2,
+                  "y": -1,
+                  "seat": 1
+                },
+                {
+                  "x": 2,
+                  "y": -2,
+                  "seat": 1
+                },
+                {
+                  "x": 3,
+                  "y": 3,
+                  "seat": 1
+                },
+                {
+                  "x": -4,
+                  "y": 4,
+                  "seat": 1
+                },
+                {
+                  "x": 2,
+                  "y": -4,
+                  "seat": 0
+                }
+              ]
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 14
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "fv-zatecena-10",
+          "version": 3,
+          "name": {
+            "bs": "Nastavak 10",
+            "en": "Resume 10"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 3,
+                  "y": 4
+                },
+                {
+                  "x": -4,
+                  "y": 2
+                },
+                {
+                  "x": 3,
+                  "y": -3
+                },
+                {
+                  "x": 4,
+                  "y": -2
+                },
+                {
+                  "x": 3,
+                  "y": -2
+                }
+              ],
+              "stars": [
+                {
+                  "x": -1,
+                  "y": -4
+                },
+                {
+                  "x": -3,
+                  "y": 1
+                }
+              ],
+              "sand": [],
+              "preset": [
+                {
+                  "x": -1,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": 0,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": 1,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": 3,
+                  "y": 3,
+                  "seat": 1
+                },
+                {
+                  "x": -3,
+                  "y": 3,
+                  "seat": 1
+                },
+                {
+                  "x": 2,
+                  "y": -1,
+                  "seat": 1
+                },
+                {
+                  "x": -3,
+                  "y": -4,
+                  "seat": 1
+                },
+                {
+                  "x": -4,
+                  "y": -3,
+                  "seat": 0
+                }
+              ]
+            },
+            "boss": {
+              "doubleEvery": 4
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 19
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Dupli potez: Svaki 4. potez bot stavi dva kamenčića zaredom. Blokiraj na vrijeme!",
+                "en": "Boss level! Double move: Every 4th turn the bot places two stones in a row. Block early!"
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 260,
+        "xp": 130,
+        "hints": 2
+      }
+    },
+    {
+      "id": "velika-tabla",
+      "name": {
+        "bs": "Velika tabla",
+        "en": "The Big Board"
+      },
+      "starsToUnlock": 67,
+      "intro": [
+        {
+          "text": {
+            "bs": "Velika tabla za četvoricu! Tabla je veća od početka i raste kad se igra uz rub.",
+            "en": "A big board for four! It starts larger and grows when you play near the edge."
+          },
+          "show": "fvGrow"
+        },
+        {
+          "text": {
+            "bs": "Tri bota, tri boje. Prati sve, a niz od četiri gradi tamo gdje te niko ne gleda.",
+            "en": "Three bots, three colours. Watch them all, and build your four where nobody is looking."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Pobijedio si trojicu! Ostalo je samo finale turnira.",
+            "en": "You beat three of them! Only the tournament final is left."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "fv-velika-1",
+          "version": 2,
+          "name": {
+            "bs": "Četvorka 1",
+            "en": "Foursome 1"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "board": {
+              "start": 11
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 3,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 22
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 9
+            }
+          ]
+        },
+        {
+          "id": "fv-velika-2",
+          "version": 2,
+          "name": {
+            "bs": "Četvorka 2",
+            "en": "Foursome 2"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "board": {
+              "start": 11
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 0,
+                  "y": 4
+                },
+                {
+                  "x": -5,
+                  "y": -1
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 3,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 35
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-velika-3",
+          "version": 2,
+          "name": {
+            "bs": "Četvorka 3",
+            "en": "Foursome 3"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "board": {
+              "start": 11
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -3,
+                  "y": 1
+                },
+                {
+                  "x": -2,
+                  "y": 1
+                },
+                {
+                  "x": -2,
+                  "y": 5
+                },
+                {
+                  "x": 0,
+                  "y": -3
+                },
+                {
+                  "x": 1,
+                  "y": -3
+                }
+              ],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 3,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "fv-velika-4",
+          "version": 2,
+          "name": {
+            "bs": "Četvorka 4",
+            "en": "Foursome 4"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "board": {
+              "start": 11
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "fv-velika-5",
+          "version": 2,
+          "name": {
+            "bs": "Četvorka 5",
+            "en": "Foursome 5"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "board": {
+              "start": 11
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 4,
+                  "y": 2
+                },
+                {
+                  "x": -3,
+                  "y": -1
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-velika-6",
+          "version": 2,
+          "name": {
+            "bs": "Četvorka 6",
+            "en": "Foursome 6"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "board": {
+              "start": 11
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -4,
+                  "y": -2
+                },
+                {
+                  "x": -3,
+                  "y": -2
+                },
+                {
+                  "x": -2,
+                  "y": -2
+                },
+                {
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "x": 3,
+                  "y": 5
+                }
+              ],
+              "stars": [],
+              "sand": [
+                {
+                  "x": -1,
+                  "y": -4,
+                  "until": 3
+                },
+                {
+                  "x": 4,
+                  "y": -4,
+                  "until": 7
+                },
+                {
+                  "x": -4,
+                  "y": 5,
+                  "until": 10
+                },
+                {
+                  "x": 3,
+                  "y": 4,
+                  "until": 16
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 3,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 30
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 11
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što si naučio, na jednoj tabli. Prije svakog poteza pogledaj i šta bot sprema.",
+                "en": "Now everything you’ve learned, on one board. Before every move, look at what the bot is planning too."
+              }
+            }
+          ]
+        },
+        {
+          "id": "fv-velika-7",
+          "version": 2,
+          "name": {
+            "bs": "Četvorka 7",
+            "en": "Foursome 7"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "board": {
+              "start": 11
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 2,
+                  "y": -3
+                },
+                {
+                  "x": 3,
+                  "y": -4
+                },
+                {
+                  "x": -3,
+                  "y": -2
+                },
+                {
+                  "x": 2,
+                  "y": -4
+                },
+                {
+                  "x": 0,
+                  "y": -3
+                }
+              ],
+              "stars": [
+                {
+                  "x": -4,
+                  "y": 0
+                },
+                {
+                  "x": 5,
+                  "y": 5
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-velika-8",
+          "version": 2,
+          "name": {
+            "bs": "Četvorka 8",
+            "en": "Foursome 8"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "board": {
+              "start": 11
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 4,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 5
+                }
+              ],
+              "sand": [
+                {
+                  "x": 4,
+                  "y": -5,
+                  "until": 5
+                },
+                {
+                  "x": -4,
+                  "y": -4,
+                  "until": 8
+                },
+                {
+                  "x": 1,
+                  "y": 1,
+                  "until": 9
+                },
+                {
+                  "x": 1,
+                  "y": -1,
+                  "until": 13
+                },
+                {
+                  "x": -3,
+                  "y": -1,
+                  "until": 14
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-velika-9",
+          "version": 2,
+          "name": {
+            "bs": "Četvorka 9",
+            "en": "Foursome 9"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "board": {
+              "start": 11
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -1,
+                  "y": 5
+                },
+                {
+                  "x": 0,
+                  "y": 5
+                },
+                {
+                  "x": 1,
+                  "y": 5
+                },
+                {
+                  "x": 0,
+                  "y": 4
+                },
+                {
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "x": -4,
+                  "y": -3
+                },
+                {
+                  "x": -3,
+                  "y": 0
+                }
+              ],
+              "stars": [
+                {
+                  "x": 4,
+                  "y": 3
+                }
+              ],
+              "sand": [
+                {
+                  "x": 3,
+                  "y": 1,
+                  "until": 3
+                },
+                {
+                  "x": -5,
+                  "y": 1,
+                  "until": 7
+                },
+                {
+                  "x": 0,
+                  "y": -2,
+                  "until": 12
+                },
+                {
+                  "x": 2,
+                  "y": 5,
+                  "until": 14
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-velika-10",
+          "version": 3,
+          "name": {
+            "bs": "Četvorka 10",
+            "en": "Foursome 10"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "board": {
+              "start": 11
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -1,
+                  "y": -2
+                },
+                {
+                  "x": -1,
+                  "y": -1
+                },
+                {
+                  "x": -1,
+                  "y": 0
+                },
+                {
+                  "x": -4,
+                  "y": 5
+                },
+                {
+                  "x": 3,
+                  "y": -4
+                },
+                {
+                  "x": 4,
+                  "y": -2
+                },
+                {
+                  "x": 4,
+                  "y": -1
+                },
+                {
+                  "x": -5,
+                  "y": 3
+                }
+              ],
+              "stars": [
+                {
+                  "x": 0,
+                  "y": -5
+                },
+                {
+                  "x": 0,
+                  "y": 2
+                }
+              ],
+              "sand": [
+                {
+                  "x": -3,
+                  "y": -4,
+                  "until": 5
+                },
+                {
+                  "x": -1,
+                  "y": 3,
+                  "until": 8
+                },
+                {
+                  "x": -1,
+                  "y": 1,
+                  "until": 10
+                },
+                {
+                  "x": -5,
+                  "y": -2,
+                  "until": 11
+                },
+                {
+                  "x": 3,
+                  "y": -5,
+                  "until": 16
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 4
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Dupli potez: Svaki 4. potez bot stavi dva kamenčića zaredom. Blokiraj na vrijeme!",
+                "en": "Boss level! Double move: Every 4th turn the bot places two stones in a row. Block early!"
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 280,
+        "xp": 140,
+        "hints": 3
+      }
+    },
+    {
+      "id": "finale",
+      "name": {
+        "bs": "Finale",
+        "en": "The Final"
+      },
+      "starsToUnlock": 81,
+      "intro": [
+        {
+          "text": {
+            "bs": "Finale Turnira kamenčića! Ovdje igraju najbolji botovi, a tabla ima sve: kamenje, pijesak i zvijezde.",
+            "en": "The Pebble Tournament final! The best bots play here, and the board has everything: boulders, sand and stars."
+          },
+          "show": "fvStar"
+        },
+        {
+          "text": {
+            "bs": "Težak bot vidi dva poteza unaprijed. Napravi dvije prijetnje odjednom, jednu ne može zatvoriti.",
+            "en": "The hard bot sees two moves ahead. Make two threats at once: it can’t block both."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Ti si prvak Turnira kamenčića! Ja, Kamenko, ti predajem pehar. Vidimo se za istim stolom!",
+            "en": "You are the Pebble Tournament champion! I, Pebble, hand you the trophy. See you at the same table!"
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "fv-finale-1",
+          "version": 2,
+          "name": {
+            "bs": "Finale 1",
+            "en": "Final 1"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -4,
+                  "y": -4
+                },
+                {
+                  "x": -2,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": -1
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                }
+              ],
+              "stars": [],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 35
+            }
+          ]
+        },
+        {
+          "id": "fv-finale-2",
+          "version": 2,
+          "name": {
+            "bs": "Finale 2",
+            "en": "Final 2"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 1,
+                  "y": -3
+                }
+              ],
+              "sand": [
+                {
+                  "x": 0,
+                  "y": -4,
+                  "until": 4
+                },
+                {
+                  "x": -1,
+                  "y": -3,
+                  "until": 7
+                },
+                {
+                  "x": 2,
+                  "y": -4,
+                  "until": 12
+                },
+                {
+                  "x": 3,
+                  "y": -2,
+                  "until": 16
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-finale-3",
+          "version": 2,
+          "name": {
+            "bs": "Finale 3",
+            "en": "Final 3"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -3,
+                  "y": 2
+                },
+                {
+                  "x": -3,
+                  "y": 1
+                },
+                {
+                  "x": -4,
+                  "y": 2
+                },
+                {
+                  "x": -3,
+                  "y": 3
+                },
+                {
+                  "x": -1,
+                  "y": -1
+                }
+              ],
+              "stars": [
+                {
+                  "x": -4,
+                  "y": 4
+                },
+                {
+                  "x": -1,
+                  "y": -4
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-finale-4",
+          "version": 2,
+          "name": {
+            "bs": "Finale 4",
+            "en": "Final 4"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 2,
+                  "y": -3
+                },
+                {
+                  "x": 3,
+                  "y": -2
+                },
+                {
+                  "x": 1,
+                  "y": -1
+                },
+                {
+                  "x": 2,
+                  "y": -1
+                },
+                {
+                  "x": 3,
+                  "y": -1
+                }
+              ],
+              "stars": [],
+              "sand": [
+                {
+                  "x": 1,
+                  "y": 2,
+                  "until": 4
+                },
+                {
+                  "x": -2,
+                  "y": 0,
+                  "until": 10
+                },
+                {
+                  "x": 2,
+                  "y": -4,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "fv-finale-5",
+          "version": 2,
+          "name": {
+            "bs": "Finale 5",
+            "en": "Final 5"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 3,
+                  "y": -2
+                },
+                {
+                  "x": 3,
+                  "y": -1
+                },
+                {
+                  "x": 4,
+                  "y": -4
+                },
+                {
+                  "x": 4,
+                  "y": -3
+                }
+              ],
+              "stars": [],
+              "sand": [],
+              "preset": [
+                {
+                  "x": 0,
+                  "y": -1,
+                  "seat": 0
+                },
+                {
+                  "x": 1,
+                  "y": 0,
+                  "seat": 0
+                },
+                {
+                  "x": 2,
+                  "y": 1,
+                  "seat": 0
+                },
+                {
+                  "x": 3,
+                  "y": 2,
+                  "seat": 1
+                },
+                {
+                  "x": -3,
+                  "y": 2,
+                  "seat": 1
+                },
+                {
+                  "x": 3,
+                  "y": 3,
+                  "seat": 1
+                }
+              ]
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 34
+            }
+          ]
+        },
+        {
+          "id": "fv-finale-6",
+          "version": 2,
+          "name": {
+            "bs": "Finale 6",
+            "en": "Final 6"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 1,
+                  "y": -3
+                },
+                {
+                  "x": 2,
+                  "y": -4
+                },
+                {
+                  "x": 3,
+                  "y": -4
+                },
+                {
+                  "x": -3,
+                  "y": -1
+                },
+                {
+                  "x": 4,
+                  "y": 3
+                },
+                {
+                  "x": -1,
+                  "y": 2
+                }
+              ],
+              "stars": [
+                {
+                  "x": -4,
+                  "y": 2
+                },
+                {
+                  "x": -3,
+                  "y": 1
+                }
+              ],
+              "sand": [
+                {
+                  "x": -3,
+                  "y": 3,
+                  "until": 4
+                },
+                {
+                  "x": 1,
+                  "y": 4,
+                  "until": 8
+                },
+                {
+                  "x": 0,
+                  "y": 2,
+                  "until": 12
+                },
+                {
+                  "x": 3,
+                  "y": 0,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-finale-7",
+          "version": 2,
+          "name": {
+            "bs": "Finale 7",
+            "en": "Final 7"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [],
+              "stars": [
+                {
+                  "x": 4,
+                  "y": 2
+                },
+                {
+                  "x": 0,
+                  "y": 3
+                }
+              ],
+              "sand": [],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 2,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-finale-8",
+          "version": 2,
+          "name": {
+            "bs": "Finale 8",
+            "en": "Final 8"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": -1
+                },
+                {
+                  "x": -4,
+                  "y": -3
+                },
+                {
+                  "x": -3,
+                  "y": -3
+                },
+                {
+                  "x": -2,
+                  "y": -3
+                },
+                {
+                  "x": 3,
+                  "y": 0
+                }
+              ],
+              "stars": [
+                {
+                  "x": -2,
+                  "y": 0
+                },
+                {
+                  "x": -1,
+                  "y": -4
+                }
+              ],
+              "sand": [
+                {
+                  "x": -2,
+                  "y": -2,
+                  "until": 3
+                },
+                {
+                  "x": -4,
+                  "y": 2,
+                  "until": 8
+                },
+                {
+                  "x": -1,
+                  "y": 1,
+                  "until": 9
+                },
+                {
+                  "x": 1,
+                  "y": -4,
+                  "until": 12
+                },
+                {
+                  "x": -3,
+                  "y": 1,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-finale-9",
+          "version": 2,
+          "name": {
+            "bs": "Finale 9",
+            "en": "Final 9"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "board": {
+              "start": 11
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": -5,
+                  "y": -4
+                },
+                {
+                  "x": -1,
+                  "y": 4
+                },
+                {
+                  "x": 0,
+                  "y": 3
+                },
+                {
+                  "x": -2,
+                  "y": 1
+                },
+                {
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "x": -4,
+                  "y": 0
+                }
+              ],
+              "stars": [
+                {
+                  "x": 0,
+                  "y": 5
+                },
+                {
+                  "x": -5,
+                  "y": -5
+                }
+              ],
+              "sand": [
+                {
+                  "x": 3,
+                  "y": 0,
+                  "until": 4
+                },
+                {
+                  "x": -4,
+                  "y": 1,
+                  "until": 9
+                },
+                {
+                  "x": 3,
+                  "y": -2,
+                  "until": 11
+                },
+                {
+                  "x": -5,
+                  "y": -2,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 0
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "fv-finale-10",
+          "version": 3,
+          "name": {
+            "bs": "Finale 10",
+            "en": "Final 10"
+          },
+          "rules": {
+            "turn": {
+              "timeSec": 0
+            },
+            "obstacles": {
+              "stones": [
+                {
+                  "x": 1,
+                  "y": 2
+                },
+                {
+                  "x": 2,
+                  "y": 2
+                },
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "x": 0,
+                  "y": -4
+                },
+                {
+                  "x": 1,
+                  "y": -3
+                },
+                {
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "x": 1,
+                  "y": 4
+                }
+              ],
+              "stars": [
+                {
+                  "x": -4,
+                  "y": 2
+                },
+                {
+                  "x": -2,
+                  "y": 3
+                },
+                {
+                  "x": 1,
+                  "y": 3
+                }
+              ],
+              "sand": [
+                {
+                  "x": 1,
+                  "y": -1,
+                  "until": 3
+                },
+                {
+                  "x": -2,
+                  "y": -2,
+                  "until": 8
+                },
+                {
+                  "x": -1,
+                  "y": -4,
+                  "until": 9
+                },
+                {
+                  "x": -4,
+                  "y": 4,
+                  "until": 11
+                },
+                {
+                  "x": -3,
+                  "y": -2,
+                  "until": 15
+                }
+              ],
+              "preset": []
+            },
+            "boss": {
+              "doubleEvery": 4
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 19
+            },
+            {
+              "metric": "starsTaken",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Dupli potez: Svaki 4. potez bot stavi dva kamenčića zaredom. Blokiraj na vrijeme!",
+                "en": "Boss level! Double move: Every 4th turn the bot places two stones in a row. Block early!"
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 400,
+        "xp": 200,
+        "hints": 3,
+        "theme": "night"
+      }
+    }
+  ]
+}

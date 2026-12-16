@@ -7,6 +7,7 @@ import type { BlocksRules } from './blocks';
 import type { FreeCellRules } from './freecell';
 import type { KockiceRules } from './kockice';
 import { LUDO_DEFAULT_RULES, type LudoRules } from './ludo';
+import type { FiveRules } from './five';
 import type { PeaksRules } from './peaks';
 import type { SpiderRules } from './spider';
 import type { SpinYambRules } from './spinyamb';
@@ -86,7 +87,7 @@ export type RoomVisibility = NonNullable<RoomSettings['visibility']>;
 /** Šifra zaključane sobe (PLAN A13.1): 4–12 znakova, bez razmaka na krajevima. */
 export const RoomPasswordSchema = z.string().trim().min(4).max(12);
 
-export type RoomGame = 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa';
+export type RoomGame = 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa' | 'five';
 
 /** Ponuđene vrijednosti u lobiju (trenutna vrijednost se doda ako je nema, npr. admin je postavio drugačije). */
 export const ROOM_TIME_OPTIONS: Record<RoomGame | 'mahjong', number[]> = {
@@ -101,6 +102,8 @@ export const ROOM_TIME_OPTIONS: Record<RoomGame | 'mahjong', number[]> = {
   hexa: [60, 120, 180, 300, 600],
   /** Ne ljuti se: sat poteza (s) */
   ludo: [10, 15, 20, 30, 60],
+  /** Pet u nizu: sat poteza (s) */
+  five: [5, 10, 15, 20, 30],
 };
 export const ROOM_ROUND_OPTIONS = [1, 3, 5, 7, 10];
 /** serija (A13.2): broj partija i skraćivanje vremena po partiji */
@@ -197,6 +200,11 @@ export function defaultRoomSettings(game: RoomGame, rules: unknown, sub?: string
       const r = rules as LudoRules;
       return { ...base, timeSec: r.turn.timeSec || 15, firstEnds: r.end.mode === 'firstFinish', seats: 4, bots: 'medium', powers: !!r.powers?.enabled };
     }
+    case 'five': {
+      // Pet u nizu (PLAN A18.3): vrijeme = sat poteza; dva mjesta, prazno mjesto popuni bot
+      const r = rules as FiveRules;
+      return { ...base, timeSec: r.turn.timeSec || 10, firstEnds: true, seats: 2, bots: 'medium' };
+    }
   }
 }
 
@@ -282,6 +290,10 @@ export function applyRoomSettings<R>(game: RoomGame, rules: R, s: RoomSettings):
       const powers = { ...LUDO_DEFAULT_RULES.powers, ...r.powers, ...(s.powers !== undefined ? { enabled: s.powers } : {}) };
       return { ...r, turn: { ...r.turn, timeSec: clampTime(s.timeSec, 5, 120) }, end: { ...r.end, mode: s.firstEnds ? 'firstFinish' : 'ranking' }, powers } as unknown as R;
     }
+    case 'five': {
+      const r = rules as unknown as FiveRules;
+      return { ...r, turn: { ...r.turn, timeSec: clampTime(s.timeSec, 5, 120) } } as unknown as R;
+    }
   }
 }
 
@@ -290,7 +302,7 @@ export const playerSeed = (seed: string, playerId: string, sameDeal: boolean | u
 
 /** Da li je `sub` poznat način ili težina za igru (server ne vjeruje klijentu). */
 export function validRoomSub(game: RoomGame, sub: string | undefined): boolean {
-  if (sub === undefined) return game === 'kockice' || game === 'blocks' || game === 'blockfit' || game === 'ludo' || game === 'hexa';
+  if (sub === undefined) return game === 'kockice' || game === 'blocks' || game === 'blockfit' || game === 'ludo' || game === 'hexa' || game === 'five';
   if (game === 'peaks') return PEAKS_SUBS.includes(sub);
   if (game === 'freecell' || game === 'spider') return DifficultySchema.safeParse(sub).success;
   if (game === 'spinyamb') return sub === 'sprint' || sub === 'classic';

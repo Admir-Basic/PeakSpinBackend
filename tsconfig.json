@@ -35,6 +35,9 @@
       "@peakspin/engine-ludo": [
         "./packages/engine-ludo/src/index.ts"
       ],
+      "@peakspin/engine-five": [
+        "./packages/engine-five/src/index.ts"
+      ],
       "@peakspin/engine-hexa": [
         "./packages/engine-hexa/src/index.ts"
       ],

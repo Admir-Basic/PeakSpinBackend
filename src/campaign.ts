@@ -19,6 +19,8 @@ import {
   KockiceRulesSchema,
   LudoRulesSchema,
   ludoCampaignScore,
+  FiveRulesSchema,
+  fiveCampaignScore,
   PeaksRulesSchema,
   SpiderRulesSchema,
   SpinYambRulesSchema,
@@ -35,8 +37,9 @@ import type { Db } from './db';
 import { playGame, type ActivityService } from './activity';
 import type { EnergyService } from './energy';
 import type { Completed, GameFacts, ProgressService } from './progress';
-import { ReplayError, replayGame, replayLudoBots, type AnyResult } from './replay';
+import { ReplayError, replayFiveBots, replayGame, replayLudoBots, type AnyResult } from './replay';
 import type { LudoResult } from '@peakspin/engine-ludo';
+import type { FiveResult } from '@peakspin/engine-five';
 import { walletOf, type Granted, type RewardService, type Wallet } from './rewards';
 
 /**
@@ -84,10 +87,10 @@ export interface CampaignRow extends CampaignLevelProgress {
   updatedAt: string;
 }
 
-const RULES_SCHEMA = { peaks: PeaksRulesSchema, freecell: FreeCellRulesSchema, kockice: KockiceRulesSchema, spider: SpiderRulesSchema, spinyamb: SpinYambRulesSchema, blocks: BlocksRulesSchema, blockfit: BlockFitRulesSchema, ludo: LudoRulesSchema, hexa: HexaRulesSchema } as const;
+const RULES_SCHEMA = { peaks: PeaksRulesSchema, freecell: FreeCellRulesSchema, kockice: KockiceRulesSchema, spider: SpiderRulesSchema, spinyamb: SpinYambRulesSchema, blocks: BlocksRulesSchema, blockfit: BlockFitRulesSchema, ludo: LudoRulesSchema, hexa: HexaRulesSchema, five: FiveRulesSchema } as const;
 
 /** Blokovi: dugmad za pomjeranje i spuštanje se drže i ponavljaju brže od 80 ms, pa se brzina mjeri samo na okretu, čuvanju i bacanju. */
-const timedActions = (engine: GameId, actions: CampaignResultInput['actions']) => (engine === 'blocks' ? actions.filter((a) => a.type === 'rotate' || a.type === 'hold' || a.type === 'hardDrop') : actions);
+const timedActions = (engine: GameId, actions: CampaignResultInput['actions']) => (engine === 'blocks' ? actions.filter((a) => a.type === 'rotate' || a.type === 'hold' || a.type === 'hardDrop') : engine === 'five' ? actions.filter((a) => a.seat === 0) : actions);
 
 /** Činjenice za misije (kao u solo partiji). */
 function missionFacts(engine: GameId, r: AnyResult): GameFacts {
@@ -101,6 +104,10 @@ function missionFacts(engine: GameId, r: AnyResult): GameFacts {
   if (engine === 'ludo') {
     const l = r as LudoResult;
     return { gameId: 'ludo', score: 0, ludoWin: l.places[0] === 1, captures: l.stats[0]?.captures ?? 0 };
+  }
+  if (engine === 'five') {
+    const f = r as FiveResult;
+    return { gameId: 'five', score: 0, fiveWin: !f.draw && f.winner === 0 };
   }
   return { gameId: engine, score: x.score as number, solved: !!x.solved };
 }
@@ -177,6 +184,10 @@ export class CampaignService {
       if (engine === 'ludo') {
         const o = (rules as z.infer<typeof LudoRulesSchema>).opponents;
         result = replayLudoBots(rules as z.infer<typeof LudoRulesSchema>, input.seed, input.actions, o.count, o.level).result;
+      } else if (engine === 'five') {
+        // Pet u nizu (Turnir kamenčića): isto, botovi iz pravila nivoa
+        const o = (rules as z.infer<typeof FiveRulesSchema>).opponents;
+        result = replayFiveBots(rules as z.infer<typeof FiveRulesSchema>, input.seed, input.actions, o.count, o.level).result;
       } else result = replayGame(engine, rules, input.seed, input.actions, layout);
     } catch (e) {
       if (e instanceof ReplayError) throw new CampaignError(e.code, e.message);
@@ -188,7 +199,7 @@ export class CampaignService {
     const stars = campaignStars(level, facts);
     // koji ciljevi su ispunjeni (bitovi), da aplikacija označi osvojene zvjezdice
     const goalsMet = campaignGoalsMask(level, facts);
-    const score = 'totalScore' in result ? result.totalScore : 'places' in result ? ludoCampaignScore(result) : result.score;
+    const score = 'totalScore' in result ? result.totalScore : 'draw' in result ? fiveCampaignScore(result) : 'places' in result ? ludoCampaignScore(result) : result.score;
     return { game, engine, campaign, chapter, level, result, won, stars, goalsMet, score, suspicious: timingReport(timedActions(engine, input.actions)).suspicious };
   }
 

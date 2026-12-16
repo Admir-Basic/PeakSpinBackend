@@ -550,6 +550,46 @@
         "en": "Don't Get Mad: win against bots"
       }
     },
+    "fiveWin": {
+      "default": {
+        "coins": 20,
+        "xp": 8
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Five in a Row: win against bots: coins",
+          "label": {
+            "bs": "Pet u nizu: pobjeda protiv botova: coinsi",
+            "en": "Five in a Row: win against bots: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Five in a Row: win against bots: XP",
+          "label": {
+            "bs": "Pet u nizu: pobjeda protiv botova: XP",
+            "en": "Five in a Row: win against bots: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Five in a Row: win against bots",
+      "label": {
+        "bs": "Pet u nizu: pobjeda protiv botova",
+        "en": "Five in a Row: win against bots"
+      }
+    },
     "dailyPlayed": {
       "default": {
         "coins": 40,

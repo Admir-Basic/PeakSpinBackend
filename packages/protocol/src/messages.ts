@@ -1,9 +1,9 @@
-import { MedalTierSchema, RoomPasswordSchema, RoomSettingsSchema, BlockFitRulesSchema, HexaRulesSchema, LudoRulesSchema, BlocksRulesSchema, FreeCellRulesSchema, KockiceRulesSchema, PeaksLayoutSchema, PeaksRulesSchema, SpiderRulesSchema, SpinYambRulesSchema } from '@peakspin/rules-schema';
+import { MedalTierSchema, RoomPasswordSchema, RoomSettingsSchema, BlockFitRulesSchema, HexaRulesSchema, FiveRulesSchema, LudoRulesSchema, BlocksRulesSchema, FreeCellRulesSchema, KockiceRulesSchema, PeaksLayoutSchema, PeaksRulesSchema, SpiderRulesSchema, SpinYambRulesSchema } from '@peakspin/rules-schema';
 import { z } from 'zod';
 import { VoiceClientMessageSchema, VoiceHostMessageSchema } from './voice';
 
 /** Povećati kad se promijeni oblik poruka (host odbija stariju verziju). */
-export const PROTOCOL_VERSION = 16; // 16: Saće (gameId hexa, PLAN A18.2), 15: Ne ljuti se, soba na poteze (gameId ludo, poruka shared: zajedničko stanje od domaćina), 14: Slagalica (gameId blockfit, PLAN A17), 13: padajući blokovi (gameId blocks, dvoboj: poruka attack, progress.heights), 12: zabavni mod (settings.fun, tease / teased / teaseAck), 11: serija partija (start.series, end.series, next) i tema domaćina (settings.hostTheme), 10: zaključana soba (šifra u join i settings, WRONG_PASSWORD), 9: postavke sobe (settings, seed po igraču) i Igraj opet (rematch), 8: glas na LAN-u (poruka voice), 2: Golf i Piramida (layout.variant, nove Peaks akcije), 3: Mahjong (shuffle), 4: FreeCell, 5: prepreke u rasporedu (A1.11) i nova pravila (A5.8: eliminacija, FreeCell buildBy/emptyColumn, Mahjong pairTimeBonusSec), 6: Kockice, 7: Spider
+export const PROTOCOL_VERSION = 17; // 17: Pet u nizu (gameId five, soba na poteze kao Ne ljuti se, PLAN A18.3), 16: Saće (gameId hexa, PLAN A18.2), 15: Ne ljuti se, soba na poteze (gameId ludo, poruka shared: zajedničko stanje od domaćina), 14: Slagalica (gameId blockfit, PLAN A17), 13: padajući blokovi (gameId blocks, dvoboj: poruka attack, progress.heights), 12: zabavni mod (settings.fun, tease / teased / teaseAck), 11: serija partija (start.series, end.series, next) i tema domaćina (settings.hostTheme), 10: zaključana soba (šifra u join i settings, WRONG_PASSWORD), 9: postavke sobe (settings, seed po igraču) i Igraj opet (rematch), 8: glas na LAN-u (poruka voice), 2: Golf i Piramida (layout.variant, nove Peaks akcije), 3: Mahjong (shuffle), 4: FreeCell, 5: prepreke u rasporedu (A1.11) i nova pravila (A5.8: eliminacija, FreeCell buildBy/emptyColumn, Mahjong pairTimeBonusSec), 6: Kockice, 7: Spider
 
 /**
  * Poruke između igrača i autoriteta meča (LAN host na telefonu ili online server).
@@ -72,7 +72,7 @@ export type ClientMessage = z.infer<typeof ClientMessageSchema>;
 
 // ─────────────────────────── host → klijent ───────────────────────────
 
-export const GameIdSchema = z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo', 'hexa']);
+export const GameIdSchema = z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo', 'hexa', 'five']);
 
 export const PlayerInfoSchema = z.object({
   playerId: Id,
@@ -125,6 +125,15 @@ export const MatchSetupSchema = z.discriminatedUnion('gameId', [
   z.object({
     gameId: z.literal('ludo'),
     rules: LudoRulesSchema,
+    setup: z.object({
+      colors: z.array(z.number().int().min(0).max(3)).min(2).max(4),
+      seats: z.array(z.object({ playerId: Id, name: Name, bot: z.enum(['easy', 'medium', 'hard']).optional() })).max(4).optional(),
+    }),
+  }),
+  /** Pet u nizu (PLAN A18.3): igra na poteze kao Ne ljuti se (jedno stanje kod domaćina, poruke `shared`). */
+  z.object({
+    gameId: z.literal('five'),
+    rules: FiveRulesSchema,
     setup: z.object({
       colors: z.array(z.number().int().min(0).max(3)).min(2).max(4),
       seats: z.array(z.object({ playerId: Id, name: Name, bot: z.enum(['easy', 'medium', 'hard']).optional() })).max(4).optional(),

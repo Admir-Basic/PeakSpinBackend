@@ -46,6 +46,9 @@ import {
   ludoPoints,
   withLudoPowers,
   type LudoOpponentKind,
+  FIVE_SOLO_RULES,
+  fivePoints,
+  type FiveOpponentKind,
 } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
@@ -56,13 +59,13 @@ import type { GameFacts, Completed, ProgressService } from './progress';
 import { walletOf, type RewardService } from './rewards';
 
 import { wonOf, type ActivityService } from './activity';
-import { ReplayError, SOLO_STREAM, replayLudoBots } from './replay';
+import { ReplayError, SOLO_STREAM, replayFiveBots, replayLudoBots } from './replay';
 export { SOLO_STREAM };
 
 export const SoloResultSchema = z.object({
   /** iz POST /solo/start; bez tokena (igrano bez interneta): nagrade do dnevnog limita, bez rang liste */
   token: z.string().max(2000).optional(),
-  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo', 'hexa']),
+  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo', 'hexa', 'five']),
   ruleSetId: z.string().min(1).max(80),
   rulesVersion: z.number().int().min(0),
   seed: z.string().min(1).max(64),
@@ -78,6 +81,8 @@ export const SoloResultSchema = z.object({
   playMode: SpinYambPlayModeSchema.optional(),
   /** Ne ljuti se (PLAN A16.8 faza 5): broj botova i težina (server provjeri svaki potez bota), Zabava ne ide na rang listu */
   ludo: z.object({ bots: z.number().int().min(1).max(3), level: z.enum(['easy', 'medium', 'hard']), fun: z.boolean().optional() }).optional(),
+  /** Pet u nizu (PLAN A18.3): broj botova i težina (server provjeri svaki potez bota) */
+  five: z.object({ bots: z.number().int().min(1).max(3), level: z.enum(['easy', 'medium', 'hard']) }).optional(),
 });
 export type SoloResultInput = z.infer<typeof SoloResultSchema>;
 
@@ -107,7 +112,7 @@ export class SoloService {
   ) {}
 
   /** `variant` (Peaks): igrač bira način, server bira nivo iz skupa tog načina. */
-  async start(playerId: string, gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa', variant: PeaksVariant = 'tripeaks') {
+  async start(playerId: string, gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa' | 'five', variant: PeaksVariant = 'tripeaks') {
     const seed = generateSeed();
     let layout: { id: string; version: number } | undefined;
     if (gameId === 'peaks') {
@@ -184,6 +189,7 @@ export class SoloService {
       if (at < last) throw new SoloError('INVALID_REPLAY', `akcija #${i}: vrijeme ide unazad`);
     };
     if (input.gameId === 'ludo') return this.replayLudo(input);
+    if (input.gameId === 'five') return this.replayFive(input);
     if (input.gameId === 'peaks') {
       if (!input.layoutId || !input.layoutVersion) throw new SoloError('UNKNOWN_LAYOUT');
       let layout = layoutOverride;
@@ -345,6 +351,26 @@ export class SoloService {
     return { gameId: 'ludo', board: 'ludo', score: ludoPoints(res.places, kinds, 0), ludoWin: res.places[0] === 1, captures: res.stats[0]?.captures ?? 0, fun: !!o.fun };
   }
 
+  /**
+   * Pet u nizu protiv botova (PLAN A18.3): igrač je mjesto 0. Server ponovo izračuna svaki potez bota.
+   * Bodovi za rang listu (zbir u periodu): `fivePoints` (lak bot 5, srednji 10, težak 15 po protivniku iza; neriješeno pola).
+   */
+  private replayFive(input: SoloResultInput): GameFacts & { score: number; board: BoardId } {
+    const o = input.five;
+    if (!o) throw new SoloError('INVALID_REPLAY', 'nema podataka o botovima');
+    if (input.ruleSetId !== 'builtin') throw new SoloError('UNKNOWN_RULES', `Nema pravila ${input.ruleSetId}`);
+    let res: ReturnType<typeof replayFiveBots>['result'];
+    let seats: number;
+    try {
+      ({ result: res, seats } = replayFiveBots(FIVE_SOLO_RULES, input.seed, input.actions, o.bots, o.level));
+    } catch (e) {
+      if (e instanceof ReplayError) throw new SoloError(e.code, e.message);
+      throw e;
+    }
+    const kinds: FiveOpponentKind[] = Array.from({ length: seats }, (_, seat) => (seat === 0 ? 'human' : o.level));
+    return { gameId: 'five', board: 'five', score: fivePoints(res.places, kinds, 0, res.draw), fiveWin: !res.draw && res.winner === 0 };
+  }
+
   async submit(playerId: string, input: SoloResultInput) {
     let ranked = false;
     if (input.token) {
@@ -355,7 +381,7 @@ export class SoloService {
     const { board, fun, ...r } = this.replay(input);
     // blokovi: pomjeranje i pad se drže prstom (ponavljanje), pa se brzina gleda samo na okretu, čuvanju i bacanju (kao utrka)
     // Ne ljuti se: igra na poteze, botove provjerava replay (brzina nije bitna)
-    const suspicious = input.gameId === 'ludo' ? false : timingReport(input.gameId === 'blocks' ? input.actions.filter((a) => a.type === 'rotate' || a.type === 'hold' || a.type === 'hardDrop') : input.actions).suspicious;
+    const suspicious = input.gameId === 'ludo' || input.gameId === 'five' ? false : timingReport(input.gameId === 'blocks' ? input.actions.filter((a) => a.type === 'rotate' || a.type === 'hold' || a.type === 'hardDrop') : input.actions).suspicious;
     const { granted, wallet } = await this.rewards.grant(playerId, ranked ? 'solo' : 'offline', `${input.gameId}:${input.seed}`, this.rewards.gameItems(input.gameId, r));
     await this.activity?.played(playerId, { game: board, mode: ranked ? 'solo' : 'offline', won: wonOf(r), score: r.score, ref: `solo:${input.gameId}:${input.seed}:${hashJson(input.actions)}` });
     let leaderboard = false;
@@ -387,7 +413,7 @@ export async function soloRoutes(app: FastifyInstance, solo: SoloService, tokens
   app.post('/solo/start', async (req, reply) => {
     const id = await playerOf(req.headers.authorization);
     if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
-    const b = z.object({ gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo', 'hexa']), variant: PeaksVariantSchema.optional() }).safeParse(req.body);
+    const b = z.object({ gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo', 'hexa', 'five']), variant: PeaksVariantSchema.optional() }).safeParse(req.body);
     if (!b.success) return reply.code(400).send({ error: 'BAD_REQUEST' });
     try {
       return await solo.start(id, b.data.gameId, b.data.variant);

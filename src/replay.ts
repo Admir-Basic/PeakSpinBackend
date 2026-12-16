@@ -1,6 +1,7 @@
 import { BlockFitEngine, type BlockFitResult } from '@peakspin/engine-blockfit';
 import { LudoEngine, type LudoAction, type LudoResult } from '@peakspin/engine-ludo';
-import { ludoBotAction, type LudoBotLevel } from '@peakspin/bots';
+import { fiveBotAction, ludoBotAction, type FiveBotLevel, type LudoBotLevel } from '@peakspin/bots';
+import { FiveEngine, type FiveAction, type FiveResult } from '@peakspin/engine-five';
 import { stableStringify } from '@peakspin/net';
 import { BlocksEngine, type BlocksResult } from '@peakspin/engine-blocks';
 import { HexaEngine, type HexaResult } from '@peakspin/engine-hexa';
@@ -9,12 +10,12 @@ import { KockiceEngine, type KockiceResult } from '@peakspin/engine-kockice';
 import { PeaksEngine, type PeaksResult } from '@peakspin/engine-peaks';
 import { SpiderEngine, type SpiderResult } from '@peakspin/engine-spider';
 import { SpinYambEngine, type SpinYambResult } from '@peakspin/engine-spinyamb';
-import { ludoColors, type GameId, type LudoRules, type PeaksLayout } from '@peakspin/rules-schema';
+import { ludoColors, type FiveRules, type GameId, type LudoRules, type PeaksLayout } from '@peakspin/rules-schema';
 
 /** Stream rolni u solo Spin Yambu (isto kao SpinYambSession u aplikaciji). */
 export const SOLO_STREAM = 'solo';
 
-export type AnyResult = PeaksResult | FreeCellResult | KockiceResult | SpiderResult | SpinYambResult | BlocksResult | BlockFitResult | LudoResult | HexaResult;
+export type AnyResult = PeaksResult | FreeCellResult | KockiceResult | SpiderResult | SpinYambResult | BlocksResult | BlockFitResult | LudoResult | HexaResult | FiveResult;
 
 export class ReplayError extends Error {
   constructor(
@@ -40,6 +41,7 @@ const ENGINES: Record<GameId, AnyEngine> = {
   blockfit: BlockFitEngine as unknown as AnyEngine,
   ludo: LudoEngine as unknown as AnyEngine,
   hexa: HexaEngine as unknown as AnyEngine,
+  five: FiveEngine as unknown as AnyEngine,
 };
 
 /**
@@ -88,6 +90,33 @@ export function replayLudoBots(rules: LudoRules, seed: string, actions: readonly
     s = r.state;
   }
   const result = LudoEngine.getResult(s);
+  if (!result) throw new ReplayError('NOT_FINISHED', 'Partija nije završena');
+  return { result, seats: s.colors.length };
+}
+
+/**
+ * Pet u nizu protiv botova (solo i kampanja, PLAN A18.3): igrač je mjesto 0, botovi mjesta 1..n (boje redom).
+ * Svaki potez bota se ponovo izračuna (`fiveBotAction` sa `${seed}/bot`) i mora biti isti; igrač ne smije poslati
+ * `timeout` (solo nema sat), a smije odustati.
+ */
+export function replayFiveBots(rules: FiveRules, seed: string, actions: readonly { at: number }[], bots: number, level: FiveBotLevel): { result: FiveResult; seats: number } {
+  let s = FiveEngine.createGame({ rules, seed, setup: { colors: Array.from({ length: bots + 1 }, (_, i) => i) } });
+  const botSeed = `${seed}/bot`;
+  let last = 0;
+  for (const [i, w] of actions.entries()) {
+    if (w.at < last) throw new ReplayError('INVALID_REPLAY', `akcija #${i}: vrijeme ide unazad`);
+    last = w.at;
+    const a = w as unknown as FiveAction;
+    if (a.type !== 'start') {
+      if (s.status !== 'playing' || a.seat !== s.current) throw new ReplayError('INVALID_REPLAY', `akcija #${i}: nije na potezu`);
+      if (a.seat !== 0 && stableStringify(fiveBotAction(s, level, a.at, botSeed)) !== stableStringify(a)) throw new ReplayError('INVALID_REPLAY', `akcija #${i}: potez bota se ne slaže`);
+      if (a.seat === 0 && a.type === 'timeout') throw new ReplayError('INVALID_REPLAY', `akcija #${i}: ${a.type}`);
+    }
+    const r = FiveEngine.applyAction(s, a);
+    if (!r.ok) throw new ReplayError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
+    s = r.state;
+  }
+  const result = FiveEngine.getResult(s);
   if (!result) throw new ReplayError('NOT_FINISHED', 'Partija nije završena');
   return { result, seats: s.colors.length };
 }

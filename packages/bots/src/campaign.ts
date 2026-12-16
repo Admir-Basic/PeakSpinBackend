@@ -1,11 +1,12 @@
 import { FreeCellEngine } from '@peakspin/engine-freecell';
-import { ludoColors, type BlockFitRules, type HexaRules, type BlocksRules, type CampaignGoal, type FreeCellRules, type KockiceRules, type LudoRules, type PeaksLayout, type PeaksRules, type SpiderRules, type SpinYambRules } from '@peakspin/rules-schema';
+import { ludoColors, type BlockFitRules, type HexaRules, type BlocksRules, type CampaignGoal, type FreeCellRules, type KockiceRules, type FiveRules, type LudoRules, type PeaksLayout, type PeaksRules, type SpiderRules, type SpinYambRules } from '@peakspin/rules-schema';
 import { playBlockFitBot } from './blockfit';
 import { playBlocks } from './blocks';
 import { playHexaBot } from './hexa';
 import { planFreeCell } from './freecell';
 import { playKockice } from './kockice';
 import { playLudoBots, type LudoBotLevel } from './ludo';
+import { playFiveBots, type FiveBotLevel } from './five';
 import { playPeaks } from './peaks';
 import { playSpider } from './spider';
 import { playSpinYamb } from './spinyamb';
@@ -449,6 +450,43 @@ export function suggestLudoGoals(rules: LudoRules, runs = 40, seedPrefix = 'cal-
     goals,
     winRate,
     summary: [`težak bot pobijedi ${Math.round(winRate * 100)} %`, `bacanja ${q(wins.map((w) => w.rolls), 0.2)}–${q(wins.map((w) => w.rolls), 0.8)}`, `pojeden ≤ ${captured}`, crystals ? `kristali ${q(wins.map((w) => w.crystals), 0.5)}/${crystals}` : 'bez kristala'],
+  };
+}
+
+/**
+ * Pet u nizu (PLAN A18.3): uslov pobjede je zadani (pobjeda). "Igrač" je srednji bot na mjestu 0 (čovjek igra
+ * otprilike tako), protivnici iz pravila nivoa. Ciljevi: pobjeda u malo poteza (blaže i strože), pa zvijezde
+ * (kad ih ima) ili dug niz. Potezi se broje samo uz pobjedu.
+ */
+export function suggestFiveGoals(rules: FiveRules, runs = 30, seedPrefix = 'cal-five'): GoalSuggestion {
+  const n = rules.opponents.count + 1;
+  const levels: FiveBotLevel[] = ['medium', ...Array.from({ length: n - 1 }, () => rules.opponents.level)];
+  const stars = rules.obstacles.stars.length;
+  const wins: { moves: number; stars: number; longest: number }[] = [];
+  for (let i = 0; i < runs; i++) {
+    const g = playFiveBots(rules, `${seedPrefix}-${i}`, levels);
+    if (!g.result.draw && g.result.winner === 0) wins.push({ moves: g.result.moves[0] ?? 0, stars: g.result.stars[0] ?? 0, longest: g.result.longest[0] ?? 0 });
+  }
+  const q = (xs: number[], p: number) => {
+    if (!xs.length) return 0;
+    const s = [...xs].sort((a, b) => a - b);
+    return s[Math.min(s.length - 1, Math.floor(p * (s.length - 1)))]!;
+  };
+  const moves = wins.map((w) => w.moves);
+  // Čovjek igra sporije od bota (bot vidi svaku prijetnju odmah), pa pragovi idu iznad bot poteza:
+  // ★ pobjeda, ★ pobjeda sa najviše A kamenčića, ★ zvijezde (ako ih nivo ima) ili najviše B kamenčića.
+  const line = n > 2 ? 4 : 5;
+  const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+  const someWins = wins.length >= Math.max(3, runs * 0.15);
+  const a = someWins ? clamp(Math.round(q(moves, 0.6) * 1.6) + 3, line * 2 + 4, 40) : line * 3 + 4;
+  const b = someWins ? clamp(Math.round(q(moves, 0.3) * 1.3) + 1, line * 2, a - 3) : line * 2 + 2;
+  const third: CampaignGoal = stars ? { metric: 'starsTaken', op: 'gte', value: Math.min(stars, Math.max(1, q(wins.map((w) => w.stars), 0.6))) } : { metric: 'moves', op: 'lte', value: b };
+  const goals: CampaignGoal[] = [{ metric: 'won', op: 'gte', value: 1 }, { metric: 'moves', op: 'lte', value: a }, third];
+  const winRate = wins.length / Math.max(1, runs);
+  return {
+    goals,
+    winRate,
+    summary: [`srednji bot pobijedi ${Math.round(winRate * 100)} %`, `potezi ${q(moves, 0.2)}–${q(moves, 0.8)}`, stars ? `zvijezde ${q(wins.map((w) => w.stars), 0.5)}/${stars}` : 'bez zvijezda'],
   };
 }
 
