@@ -1,0 +1,17 @@
+{
+  "name": "@peakspin/engine-hexa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Saće: slaganje šestougaonih komada na tablu od šestouglova (PLAN A18.2)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@peakspin/engine-core": "workspace:*",
+    "@peakspin/rng": "workspace:*",
+    "@peakspin/rules-schema": "workspace:*"
+  }
+}

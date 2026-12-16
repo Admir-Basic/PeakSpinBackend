@@ -18,7 +18,7 @@ import type { RewardService } from './rewards';
 
 /** Šta se desilo u jednoj provjerenoj partiji (iz replaya ili rezultata utrke). */
 export interface GameFacts {
-  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo';
+  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa';
   score?: number;
   cleared?: boolean;
   /** FreeCell: sve karte u kućama */
@@ -75,6 +75,9 @@ export function contribution(g: Goal, f: GameFacts): number {
     blockfitLines: f.countsAsGame !== false && f.gameId === 'blockfit' ? (f.lines ?? 0) : 0,
     blockfitCombo: f.countsAsGame !== false && f.gameId === 'blockfit' && (f.maxStreak ?? 0) >= p ? 1 : 0,
     blockfitPerfect: f.countsAsGame !== false && f.gameId === 'blockfit' ? (f.perfectClears ?? 0) : 0,
+    hexaLines: f.countsAsGame !== false && f.gameId === 'hexa' ? (f.lines ?? 0) : 0,
+    hexaCombo: f.countsAsGame !== false && f.gameId === 'hexa' && (f.maxStreak ?? 0) >= p ? 1 : 0,
+    hexaPerfect: f.countsAsGame !== false && f.gameId === 'hexa' ? (f.perfectClears ?? 0) : 0,
     ludoWins: f.countsAsGame !== false && f.gameId === 'ludo' && f.ludoWin ? 1 : 0,
     ludoCaptures: f.countsAsGame !== false && f.gameId === 'ludo' ? (f.captures ?? 0) : 0,
   };

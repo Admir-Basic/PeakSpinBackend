@@ -15,6 +15,7 @@
     "@peakspin/engine-freecell": "workspace:*",
     "@peakspin/engine-kockice": "workspace:*",
     "@peakspin/engine-ludo": "workspace:*",
+    "@peakspin/engine-hexa": "workspace:*",
     "@peakspin/engine-spider": "workspace:*",
     "@peakspin/engine-peaks": "workspace:*",
     "@peakspin/engine-spinyamb": "workspace:*",

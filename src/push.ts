@@ -220,6 +220,7 @@ const GAME_NAMES: Record<string, Record<Lang, string>> = {
   spider: { bs: 'Spider', en: 'Spider' },
   blocks: { bs: 'Blokove', en: 'Blocks' },
   blockfit: { bs: 'Slagalicu', en: 'Block Fit' },
+  hexa: { bs: 'Saće', en: 'Honeycomb' },
 };
 
 export const PUSH_TEXTS = {

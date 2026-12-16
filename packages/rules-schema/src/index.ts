@@ -9,6 +9,7 @@ export * from './spider';
 export * from './blocks';
 export * from './blockfit';
 export * from './ludo';
+export * from './hexa';
 export * from './difficulty';
 export * from './defaults';
 export * from './resolve';

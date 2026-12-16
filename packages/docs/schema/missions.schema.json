@@ -55,7 +55,10 @@
               "blockfitCombo",
               "blockfitPerfect",
               "ludoWins",
-              "ludoCaptures"
+              "ludoCaptures",
+              "hexaLines",
+              "hexaCombo",
+              "hexaPerfect"
             ],
             "title": "Metric",
             "label": {
@@ -88,7 +91,8 @@
               "spider",
               "blocks",
               "blockfit",
-              "ludo"
+              "ludo",
+              "hexa"
             ]
           },
           "target": {
@@ -239,7 +243,10 @@
               "blockfitCombo",
               "blockfitPerfect",
               "ludoWins",
-              "ludoCaptures"
+              "ludoCaptures",
+              "hexaLines",
+              "hexaCombo",
+              "hexaPerfect"
             ],
             "title": "Metric",
             "label": {
@@ -272,7 +279,8 @@
               "spider",
               "blocks",
               "blockfit",
-              "ludo"
+              "ludo",
+              "hexa"
             ]
           },
           "target": {
@@ -432,7 +440,10 @@
             "blockfitCombo",
             "blockfitPerfect",
             "ludoWins",
-            "ludoCaptures"
+            "ludoCaptures",
+            "hexaLines",
+            "hexaCombo",
+            "hexaPerfect"
           ],
           "title": "Metric",
           "label": {
@@ -465,7 +476,8 @@
             "spider",
             "blocks",
             "blockfit",
-            "ludo"
+            "ludo",
+            "hexa"
           ]
         },
         "target": {

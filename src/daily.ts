@@ -25,8 +25,8 @@ export const DAILY_BOARDS: readonly BoardId[] = BOARD_IDS.filter((b) => !b.endsW
 const DailyBoardSchema = BoardIdSchema.refine((b) => DAILY_BOARDS.includes(b));
 
 /** Igra i način (Peaks) iza rang liste. */
-export function boardGame(board: BoardId): { gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blockfit'; variant?: PeaksVariant } {
-  if (board === 'spinyamb' || board === 'freecell' || board === 'kockice' || board === 'spider' || board === 'blockfit') return { gameId: board };
+export function boardGame(board: BoardId): { gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blockfit' | 'hexa'; variant?: PeaksVariant } {
+  if (board === 'spinyamb' || board === 'freecell' || board === 'kockice' || board === 'spider' || board === 'blockfit' || board === 'hexa') return { gameId: board };
   return { gameId: 'peaks', variant: board === 'peaks' ? 'tripeaks' : (board.slice('peaks-'.length) as PeaksVariant) };
 }
 

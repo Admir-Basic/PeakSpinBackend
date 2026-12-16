@@ -154,6 +154,21 @@
       "period": "weekly"
     },
     {
+      "id": "w-hx60",
+      "name": {
+        "bs": "Očisti 60 redova u Saću",
+        "en": "Clear 60 lines in Honeycomb"
+      },
+      "metric": "hexaLines",
+      "target": 60,
+      "reward": {
+        "coins": 150,
+        "xp": 60
+      },
+      "enabled": true,
+      "period": "weekly"
+    },
+    {
       "id": "w-race3",
       "name": {
         "bs": "Pobijedi u 3 online utrke",
@@ -385,6 +400,39 @@
       "enabled": true,
       "tier": "bronze",
       "icon": "🔗"
+    },
+    {
+      "id": "a-hx100",
+      "name": {
+        "bs": "Vrijedna pčela: 100 redova u Saću",
+        "en": "Busy bee: 100 lines in Honeycomb"
+      },
+      "metric": "hexaLines",
+      "target": 100,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🐝"
+    },
+    {
+      "id": "a-hxcombo5",
+      "name": {
+        "bs": "Medeni niz: niz ×5 u Saću",
+        "en": "Honey chain: ×5 combo in Honeycomb"
+      },
+      "metric": "hexaCombo",
+      "param": 5,
+      "target": 1,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "🍯"
     },
     {
       "id": "a-ludo1",
@@ -629,6 +677,38 @@
       "enabled": true,
       "tier": "silver",
       "icon": "🫧"
+    },
+    {
+      "id": "a-hx1000",
+      "name": {
+        "bs": "Graditeljka saća: 1.000 redova",
+        "en": "Comb builder: 1,000 lines"
+      },
+      "metric": "hexaLines",
+      "target": 1000,
+      "reward": {
+        "coins": 400,
+        "xp": 150
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🌼"
+    },
+    {
+      "id": "a-hxclean1",
+      "name": {
+        "bs": "Prazno saće: sve očišćeno u Saću",
+        "en": "Empty comb: everything cleared in Honeycomb"
+      },
+      "metric": "hexaPerfect",
+      "target": 1,
+      "reward": {
+        "coins": 300,
+        "xp": 120
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🫙"
     },
     {
       "id": "a-ludo25",
@@ -876,6 +956,22 @@
       "enabled": true,
       "tier": "gold",
       "icon": "✨"
+    },
+    {
+      "id": "a-hx4000",
+      "name": {
+        "bs": "Matica: 4.000 redova u Saću",
+        "en": "Queen bee: 4,000 lines in Honeycomb"
+      },
+      "metric": "hexaLines",
+      "target": 4000,
+      "reward": {
+        "coins": 1500,
+        "xp": 500
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "👑"
     },
     {
       "id": "a-ludo100",

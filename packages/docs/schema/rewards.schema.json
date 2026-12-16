@@ -470,6 +470,46 @@
         "en": "Block Fit: every 10 lines cleared"
       }
     },
+    "hexaLines10": {
+      "default": {
+        "coins": 8,
+        "xp": 3
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Honeycomb: every 10 lines cleared: coins",
+          "label": {
+            "bs": "Saće: svakih 10 očišćenih redova: coinsi",
+            "en": "Honeycomb: every 10 lines cleared: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Honeycomb: every 10 lines cleared: XP",
+          "label": {
+            "bs": "Saće: svakih 10 očišćenih redova: XP",
+            "en": "Honeycomb: every 10 lines cleared: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Honeycomb: every 10 lines cleared",
+      "label": {
+        "bs": "Saće: svakih 10 očišćenih redova",
+        "en": "Honeycomb: every 10 lines cleared"
+      }
+    },
     "ludoWin": {
       "default": {
         "coins": 25,

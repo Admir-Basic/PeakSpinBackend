@@ -30,7 +30,7 @@ test('admin: bez tokena 401; početni objavljeni RuleSetovi postoje', async () =
   assert.equal((await api('GET', '/admin/rulesets', undefined, 'pogresan')).status, 401);
   const list = await api('GET', '/admin/rulesets');
   assert.equal(list.status, 200);
-  assert.deepEqual(list.body.map((r: any) => `${r.id}:${r.status}`).sort(), ['blockfit-default:published', 'blockfit-race:published', 'blocks-default:published', 'blocks-race:published', 'freecell-default:published', 'freecell-multiplayer:published', 'kockice-default:published', 'ludo-default:published', 'peaks-default:published', 'spider-default:published', 'spider-multiplayer:published', 'spinyamb-default:published']);
+  assert.deepEqual(list.body.map((r: any) => `${r.id}:${r.status}`).sort(), ['blockfit-default:published', 'blockfit-race:published', 'blocks-default:published', 'blocks-race:published', 'freecell-default:published', 'freecell-multiplayer:published', 'hexa-default:published', 'hexa-race:published', 'kockice-default:published', 'ludo-default:published', 'peaks-default:published', 'spider-default:published', 'spider-multiplayer:published', 'spinyamb-default:published']);
 });
 
 test('admin: nacrt → objava → server koristi nova pravila; izmjena objavljenog pravi novu verziju', async () => {

@@ -1,7 +1,8 @@
 import { FreeCellEngine } from '@peakspin/engine-freecell';
-import { ludoColors, type BlockFitRules, type BlocksRules, type CampaignGoal, type FreeCellRules, type KockiceRules, type LudoRules, type PeaksLayout, type PeaksRules, type SpiderRules, type SpinYambRules } from '@peakspin/rules-schema';
+import { ludoColors, type BlockFitRules, type HexaRules, type BlocksRules, type CampaignGoal, type FreeCellRules, type KockiceRules, type LudoRules, type PeaksLayout, type PeaksRules, type SpiderRules, type SpinYambRules } from '@peakspin/rules-schema';
 import { playBlockFitBot } from './blockfit';
 import { playBlocks } from './blocks';
+import { playHexaBot } from './hexa';
 import { planFreeCell } from './freecell';
 import { playKockice } from './kockice';
 import { playLudoBots, type LudoBotLevel } from './ludo';
@@ -448,5 +449,76 @@ export function suggestLudoGoals(rules: LudoRules, runs = 40, seedPrefix = 'cal-
     goals,
     winRate,
     summary: [`težak bot pobijedi ${Math.round(winRate * 100)} %`, `bacanja ${q(wins.map((w) => w.rolls), 0.2)}–${q(wins.map((w) => w.rolls), 0.8)}`, `pojeden ≤ ${captured}`, crystals ? `kristali ${q(wins.map((w) => w.crystals), 0.5)}/${crystals}` : 'bez kristala'],
+  };
+}
+
+/**
+ * Saće (PLAN A18.2): uslov pobjede je cilj nivoa (bodovi, redovi, med, cvijeće, prepreke), a ciljevi za
+ * zvjezdice su bodovi, malo komada (samo uz ispunjen cilj), niz, med i prazna tabla iz bot partija.
+ */
+export function suggestHexaGoals(rules: HexaRules, runs = 40, seedPrefix = 'cal-hexa', opts: GoalMixOptions = {}): GoalSuggestion {
+  const res = Array.from({ length: runs }, (_, i) => playHexaBot(rules, `${seedPrefix}-${i}`, { maxMoves: 400 }).result).filter((x): x is NonNullable<typeof x> => !!x);
+  const won = res.filter((x) => x.targetReached);
+  const winRate = won.length / Math.max(1, runs);
+  const enough = won.length >= runs * 0.2;
+  // za "najviše N komada" dovoljno je i manje pobjeda (teži nivoi sa preprekama)
+  const someWins = won.length >= Math.max(3, runs * 0.1);
+  const t = rules.target;
+  const makers: Record<string, Maker> = {
+    score: (p) => (t.score > 0 ? null : gte('score', down(q(res.map((x) => x.score), p), 50))),
+    pieces: (p) => {
+      if (!enough && !someWins) return null;
+      const v = q(won.map((x) => x.placed), 1 - p);
+      return v > 3 ? lte('placed', v) : null;
+    },
+    combo: (p) => {
+      const v = q(res.map((x) => x.maxCombo), p);
+      return v >= 2 ? gte('maxCombo', v) : null;
+    },
+    // jači niz: bar 3 zaredom (zadnja zvjezdica), kad ga bot dostigne u bar četvrtini partija
+    combo3: () => (q(res.map((x) => x.maxCombo), 0.75) >= 3 ? gte('maxCombo', 3) : null),
+    lines: (p) => (t.lines > 0 ? null : gte('lines', Math.max(2, q(res.map((x) => x.lines), p)))),
+    honey: (p) => {
+      if (t.honey > 0) return null;
+      const v = q(res.map((x) => x.honeyCollected), p);
+      return v >= 2 ? gte('honeyCollected', v) : null;
+    },
+  };
+  const combos = [
+    ['score', 'pieces', 'combo'],
+    ['lines', 'combo', 'pieces'],
+    ['honey', 'score', 'pieces'],
+    ['score', 'combo', 'lines'],
+    ['pieces', 'score', 'combo'],
+    ['combo', 'pieces', 'score'],
+    ['score', 'combo', 'combo3'],
+    ['honey', 'combo', 'score'],
+  ];
+  let goals = mix(makers, combos, opts);
+  // rezerva bez tri ista cilja: bodovi, niz, viši bodovi
+  if (goals.length === 3 && goals.every((g) => g.metric === 'score')) {
+    const c = makers.combo!(0.5);
+    if (c) goals = [goals[0]!, c, goals[2]!];
+  }
+  for (let i = 1; i < goals.length; i++) {
+    const a = goals[i - 1]!;
+    const b = goals[i]!;
+    if (a.metric === b.metric && a.op === b.op && b.value <= a.value && a.op === 'gte') goals[i] = { ...b, value: a.value + (a.metric === 'score' ? 50 : 1) };
+  }
+  if (opts.twist === 'star' && !goals.some((g, i) => i !== 1 && g.metric === 'placed')) {
+    const many = Math.ceil(q(res.map((x) => x.placed), 0.5) * 1.1);
+    goals = withTwist(goals, gte('placed', Math.max(8, many)));
+  }
+  const win: CampaignGoal[] = [];
+  if (t.obstacles) win.push(lte('obstaclesLeft', 0));
+  if (t.flowers) win.push(lte('flowersLeft', 0));
+  if (t.honey > 0) win.push(gte('honeyCollected', t.honey));
+  if (t.lines > 0) win.push(gte('lines', t.lines));
+  if (t.score > 0) win.push(gte('score', t.score));
+  return {
+    ...(win.length ? { win } : {}),
+    winRate,
+    goals,
+    summary: [`bot pobijedi u ${pct(winRate)} partija (${runs})`, `p50 komada: ${q(res.map((x) => x.placed), 0.5)}, p50 redova: ${q(res.map((x) => x.lines), 0.5)}`],
   };
 }

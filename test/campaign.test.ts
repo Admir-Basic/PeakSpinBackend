@@ -1,9 +1,9 @@
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { ludoBotAction, playBlockFitBot, playFreeCell, playKockice, playPeaks } from '@peakspin/bots';
+import { ludoBotAction, playBlockFitBot, playHexaBot, playFreeCell, playKockice, playPeaks } from '@peakspin/bots';
 import { LudoEngine, type LudoAction } from '@peakspin/engine-ludo';
 import { LUDO_DEFAULT_RULES, LudoRulesSchema, ludoColors, ludoCampaignScore } from '@peakspin/rules-schema';
-import { BLOCKFIT_DEFAULT_RULES, FREECELL_DEFAULT_RULES, KOCKICE_DEFAULT_RULES, PEAKS_DEFAULT_RULES, campaignFacts, withBoosters, campaignStars, mergeRules, type Campaign, type CampaignLevel } from '@peakspin/rules-schema';
+import { HEXA_DEFAULT_RULES, BLOCKFIT_DEFAULT_RULES, FREECELL_DEFAULT_RULES, KOCKICE_DEFAULT_RULES, PEAKS_DEFAULT_RULES, campaignFacts, withBoosters, campaignStars, mergeRules, type Campaign, type CampaignLevel } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { testDatabase } from './db';
 
@@ -86,7 +86,7 @@ test('kampanja: server odigra replay, čuva najbolji, odbija podmetnut i zastari
 test('kampanje svih igara (PLAN A8): FreeCell fiksno dijeljenje, zvjezdice po ciljevima, nagrada za poglavlje', async () => {
   const g = (await call('POST', '/auth/guest', {})).body;
   const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
-  assert.deepEqual(content.campaigns.map((c: any) => c.game).sort(), ['blockfit', 'blocks', 'freecell', 'kockice', 'ludo', 'mahjong', 'peaks', 'spider', 'spinyamb']);
+  assert.deepEqual(content.campaigns.map((c: any) => c.game).sort(), ['blockfit', 'blocks', 'freecell', 'hexa', 'kockice', 'ludo', 'mahjong', 'peaks', 'spider', 'spinyamb']);
   // generisane kampanje (pnpm gen:campaign) su objavljene: više poglavlja, prvo isto kao ugrađeno
   assert.ok(content.campaigns.every((c: any) => c.chapters.length >= 2), 'svaka igra ima bar 2 poglavlja');
   assert.ok(content.layouts.some((l: any) => l.id.startsWith('c-')), 'rasporedi kampanja su u sadržaju');
@@ -175,6 +175,25 @@ test('Slagalica (PLAN A17 faza 5): server odigra nivo sa ciljem i boosterom, zvj
   const me1 = (await call('GET', '/me', undefined, g.accessToken)).body;
   assert.equal(me1.wallet.boosters.undo, me0.wallet.boosters.undo - 1);
   assert.equal(me1.wallet.boosters.hammer, me0.wallet.boosters.hammer);
+});
+
+test('Saće, Med za košnicu (PLAN A18.2): server odigra nivo sa ciljem, zvjezdice iste', async () => {
+  const g = (await call('POST', '/auth/guest', {})).body;
+  const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
+  const hx = content.campaigns.find((c: any) => c.game === 'hexa') as Campaign;
+  assert.ok(hx.chapters.length >= 1);
+  const level = hx.chapters[0]!.levels[0]!;
+  const base = content.rules.hexa.campaign;
+  const rules = withBoosters(mergeRules({ ...HEXA_DEFAULT_RULES, ...base.rules }, level.rules), 'campaign');
+  assert.ok(rules.target.lines > 0 && rules.limits.pieces > 0, 'prvi nivo: cilj redova i ograničenje komada');
+  let seed = '';
+  let run: ReturnType<typeof playHexaBot> | null = null;
+  for (let i = 1; i <= 30 && !run?.result?.targetReached; i++) run = playHexaBot(rules, (seed = `hx-test-${i}`));
+  assert.ok(run?.result?.targetReached, 'bot pređe prvi nivo');
+  const r = await call('POST', '/campaign/results', { game: 'hexa', levelId: level.id, levelVersion: level.version, ruleSetId: base.id, rulesVersion: base.version, seed, actions: run!.actions }, g.accessToken);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.passed, true);
+  assert.equal(r.body.stars, campaignStars(level, campaignFacts('hexa', run!.result!)), 'server izračunao iste zvjezdice');
 });
 
 test('Ne ljuti se, Planinska staza (PLAN A16.8 faza 6): server ponovi partiju sa botovima nivoa, zvjezdice iste, lažan bot odbijen', async () => {

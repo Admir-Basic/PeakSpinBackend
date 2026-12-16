@@ -18,7 +18,7 @@ export interface AccessClaims {
 
 export interface SoloClaims {
   playerId: string;
-  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo';
+  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa';
   seed: string;
   layoutId?: string;
 }
@@ -66,7 +66,7 @@ export class TokenService {
   async verifySolo(token: string): Promise<SoloClaims | null> {
     try {
       const { payload: p } = await jwtVerify(token, this.key, { issuer: 'peakspin-solo', algorithms: ['HS256'] });
-      if (typeof p.sub !== 'string' || (p.g !== 'peaks' && p.g !== 'spinyamb' && p.g !== 'freecell' && p.g !== 'kockice' && p.g !== 'spider' && p.g !== 'blocks' && p.g !== 'blockfit' && p.g !== 'ludo') || typeof p.s !== 'string') return null;
+      if (typeof p.sub !== 'string' || (p.g !== 'peaks' && p.g !== 'spinyamb' && p.g !== 'freecell' && p.g !== 'kockice' && p.g !== 'spider' && p.g !== 'blocks' && p.g !== 'blockfit' && p.g !== 'ludo' && p.g !== 'hexa') || typeof p.s !== 'string') return null;
       return { playerId: p.sub, gameId: p.g, seed: p.s, layoutId: typeof p.l === 'string' ? p.l : undefined };
     } catch {
       return null;

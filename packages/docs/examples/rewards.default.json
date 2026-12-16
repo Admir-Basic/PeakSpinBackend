@@ -47,6 +47,10 @@
     "coins": 8,
     "xp": 3
   },
+  "hexaLines10": {
+    "coins": 8,
+    "xp": 3
+  },
   "ludoWin": {
     "coins": 25,
     "xp": 10

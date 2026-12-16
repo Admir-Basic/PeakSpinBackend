@@ -277,7 +277,7 @@ export class RewardService {
   }
 
   /** Nagrade za završenu partiju (solo, kampanja). */
-  gameItems(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo', r: { cleared?: boolean; solved?: boolean; goalsReached?: number; targetReached?: boolean; difficulty?: 'easy' | 'medium' | 'hard'; lines?: number; ludoWin?: boolean }): RewardItem[] {
+  gameItems(gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa', r: { cleared?: boolean; solved?: boolean; goalsReached?: number; targetReached?: boolean; difficulty?: 'easy' | 'medium' | 'hard'; lines?: number; ludoWin?: boolean }): RewardItem[] {
     const R = this.rules;
     const items: RewardItem[] = [{ ...R.soloFinished, reason: 'finished' }];
     if (gameId === 'peaks' && r.cleared) items.push({ ...R.peaksCleared, reason: 'cleared' });
@@ -292,6 +292,9 @@ export class RewardService {
     // Slagalica (PLAN A17 faza 3): za svakih 10 očišćenih linija
     const fitTens = gameId === 'blockfit' ? Math.floor((r.lines ?? 0) / 10) : 0;
     if (fitTens > 0) items.push({ coins: R.blockfitLines10.coins * fitTens, xp: R.blockfitLines10.xp * fitTens, reason: `lines×${fitTens * 10}` });
+    // Saće (PLAN A18.2): za svakih 10 očišćenih redova
+    const hexTens = gameId === 'hexa' ? Math.floor((r.lines ?? 0) / 10) : 0;
+    if (hexTens > 0) items.push({ coins: R.hexaLines10.coins * hexTens, xp: R.hexaLines10.xp * hexTens, reason: `lines×${hexTens * 10}` });
     if (gameId === 'spinyamb' && r.goalsReached) items.push({ coins: R.spinGoalReached.coins * r.goalsReached, xp: R.spinGoalReached.xp * r.goalsReached, reason: `goals×${r.goalsReached}` });
     return items;
   }

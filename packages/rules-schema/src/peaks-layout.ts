@@ -42,6 +42,7 @@ export const BOARD_IDS = [
   'blocks',
   'blockfit',
   'ludo',
+  'hexa',
 ] as const;
 export const BoardIdSchema = z.enum(BOARD_IDS);
 export type BoardId = z.infer<typeof BoardIdSchema>;

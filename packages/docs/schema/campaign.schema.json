@@ -26,7 +26,8 @@
         "spinyamb",
         "blocks",
         "blockfit",
-        "ludo"
+        "ludo",
+        "hexa"
       ]
     },
     "version": {
@@ -267,7 +268,14 @@
                     "ldWind",
                     "ldFog",
                     "ldCrystal",
-                    "ldAvalanche"
+                    "ldAvalanche",
+                    "hxLine",
+                    "hxHoney",
+                    "hxFlower",
+                    "hxIce",
+                    "hxStone",
+                    "hxWasp",
+                    "hxHole"
                   ]
                 }
               },
@@ -389,7 +397,14 @@
                     "ldWind",
                     "ldFog",
                     "ldCrystal",
-                    "ldAvalanche"
+                    "ldAvalanche",
+                    "hxLine",
+                    "hxHoney",
+                    "hxFlower",
+                    "hxIce",
+                    "hxStone",
+                    "hxWasp",
+                    "hxHole"
                   ]
                 }
               },
@@ -543,7 +558,9 @@
                           "captures",
                           "rolls",
                           "crystals",
-                          "home"
+                          "home",
+                          "honeyCollected",
+                          "flowersLeft"
                         ],
                         "title": "Metric",
                         "label": {
@@ -632,7 +649,9 @@
                           "captures",
                           "rolls",
                           "crystals",
-                          "home"
+                          "home",
+                          "honeyCollected",
+                          "flowersLeft"
                         ],
                         "title": "Metric",
                         "label": {
@@ -799,7 +818,14 @@
                           "ldWind",
                           "ldFog",
                           "ldCrystal",
-                          "ldAvalanche"
+                          "ldAvalanche",
+                          "hxLine",
+                          "hxHoney",
+                          "hxFlower",
+                          "hxIce",
+                          "hxStone",
+                          "hxWasp",
+                          "hxHole"
                         ]
                       }
                     },

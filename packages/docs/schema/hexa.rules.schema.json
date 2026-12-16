@@ -1,0 +1,601 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "board": {
+      "type": "object",
+      "properties": {
+        "radius": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 5,
+          "title": "Board size (radius)",
+          "label": {
+            "bs": "Veličina table (poluprečnik)",
+            "en": "Board size (radius)"
+          },
+          "help": {
+            "bs": "4 = 61 polje (9 u najdužem redu), 3 = 37, 5 = 91.",
+            "en": "4 = 61 cells (9 in the longest row), 3 = 37, 5 = 91."
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "radius"
+      ]
+    },
+    "pieces": {
+      "type": "object",
+      "properties": {
+        "tray": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "title": "Pieces in the tray",
+          "label": {
+            "bs": "Komada dole",
+            "en": "Pieces in the tray"
+          },
+          "help": {
+            "bs": "Kad se svi postave, dolaze novi.",
+            "en": "When all are placed, new ones arrive."
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        },
+        "maxCells": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "title": "Largest piece (cells)",
+          "label": {
+            "bs": "Najveći komad (šestouglova)",
+            "en": "Largest piece (cells)"
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        },
+        "assist": {
+          "type": "boolean",
+          "title": "At least one piece fits",
+          "label": {
+            "bs": "Bar jedan komad staje",
+            "en": "At least one piece fits"
+          },
+          "help": {
+            "bs": "Nova tri komada se biraju tako da bar jedan stane (ako ikako može). Utrka ovo isključuje.",
+            "en": "New pieces are picked so at least one fits (if possible). Races turn this off."
+          },
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "tray",
+        "maxCells",
+        "assist"
+      ]
+    },
+    "scoring": {
+      "type": "object",
+      "properties": {
+        "perCell": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Placed cell",
+          "label": {
+            "bs": "Postavljen šestougao",
+            "en": "Placed cell"
+          },
+          "unit": "pts"
+        },
+        "perLineCell": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Cell in a cleared line",
+          "label": {
+            "bs": "Polje u očišćenom redu",
+            "en": "Cell in a cleared line"
+          },
+          "unit": "pts"
+        },
+        "multiBonus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Several lines at once (per line after the first)",
+          "label": {
+            "bs": "Više redova odjednom (po redu preko prvog)",
+            "en": "Several lines at once (per line after the first)"
+          },
+          "unit": "pts"
+        },
+        "comboStep": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Combo (× combo)",
+          "label": {
+            "bs": "Niz (× niz)",
+            "en": "Combo (× combo)"
+          },
+          "unit": "pts"
+        },
+        "perfectClear": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Perfect clear",
+          "label": {
+            "bs": "Prazna tabla",
+            "en": "Perfect clear"
+          },
+          "unit": "pts"
+        }
+      },
+      "required": [
+        "perCell",
+        "perLineCell",
+        "multiBonus",
+        "comboStep",
+        "perfectClear"
+      ]
+    },
+    "time": {
+      "type": "object",
+      "properties": {
+        "limitSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600,
+          "title": "Time limit",
+          "label": {
+            "bs": "Trajanje partije",
+            "en": "Time limit"
+          },
+          "help": {
+            "bs": "0 = bez vremena.",
+            "en": "0 = no limit."
+          },
+          "unit": "s",
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "limitSec"
+      ]
+    },
+    "zen": {
+      "type": "object",
+      "properties": {
+        "refillWhenStuck": {
+          "type": "boolean",
+          "title": "New pieces when none fits",
+          "label": {
+            "bs": "Novi komadi kad nijedan ne staje",
+            "en": "New pieces when none fits"
+          },
+          "help": {
+            "bs": "Zen: partija nema kraja.",
+            "en": "Zen: the game never ends."
+          }
+        }
+      },
+      "required": [
+        "refillWhenStuck"
+      ]
+    },
+    "start": {
+      "default": {
+        "rows": []
+      },
+      "type": "object",
+      "properties": {
+        "rows": {
+          "maxItems": 11,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[.1-7#IHFx]{1,11}$"
+          },
+          "title": "Starting board",
+          "label": {
+            "bs": "Početna tabla",
+            "en": "Starting board"
+          },
+          "help": {
+            "bs": "Odozgo, red po red. . prazno, 1–7 polje, # kamen, I led, H med, F cvijet, x rupa.",
+            "en": "Top down, row by row. . empty, 1–7 cell, # stone, I ice, H honey, F flower, x hole."
+          }
+        }
+      },
+      "required": [
+        "rows"
+      ]
+    },
+    "obstacles": {
+      "default": {
+        "honeyPoints": 40,
+        "flowerPoints": 30
+      },
+      "type": "object",
+      "properties": {
+        "honeyPoints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Honey (collected)",
+          "label": {
+            "bs": "Med (sakupljen)",
+            "en": "Honey (collected)"
+          },
+          "unit": "pts"
+        },
+        "flowerPoints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Flower (covered)",
+          "label": {
+            "bs": "Cvijet (pokriven)",
+            "en": "Flower (covered)"
+          },
+          "unit": "pts"
+        }
+      },
+      "required": [
+        "honeyPoints",
+        "flowerPoints"
+      ]
+    },
+    "target": {
+      "default": {
+        "score": 0,
+        "lines": 0,
+        "honey": 0,
+        "flowers": false,
+        "obstacles": false
+      },
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "title": "Target: points",
+          "label": {
+            "bs": "Cilj: bodovi",
+            "en": "Target: points"
+          },
+          "help": {
+            "bs": "0 = bez cilja bodova.",
+            "en": "0 = no points target."
+          },
+          "unit": "pts"
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500,
+          "title": "Target: lines",
+          "label": {
+            "bs": "Cilj: redovi",
+            "en": "Target: lines"
+          },
+          "help": {
+            "bs": "0 = bez cilja redova.",
+            "en": "0 = no lines target."
+          },
+          "unit": "count"
+        },
+        "honey": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200,
+          "title": "Target: honey",
+          "label": {
+            "bs": "Cilj: med",
+            "en": "Target: honey"
+          },
+          "help": {
+            "bs": "Koliko meda sakupiti (med se skuplja kad se očisti red kroz njega). 0 = bez cilja.",
+            "en": "Honey to collect (collected when a line through it clears). 0 = none."
+          },
+          "unit": "count"
+        },
+        "flowers": {
+          "type": "boolean",
+          "title": "Target: cover every flower",
+          "label": {
+            "bs": "Cilj: pokrij sve cvijeće",
+            "en": "Target: cover every flower"
+          }
+        },
+        "obstacles": {
+          "type": "boolean",
+          "title": "Target: remove all ice and honey",
+          "label": {
+            "bs": "Cilj: ukloni led i med",
+            "en": "Target: remove all ice and honey"
+          }
+        }
+      },
+      "required": [
+        "score",
+        "lines",
+        "honey",
+        "flowers",
+        "obstacles"
+      ]
+    },
+    "limits": {
+      "default": {
+        "pieces": 0
+      },
+      "type": "object",
+      "properties": {
+        "pieces": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999,
+          "title": "Piece limit",
+          "label": {
+            "bs": "Najviše komada",
+            "en": "Piece limit"
+          },
+          "help": {
+            "bs": "0 = bez ograničenja.",
+            "en": "0 = no limit."
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "pieces"
+      ]
+    },
+    "boss": {
+      "default": {
+        "stoneEvery": 0,
+        "stones": 1
+      },
+      "type": "object",
+      "properties": {
+        "stoneEvery": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50,
+          "title": "Boss wasp: stone every",
+          "label": {
+            "bs": "Boss osa: kamen svakih",
+            "en": "Boss wasp: stone every"
+          },
+          "help": {
+            "bs": "Broj postavljenih komada. 0 = isključeno.",
+            "en": "Placed pieces. 0 = off."
+          },
+          "unit": "count"
+        },
+        "stones": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "title": "Boss wasp: stones at once",
+          "label": {
+            "bs": "Boss osa: kamenja odjednom",
+            "en": "Boss wasp: stones at once"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "stoneEvery",
+        "stones"
+      ]
+    },
+    "boosters": {
+      "default": {
+        "enabled": false,
+        "maxPerMatch": {
+          "undo": 3,
+          "hammer": 3,
+          "shuffle": 3
+        }
+      },
+      "title": "Boosters",
+      "label": {
+        "bs": "Boosteri",
+        "en": "Boosters"
+      },
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Boosters allowed",
+          "label": {
+            "bs": "Boosteri dozvoljeni",
+            "en": "Boosters allowed"
+          },
+          "lockedInRanked": true
+        },
+        "maxPerMatch": {
+          "type": "object",
+          "properties": {
+            "undo": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10,
+              "title": "Undo per game",
+              "label": {
+                "bs": "↶ Vrati potez po partiji",
+                "en": "Undo per game"
+              },
+              "unit": "count"
+            },
+            "hammer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10,
+              "title": "Hammer per game",
+              "label": {
+                "bs": "🔨 Čekić po partiji",
+                "en": "Hammer per game"
+              },
+              "unit": "count"
+            },
+            "shuffle": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10,
+              "title": "New three per game",
+              "label": {
+                "bs": "🔄 Nova tri po partiji",
+                "en": "New three per game"
+              },
+              "unit": "count"
+            }
+          },
+          "required": [
+            "undo",
+            "hammer",
+            "shuffle"
+          ]
+        }
+      },
+      "required": [
+        "enabled",
+        "maxPerMatch"
+      ]
+    },
+    "versus": {
+      "default": {
+        "enabled": false,
+        "double": 1,
+        "triple": 3,
+        "perfectClear": 4
+      },
+      "title": "Versus",
+      "label": {
+        "bs": "Dvoboj",
+        "en": "Versus"
+      },
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Versus (stones to opponents)",
+          "label": {
+            "bs": "Dvoboj (kamenje protivnicima)",
+            "en": "Versus (stones to opponents)"
+          }
+        },
+        "double": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "title": "Attack: two lines",
+          "label": {
+            "bs": "Napad: dva reda",
+            "en": "Attack: two lines"
+          },
+          "unit": "count"
+        },
+        "triple": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "title": "Attack: three or more",
+          "label": {
+            "bs": "Napad: tri i više",
+            "en": "Attack: three or more"
+          },
+          "unit": "count"
+        },
+        "perfectClear": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12,
+          "title": "Attack: perfect clear (extra)",
+          "label": {
+            "bs": "Napad: prazna tabla (dodatno)",
+            "en": "Attack: perfect clear (extra)"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "enabled",
+        "double",
+        "triple",
+        "perfectClear"
+      ]
+    },
+    "room": {
+      "type": "object",
+      "properties": {
+        "minPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Min players per room",
+          "label": {
+            "bs": "Min. igrača u sobi",
+            "en": "Min players per room"
+          },
+          "unit": "players"
+        },
+        "maxPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Max players per room",
+          "label": {
+            "bs": "Max. igrača u sobi",
+            "en": "Max players per room"
+          },
+          "unit": "players"
+        },
+        "reconnectGraceSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300,
+          "title": "Reconnect grace",
+          "label": {
+            "bs": "Vrijeme za povratak",
+            "en": "Reconnect grace"
+          },
+          "help": {
+            "bs": "Koliko sekundi igrač ima da se vrati u sync meč prije nego mu se rezultat zamrzne.",
+            "en": "Seconds a player has to reconnect before their result is frozen."
+          },
+          "unit": "s"
+        },
+        "leaveCountsAsLoss": {
+          "type": "boolean",
+          "title": "Leaving counts as loss",
+          "label": {
+            "bs": "Napuštanje = poraz",
+            "en": "Leaving counts as loss"
+          }
+        }
+      },
+      "required": [
+        "minPlayers",
+        "maxPlayers",
+        "reconnectGraceSec",
+        "leaveCountsAsLoss"
+      ]
+    }
+  },
+  "required": [
+    "board",
+    "pieces",
+    "scoring",
+    "time",
+    "zen",
+    "room"
+  ]
+}

@@ -3,6 +3,7 @@ import { LudoEngine, type LudoAction, type LudoResult } from '@peakspin/engine-l
 import { ludoBotAction, type LudoBotLevel } from '@peakspin/bots';
 import { stableStringify } from '@peakspin/net';
 import { BlocksEngine, type BlocksResult } from '@peakspin/engine-blocks';
+import { HexaEngine, type HexaResult } from '@peakspin/engine-hexa';
 import { FreeCellEngine, type FreeCellResult } from '@peakspin/engine-freecell';
 import { KockiceEngine, type KockiceResult } from '@peakspin/engine-kockice';
 import { PeaksEngine, type PeaksResult } from '@peakspin/engine-peaks';
@@ -13,7 +14,7 @@ import { ludoColors, type GameId, type LudoRules, type PeaksLayout } from '@peak
 /** Stream rolni u solo Spin Yambu (isto kao SpinYambSession u aplikaciji). */
 export const SOLO_STREAM = 'solo';
 
-export type AnyResult = PeaksResult | FreeCellResult | KockiceResult | SpiderResult | SpinYambResult | BlocksResult | BlockFitResult | LudoResult;
+export type AnyResult = PeaksResult | FreeCellResult | KockiceResult | SpiderResult | SpinYambResult | BlocksResult | BlockFitResult | LudoResult | HexaResult;
 
 export class ReplayError extends Error {
   constructor(
@@ -38,6 +39,7 @@ const ENGINES: Record<GameId, AnyEngine> = {
   blocks: BlocksEngine as unknown as AnyEngine,
   blockfit: BlockFitEngine as unknown as AnyEngine,
   ludo: LudoEngine as unknown as AnyEngine,
+  hexa: HexaEngine as unknown as AnyEngine,
 };
 
 /**

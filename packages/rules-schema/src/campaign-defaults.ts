@@ -315,6 +315,56 @@ export const LUDO_STARTER_CAMPAIGN: Campaign = {
   ],
 };
 
+/**
+ * Saće (PLAN A18.2): prvo poglavlje (Livada) je čišćenje redova na manjoj tabli (poluprečnik 3) sa ograničenim
+ * brojem komada. Ostala poglavlja (med, cvijeće, led, kamen, osa, finale) pravi generator (`pnpm gen:campaign`).
+ */
+export const HEXA_STARTER_CAMPAIGN: Campaign = {
+  id: 'hexa-med-za-kosnicu',
+  game: 'hexa',
+  version: 2,
+  name: t('Med za košnicu', 'Honey for the Hive'),
+  guide: CAMPAIGN_GUIDES.hexa,
+  chapters: [
+    {
+      id: 'livada',
+      name: t('Livada', 'The Meadow'),
+      starsToUnlock: 0,
+      intro: [
+        { text: t('Bzzz! Ja sam Zuja, pčela iz košnice na kraju livade. Pomozi mi da složim saće prije zime!', 'Bzzz! I’m Buzzy, a bee from the hive at the end of the meadow. Help me build the honeycomb before winter!'), show: 'hxLine' },
+        { text: t('Prevuci komad na tablu. Pun red nestaje, a redovi idu u tri smjera: vodoravno i ukoso na obje strane.', 'Drag a piece onto the board. A full line disappears, and lines run three ways: straight across and diagonally both ways.') },
+      ],
+      outro: [{ text: t('Saće raste! Sljedeće: košnica, gdje te čeka pravi med.', 'The honeycomb is growing! Next: the hive, where real honey awaits.') }],
+      levels: (
+        [
+          [2, 0, 10],
+          [3, 0, 12],
+          [4, 0, 14],
+          [0, 150, 16],
+          [5, 0, 16],
+          [6, 0, 18],
+          [0, 220, 20],
+          [7, 0, 20],
+          [8, 0, 22],
+          [0, 320, 26],
+        ] as const
+      ).map(
+        ([lines, score, pieces], i): CampaignLevel => ({
+          id: `hx-livada-${i + 1}`,
+          version: 1,
+          name: t(`Cvijet ${i + 1}`, `Blossom ${i + 1}`),
+          rules: { board: { radius: 3 }, target: { score, lines, honey: 0, flowers: false, obstacles: false }, limits: { pieces } },
+          ...(lines > 0 ? { win: [gte('lines', lines)] } : { win: [gte('score', score)] }),
+          // niz: 2 zaredom, a na zadnja tri nivoa 3
+          goals: [gte('score', (lines || score / 20) * 20), gte('maxCombo', i >= 7 ? 3 : 2), { metric: 'placed', op: 'lte', value: Math.round(pieces * 0.8) }],
+          ...(i === 3 ? { story: [{ text: t('Sad brojim bodove! Više redova odjednom i čišćenje zaredom donose najviše meda.', 'Now I count points! Several lines at once and clears in a row bring the most honey.') }] } : {}),
+        }),
+      ),
+      reward: { coins: 150, xp: 80, hints: 2 },
+    },
+  ],
+};
+
 /** Ugrađene kampanje po igri (Peaks i Mahjong nastaju iz rasporeda: campaignFromLayouts). */
 export const STARTER_CAMPAIGNS = {
   freecell: FREECELL_STARTER_CAMPAIGN,
@@ -324,4 +374,5 @@ export const STARTER_CAMPAIGNS = {
   blocks: BLOCKS_STARTER_CAMPAIGN,
   blockfit: BLOCKFIT_STARTER_CAMPAIGN,
   ludo: LUDO_STARTER_CAMPAIGN,
+  hexa: HEXA_STARTER_CAMPAIGN,
 } as const;

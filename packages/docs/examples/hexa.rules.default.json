@@ -1,0 +1,64 @@
+{
+  "board": {
+    "radius": 4
+  },
+  "pieces": {
+    "tray": 3,
+    "maxCells": 4,
+    "assist": true
+  },
+  "scoring": {
+    "perCell": 1,
+    "perLineCell": 2,
+    "multiBonus": 20,
+    "comboStep": 10,
+    "perfectClear": 300
+  },
+  "time": {
+    "limitSec": 0
+  },
+  "zen": {
+    "refillWhenStuck": false
+  },
+  "start": {
+    "rows": []
+  },
+  "obstacles": {
+    "honeyPoints": 40,
+    "flowerPoints": 30
+  },
+  "target": {
+    "score": 0,
+    "lines": 0,
+    "honey": 0,
+    "flowers": false,
+    "obstacles": false
+  },
+  "limits": {
+    "pieces": 0
+  },
+  "boss": {
+    "stoneEvery": 0,
+    "stones": 1
+  },
+  "boosters": {
+    "enabled": false,
+    "maxPerMatch": {
+      "undo": 3,
+      "hammer": 3,
+      "shuffle": 3
+    }
+  },
+  "versus": {
+    "enabled": false,
+    "double": 1,
+    "triple": 3,
+    "perfectClear": 4
+  },
+  "room": {
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "reconnectGraceSec": 30,
+    "leaveCountsAsLoss": true
+  }
+}

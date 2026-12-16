@@ -33,6 +33,8 @@ export const RewardRulesSchema = z.object({
   /** Slagalica (PLAN A17 faza 3): za svakih 10 očišćenih linija u partiji */
   blockfitLines10: pair('Slagalica: svakih 10 očišćenih linija', 'Block Fit: every 10 lines cleared').default({ coins: 8, xp: 3 }),
   /** Ne ljuti se (PLAN A16.8 faza 5): pobjeda u solo partiji protiv botova (online pobjedu nagrađuje `raceWin`) */
+  /** Saće (PLAN A18.2): za svakih 10 očišćenih redova u partiji */
+  hexaLines10: pair('Saće: svakih 10 očišćenih redova', 'Honeycomb: every 10 lines cleared').default({ coins: 8, xp: 3 }),
   ludoWin: pair('Ne ljuti se: pobjeda protiv botova', 'Don\'t Get Mad: win against bots').default({ coins: 25, xp: 10 }),
   dailyPlayed: pair('Dnevni izazov: odigran', 'Daily challenge: played').default({ coins: 40, xp: 20 }),
   raceFinished: pair('Završena online utrka', 'Finished online race'),
@@ -105,6 +107,7 @@ export const DEFAULT_REWARD_RULES: RewardRules = {
   spiderSolvedHard: { coins: 100, xp: 35 },
   blocksLines10: { coins: 10, xp: 4 },
   blockfitLines10: { coins: 8, xp: 3 },
+  hexaLines10: { coins: 8, xp: 3 },
   ludoWin: { coins: 25, xp: 10 },
   dailyPlayed: { coins: 40, xp: 20 },
   raceFinished: { coins: 20, xp: 10 },

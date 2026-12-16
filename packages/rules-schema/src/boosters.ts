@@ -32,7 +32,7 @@ export function countBoosters(actions: readonly { type: string; booster?: unknow
 export const boostersTotal = (b: Partial<Record<WalletBooster, number>>) => WALLET_BOOSTERS.reduce((n, k) => n + (b[k] ?? 0), 0);
 
 /** Koje boostere igra nudi (džoker samo Peaks bez Mahjonga, čekić i nova tri samo Slagalica). */
-export function boostersFor(game: 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blockfit'): readonly WalletBooster[] {
-  if (game === 'blockfit') return ['undo', 'hammer', 'shuffle'];
+export function boostersFor(game: 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blockfit' | 'hexa'): readonly WalletBooster[] {
+  if (game === 'blockfit' || game === 'hexa') return ['undo', 'hammer', 'shuffle'];
   return game === 'peaks' ? ['addTime', 'undo', 'wildToPile'] : ['addTime', 'undo'];
 }

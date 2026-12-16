@@ -4,6 +4,7 @@ import { BlocksEngine } from '@peakspin/engine-blocks';
 import { KockiceEngine } from '@peakspin/engine-kockice';
 import { SpiderEngine } from '@peakspin/engine-spider';
 import { BlockFitEngine } from '@peakspin/engine-blockfit';
+import { HexaEngine } from '@peakspin/engine-hexa';
 import { LudoEngine } from '@peakspin/engine-ludo';
 import { PeaksEngine } from '@peakspin/engine-peaks';
 import { SpinYambEngine } from '@peakspin/engine-spinyamb';
@@ -36,7 +37,7 @@ export interface MatchInfo {
 
 export function buildReplay(info: MatchInfo, p: { playerId: string; actions: WireAction[]; claimedResult: unknown; seed?: string }): Replay<TimedAction, unknown> {
   const g = info.match.gameId;
-  const engine = g === 'peaks' ? PeaksEngine : g === 'freecell' ? FreeCellEngine : g === 'kockice' ? KockiceEngine : g === 'spider' ? SpiderEngine : g === 'blocks' ? BlocksEngine : g === 'blockfit' ? BlockFitEngine : g === 'ludo' ? LudoEngine : SpinYambEngine;
+  const engine = g === 'peaks' ? PeaksEngine : g === 'freecell' ? FreeCellEngine : g === 'kockice' ? KockiceEngine : g === 'spider' ? SpiderEngine : g === 'blocks' ? BlocksEngine : g === 'blockfit' ? BlockFitEngine : g === 'ludo' ? LudoEngine : g === 'hexa' ? HexaEngine : SpinYambEngine;
   return {
     gameId: info.match.gameId,
     engineVersion: engine.engineVersion,
@@ -119,7 +120,9 @@ export function verifyMatch(info: MatchInfo, players: readonly { playerId: strin
                   ? verifyReplay(BlockFitEngine as never, replay as never, info.match.rules, same)
                   : info.match.gameId === 'ludo'
                     ? verifyReplay(LudoEngine as never, replay as never, info.match.rules, same)
-                    : verifyReplay(SpinYambEngine as never, replay as never, info.match.rules, same);
+                    : info.match.gameId === 'hexa'
+                      ? verifyReplay(HexaEngine as never, replay as never, info.match.rules, same)
+                      : verifyReplay(SpinYambEngine as never, replay as never, info.match.rules, same);
     return { playerId: p.playerId, verdict: verdict as ReplayVerdict<unknown>, timing };
   });
 }

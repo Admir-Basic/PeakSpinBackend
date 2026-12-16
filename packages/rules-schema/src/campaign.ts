@@ -12,7 +12,7 @@ import type { PeaksLayout } from './peaks-layout';
  */
 
 /** Igre sa kampanjom. Mahjong je tehnički Peaks, ali ima svoju kampanju i priču. Nova igra = nova vrijednost. */
-export const CampaignGameSchema = z.enum(['peaks', 'mahjong', 'freecell', 'spider', 'kockice', 'spinyamb', 'blocks', 'blockfit', 'ludo']);
+export const CampaignGameSchema = z.enum(['peaks', 'mahjong', 'freecell', 'spider', 'kockice', 'spinyamb', 'blocks', 'blockfit', 'ludo', 'hexa']);
 export type CampaignGame = z.infer<typeof CampaignGameSchema>;
 
 /** Engine iza igre kampanje (Mahjong = Peaks engine sa `variant: 'mahjong'`). */
@@ -34,10 +34,12 @@ export const CAMPAIGN_METRICS = {
   // Ne ljuti se, Planinska staza (PLAN A16.8 faza 6): igrač je mjesto 0; won = prvi doveo sve figure na vrh,
   // captured = koliko puta su mu pojeli figuru, rolls = njegova bacanja, home = figure na vrhu
   ludo: ['won', 'place', 'captured', 'captures', 'rolls', 'crystals', 'home'],
+  // Saće (PLAN A18.2): honeyCollected = sakupljen med, flowersLeft = nepokriveno cvijeće
+  hexa: ['targetReached', 'score', 'lines', 'honeyCollected', 'flowersLeft', 'obstaclesLeft', 'maxCombo', 'perfectClears', 'placed'],
 } as const satisfies Record<CampaignGame, readonly string[]>;
 
 /** Mjere kod kojih je manje bolje (za prepoznavanje obrnutih ciljeva). */
-const LOWER_BETTER = new Set(['moves', 'undosUsed', 'busts', 'wrongTaps', 'turnsPlayed', 'tilesLeft', 'obstaclesLeft', 'pieces', 'placed', 'captured', 'rolls', 'place']);
+const LOWER_BETTER = new Set(['moves', 'undosUsed', 'busts', 'wrongTaps', 'turnsPlayed', 'tilesLeft', 'obstaclesLeft', 'pieces', 'placed', 'captured', 'rolls', 'place', 'flowersLeft']);
 /** Da/ne mjere (1 = da). */
 export const YES_NO_METRICS = new Set(['cleared', 'solved', 'targetReached', 'won']);
 
@@ -52,7 +54,7 @@ export type CampaignGoal = z.infer<typeof CampaignGoalSchema>;
 
 /** Jedna replika priče. Bez `speaker` govori vodič kampanje. */
 /** Šta se nacrta uz repliku (uvod poglavlja koje uvodi novu prepreku ili način igre). */
-export const STORY_SHOWS = ['key', 'ice', 'gold', 'clock', 'lock', 'bomb', 'wild', 'golf', 'pyramid', 'tower', 'shuffle', 'cells', 'kingColumn', 'noUndo', 'suitBuild', 'suits2', 'suits4', 'dice6', 'dice5', 'opening', 'straight', 'reelHold', 'spins', 'reelWild', 'blStone', 'blIce', 'blGold', 'blKey', 'blBomb', 'blRise', 'bfStone', 'bfIce', 'bfGold', 'bfKey', 'bfBomb', 'bfLimit', 'ldTrail', 'ldCamp', 'ldRock', 'ldIce', 'ldBridge', 'ldLift', 'ldWind', 'ldFog', 'ldCrystal', 'ldAvalanche'] as const;
+export const STORY_SHOWS = ['key', 'ice', 'gold', 'clock', 'lock', 'bomb', 'wild', 'golf', 'pyramid', 'tower', 'shuffle', 'cells', 'kingColumn', 'noUndo', 'suitBuild', 'suits2', 'suits4', 'dice6', 'dice5', 'opening', 'straight', 'reelHold', 'spins', 'reelWild', 'blStone', 'blIce', 'blGold', 'blKey', 'blBomb', 'blRise', 'bfStone', 'bfIce', 'bfGold', 'bfKey', 'bfBomb', 'bfLimit', 'ldTrail', 'ldCamp', 'ldRock', 'ldIce', 'ldBridge', 'ldLift', 'ldWind', 'ldFog', 'ldCrystal', 'ldAvalanche', 'hxLine', 'hxHoney', 'hxFlower', 'hxIce', 'hxStone', 'hxWasp', 'hxHole'] as const;
 export const StoryLineSchema = z.object({
   speaker: LocalizedTextSchema.optional().meta(m('Ko govori', 'Speaker', { helpBs: 'Prazno = vodič kampanje', helpEn: 'Empty = campaign guide' })),
   text: LocalizedTextSchema.meta(m('Tekst', 'Text')),
@@ -103,7 +105,8 @@ export type CampaignBoss =
   | { kind: 'requiredCombo'; combo: string }
   | { kind: 'rise'; sec: number }
   | { kind: 'stones'; every: number; count: number }
-  | { kind: 'snowslide'; every: number; zone: number };
+  | { kind: 'snowslide'; every: number; zone: number }
+  | { kind: 'wasp'; every: number; count: number };
 
 export function campaignBoss(game: CampaignGame, level: Pick<CampaignLevel, 'rules'>): CampaignBoss | null {
   const r = (level.rules ?? {}) as { boss?: Record<string, unknown>; scoring?: Record<string, unknown> };
@@ -116,6 +119,7 @@ export function campaignBoss(game: CampaignGame, level: Pick<CampaignLevel, 'rul
   if (game === 'spinyamb' && typeof b.requiredCombo === 'string' && b.requiredCombo) return { kind: 'requiredCombo', combo: b.requiredCombo };
   if (game === 'blocks' && typeof b.riseSec === 'number' && b.riseSec > 0) return { kind: 'rise', sec: b.riseSec };
   if (game === 'blockfit' && typeof b.stoneEvery === 'number' && b.stoneEvery > 0) return { kind: 'stones', every: b.stoneEvery, count: typeof b.stones === 'number' ? b.stones : 2 };
+  if (game === 'hexa' && typeof b.stoneEvery === 'number' && b.stoneEvery > 0) return { kind: 'wasp', every: b.stoneEvery, count: typeof b.stones === 'number' ? b.stones : 1 };
   if (game === 'ludo') {
     const av = ((level.rules ?? {}) as { trail?: { avalanche?: { every?: unknown; zone?: unknown } } }).trail?.avalanche;
     if (av && typeof av.every === 'number' && av.every > 0) return { kind: 'snowslide', every: av.every, zone: typeof av.zone === 'number' ? av.zone : 6 };
@@ -155,6 +159,10 @@ export function bossText(b: CampaignBoss, lang: GoalLang, comboName?: string): {
       return bs
         ? { name: 'Kamena kiša', text: `Poslije svakog ${b.every}. komada na tablu padne ${b.count} ${plural(b.count, 'kamen', 'kamena', 'kamenova')}.` }
         : { name: 'Stone rain', text: `After every ${b.every}th piece, ${b.count} stone${b.count === 1 ? '' : 's'} fall onto the board.` };
+    case 'wasp':
+      return bs
+        ? { name: 'Osa', text: `Poslije svakog ${b.every}. komada osa ostavi ${b.count} ${plural(b.count, 'kamen', 'kamena', 'kamenova')} na prazno polje. Kamen se čisti sa redom.` }
+        : { name: 'The wasp', text: `After every ${b.every}th piece the wasp drops ${b.count} stone${b.count === 1 ? '' : 's'} onto an empty cell. Stones clear with their line.` };
     case 'snowslide':
       return bs
         ? { name: 'Lavina', text: `Svakih ${b.every} ${plural(b.every, 'krug', 'kruga', 'krugova')} lavina vrati sve figure sa zadnjih ${b.zone} polja ispod vrha do kampa ispod. Na kampu si siguran.` }
@@ -252,7 +260,7 @@ export function campaignFacts(game: CampaignGame, result: object): Record<string
     delete out.pieces;
   }
   // Slagalica: "malo komada" vrijedi samo uz ispunjen cilj (izgubljena partija bi inače dala zvjezdicu)
-  if (game === 'blockfit' && !out.targetReached) delete out.placed;
+  if ((game === 'blockfit' || game === 'hexa') && !out.targetReached) delete out.placed;
   return out;
 }
 
@@ -287,6 +295,7 @@ export const DEFAULT_WIN: Record<CampaignGame, CampaignGoal[]> = {
   blocks: [{ metric: 'targetReached', op: 'gte', value: 1 }],
   blockfit: [{ metric: 'targetReached', op: 'gte', value: 1 }],
   ludo: [{ metric: 'won', op: 'gte', value: 1 }],
+  hexa: [{ metric: 'targetReached', op: 'gte', value: 1 }],
 };
 
 /** Uslov pobjede nivoa (svoj ili zadani za igru). */
@@ -349,6 +358,7 @@ export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => st
   const mj = game === 'mahjong';
   const bl = game === 'blocks';
   const bf = game === 'blockfit';
+  const hx = game === 'hexa';
   const cards = (n: number) => (bs ? (mj ? plural(n, 'pločicu', 'pločice', 'pločica') : plural(n, 'kartu', 'karte', 'karata')) : mj ? (n === 1 ? 'tile' : 'tiles') : n === 1 ? 'card' : 'cards');
   switch (g.metric) {
     case 'cleared':
@@ -360,7 +370,7 @@ export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => st
       return bs ? 'Riješi partiju' : 'Solve the deal';
     case 'targetReached':
       if (bl) return no ? (bs ? 'Ne dostigni cilj redova' : 'Do not reach the line target') : bs ? 'Obriši zadane redove' : 'Clear the target lines';
-      if (bf) return no ? (bs ? 'Ne ispuni zadatak nivoa' : 'Do not complete the level task') : bs ? 'Ispuni zadatak nivoa' : 'Complete the level task';
+      if (bf || hx) return no ? (bs ? 'Ne ispuni zadatak nivoa' : 'Do not complete the level task') : bs ? 'Ispuni zadatak nivoa' : 'Complete the level task';
       if (no) return bs ? 'Ne dostigni cilj' : 'Do not reach the target';
       return bs ? 'Dostigni cilj' : 'Reach the target';
     case 'tilesLeft':
@@ -381,6 +391,7 @@ export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => st
     case 'hotDice':
       return bs ? `Iskoristi sve kocke ${amount(g, bs)} ${v} ${plural(v, 'put', 'puta', 'puta')}` : `Use all dice ${amount(g, bs)} ${v} time${v === 1 ? '' : 's'}`;
     case 'maxCombo':
+      if (hx) return bs ? `Niz od ${amount(g, bs)} ${v} ${plural(v, 'čišćenja', 'čišćenja', 'čišćenja')} saća zaredom` : `Clear the comb ${amount(g, bs)} ${v} times in a row`;
       if (bl || bf) return bs ? `Niz od ${amount(g, bs)} ${v} ${plural(v, bf ? 'čišćenja' : 'brisanja', bf ? 'čišćenja' : 'brisanja', bf ? 'čišćenja' : 'brisanja')} zaredom` : `Clear ${amount(g, bs)} ${v} times in a row`;
       return bs ? `Niz od ${amount(g, bs)} ${v} karata u kuću` : `Run of ${amount(g, bs)} ${v} cards home`;
     case 'score':
@@ -411,8 +422,14 @@ export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => st
     case 'bestTurn':
       return bs ? `Potez od bar ${fmt(v)} bodova` : `A turn worth ${fmt(v)}+`;
     case 'lines':
+      if (hx) return bs ? `Očisti ${amount(g, bs)} ${v} ${plural(v, 'red', 'reda', 'redova')} saća` : `Clear ${amount(g, bs)} ${v} honeycomb line${v === 1 ? '' : 's'}`;
       if (bf) return bs ? `Očisti ${amount(g, bs)} ${v} ${plural(v, 'liniju', 'linije', 'linija')}` : `Clear ${amount(g, bs)} ${v} line${v === 1 ? '' : 's'}`;
       return bs ? `Obriši ${amount(g, bs)} ${v} ${plural(v, 'red', 'reda', 'redova')}` : `Clear ${amount(g, bs)} ${v} line${v === 1 ? '' : 's'}`;
+    case 'honeyCollected':
+      return bs ? `Skupi ${amount(g, bs)} ${v} ${plural(v, 'kap meda', 'kapi meda', 'kapi meda')}` : `Collect ${amount(g, bs)} ${v} honey drop${v === 1 ? '' : 's'}`;
+    case 'flowersLeft':
+      if (g.op === 'lte' && v <= 0) return bs ? 'Pokrij sve cvijeće' : 'Cover every flower';
+      return bs ? `Ostavi ${amount(g, bs)} ${v} ${plural(v, 'cvijet', 'cvijeta', 'cvjetova')}` : `Leave ${amount(g, bs)} ${v} flower${v === 1 ? '' : 's'}`;
     case 'goldCollected':
       return bs ? `Skupi ${amount(g, bs)} ${v} ${plural(v, 'zlatnu kocku', 'zlatne kocke', 'zlatnih kocki')}` : `Collect ${amount(g, bs)} ${v} gold block${v === 1 ? '' : 's'}`;
     case 'obstaclesLeft':
@@ -425,6 +442,7 @@ export function goalText(g: CampaignGoal, lang: GoalLang, fmt: (n: number) => st
     case 'placed':
       return atLeast ? (bs ? `Postavi bar ${v} komada` : `Place at least ${v} pieces`) : bs ? `Uspij sa najviše ${v} komada` : `Do it with at most ${v} pieces`;
     case 'perfectClears':
+      if (hx) return bs ? `Isprazni saće ${amount(g, bs)} ${v} ${plural(v, 'put', 'puta', 'puta')}` : `Empty the comb ${amount(g, bs)} ${v} time${v === 1 ? '' : 's'}`;
       return bs ? `Isprazni tablu ${amount(g, bs)} ${v} ${plural(v, 'put', 'puta', 'puta')}` : `Empty the board ${amount(g, bs)} ${v} time${v === 1 ? '' : 's'}`;
     case 'won':
       return no ? (bs ? 'Pusti nekog drugog na vrh' : 'Let someone else reach the summit first') : bs ? 'Prvi dovedi sve figure na vrh' : 'Be first to bring every piece to the summit';
@@ -517,6 +535,8 @@ export const CAMPAIGN_GUIDES = {
   blockfit: { id: 'stolar', name: t('Drvoslav', 'Timber') },
   // planinar sa štapom i konopcem (faza 6); ime čeka Admirovu potvrdu
   ludo: { id: 'kremen', name: t('Kremen', 'Flint') },
+  // pčela sa kacigom pčelara (PLAN A18.2)
+  hexa: { id: 'zuja', name: t('Zuja', 'Buzzy') },
 } as const satisfies Record<CampaignGame, { id: string; name: LocalizedText }>;
 
 /** Ciljevi iz starih pragova zvjezdica rasporeda (bodovi), inače očišćen sto. */

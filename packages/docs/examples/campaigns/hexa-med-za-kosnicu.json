@@ -1,0 +1,4520 @@
+{
+  "id": "hexa-med-za-kosnicu",
+  "game": "hexa",
+  "version": 9,
+  "name": {
+    "bs": "Med za košnicu",
+    "en": "Honey for the Hive"
+  },
+  "guide": {
+    "id": "zuja",
+    "name": {
+      "bs": "Zuja",
+      "en": "Buzzy"
+    }
+  },
+  "chapters": [
+    {
+      "id": "livada",
+      "name": {
+        "bs": "Livada",
+        "en": "The Meadow"
+      },
+      "starsToUnlock": 0,
+      "intro": [
+        {
+          "text": {
+            "bs": "Bzzz! Ja sam Zuja, pčela iz košnice na kraju livade. Pomozi mi da složim saće prije zime!",
+            "en": "Bzzz! I’m Buzzy, a bee from the hive at the end of the meadow. Help me build the honeycomb before winter!"
+          },
+          "show": "hxLine"
+        },
+        {
+          "text": {
+            "bs": "Prevuci komad na tablu. Pun red nestaje, a redovi idu u tri smjera: vodoravno i ukoso na obje strane.",
+            "en": "Drag a piece onto the board. A full line disappears, and lines run three ways: straight across and diagonally both ways."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Saće raste! Sljedeće: košnica, gdje te čeka pravi med.",
+            "en": "The honeycomb is growing! Next: the hive, where real honey awaits."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "hx-livada-1",
+          "version": 2,
+          "name": {
+            "bs": "Cvijet 1",
+            "en": "Blossom 1"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "target": {
+              "score": 0,
+              "lines": 2,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 10
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 40
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "hx-livada-2",
+          "version": 2,
+          "name": {
+            "bs": "Cvijet 2",
+            "en": "Blossom 2"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "target": {
+              "score": 0,
+              "lines": 3,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 12
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 60
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "hx-livada-3",
+          "version": 2,
+          "name": {
+            "bs": "Cvijet 3",
+            "en": "Blossom 3"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "target": {
+              "score": 0,
+              "lines": 4,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 14
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 80
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 11
+            }
+          ]
+        },
+        {
+          "id": "hx-livada-4",
+          "version": 2,
+          "name": {
+            "bs": "Cvijet 4",
+            "en": "Blossom 4"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "target": {
+              "score": 150,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 16
+            }
+          },
+          "win": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 13
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad brojim bodove! Više redova odjednom i čišćenje zaredom donose najviše meda.",
+                "en": "Now I count points! Several lines at once and clears in a row bring the most honey."
+              }
+            }
+          ]
+        },
+        {
+          "id": "hx-livada-5",
+          "version": 2,
+          "name": {
+            "bs": "Cvijet 5",
+            "en": "Blossom 5"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "target": {
+              "score": 0,
+              "lines": 5,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 16
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 13
+            }
+          ]
+        },
+        {
+          "id": "hx-livada-6",
+          "version": 2,
+          "name": {
+            "bs": "Cvijet 6",
+            "en": "Blossom 6"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "target": {
+              "score": 0,
+              "lines": 6,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 18
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 6
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 120
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": "hx-livada-7",
+          "version": 2,
+          "name": {
+            "bs": "Cvijet 7",
+            "en": "Blossom 7"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "target": {
+              "score": 220,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 20
+            }
+          },
+          "win": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 220
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 220
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 16
+            }
+          ]
+        },
+        {
+          "id": "hx-livada-8",
+          "version": 2,
+          "name": {
+            "bs": "Cvijet 8",
+            "en": "Blossom 8"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "target": {
+              "score": 0,
+              "lines": 7,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 20
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 7
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 140
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 16
+            }
+          ]
+        },
+        {
+          "id": "hx-livada-9",
+          "version": 2,
+          "name": {
+            "bs": "Cvijet 9",
+            "en": "Blossom 9"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "target": {
+              "score": 0,
+              "lines": 8,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 22
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 160
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 18
+            }
+          ]
+        },
+        {
+          "id": "hx-livada-10",
+          "version": 2,
+          "name": {
+            "bs": "Cvijet 10",
+            "en": "Blossom 10"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "target": {
+              "score": 320,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            },
+            "limits": {
+              "pieces": 26
+            }
+          },
+          "win": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 320
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 320
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 21
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 150,
+        "xp": 80,
+        "hints": 2
+      }
+    },
+    {
+      "id": "kosnica",
+      "name": {
+        "bs": "Košnica",
+        "en": "The Hive"
+      },
+      "starsToUnlock": 13,
+      "intro": [
+        {
+          "text": {
+            "bs": "Vidiš zlatne kapi? To je med! Očisti red kroz med i med je tvoj.",
+            "en": "See the golden drops? That’s honey! Clear a line through honey and it’s yours."
+          },
+          "show": "hxHoney"
+        },
+        {
+          "text": {
+            "bs": "Skupi sav med i nivo je pređen. Što manje komada potrošiš, to bolje.",
+            "en": "Collect all the honey and the level is won. The fewer pieces you use, the better."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Ćupovi su puni! Ali cvijeće u vrtu čeka da ga obiđemo.",
+            "en": "The pots are full! But the flowers in the garden are waiting for us."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "hx-med-1",
+          "version": 2,
+          "name": {
+            "bs": "Prva kap",
+            "en": "First Drop"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "start": {
+              "rows": [
+                "...6",
+                "4....",
+                "......",
+                ".......",
+                "7....H",
+                ".....",
+                "..H."
+              ]
+            },
+            "limits": {
+              "pieces": 11
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "honeyCollected",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "id": "hx-med-2",
+          "version": 2,
+          "name": {
+            "bs": "Saće",
+            "en": "Honeycomb"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "start": {
+              "rows": [
+                "....",
+                "....2",
+                "......",
+                ".....5.",
+                ".H.55.",
+                ".H...",
+                "..H."
+              ]
+            },
+            "limits": {
+              "pieces": 20
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "hx-med-3",
+          "version": 2,
+          "name": {
+            "bs": "Ćup meda",
+            "en": "Honey Pot"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "start": {
+              "rows": [
+                "4...",
+                ".....",
+                "H..2..",
+                "..4....",
+                ".H..H.",
+                "4..5.",
+                ".5H."
+              ]
+            },
+            "limits": {
+              "pieces": 14
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "id": "hx-med-4",
+          "version": 2,
+          "name": {
+            "bs": "Okvir",
+            "en": "The Frame"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "H....",
+                "...H..",
+                ".3.....",
+                "......71",
+                "........3",
+                "2H......",
+                ".4....H",
+                "......",
+                "7...4"
+              ]
+            },
+            "limits": {
+              "pieces": 50
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "honeyCollected",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 300
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 22
+            }
+          ]
+        },
+        {
+          "id": "hx-med-5",
+          "version": 2,
+          "name": {
+            "bs": "Puna košnica",
+            "en": "Full Hive"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "...6.",
+                "......",
+                "..2....",
+                "...2...7",
+                "..3.H66.H",
+                "....45..",
+                ".H4....",
+                "H.H...",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 44
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 300
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "hx-med-6",
+          "version": 2,
+          "name": {
+            "bs": "Medni red",
+            "en": "Honey Row"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "#....",
+                "#.....",
+                "...H...",
+                "....H..H",
+                "...#.....",
+                ".....#..",
+                ".#.....",
+                "#..H..",
+                ".#.H#"
+              ]
+            },
+            "limits": {
+              "pieces": 37
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 31
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 300
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Meda je sve više, a tu je i kamen. Kamen se čisti sa redom, kao i svako polje.",
+                "en": "More and more honey, and some stone too. Stone clears with its line like any cell."
+              }
+            }
+          ]
+        },
+        {
+          "id": "hx-med-7",
+          "version": 2,
+          "name": {
+            "bs": "Medna kupka",
+            "en": "Honey Bath"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "..6.H",
+                ".H.4H.",
+                "...76..",
+                "H.......",
+                "H...H....",
+                "........",
+                "...5..6",
+                "....6.",
+                "....2"
+              ]
+            },
+            "limits": {
+              "pieces": 32
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 27
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 450
+            }
+          ]
+        },
+        {
+          "id": "hx-med-8",
+          "version": 2,
+          "name": {
+            "bs": "Pčelinji ples",
+            "en": "Bee Dance"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "...#.",
+                "....H.",
+                "......#",
+                "#.H.#...",
+                ".H.####..",
+                ".H...H..",
+                "...#..H",
+                "..##.#",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 36
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 350
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "hx-med-9",
+          "version": 2,
+          "name": {
+            "bs": "Medna rijeka",
+            "en": "Honey River"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".H..H",
+                "......",
+                "H3...6.",
+                "..7.H1..",
+                ".....5.H.",
+                "6..H....",
+                ".3....H",
+                "35...4",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 40
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "honeyCollected",
+              "op": "gte",
+              "value": 6
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 650
+            }
+          ]
+        },
+        {
+          "id": "hx-med-10",
+          "version": 3,
+          "name": {
+            "bs": "Matičnjak",
+            "en": "Royal Jelly"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "..72.",
+                "H..1..",
+                "3......",
+                "..H.....",
+                ".......75",
+                "...H....",
+                "4....7.",
+                ".H.H..",
+                "H..HH"
+              ]
+            },
+            "limits": {
+              "pieces": 40
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 1
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 400
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 28
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Osa: Poslije svakog 4. komada osa ostavi 1 kamen na prazno polje. Kamen se čisti sa redom.",
+                "en": "Boss level! The wasp: After every 4th piece the wasp drops 1 stone onto an empty cell. Stones clear with their line."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "xp": 100,
+        "hints": 2
+      }
+    },
+    {
+      "id": "cvjetni-vrt",
+      "name": {
+        "bs": "Cvjetni vrt",
+        "en": "The Flower Garden"
+      },
+      "starsToUnlock": 27,
+      "intro": [
+        {
+          "text": {
+            "bs": "Cvijet je prazno polje sa nektarom. Spusti komad preko njega i pčele ga obiđu.",
+            "en": "A flower is an empty cell full of nectar. Drop a piece on it and the bees visit it."
+          },
+          "show": "hxFlower"
+        },
+        {
+          "text": {
+            "bs": "Pokrij sve cvijeće i nivo je pređen. Cvijet daje bonus bodove.",
+            "en": "Cover every flower and the level is won. A flower gives bonus points."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Kakav miris! Ali stiže mraz, a led ne voli pčele.",
+            "en": "What a smell! But frost is coming, and ice doesn’t like bees."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "hx-cvijet-1",
+          "version": 2,
+          "name": {
+            "bs": "Pupoljak",
+            "en": "Bud"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "start": {
+              "rows": [
+                ".3..",
+                ".....",
+                "......",
+                ".......",
+                ".F3.F.",
+                "...6.",
+                "...."
+              ]
+            },
+            "limits": {
+              "pieces": 5
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            }
+          ]
+        },
+        {
+          "id": "hx-cvijet-2",
+          "version": 2,
+          "name": {
+            "bs": "Tratinčica",
+            "en": "Daisy"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "start": {
+              "rows": [
+                "....",
+                ".....",
+                "46....",
+                "5...F..",
+                "...6..",
+                "....F",
+                "F..."
+              ]
+            },
+            "limits": {
+              "pieces": 6
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            }
+          ]
+        },
+        {
+          "id": "hx-cvijet-3",
+          "version": 2,
+          "name": {
+            "bs": "Ruža",
+            "en": "Rose"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".....",
+                "....2.",
+                "......5",
+                "F3......",
+                ".2.....F.",
+                "....FF..",
+                ".1.....",
+                "......",
+                "..6.."
+              ]
+            },
+            "limits": {
+              "pieces": 7
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            }
+          ]
+        },
+        {
+          "id": "hx-cvijet-4",
+          "version": 2,
+          "name": {
+            "bs": "Lala",
+            "en": "Tulip"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "F.6..",
+                "...F..",
+                "....4..",
+                "........",
+                "..F.3....",
+                ".F.3.2.3",
+                "......1",
+                "..F...",
+                ".5..."
+              ]
+            },
+            "limits": {
+              "pieces": 7
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "placed",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 250
+            }
+          ]
+        },
+        {
+          "id": "hx-cvijet-5",
+          "version": 2,
+          "name": {
+            "bs": "Buket",
+            "en": "Bouquet"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".F5..",
+                ".....1",
+                ".3.....",
+                "...27...",
+                "77......F",
+                "...F.F17",
+                "F...6..",
+                "F.....",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 8
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 250
+            }
+          ]
+        },
+        {
+          "id": "hx-cvijet-6",
+          "version": 2,
+          "name": {
+            "bs": "Medno cvijeće",
+            "en": "Honey Blossom"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".....",
+                "....3.",
+                ".7.....",
+                ".6...H6.",
+                "H......2.",
+                "7...F...",
+                "...6.F.",
+                "6...F.",
+                "F...."
+              ]
+            },
+            "limits": {
+              "pieces": 28
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 23
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 300
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Cvijeće i med zajedno: pokrij cvijeće i skupi sav med.",
+                "en": "Flowers and honey together: cover the flowers and collect all the honey."
+              }
+            }
+          ]
+        },
+        {
+          "id": "hx-cvijet-7",
+          "version": 2,
+          "name": {
+            "bs": "Leptir",
+            "en": "Butterfly"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "...F.",
+                ".F...H",
+                "......#",
+                ".F..#.#.",
+                "F..#.#..F",
+                "........",
+                "....#H.",
+                "#.....",
+                ".#..."
+              ]
+            },
+            "limits": {
+              "pieces": 32
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 25
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 350
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "hx-cvijet-8",
+          "version": 2,
+          "name": {
+            "bs": "Vijenac",
+            "en": "Garland"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "F....",
+                "..5..F",
+                "......F",
+                "....FF..",
+                "..12.....",
+                ".H.4...3",
+                ".66H...",
+                "..FH..",
+                "3...."
+              ]
+            },
+            "limits": {
+              "pieces": 37
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "honeyCollected",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            }
+          ]
+        },
+        {
+          "id": "hx-cvijet-9",
+          "version": 2,
+          "name": {
+            "bs": "Cvjetna livada",
+            "en": "Flower Field"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "...F3",
+                ".F....",
+                "....H..",
+                "...F1H..",
+                "43....6..",
+                "F...6F..",
+                "F..4254",
+                "..F...",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 22
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 300
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "hx-cvijet-10",
+          "version": 3,
+          "name": {
+            "bs": "Kraljica vrta",
+            "en": "Garden Queen"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "3.F..",
+                ".....F",
+                "2..F...",
+                ".F4.H...",
+                "....H....",
+                ".FF...F.",
+                "6..3..2",
+                "H.....",
+                "..F64"
+              ]
+            },
+            "limits": {
+              "pieces": 40
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 1
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 29
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Osa: Poslije svakog 4. komada osa ostavi 1 kamen na prazno polje. Kamen se čisti sa redom.",
+                "en": "Boss level! The wasp: After every 4th piece the wasp drops 1 stone onto an empty cell. Stones clear with their line."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 230,
+        "xp": 110,
+        "hints": 3
+      }
+    },
+    {
+      "id": "mraz",
+      "name": {
+        "bs": "Mraz",
+        "en": "The Frost"
+      },
+      "starsToUnlock": 40,
+      "intro": [
+        {
+          "text": {
+            "bs": "Led je tvrdoglav: kad očistiš red kroz njega, led samo napukne i ostane.",
+            "en": "Ice is stubborn: when you clear a line through it, it only cracks and stays."
+          },
+          "show": "hxIce"
+        },
+        {
+          "text": {
+            "bs": "Očisti red kroz napukao led još jednom i nestane. Ukloni sav led i nivo je pređen.",
+            "en": "Clear a line through the cracked ice once more and it’s gone. Remove all the ice and the level is won."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Proljeće je stiglo! Ali put do novih livada vodi kroz kamenjar.",
+            "en": "Spring is here! But the way to new meadows goes through the rocky field."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "hx-led-1",
+          "version": 2,
+          "name": {
+            "bs": "Inje",
+            "en": "Rime"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "start": {
+              "rows": [
+                "....",
+                "6....",
+                "......",
+                ".......",
+                ".5....",
+                ".II..",
+                ".2.."
+              ]
+            },
+            "limits": {
+              "pieces": 29
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            }
+          ]
+        },
+        {
+          "id": "hx-led-2",
+          "version": 2,
+          "name": {
+            "bs": "Ledenica",
+            "en": "Icicle"
+          },
+          "rules": {
+            "board": {
+              "radius": 3
+            },
+            "start": {
+              "rows": [
+                "6...",
+                ".....",
+                "I.....",
+                "..I3...",
+                "..21..",
+                "6....",
+                "...I"
+              ]
+            },
+            "limits": {
+              "pieces": 32
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "hx-led-3",
+          "version": 2,
+          "name": {
+            "bs": "Smrznuto saće",
+            "en": "Frozen Comb"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".....",
+                ".....2",
+                ".......",
+                "....5...",
+                "7.6.....I",
+                ".....I..",
+                "I3..I..",
+                "..2...",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 38
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 28
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "hx-led-4",
+          "version": 2,
+          "name": {
+            "bs": "Ledeni cvijet",
+            "en": "Ice Flower"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "4..1.",
+                "......",
+                ".2.6..I",
+                ".......I",
+                "...4...7.",
+                "....5..I",
+                ".3I....",
+                "...I..",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 55
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 300
+            },
+            {
+              "metric": "placed",
+              "op": "gte",
+              "value": 39
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "hx-led-5",
+          "version": 2,
+          "name": {
+            "bs": "Mećava",
+            "en": "Blizzard"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "...I.",
+                "33....",
+                ".......",
+                "......I.",
+                ".1..I.I.I",
+                "I..1....",
+                "..3613.",
+                "......",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 72
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 13
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 42
+            }
+          ]
+        },
+        {
+          "id": "hx-led-6",
+          "version": 2,
+          "name": {
+            "bs": "Zaleđeni med",
+            "en": "Frozen Honey"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "...1.",
+                "..3...",
+                "....I..",
+                "......I.",
+                "..7..1...",
+                "....4...",
+                "6H.....",
+                ".6I.H.",
+                "..3.."
+              ]
+            },
+            "limits": {
+              "pieces": 61
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "honeyCollected",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 31
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno! Prije svakog komada pogledaj koji red je najbliži punom.",
+                "en": "Now all together! Before every piece, look which line is closest to full."
+              }
+            }
+          ]
+        },
+        {
+          "id": "hx-led-7",
+          "version": 2,
+          "name": {
+            "bs": "Ledena kap",
+            "en": "Ice Drop"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".....",
+                "#...I.",
+                "H......",
+                "..I.#...",
+                "..#....#.",
+                ".#....H.",
+                "...I..#",
+                "#..I..",
+                "....#"
+              ]
+            },
+            "limits": {
+              "pieces": 65
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 400
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 19
+            }
+          ]
+        },
+        {
+          "id": "hx-led-8",
+          "version": 2,
+          "name": {
+            "bs": "Mrazni cvijet",
+            "en": "Frost Bloom"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".....",
+                ".7.I..",
+                ".5.....",
+                "...I....",
+                ".F.F...3.",
+                ".14.....",
+                "I...6..",
+                "..F.7.",
+                "I.2.."
+              ]
+            },
+            "limits": {
+              "pieces": 54
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 46
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 350
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "hx-led-9",
+          "version": 2,
+          "name": {
+            "bs": "Ledeni prsten",
+            "en": "Ice Ring"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "...H2",
+                ".I...3",
+                "......2",
+                "I.......",
+                ".1.....7.",
+                ".I66.H..",
+                "..I...4",
+                "....I.",
+                "..H.."
+              ]
+            },
+            "limits": {
+              "pieces": 72
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 46
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 750
+            }
+          ]
+        },
+        {
+          "id": "hx-led-10",
+          "version": 3,
+          "name": {
+            "bs": "Zima",
+            "en": "Winter"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "##...",
+                "#I...H",
+                ".....H.",
+                ".....II#",
+                ".H....#..",
+                "I..I....",
+                ".......",
+                "....I.",
+                ".#..."
+              ]
+            },
+            "limits": {
+              "pieces": 68
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 1
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 450
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Osa: Poslije svakog 4. komada osa ostavi 1 kamen na prazno polje. Kamen se čisti sa redom.",
+                "en": "Boss level! The wasp: After every 4th piece the wasp drops 1 stone onto an empty cell. Stones clear with their line."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 260,
+        "xp": 120,
+        "hints": 3
+      }
+    },
+    {
+      "id": "kamenjar",
+      "name": {
+        "bs": "Kamenjar",
+        "en": "The Rocky Field"
+      },
+      "starsToUnlock": 54,
+      "intro": [
+        {
+          "text": {
+            "bs": "U kamenjaru tabla ima rupe: tu se ne može spustiti komad, a redovi idu preko njih.",
+            "en": "In the rocky field the board has holes: no piece can go there, and lines run past them."
+          },
+          "show": "hxHole"
+        },
+        {
+          "text": {
+            "bs": "Kraći redovi se brže pune. Iskoristi to!",
+            "en": "Shorter lines fill faster. Use that!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Kamenjar je za nama. Ali čuješ li to zujanje? To nije pčela...",
+            "en": "The rocky field is behind us. But do you hear that buzzing? That’s no bee..."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "hx-kamen-1",
+          "version": 2,
+          "name": {
+            "bs": "Oblutak",
+            "en": "Pebble"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "x...x",
+                "....#.",
+                "#......",
+                "........",
+                "x#..#...x",
+                "......#.",
+                "..#....",
+                "......",
+                "x...x"
+              ]
+            },
+            "limits": {
+              "pieces": 14
+            },
+            "target": {
+              "score": 0,
+              "lines": 4,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "hx-kamen-2",
+          "version": 2,
+          "name": {
+            "bs": "Rupa u sredini",
+            "en": "Hole in the Middle"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".#...",
+                "......",
+                ".......",
+                "..##....",
+                "....x...#",
+                ".#..#...",
+                "#......",
+                "......",
+                "..#.."
+              ]
+            },
+            "limits": {
+              "pieces": 19
+            },
+            "target": {
+              "score": 0,
+              "lines": 5,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "hx-kamen-3",
+          "version": 2,
+          "name": {
+            "bs": "Prsten",
+            "en": "The Ring"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".....",
+                "....3.",
+                ".5413..",
+                "...xx.6.",
+                "...x.x...",
+                "...xx...",
+                "...5...",
+                ".3....",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 22
+            },
+            "target": {
+              "score": 0,
+              "lines": 6,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 6
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 15
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "hx-kamen-4",
+          "version": 2,
+          "name": {
+            "bs": "Žbice",
+            "en": "Spokes"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "#....",
+                ".x..x.",
+                "..x.x..",
+                "........",
+                ".xx#.#xx#",
+                ".#..##.#",
+                ".#x.x..",
+                "#x..x.",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 18
+            },
+            "target": {
+              "score": 0,
+              "lines": 6,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 6
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "placed",
+              "op": "gte",
+              "value": 13
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "hx-kamen-5",
+          "version": 2,
+          "name": {
+            "bs": "Gromada",
+            "en": "Boulder"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "x#..x",
+                "....#.",
+                "..#.##.",
+                "#.#.....",
+                "x...#...x",
+                "...#..#.",
+                "#..##.#",
+                "......",
+                "x...x"
+              ]
+            },
+            "limits": {
+              "pieces": 20
+            },
+            "target": {
+              "score": 0,
+              "lines": 8,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "hx-kamen-6",
+          "version": 2,
+          "name": {
+            "bs": "Med u kamenu",
+            "en": "Honey in Stone"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "x.#.x",
+                "....#.",
+                ".......",
+                "...I#..#",
+                "x....#..x",
+                "...#.HH.",
+                ".H.....",
+                "#.....",
+                "x#..x"
+              ]
+            },
+            "limits": {
+              "pieces": 54
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 13
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 25
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno! Prije svakog komada pogledaj koji red je najbliži punom.",
+                "en": "Now all together! Before every piece, look which line is closest to full."
+              }
+            }
+          ]
+        },
+        {
+          "id": "hx-kamen-7",
+          "version": 2,
+          "name": {
+            "bs": "Kameni vrt",
+            "en": "Stone Garden"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "#....",
+                ".....F",
+                "..F....",
+                "..#xx#..",
+                ".F#x.xF..",
+                "..#xx##.",
+                ".......",
+                "..#.#.",
+                ".F.#."
+              ]
+            },
+            "limits": {
+              "pieces": 11
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 250
+            }
+          ]
+        },
+        {
+          "id": "hx-kamen-8",
+          "version": 2,
+          "name": {
+            "bs": "Pećina",
+            "en": "The Cave"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".....",
+                "6...H7",
+                "...I..3",
+                "..7..3..",
+                "..2.x....",
+                "..I.....",
+                ".......",
+                ".6.IH5",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 58
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 350
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        },
+        {
+          "id": "hx-kamen-9",
+          "version": 2,
+          "name": {
+            "bs": "Kamena staza",
+            "en": "Stone Path"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "##.#.",
+                ".x.#x.",
+                "#.x.x.#",
+                "#.......",
+                ".xx...xx.",
+                "...##..#",
+                ".#x.x..",
+                "#x#.x.",
+                "#...."
+              ]
+            },
+            "limits": {
+              "pieces": 26
+            },
+            "target": {
+              "score": 0,
+              "lines": 10,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 10
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 19
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "hx-kamen-10",
+          "version": 3,
+          "name": {
+            "bs": "Kameni div",
+            "en": "Stone Giant"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "....#",
+                ".#.#..",
+                ".....I.",
+                "II.xx...",
+                "#H.x.x..H",
+                "#..xx...",
+                "#.#H...",
+                ".#....",
+                "....H"
+              ]
+            },
+            "limits": {
+              "pieces": 40
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 1
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 31
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 650
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Osa: Poslije svakog 4. komada osa ostavi 1 kamen na prazno polje. Kamen se čisti sa redom.",
+                "en": "Boss level! The wasp: After every 4th piece the wasp drops 1 stone onto an empty cell. Stones clear with their line."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 280,
+        "xp": 130,
+        "hints": 3
+      }
+    },
+    {
+      "id": "osinjak",
+      "name": {
+        "bs": "Osinjak",
+        "en": "The Wasp Nest"
+      },
+      "starsToUnlock": 67,
+      "intro": [
+        {
+          "text": {
+            "bs": "Osa! Svako malo ostavi kamen na prazno polje. Ne daj joj da zatrpa saće.",
+            "en": "A wasp! Every so often it drops a stone onto an empty cell. Don’t let it bury the honeycomb."
+          },
+          "show": "hxWasp"
+        },
+        {
+          "text": {
+            "bs": "Kamen od ose se čisti sa redom. Brzo čisti i osa nema gdje da sleti.",
+            "en": "A wasp’s stone clears with its line. Clear fast and the wasp has nowhere to land."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Ose su otišle! Ostalo je još samo da matica dobije svoju gozbu.",
+            "en": "The wasps are gone! Now only the queen’s feast is left."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "hx-osa-1",
+          "version": 2,
+          "name": {
+            "bs": "Zujanje",
+            "en": "The Buzz"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "7....",
+                "......",
+                "......H",
+                "6..4..2.",
+                ".........",
+                "....7...",
+                "H....7.",
+                "......",
+                "..H.."
+              ]
+            },
+            "limits": {
+              "pieces": 14
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 12
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "hx-osa-2",
+          "version": 2,
+          "name": {
+            "bs": "Ubod",
+            "en": "The Sting"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "5....",
+                ".F....",
+                "...1...",
+                ".......2",
+                "..3..F.3.",
+                "55......",
+                ".....F.",
+                "......",
+                ".F4.."
+              ]
+            },
+            "limits": {
+              "pieces": 7
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 100
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 150
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            }
+          ]
+        },
+        {
+          "id": "hx-osa-3",
+          "version": 2,
+          "name": {
+            "bs": "Osinje gnijezdo",
+            "en": "Wasp Nest"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".....",
+                ".7I7..",
+                ".......",
+                "......H.",
+                ".I...3...",
+                ".....1..",
+                "1...14.",
+                "..3...",
+                "...I."
+              ]
+            },
+            "limits": {
+              "pieces": 72
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 46
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 700
+            }
+          ]
+        },
+        {
+          "id": "hx-osa-4",
+          "version": 2,
+          "name": {
+            "bs": "Roj",
+            "en": "The Swarm"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".#...",
+                "......",
+                "......#",
+                "........",
+                "###....#.",
+                ".#..##..",
+                ".......",
+                "......",
+                ".#.##"
+              ]
+            },
+            "limits": {
+              "pieces": 32
+            },
+            "target": {
+              "score": 0,
+              "lines": 10,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 10
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 200
+            },
+            {
+              "metric": "placed",
+              "op": "gte",
+              "value": 26
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "hx-osa-5",
+          "version": 2,
+          "name": {
+            "bs": "Bjekstvo",
+            "en": "Getaway"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "x...x",
+                "H.....",
+                ".53...4",
+                ".46.I...",
+                "x....1..x",
+                ".7I.2H..",
+                "..5....",
+                "...H..",
+                "x.4.x"
+              ]
+            },
+            "limits": {
+              "pieces": 50
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "honeyCollected",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 700
+            }
+          ]
+        },
+        {
+          "id": "hx-osa-6",
+          "version": 2,
+          "name": {
+            "bs": "Straža",
+            "en": "The Guard"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "1.F.H",
+                "......",
+                "...H...",
+                "........",
+                "........6",
+                "...2F2..",
+                "7.2.F..",
+                "4...6.",
+                "....F"
+              ]
+            },
+            "limits": {
+              "pieces": 25
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 250
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 16
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve zajedno! Prije svakog komada pogledaj koji red je najbliži punom.",
+                "en": "Now all together! Before every piece, look which line is closest to full."
+              }
+            }
+          ]
+        },
+        {
+          "id": "hx-osa-7",
+          "version": 2,
+          "name": {
+            "bs": "Opsada",
+            "en": "The Siege"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "..#..",
+                ".I.#..",
+                "..H.#..",
+                ".#...#..",
+                "..#......",
+                "....H#..",
+                "..#.I..",
+                ".##...",
+                "...HI"
+              ]
+            },
+            "limits": {
+              "pieces": 49
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 8
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 23
+            }
+          ]
+        },
+        {
+          "id": "hx-osa-8",
+          "version": 2,
+          "name": {
+            "bs": "Zamka",
+            "en": "The Trap"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".I2H.",
+                "......",
+                "......1",
+                "H..H4...",
+                "3...x.6..",
+                "...1...I",
+                "5..2...",
+                "....3.",
+                "...3."
+              ]
+            },
+            "limits": {
+              "pieces": 41
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "honeyCollected",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 450
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 22
+            }
+          ]
+        },
+        {
+          "id": "hx-osa-9",
+          "version": 2,
+          "name": {
+            "bs": "Osinji kralj",
+            "en": "Wasp King"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".....",
+                "F1.7.6",
+                "F.I....",
+                ".2F....I",
+                ".I.......",
+                "..F7....",
+                "71.....",
+                "F..6..",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 68
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 450
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 20
+            }
+          ]
+        },
+        {
+          "id": "hx-osa-10",
+          "version": 3,
+          "name": {
+            "bs": "Kraljica osa",
+            "en": "Wasp Queen"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "....#",
+                "......",
+                "....IH.",
+                "...#..I.",
+                "..I#..H..",
+                "........",
+                ".##...H",
+                ".I#..H",
+                ".##.."
+              ]
+            },
+            "limits": {
+              "pieces": 58
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 1
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 44
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 600
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Osa: Poslije svakog 4. komada osa ostavi 1 kamen na prazno polje. Kamen se čisti sa redom.",
+                "en": "Boss level! The wasp: After every 4th piece the wasp drops 1 stone onto an empty cell. Stones clear with their line."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 300,
+        "xp": 140,
+        "hints": 4
+      }
+    },
+    {
+      "id": "matica",
+      "name": {
+        "bs": "Matica",
+        "en": "The Queen Bee"
+      },
+      "starsToUnlock": 81,
+      "intro": [
+        {
+          "text": {
+            "bs": "Matica nas zove! Sve što si naučio, na jednom saću. Polako i pametno.",
+            "en": "The queen is calling us! Everything you’ve learned, on one honeycomb. Slowly and wisely."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Matica je zadovoljna! Košnica je puna meda za cijelu zimu. Hvala ti, prijatelju!",
+            "en": "The queen is pleased! The hive has honey for the whole winter. Thank you, friend!"
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "hx-matica-1",
+          "version": 2,
+          "name": {
+            "bs": "Poziv",
+            "en": "The Call"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".....",
+                ".I....",
+                "..3I...",
+                "..7....H",
+                ".36....12",
+                "...H....",
+                ".....44",
+                ".....H",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 50
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "honeyCollected",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 500
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 27
+            }
+          ]
+        },
+        {
+          "id": "hx-matica-2",
+          "version": 2,
+          "name": {
+            "bs": "Gozba",
+            "en": "The Feast"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "#....",
+                "......",
+                "...#...",
+                "F.F..#..",
+                "H.......#",
+                "....F.#F",
+                "..##.H.",
+                ".....#",
+                "..F.."
+              ]
+            },
+            "limits": {
+              "pieces": 24
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 250
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "hx-matica-3",
+          "version": 2,
+          "name": {
+            "bs": "Zlatni prsten",
+            "en": "Golden Ring"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "...7.",
+                "..H..I",
+                "..5..H.",
+                ".5.xx...",
+                ".4.x.x..5",
+                ".3.xx...",
+                "H.6.H..",
+                ".H....",
+                ".1..I"
+              ]
+            },
+            "limits": {
+              "pieces": 43
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 31
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 450
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "hx-matica-4",
+          "version": 2,
+          "name": {
+            "bs": "Kraljevski red",
+            "en": "Royal Line"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "x#..x",
+                ".#....",
+                "..#.#.#",
+                ".#..#.#.",
+                "x..##...x",
+                "...#....",
+                ".....##",
+                "..#.#.",
+                "x..#x"
+              ]
+            },
+            "limits": {
+              "pieces": 29
+            },
+            "target": {
+              "score": 0,
+              "lines": 12,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": false
+            }
+          },
+          "win": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 12
+            }
+          ],
+          "goals": [
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "placed",
+              "op": "gte",
+              "value": 21
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 350
+            }
+          ]
+        },
+        {
+          "id": "hx-matica-5",
+          "version": 2,
+          "name": {
+            "bs": "Ledeni dvor",
+            "en": "Ice Court"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".I..I",
+                "......",
+                "3...I..",
+                "...43...",
+                ".........",
+                "IH.....2",
+                "....II.",
+                ".6.152",
+                "....."
+              ]
+            },
+            "limits": {
+              "pieces": 55
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 400
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "hx-matica-6",
+          "version": 2,
+          "name": {
+            "bs": "Cvijeće za maticu",
+            "en": "Flowers for the Queen"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "..F.F",
+                ".3....",
+                "1.F....",
+                ".....F.F",
+                "......2..",
+                "..F.I.1F",
+                "..I....",
+                "5.....",
+                "..256"
+              ]
+            },
+            "limits": {
+              "pieces": 68
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 550
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 38
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "hx-matica-7",
+          "version": 2,
+          "name": {
+            "bs": "Medni toranj",
+            "en": "Honey Tower"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "..2..",
+                ".x4.x5",
+                ".4x.x.1",
+                "1..H..H.",
+                "HxxHH.xx.",
+                "..5..I.H",
+                "7.x.x.1",
+                ".x..x.",
+                ".3.H."
+              ]
+            },
+            "limits": {
+              "pieces": 50
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 50
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "hx-matica-8",
+          "version": 2,
+          "name": {
+            "bs": "Kraljevsko saće",
+            "en": "Royal Comb"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "..I..",
+                "#..F..",
+                "....#I.",
+                "........",
+                "...#.....",
+                "....H..F",
+                "I.##..F",
+                ".#...#",
+                "FFH.#"
+              ]
+            },
+            "limits": {
+              "pieces": 50
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 9
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 2
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 21
+            }
+          ]
+        },
+        {
+          "id": "hx-matica-9",
+          "version": 2,
+          "name": {
+            "bs": "Pred prijestoljem",
+            "en": "Before the Throne"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                ".I.H7",
+                "....2.",
+                ".2....6",
+                "HII....4",
+                ".IHHx1.5.",
+                "........",
+                ".H...I.",
+                "......",
+                "....2"
+              ]
+            },
+            "limits": {
+              "pieces": 58
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": false,
+              "obstacles": true
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "honeyCollected",
+              "op": "gte",
+              "value": 5
+            },
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 650
+            },
+            {
+              "metric": "placed",
+              "op": "lte",
+              "value": 24
+            }
+          ]
+        },
+        {
+          "id": "hx-matica-10",
+          "version": 3,
+          "name": {
+            "bs": "Kraljica košnice",
+            "en": "Queen of the Hive"
+          },
+          "rules": {
+            "board": {
+              "radius": 4
+            },
+            "start": {
+              "rows": [
+                "H#...",
+                ".I.#I.",
+                "#HF...H",
+                ".FI.....",
+                "..#......",
+                ".FF...F.",
+                "....#.I",
+                ".#...H",
+                "..F.."
+              ]
+            },
+            "limits": {
+              "pieces": 47
+            },
+            "target": {
+              "score": 0,
+              "lines": 0,
+              "honey": 0,
+              "flowers": true,
+              "obstacles": true
+            },
+            "boss": {
+              "stoneEvery": 4,
+              "stones": 1
+            }
+          },
+          "win": [
+            {
+              "metric": "obstaclesLeft",
+              "op": "lte",
+              "value": 0
+            },
+            {
+              "metric": "flowersLeft",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "score",
+              "op": "gte",
+              "value": 800
+            },
+            {
+              "metric": "maxCombo",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "metric": "lines",
+              "op": "gte",
+              "value": 22
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Osa: Poslije svakog 4. komada osa ostavi 1 kamen na prazno polje. Kamen se čisti sa redom.",
+                "en": "Boss level! The wasp: After every 4th piece the wasp drops 1 stone onto an empty cell. Stones clear with their line."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 400,
+        "xp": 200,
+        "hints": 5,
+        "theme": "night"
+      }
+    }
+  ]
+}

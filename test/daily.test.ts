@@ -52,7 +52,7 @@ test('dnevni izazov: isti seed i nivo za sve, jedan pokušaj, rang lista i nagra
 
   const ov = await call('GET', '/daily', undefined, a.accessToken);
   assert.equal(ov.body.items.find((i: any) => i.board === 'peaks').status, 'started');
-  assert.equal(ov.body.items.length, 9); // sve rang liste, i Kockice, Spider i Slagalica
+  assert.equal(ov.body.items.length, 10); // sve rang liste, i Kockice, Spider, Slagalica i Saće
 
   const rules = PeaksRulesSchema.parse(sa.body.ruleSet.rules);
   const runA = playPeaks(rules, sa.body.layout, sa.body.seed, { mistakeRate: 0 });

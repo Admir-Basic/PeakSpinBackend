@@ -13,6 +13,7 @@ import {
   withBoosters,
   countBoosters,
   BlockFitRulesSchema,
+  HexaRulesSchema,
   BlocksRulesSchema,
   FreeCellRulesSchema,
   KockiceRulesSchema,
@@ -83,7 +84,7 @@ export interface CampaignRow extends CampaignLevelProgress {
   updatedAt: string;
 }
 
-const RULES_SCHEMA = { peaks: PeaksRulesSchema, freecell: FreeCellRulesSchema, kockice: KockiceRulesSchema, spider: SpiderRulesSchema, spinyamb: SpinYambRulesSchema, blocks: BlocksRulesSchema, blockfit: BlockFitRulesSchema, ludo: LudoRulesSchema } as const;
+const RULES_SCHEMA = { peaks: PeaksRulesSchema, freecell: FreeCellRulesSchema, kockice: KockiceRulesSchema, spider: SpiderRulesSchema, spinyamb: SpinYambRulesSchema, blocks: BlocksRulesSchema, blockfit: BlockFitRulesSchema, ludo: LudoRulesSchema, hexa: HexaRulesSchema } as const;
 
 /** Blokovi: dugmad za pomjeranje i spuštanje se drže i ponavljaju brže od 80 ms, pa se brzina mjeri samo na okretu, čuvanju i bacanju. */
 const timedActions = (engine: GameId, actions: CampaignResultInput['actions']) => (engine === 'blocks' ? actions.filter((a) => a.type === 'rotate' || a.type === 'hold' || a.type === 'hardDrop') : actions);
@@ -95,6 +96,7 @@ function missionFacts(engine: GameId, r: AnyResult): GameFacts {
   if (engine === 'spinyamb') return { gameId: 'spinyamb', score: x.totalScore as number, goalsReached: x.goalsReached as number };
   if (engine === 'kockice') return { gameId: 'kockice', score: x.score as number, targetReached: !!x.targetReached };
   if (engine === 'blocks') return { gameId: 'blocks', score: x.score as number, lines: x.lines as number };
+  if (engine === 'hexa') return { gameId: 'hexa', score: x.score as number, lines: x.lines as number, maxStreak: x.maxCombo as number, perfectClears: x.perfectClears as number };
   if (engine === 'blockfit') return { gameId: 'blockfit', score: x.score as number, lines: x.lines as number, maxStreak: x.maxCombo as number, perfectClears: x.perfectClears as number };
   if (engine === 'ludo') {
     const l = r as LudoResult;

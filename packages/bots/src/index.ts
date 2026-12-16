@@ -7,3 +7,4 @@ export * from './blocks';
 export * from './blockfit';
 export * from './ludo';
 export * from './campaign';
+export * from './hexa';

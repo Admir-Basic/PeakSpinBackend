@@ -211,7 +211,7 @@ export async function createServer(
   /** Javno: pravila koja trenutno važe (aplikacija ih kasnije koristi za solo i prikaz). */
   http.get<{ Params: { game: string }; Querystring: { mode?: string } }>('/rules/:game', async (req, reply) => {
     const game = req.params.game;
-    if (game !== 'peaks' && game !== 'spinyamb' && game !== 'freecell' && game !== 'kockice' && game !== 'spider' && game !== 'blocks' && game !== 'blockfit' && game !== 'ludo') return reply.code(404).send({ error: 'NOT_FOUND' });
+    if (game !== 'peaks' && game !== 'spinyamb' && game !== 'freecell' && game !== 'kockice' && game !== 'spider' && game !== 'blocks' && game !== 'blockfit' && game !== 'ludo' && game !== 'hexa') return reply.code(404).send({ error: 'NOT_FOUND' });
     const mode = (req.query.mode ?? 'quick') as 'quick';
     const rs = content.resolve(game as 'peaks', mode);
     return { id: rs.id, version: rs.version, rulesHash: rs.rulesHash, rules: rs.rules };
@@ -241,7 +241,7 @@ export async function createServer(
       return reply.code(500).send({ error: 'INTERNAL', message: String(err) });
     });
 
-    admin.get<{ Querystring: { game?: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' } }>('/rulesets', async (req) => content.listRuleSets(req.query.game));
+    admin.get<{ Querystring: { game?: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa' } }>('/rulesets', async (req) => content.listRuleSets(req.query.game));
     admin.get<{ Params: { id: string } }>('/rulesets/:id', async (req) => ({ current: content.getRuleSet(req.params.id), versions: content.versions(req.params.id).map(({ rules: _r, ...v }) => v) }));
     admin.post('/rulesets', async (req, reply) => {
       const b = RuleSetInputSchema.safeParse(req.body);
@@ -254,10 +254,10 @@ export async function createServer(
       return content.updateRuleSet(req.params.id, b.data);
     });
     admin.post<{ Params: { id: string } }>('/rulesets/:id/publish', async (req) => content.publishRuleSet(req.params.id));
-    admin.get<{ Querystring: { game: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo'; mode?: string } }>('/resolve', async (req) => {
+    admin.get<{ Querystring: { game: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa'; mode?: string } }>('/resolve', async (req) => {
       const mode = (req.query.mode ?? 'race') as 'race';
       const g = req.query.game;
-      const rs = content.resolve((g === 'spinyamb' || g === 'freecell' || g === 'kockice' || g === 'spider' || g === 'blocks' || g === 'blockfit' || g === 'ludo' ? g : 'peaks') as 'peaks', mode);
+      const rs = content.resolve((g === 'spinyamb' || g === 'freecell' || g === 'kockice' || g === 'spider' || g === 'blocks' || g === 'blockfit' || g === 'ludo' || g === 'hexa' ? g : 'peaks') as 'peaks', mode);
       return { id: rs.id, version: rs.version, name: rs.name };
     });
 

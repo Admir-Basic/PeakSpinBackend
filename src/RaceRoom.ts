@@ -15,7 +15,7 @@ import type { RewardService } from './rewards';
 import { pairKey, type VoiceService } from './voice';
 
 export interface RaceRoomOptions {
-  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo';
+  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa';
   /** quick = javni brzi meč (joinOrCreate), private = soba sa kodom (create + joinById) */
   mode: 'quick' | 'private';
   /**
@@ -101,7 +101,7 @@ export class RaceRoom extends Room {
   onCreate(options: RaceRoomOptions) {
     if (!deps) throw new Error('RaceRoom: deps nisu postavljeni');
     const { results, content } = deps;
-    const gameId = options.gameId === 'peaks' || options.gameId === 'freecell' || options.gameId === 'kockice' || options.gameId === 'spider' || options.gameId === 'blocks' || options.gameId === 'blockfit' || options.gameId === 'ludo' ? options.gameId : 'spinyamb';
+    const gameId = options.gameId === 'peaks' || options.gameId === 'freecell' || options.gameId === 'kockice' || options.gameId === 'spider' || options.gameId === 'blocks' || options.gameId === 'blockfit' || options.gameId === 'ludo' || options.gameId === 'hexa' ? options.gameId : 'spinyamb';
     this.mode = options.mode === 'private' ? 'private' : 'quick';
     const code = randomRoomCode(5);
     this.roomId = code;
@@ -109,7 +109,7 @@ export class RaceRoom extends Room {
     const variant = gameId === 'peaks' && options.variant === 'mahjong' ? 'mahjong' : undefined;
     // način / težina iz opcija (provjeren); stari Peaks klijent šalje 'classic' = bilo koji raspored osim Mahjonga
     const legacyPeaks = gameId === 'peaks' && options.variant === 'classic';
-    const sub = legacyPeaks ? undefined : validRoomSub(gameId, options.variant) ? options.variant : gameId === 'peaks' ? 'tripeaks' : gameId === 'spinyamb' ? 'sprint' : gameId === 'kockice' || gameId === 'blocks' || gameId === 'blockfit' || gameId === 'ludo' ? undefined : 'medium';
+    const sub = legacyPeaks ? undefined : validRoomSub(gameId, options.variant) ? options.variant : gameId === 'peaks' ? 'tripeaks' : gameId === 'spinyamb' ? 'sprint' : gameId === 'kockice' || gameId === 'blocks' || gameId === 'blockfit' || gameId === 'ludo' || gameId === 'hexa' ? undefined : 'medium';
     // pravila: objavljeni RuleSet za mod "race" (admin), inače ugrađeni default, pa postavke sobe
     const rs = content.resolve(gameId as 'peaks', 'race');
     const ruleSet: { id: string; version: number } = rs;
