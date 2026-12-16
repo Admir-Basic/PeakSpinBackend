@@ -62,12 +62,34 @@ export function createLudo(rules: LudoRules, seed: string, setup: LudoSetup): Lu
     sleep: colors.map(() => Array.from({ length: rules.pieces.count }, () => 0)),
     trapSpawns: 0,
   };
-  if (powersOn(s)) for (let i = 0; i < rules.powers.fields; i++) spawnField(s, []);
-  if (trapsOn(s)) {
+  // v7: sa `every` > 0 partija počinje sa jednim "?" i bez zamki, ostalo niče postepeno (`growBoard`)
+  if (powersOn(s)) for (let i = 0; i < (fieldsEvery(s) > 0 ? Math.min(1, rules.powers.fields) : rules.powers.fields); i++) spawnField(s, []);
+  if (trapsOn(s) && trapsEvery(s) === 0) {
     for (let i = 0; i < ludoTrapCount(rules.traps.bombs, colors.length); i++) spawnTrap(s, 'bomb', null);
     for (let i = 0; i < ludoTrapCount(rules.traps.beds, colors.length); i++) spawnTrap(s, 'bed', null);
   }
   return s;
+}
+
+/** svakih koliko poteza niče novo "?" polje / nova zamka (v7); 0 = sve od početka, uzeto odmah niče ponovo */
+const fieldsEvery = (s: Pick<LudoState, 'rules'>) => s.rules.powers?.every ?? 0;
+const trapsEvery = (s: Pick<LudoState, 'rules'>) => s.rules.traps?.every ?? 0;
+
+/**
+ * Početak poteza (v7): svakih `powers.every` poteza nikne "?" polje, svakih `traps.every` bomba ili krevet,
+ * dok ih ne bude koliko pravila kažu (zamke koje su postavili igrači se ne broje). Vrsta zamke: ona koje
+ * nedostaje, a kad nedostaju obje, nasumično (seed + redni broj zamke).
+ */
+function growBoard(s: LudoState, events: LudoEvent[]) {
+  const fe = fieldsEvery(s);
+  if (powersOn(s) && fe > 0 && s.turns % fe === 0 && s.powerFields.length < s.rules.powers.fields) spawnField(s, events);
+  const te = trapsEvery(s);
+  if (!trapsOn(s) || te <= 0 || s.turns % te !== 0) return;
+  const n = s.colors.length;
+  const missing = (['bomb', 'bed'] as const).filter((k) => s.traps.filter((t) => t.by === undefined && t.kind === k).length < ludoTrapCount(k === 'bomb' ? s.rules.traps.bombs : s.rules.traps.beds, n));
+  if (missing.length === 0) return;
+  const kind = missing.length === 1 ? missing[0]! : createRng(s.seed, 'ludo-trap-kind', s.trapSpawns).pick(missing);
+  spawnTrap(s, kind, events);
 }
 
 const powersOn = (s: Pick<LudoState, 'rules'>) => !!s.rules.powers?.enabled;
@@ -129,7 +151,7 @@ function stepOnTrap(s: LudoState, seat: number, piece: number, events: LudoEvent
       s.stats[seat]!.slept += 1;
     }
   }
-  if (by === undefined && trapsOn(s)) spawnTrap(s, kind, events);
+  if (by === undefined && trapsOn(s) && trapsEvery(s) === 0) spawnTrap(s, kind, events);
 }
 
 const isPlant = (p: LudoPower): p is LudoTrap => (LUDO_PLANT_POWERS as readonly string[]).includes(p);
@@ -181,7 +203,8 @@ function pickPower(s: LudoState, seat: number, piece: number, events: LudoEvent[
   s.pockets[seat]!.push(power);
   s.stats[seat]!.picked += 1;
   events.push({ type: 'powerPicked', seat, piece, field, power });
-  spawnField(s, events);
+  // v7: novo polje dolazi sa `growBoard`
+  if (fieldsEvery(s) === 0) spawnField(s, events);
 }
 
 const draft = (s: LudoState): LudoState => ({
@@ -657,6 +680,7 @@ function nextTurn(s: LudoState, at: number, events: LudoEvent[]) {
   s.triesLeft = triesFor(s, seat);
   s.phaseStartMs = at;
   s.turns += 1;
+  growBoard(s, events);
   events.push({ type: 'turn', seat });
 }
 

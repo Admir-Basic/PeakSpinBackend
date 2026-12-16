@@ -32,6 +32,7 @@
   "powers": {
     "enabled": false,
     "fields": 4,
+    "every": 3,
     "pocket": 2,
     "list": [
       "shield",
@@ -46,7 +47,8 @@
   "traps": {
     "enabled": true,
     "bombs": 1,
-    "beds": 1
+    "beds": 1,
+    "every": 4
   },
   "trail": {
     "length": 40,

@@ -45,6 +45,7 @@ import {
   ludoColors,
   ludoPoints,
   withLudoPowers,
+  withLudoGrowOff,
   withLudoPowersV5,
   withLudoSixLimit3,
   withLudoTraps,
@@ -348,9 +349,11 @@ export class SoloService {
     if (!o) throw new SoloError('INVALID_REPLAY', 'nema podataka o botovima');
     if (input.ruleSetId !== 'builtin') throw new SoloError('UNKNOWN_RULES', `Nema pravila ${input.ruleSetId}`);
     const rules = o.fun ? withLudoPowers(LUDO_SOLO_RULES) : LUDO_SOLO_RULES;
-    // starije aplikacije (najviše 3 šestice zaredom): v5 (zamke, pojačanja bez novih kartica), prije v5 (ni zamki); prva koja prođe
-    const v5 = withLudoSixLimit3(o.fun ? withLudoPowersV5(rules) : rules);
-    const variants = [rules, v5, withLudoTraps(v5, false)];
+    // starije aplikacije: v6 (sve od početka, uzeto odmah niče ponovo), v5 (i najviše 3 šestice zaredom, pojačanja bez
+    // novih kartica), prije v5 (ni zamki); prva koja prođe
+    const v6 = withLudoGrowOff(rules);
+    const v5 = withLudoSixLimit3(o.fun ? withLudoPowersV5(v6) : v6);
+    const variants = [rules, v6, v5, withLudoTraps(v5, false)];
     let replayed: ReturnType<typeof replayLudoBots> | null = null;
     let first: unknown = null;
     for (const r of variants) {

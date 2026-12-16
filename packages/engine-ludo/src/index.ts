@@ -7,8 +7,8 @@ export * from './types';
 export * from './board';
 export { applyLudoAction, avalancheIn, boardOf, buildLudoResult, createLudo, defaultMove, isTrail, ludoCaptures, ludoPlantFields, ludoDie, ludoLegalActions, ludoMoves, ludoPowerOptions, ludoTarget, occupant, asleep, trapAt, powerProblem, seatHome, trailCamp, trailMove, trailReturn, type TrailMove } from './engine';
 
-/** Ne ljuti se čovječe (PLAN A16.4, A16.8). Svaka izmjena logike povećava verziju. v3: planinska staza (kampanja), v5: zamke, v6: kartice bomba i krevet (igrač postavlja zamku). */
-export const LUDO_ENGINE_VERSION = 6;
+/** Ne ljuti se čovječe (PLAN A16.4, A16.8). Svaka izmjena logike povećava verziju. v3: planinska staza (kampanja), v5: zamke, v6: kartice bomba i krevet (igrač postavlja zamku), v7: "?" polja i zamke niču postepeno do maksimuma. */
+export const LUDO_ENGINE_VERSION = 7;
 
 export const LudoEngine: GameEngine<LudoRules, LudoSetup, LudoState, LudoAction, LudoEvent, LudoResult> = {
   gameId: 'ludo',

@@ -1,13 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LUDO_DEFAULT_RULES, LUDO_SOLO_RULES, LudoRulesSchema, withLudoPowers, withLudoPowersV5, withLudoTraps, type LudoPower, type LudoRules } from '@peakspin/rules-schema';
+import { LUDO_DEFAULT_RULES, LUDO_SOLO_RULES, LudoRulesSchema, withLudoGrowOff, withLudoPowers, withLudoPowersV5, withLudoTraps, type LudoPower, type LudoRules } from '@peakspin/rules-schema';
 import { verifyReplay, type Replay } from '@peakspin/engine-core';
 import { IN_BASE, LUDO_ENGINE_VERSION, LudoEngine, asleep, ludoBoard, ludoDie, ludoMoves, ludoPlantFields, ludoPowerOptions, trapAt, type LudoAction, type LudoEvent, type LudoState } from '@peakspin/engine-ludo';
 import { ludoBotAction, playLudoBots, type LudoBotLevel } from '@peakspin/bots';
 
 // Zabava (PLAN A16.8 faza 4): "?" polja i pojačanja
 
-const FUN = withLudoPowers(LUDO_SOLO_RULES);
+// većina testova gleda "?" polja kao do v6 (sva od početka, uzeto odmah nikne ponovo); postepeno (v7) je na dnu
+const FUN = withLudoGrowOff(withLudoPowers(LUDO_SOLO_RULES));
 
 function act(s: LudoState, a: LudoAction): { s: LudoState; ev: LudoEvent[] } {
   const r = LudoEngine.applyAction(s, a);
@@ -52,7 +53,7 @@ test('ludo zabava: isključeno nema polja ni pojačanja, stara pravila dobiju za
   assert.deepEqual(parsed.powers.list, ['shield', 'reroll', 'exit', 'freeze', 'bomb', 'bed', 'extra']);
   const t = table({ rules: LUDO_SOLO_RULES, pieces: [[5, -1, -1, -1], [-1, -1, -1, -1]], pockets: [['shield'], []] });
   assert.equal(code(t, { type: 'power', at: 1, seat: 0, power: 'shield', piece: 0 }), 'NO_POWERS');
-  assert.equal(LUDO_ENGINE_VERSION, 6);
+  assert.equal(LUDO_ENGINE_VERSION, 7);
 });
 
 test('ludo zabava: "?" polja su ista za isti seed, nisu na startovima', () => {
@@ -314,4 +315,43 @@ test('ludo odigraj opet: sat poteza za vrijeme ponude sačuva kartu, bot bira', 
   assert.equal(ludoBotAction(r.s, 'medium', 2000, 'b').type, 'power');
   const hard = ludoBotAction(r.s, 'hard', 2000, 'b');
   assert.ok(hard.type === 'power' || hard.type === 'pass');
+});
+
+// ── postepeno (v7) ──
+
+test('ludo zabava v7: jedno "?" na početku, novo svakih powers.every poteza do powers.fields, uzeto ne nikne odmah', () => {
+  const rules = withLudoTraps(withLudoPowers(LUDO_SOLO_RULES), false);
+  assert.equal(rules.powers.every, 3);
+  const s0 = LudoEngine.createGame({ rules, seed: 'polako', setup: { colors: [0, 1, 2, 3] } });
+  assert.equal(s0.powerFields.length, 1);
+  let s = act(s0, { type: 'start', at: 0 }).s;
+  let at = 0;
+  let max = 0;
+  for (let i = 0; i < 400 && s.turns < 30; i++) {
+    const before = s.powerFields.length;
+    const r = LudoEngine.applyAction(s, { type: 'roll', at: (at += 10), seat: s.current });
+    s = r.ok ? r.state : act(s, { type: 'move', at: (at += 10), seat: s.current, piece: ludoMoves(s, s.current, s.dice!)[0]! }).s;
+    if (s.powerFields.length > before) assert.equal(s.turns % 3, 0);
+    max = Math.max(max, s.powerFields.length);
+  }
+  assert.ok(max > 1 && max <= rules.powers.fields);
+  // uzeto polje: novo ne nikne odmah
+  const t = table({ rules, pieces: [[2, -1, -1, -1], [-1, -1, -1, -1]], dice: 3, fields: [5, 17] });
+  const { s: n, ev } = act(t, { type: 'move', at: 1, seat: 0, piece: 0 });
+  assert.ok(ev.some((e) => e.type === 'powerPicked'));
+  assert.ok(!ev.some((e) => e.type === 'powerSpawned'));
+  assert.deepEqual(n.powerFields, [17]);
+});
+
+test('ludo zabava v7: bot partije sa postepenim poljima i zamkama prolaze replay', () => {
+  const rules = withLudoPowers(LUDO_SOLO_RULES);
+  for (const seed of ['v7-a', 'v7-b']) {
+    const g = playLudoBots(rules, seed, [0, 1, 2, 3], ['hard', 'medium', 'easy', 'medium']);
+    const replay: Replay<LudoAction, { colors: number[] }> = {
+      gameId: 'ludo', engineVersion: LUDO_ENGINE_VERSION, matchId: 'm', playerId: 'p', ruleSetId: 'r', rulesVersion: 1, rulesHash: '', seed,
+      setup: { colors: [0, 1, 2, 3] }, setupHash: '', actions: g.actions, claimedResult: g.result,
+    };
+    const v = verifyReplay(LudoEngine, replay, rules, (a, b) => JSON.stringify(a) === JSON.stringify(b));
+    assert.ok(v.valid, `replay ${seed}: ${!v.valid ? v.reason : ''}`);
+  }
 });

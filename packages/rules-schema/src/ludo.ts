@@ -189,13 +189,26 @@ export const LudoRulesSchema = z.object({
     .object({
       enabled: z.boolean().meta(m('Zabava: "?" polja i pojačanja', 'Fun: "?" fields and power-ups', { helpBs: 'Figura koja stane na "?" polje dobije pojačanje u džep.', helpEn: 'A piece that stops on a "?" field gets a power-up in the pocket.', lockedInRanked: true })),
       fields: z.number().int().min(1).max(8).meta(m('"?" polja na tabli', '"?" fields on the board', { unit: 'count', helpBs: 'Koliko "?" polja stoji na stazi u isto vrijeme.', helpEn: 'How many "?" fields are on the track at the same time.' })),
+      every: z
+        .number()
+        .int()
+        .min(0)
+        .max(12)
+        .default(3)
+        .meta(
+          m('Novo "?" polje svakih n poteza', 'New "?" field every n turns', {
+            unit: 'count',
+            helpBs: 'Partija počinje sa jednim "?" poljem, pa svakih n poteza nikne još jedno dok ih ne bude koliko piše gore (uzeto se ne vraća odmah). 0 = sva od početka i uzeto odmah nikne ponovo (prije engine v7).',
+            helpEn: 'The game starts with one "?" field, then a new one appears every n turns up to the number above (a taken one does not come back at once). 0 = all from the start and a taken one reappears at once (before engine v7).',
+          }),
+        ),
       pocket: z.number().int().min(1).max(3).meta(m('Mjesta u džepu', 'Pocket size', { unit: 'count', helpBs: 'Sa punim džepom figura ne uzima "?" polje (ono ostaje).', helpEn: 'With a full pocket the piece leaves the "?" field where it is.' })),
       list: z
         .array(z.enum(LUDO_POWERS))
         .min(1)
         .meta(m('Pojačanja', 'Power-ups', { helpBs: 'shield = štit figuri do tvog sljedećeg poteza, reroll = baci ponovo, exit = izvedi figuru bez šestice, freeze = protivnik preskače potez, bomb / bed = postavi bombu / krevet na slobodno polje, extra = još jedno bacanje poslije poteza.', helpEn: 'shield = a piece is safe until your next turn, reroll = roll again, exit = bring a piece out without a six, freeze = an opponent skips a turn, bomb / bed = place a bomb / bed on a free field, extra = one more roll after your turn.' })),
     })
-    .default({ enabled: false, fields: 4, pocket: 2, list: [...LUDO_POWERS] })
+    .default({ enabled: false, fields: 4, every: 3, pocket: 2, list: [...LUDO_POWERS] })
     .meta(m('Zabava', 'Fun')),
 
   /** Zamke na stazi (bomba i krevet), samo na plus tabli; staza iz kampanje ima svoja polja. */
@@ -204,8 +217,22 @@ export const LudoRulesSchema = z.object({
       enabled: z.boolean().meta(m('Zamke: bomba i krevet', 'Traps: bomb and bed', { helpBs: 'Bomba vrati figuru u kolibu, krevet je uspava za tvoj sljedeći potez.', helpEn: 'A bomb sends the piece back to its base, a bed puts it to sleep for your next turn.', lockedInRanked: true })),
       bombs: z.number().int().min(0).max(4).meta(m('Bombe na tabli', 'Bombs on the board', { unit: 'count', helpBs: 'Sa 3–4 igrača jedna više.', helpEn: 'One more with 3–4 players.', lockedInRanked: true })),
       beds: z.number().int().min(0).max(4).meta(m('Kreveti na tabli', 'Beds on the board', { unit: 'count', helpBs: 'Sa 3–4 igrača jedan više.', helpEn: 'One more with 3–4 players.', lockedInRanked: true })),
+      every: z
+        .number()
+        .int()
+        .min(0)
+        .max(12)
+        .default(4)
+        .meta(
+          m('Nova zamka svakih n poteza', 'New trap every n turns', {
+            unit: 'count',
+            helpBs: 'Tabla počinje bez zamki, pa svakih n poteza nikne bomba ili krevet dok ih ne bude koliko piše gore (aktivirana se ne vraća odmah). 0 = sve od početka i aktivirana odmah nikne ponovo (prije engine v7).',
+            helpEn: 'The board starts without traps, then a bomb or a bed appears every n turns up to the numbers above (a triggered one does not come back at once). 0 = all from the start and a triggered one reappears at once (before engine v7).',
+            lockedInRanked: true,
+          }),
+        ),
     })
-    .default({ enabled: true, bombs: 1, beds: 1 })
+    .default({ enabled: true, bombs: 1, beds: 1, every: 4 })
     .meta(m('Zamke', 'Traps')),
 
   /**
@@ -257,8 +284,8 @@ export const LUDO_DEFAULT_RULES: LudoRules = {
   home: { exactRoll: true, jumpInHome: false },
   turn: { timeSec: 15 },
   end: { mode: 'ranking' },
-  powers: { enabled: false, fields: 4, pocket: 2, list: [...LUDO_POWERS] },
-  traps: { enabled: true, bombs: 1, beds: 1 },
+  powers: { enabled: false, fields: 4, every: 3, pocket: 2, list: [...LUDO_POWERS] },
+  traps: { enabled: true, bombs: 1, beds: 1, every: 4 },
   trail: { length: 40, fields: [], bounce: false, fog: 0, avalanche: { every: 0, zone: 6 } },
   opponents: { count: 1, level: 'medium' },
   room: { ...DEFAULT_ROOM, maxPlayers: 4, reconnectGraceSec: 60 },
@@ -289,8 +316,16 @@ export function withLudoTraps(r: LudoRules, on = true): LudoRules {
 /** Soba (online i LAN): klasična pravila sa satom poteza 15 s. */
 export const LUDO_RACE_RULES: LudoRules = LUDO_DEFAULT_RULES;
 
-/** Kampanja (Planinska staza) zadržava najviše 3 šestice zaredom: nivoi i pragovi zvjezdica su računati tako. */
-export const LUDO_CAMPAIGN_RULES: LudoRules = { ...LUDO_DEFAULT_RULES, dice: { ...LUDO_DEFAULT_RULES.dice, sixLimit: 3 } };
+/**
+ * Kampanja (Planinska staza) zadržava najviše 3 šestice zaredom i "?" polja odmah od početka (v6):
+ * nivoi i pragovi zvjezdica su računati tako.
+ */
+export const LUDO_CAMPAIGN_RULES: LudoRules = withLudoGrowOff({ ...LUDO_DEFAULT_RULES, dice: { ...LUDO_DEFAULT_RULES.dice, sixLimit: 3 } });
+
+/** "?" polja i zamke sve od početka i odmah se obnavljaju (do engine v7): server tako provjeri partiju starije aplikacije. */
+export function withLudoGrowOff(r: LudoRules): LudoRules {
+  return { ...r, powers: { ...r.powers, every: 0 }, traps: { ...r.traps, every: 0 } };
+}
 
 /** Pravila kao prije engine v6 (najviše 3 šestice zaredom): server tako provjeri partiju starije aplikacije. */
 export function withLudoSixLimit3(r: LudoRules): LudoRules {
@@ -336,7 +371,7 @@ export const LUDO_TRAIL_PATCH = {
 export function ludoTrailRules(patch: Partial<{ [K in keyof LudoRules]: Partial<LudoRules[K]> }> = {}): LudoRules {
   // staza ima svoja polja, zamke sa plus table su isključene
   // staza zadržava 3 šestice zaredom (nivoi i pragovi zvjezdica su računati tako)
-  const base: LudoRules = { ...LUDO_SOLO_RULES, dice: { ...LUDO_SOLO_RULES.dice, sixLimit: 3 }, board: { shape: 'trail' }, end: { mode: 'firstFinish' }, start: { ...LUDO_SOLO_RULES.start, mustClearStart: false }, traps: { ...LUDO_SOLO_RULES.traps, enabled: false } };
+  const base: LudoRules = { ...withLudoGrowOff(LUDO_SOLO_RULES), dice: { ...LUDO_SOLO_RULES.dice, sixLimit: 3 }, board: { shape: 'trail' }, end: { mode: 'firstFinish' }, start: { ...LUDO_SOLO_RULES.start, mustClearStart: false }, traps: { ...LUDO_SOLO_RULES.traps, enabled: false, every: 0 } };
   const out = { ...base } as Record<string, unknown>;
   for (const [k, v] of Object.entries(patch)) out[k] = { ...(base as unknown as Record<string, object>)[k], ...(v as object) };
   return out as LudoRules;

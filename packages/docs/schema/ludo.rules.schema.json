@@ -263,6 +263,7 @@
       "default": {
         "enabled": false,
         "fields": 4,
+        "every": 3,
         "pocket": 2,
         "list": [
           "shield",
@@ -308,6 +309,22 @@
             "en": "How many \"?\" fields are on the track at the same time."
           },
           "unit": "count"
+        },
+        "every": {
+          "default": 3,
+          "title": "New \"?\" field every n turns",
+          "label": {
+            "bs": "Novo \"?\" polje svakih n poteza",
+            "en": "New \"?\" field every n turns"
+          },
+          "help": {
+            "bs": "Partija počinje sa jednim \"?\" poljem, pa svakih n poteza nikne još jedno dok ih ne bude koliko piše gore (uzeto se ne vraća odmah). 0 = sva od početka i uzeto odmah nikne ponovo (prije engine v7).",
+            "en": "The game starts with one \"?\" field, then a new one appears every n turns up to the number above (a taken one does not come back at once). 0 = all from the start and a taken one reappears at once (before engine v7)."
+          },
+          "unit": "count",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
         },
         "pocket": {
           "type": "integer",
@@ -361,7 +378,8 @@
       "default": {
         "enabled": true,
         "bombs": 1,
-        "beds": 1
+        "beds": 1,
+        "every": 4
       },
       "title": "Traps",
       "label": {
@@ -414,6 +432,23 @@
           },
           "unit": "count",
           "lockedInRanked": true
+        },
+        "every": {
+          "default": 4,
+          "title": "New trap every n turns",
+          "label": {
+            "bs": "Nova zamka svakih n poteza",
+            "en": "New trap every n turns"
+          },
+          "help": {
+            "bs": "Tabla počinje bez zamki, pa svakih n poteza nikne bomba ili krevet dok ih ne bude koliko piše gore (aktivirana se ne vraća odmah). 0 = sve od početka i aktivirana odmah nikne ponovo (prije engine v7).",
+            "en": "The board starts without traps, then a bomb or a bed appears every n turns up to the numbers above (a triggered one does not come back at once). 0 = all from the start and a triggered one reappears at once (before engine v7)."
+          },
+          "unit": "count",
+          "lockedInRanked": true,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
         }
       },
       "required": [
