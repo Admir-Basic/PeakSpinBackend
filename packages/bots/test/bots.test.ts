@@ -60,3 +60,14 @@ test('Spin Yamb replay prolazi verifikaciju', () => {
   extra.splice(i, 0, { type: 'spin', at: extra[i]!.at }, { type: 'spin', at: extra[i]!.at }, { type: 'spin', at: extra[i]!.at });
   assert.equal(verifyReplay(SpinYambEngine, { ...replay, actions: extra }, SPINYAMB_MULTIPLAYER_RULES, same).valid, false);
 });
+
+test('Ne ljuti se, Planinska staza: prijedlog ciljeva je deterministički (gen:campaign i dashboard isto)', async () => {
+  const { suggestLudoGoals } = await import('@peakspin/bots');
+  const { ludoTrailRules } = await import('@peakspin/rules-schema');
+  const rules = ludoTrailRules({ trail: { length: 24, fields: [{ at: 10, kind: 'crystal' }], bounce: false, fog: 0, avalanche: { every: 0, zone: 0 } }, opponents: { count: 1, level: 'easy' } } as never);
+  const a = suggestLudoGoals(rules, 8, 'test');
+  assert.deepEqual(a, suggestLudoGoals(rules, 8, 'test'));
+  assert.equal(a.goals.length, 3);
+  assert.deepEqual(a.goals[2], { metric: 'crystals', op: 'gte', value: 1 });
+  assert.ok(a.goals[1]!.value >= 10);
+});

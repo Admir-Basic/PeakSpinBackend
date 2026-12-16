@@ -1,14 +1,17 @@
 import type { ActionResult } from '@peakspin/engine-core';
 import { createRng } from '@peakspin/rng';
 import type { LudoPower, LudoRules } from '@peakspin/rules-schema';
-import { absField, ludoBoard, type LudoBoard } from './board';
-import { IN_BASE, type LudoAction, type LudoEvent, type LudoRejectionCode, type LudoResult, type LudoSetup, type LudoState } from './types';
+import { absField, ludoBoardOf, trailCells, type LudoBoard } from './board';
+import { IN_BASE, type LudoAction, type LudoEvent, type LudoRejectionCode, type LudoResult, type LudoSetup, type LudoState, type TrailEffect } from './types';
 
 type Result = ActionResult<LudoState, LudoEvent>;
 
 const reject = (state: LudoState, code: LudoRejectionCode, message: string = code): Result => ({ ok: false, state, error: { code, message } });
 
-export const boardOf = (s: Pick<LudoState, 'rules'>): LudoBoard => ludoBoard(s.rules.board.shape);
+export const boardOf = (s: Pick<LudoState, 'rules'>): LudoBoard => ludoBoardOf(s.rules);
+
+/** planinska staza (kampanja, faza 6) */
+export const isTrail = (s: Pick<LudoState, 'rules'>) => s.rules.board.shape === 'trail';
 
 /** Kocka: zavisi samo od seeda i rednog broja bacanja u partiji. */
 export function ludoDie(seed: string, rollCount: number): number {
@@ -16,7 +19,9 @@ export function ludoDie(seed: string, rollCount: number): number {
 }
 
 export function createLudo(rules: LudoRules, seed: string, setup: LudoSetup): LudoState {
-  const board = ludoBoard(rules.board.shape);
+  const board = ludoBoardOf(rules);
+  const trail = rules.board.shape === 'trail';
+  const cells = trail ? trailCells(rules) : [];
   const colors = [...setup.colors];
   const ok = colors.length >= 2 && colors.length <= board.colors && new Set(colors).size === colors.length && colors.every((c) => Number.isInteger(c) && c >= 0 && c < board.colors);
   if (!ok) throw new Error(`neispravna mjesta: ${JSON.stringify(setup.colors)}`);
@@ -37,7 +42,7 @@ export function createLudo(rules: LudoRules, seed: string, setup: LudoSetup): Lu
     sixesInRow: 0,
     finished: [],
     resigned: colors.map(() => false),
-    stats: colors.map(() => ({ rolls: 0, sixes: 0, moves: 0, captures: 0, captured: 0, picked: 0, powers: 0 })),
+    stats: colors.map(() => ({ rolls: 0, sixes: 0, moves: 0, captures: 0, captured: 0, picked: 0, powers: 0, crystals: 0 })),
     turns: 0,
     powerFields: [],
     pockets: colors.map(() => []),
@@ -47,6 +52,9 @@ export function createLudo(rules: LudoRules, seed: string, setup: LudoSetup): Lu
     powerUsed: false,
     powerDraws: 0,
     fieldSpawns: 0,
+    bridgeLeft: cells.map((c) => (c?.kind === 'bridge' ? (c.hold ?? 3) : 0)),
+    crystals: cells.flatMap((c, i) => (c?.kind === 'crystal' ? [i] : [])),
+    round: 0,
   };
   if (powersOn(s)) for (let i = 0; i < rules.powers.fields; i++) spawnField(s, []);
   return s;
@@ -101,6 +109,8 @@ const draft = (s: LudoState): LudoState => ({
   shield: [...s.shield],
   frozen: [...s.frozen],
   skipped: [...s.skipped],
+  bridgeLeft: [...s.bridgeLeft],
+  crystals: [...s.crystals],
 });
 
 const exitValue = (r: LudoRules, d: number) => d === 6 || (r.start.exitOn === 'oneOrSix' && d === 1);
@@ -130,6 +140,7 @@ export function occupant(s: LudoState, field: number): { seat: number; piece: nu
  * Ne gleda obavezne poteze (izlazak, start, jedenje); to radi `ludoMoves`.
  */
 export function ludoTarget(s: LudoState, seat: number, piece: number, d: number): number | null {
+  if (isTrail(s)) return trailMove(s, seat, piece, d)?.final ?? null;
   const b = boardOf(s);
   const r = s.rules;
   const own = s.pieces[seat]!;
@@ -186,8 +197,183 @@ function landingOk(s: LudoState, seat: number, p: number): boolean {
 export function ludoCaptures(s: LudoState, seat: number, to: number): { seat: number; piece: number } | null {
   const b = boardOf(s);
   if (to < 0 || to >= b.track) return null;
+  if (isTrail(s)) return trailCamp(s, to) ? null : opponentAt(s, seat, to);
   const occ = occupant(s, absField(b, s.colors[seat]!, to));
   return occ && occ.seat !== seat ? occ : null;
+}
+
+// ─────────────────────────── planinska staza (faza 6) ───────────────────────────
+
+/** kamp: sigurno polje (polje 0 i polja `camp`), na njemu može stajati više figura bilo koje boje */
+export function trailCamp(s: Pick<LudoState, 'rules'>, field: number): boolean {
+  return field === 0 || trailCells(s.rules)[field]?.kind === 'camp';
+}
+
+/** Tuđa figura na polju (ne gleda kampove), ili null. */
+function opponentAt(s: LudoState, seat: number, field: number): { seat: number; piece: number } | null {
+  for (let other = 0; other < s.pieces.length; other++) {
+    if (other === seat) continue;
+    const i = s.pieces[other]!.indexOf(field);
+    if (i >= 0) return { seat: other, piece: i };
+  }
+  return null;
+}
+
+/** Gdje ide pojedena ili pala figura sa polja `field`: zadnji kamp ispod nje (bez polazka), inače u kolibu dole. */
+export function trailReturn(s: Pick<LudoState, 'rules'>, field: number): number {
+  const cells = trailCells(s.rules);
+  for (let q = Math.min(field, cells.length) - 1; q >= 1; q--) if (cells[q]?.kind === 'camp') return q;
+  return IN_BASE;
+}
+
+export interface TrailMove {
+  /** polje na koje je figura stala bacanjem */
+  landing: number;
+  /** gdje figura završi poslije polja (odron, led, žičara, vjetar, most) */
+  final: number;
+  effect: TrailEffect | null;
+  /** koraci za animaciju (do `landing`; sa odbijanjem od vrha i nazad) */
+  path: number[];
+}
+
+/**
+ * Potez na planinskoj stazi, ili null kad ne može. Polja ne lančaju (odron ne pokreće novi odron), osim što
+ * figura koju polje odnese na pukli most pada. Na kampu nema jedenja i može stajati više figura; drugdje svoja
+ * figura blokira polje, a tuđa se pojede (vraća se na zadnji kamp ispod sebe).
+ */
+export function trailMove(s: LudoState, seat: number, piece: number, d: number): TrailMove | null {
+  const T = boardOf(s).track;
+  const cells = trailCells(s.rules);
+  const own = s.pieces[seat]!;
+  const p = own[piece];
+  if (p === undefined || p >= T) return null;
+  if (p === IN_BASE) return exitValue(s.rules, d) ? { landing: 0, final: 0, effect: null, path: [0] } : null;
+  const path: number[] = [];
+  let landing = p + d;
+  if (landing > T) {
+    if (!s.rules.trail.bounce) return null;
+    for (let q = p + 1; q <= T; q++) path.push(q);
+    landing = 2 * T - landing;
+    for (let q = T - 1; q >= landing; q--) path.push(q);
+  } else for (let q = p + 1; q <= landing; q++) path.push(q);
+  if (landing === T) return { landing, final: T, effect: null, path };
+  const camp = (q: number) => trailCamp(s, q);
+  const ownAt = (q: number) => q >= 0 && q < T && !camp(q) && own.some((x, i) => i !== piece && x === q);
+  const anyAt = (q: number) => s.pieces.some((ps, os) => ps.some((x, i) => x === q && !(os === seat && i === piece)));
+  const broken = (q: number) => cells[q]?.kind === 'bridge' && (s.bridgeLeft[q] ?? 0) <= 0;
+  let final = landing;
+  let effect: TrailEffect | null = null;
+  const c = cells[landing];
+  if (c?.kind === 'bridge' && (s.bridgeLeft[landing] ?? 0) <= 1) {
+    // pukao most ili ovaj korak ga lomi: pada do kampa
+    final = trailReturn(s, landing);
+    effect = 'fall';
+  } else if (c?.kind === 'rockfall') {
+    final = Math.max(0, landing - 3);
+    while (final > 0 && ownAt(final)) final--;
+    effect = 'rockfall';
+  } else if (c?.kind === 'ice') {
+    let q = landing;
+    while (q < T && cells[q]?.kind === 'ice') q++;
+    final = q;
+    effect = 'ice';
+  } else if (c?.kind === 'lift' && c.to !== undefined && !ownAt(c.to)) {
+    final = c.to;
+    effect = 'lift';
+  } else if (c?.kind === 'wind') {
+    let q = landing + 1;
+    while (q < T && anyAt(q)) q++;
+    if (q < T) {
+      final = q;
+      effect = 'wind';
+    }
+  }
+  if (effect && effect !== 'fall' && final >= 0 && final < T && broken(final)) {
+    final = trailReturn(s, final);
+    effect = 'fall';
+  }
+  if (ownAt(final)) return null;
+  // Zabava i na stazi: figura pod štitom se ne može pojesti
+  if (final >= 0 && final < T && !camp(final)) {
+    const o = opponentAt(s, seat, final);
+    if (o && s.shield[o.seat] === o.piece) return null;
+  }
+  return { landing, final, effect, path };
+}
+
+/** Lavina (boss): figure u zoni ispod vrha (osim na kampu) se vraćaju do kampa ispod zone. */
+function avalanche(s: LudoState, events: LudoEvent[]) {
+  const T = boardOf(s).track;
+  const zoneStart = Math.max(1, T - s.rules.trail.avalanche.zone);
+  const dest = trailReturn(s, zoneStart);
+  const moves: { seat: number; piece: number; from: number; to: number }[] = [];
+  s.pieces.forEach((ps, seat) =>
+    ps.forEach((p, piece) => {
+      if (p >= zoneStart && p < T && !trailCamp(s, p)) {
+        ps[piece] = dest;
+        moves.push({ seat, piece, from: p, to: dest });
+      }
+    }),
+  );
+  events.push({ type: 'avalanche', moves });
+}
+
+/** Lavina za koliko krugova (null = nema lavine). */
+export function avalancheIn(s: LudoState): number | null {
+  const every = isTrail(s) ? s.rules.trail.avalanche.every : 0;
+  if (every <= 0) return null;
+  return every - (s.round % every);
+}
+
+function doTrailMove(s: LudoState, piece: number, at: number, events: LudoEvent[]) {
+  const seat = s.current;
+  const T = boardOf(s).track;
+  const d = s.dice!;
+  const from = s.pieces[seat]![piece]!;
+  const m = trailMove(s, seat, piece, d)!;
+  s.pieces[seat]![piece] = m.final;
+  s.stats[seat]!.moves += 1;
+  events.push({ type: 'moved', seat, piece, from, to: m.final, path: m.path });
+  if (from === IN_BASE) events.push({ type: 'entered', seat, piece });
+  // mostovi preko kojih je figura prešla (i na koji je stala) gube jedan prelazak
+  const cells = trailCells(s.rules);
+  const broke: number[] = [];
+  for (const q of new Set(m.path)) {
+    if (q <= 0 || q >= T || cells[q]?.kind !== 'bridge' || s.bridgeLeft[q]! <= 0) continue;
+    s.bridgeLeft[q] = s.bridgeLeft[q]! - 1;
+    if (s.bridgeLeft[q] === 0) broke.push(q);
+  }
+  for (const q of broke) events.push({ type: 'bridgeBroke', field: q });
+  if (m.effect) events.push({ type: 'trail', seat, piece, effect: m.effect, from: m.landing, to: m.final });
+  // ko stoji na mostu koji je upravo pukao, pada
+  for (const q of broke)
+    s.pieces.forEach((ps, os) =>
+      ps.forEach((p, oi) => {
+        if (p !== q) return;
+        const to = trailReturn(s, q);
+        ps[oi] = to;
+        events.push({ type: 'trail', seat: os, piece: oi, effect: 'fall', from: q, to });
+      }),
+    );
+  const fin = s.pieces[seat]![piece]!;
+  if (fin >= 0 && fin < T) {
+    const ci = s.crystals.indexOf(fin);
+    if (ci >= 0) {
+      s.crystals.splice(ci, 1);
+      s.stats[seat]!.crystals += 1;
+      events.push({ type: 'crystal', seat, piece, field: fin });
+    }
+    const victim = trailCamp(s, fin) ? null : opponentAt(s, seat, fin);
+    if (victim) {
+      const to = trailReturn(s, fin);
+      s.pieces[victim.seat]![victim.piece] = to;
+      s.stats[seat]!.captures += 1;
+      s.stats[victim.seat]!.captured += 1;
+      events.push({ type: 'captured', seat, piece, victimSeat: victim.seat, victimPiece: victim.piece, field: fin, to });
+    }
+  }
+  if (fin >= T) events.push({ type: 'homed', seat, piece, spot: s.pieces[seat]!.filter((p) => p >= T).length - 1 });
+  afterMove(s, seat, d, at, events);
 }
 
 /** Dozvoljene figure za bacanje `d` (sa obaveznim potezima iz pravila). */
@@ -204,7 +390,7 @@ export function ludoMoves(s: LudoState, seat: number, d: number): number[] {
   const inBase = own.some((p) => p === IN_BASE);
   const exits = list.filter((m) => own[m.piece] === IN_BASE);
   if (r.start.mustExit && exits.length > 0) list = exits;
-  else if (r.start.mustClearStart && inBase) {
+  else if (r.start.mustClearStart && inBase && !isTrail(s)) {
     const fromStart = list.filter((m) => own[m.piece] === 0);
     if (fromStart.length > 0) list = fromStart;
   }
@@ -223,6 +409,8 @@ function stuck(s: LudoState, seat: number): boolean {
   const b = boardOf(s);
   const own = s.pieces[seat]!;
   if (own.some((p) => p >= 0 && p < b.track)) return false;
+  // staza: figure na vrhu se ne pomjeraju
+  if (isTrail(s)) return true;
   // figure u kućici moraju biti zbijene na kraju (ne mogu se pomjeriti)
   const home = own.filter((p) => p >= b.track).sort((a, c) => c - a);
   return home.every((p, i) => p === b.track + b.home - 1 - i);
@@ -318,6 +506,11 @@ function nextTurn(s: LudoState, at: number, events: LudoEvent[]) {
   s.skipped[seat] = false;
   s.powerUsed = false;
   endShield(s, seat, events);
+  if (isTrail(s) && seat === 0) {
+    s.round += 1;
+    const every = s.rules.trail.avalanche.every;
+    if (every > 0 && s.round % every === 0) avalanche(s, events);
+  }
   s.current = seat;
   s.phase = 'roll';
   s.dice = null;
@@ -376,6 +569,7 @@ function placePiece(s: LudoState, seat: number, piece: number, from: number, to:
 }
 
 function doMove(s: LudoState, piece: number, at: number, events: LudoEvent[]) {
+  if (isTrail(s)) return doTrailMove(s, piece, at, events);
   const seat = s.current;
   const b = boardOf(s);
   const d = s.dice!;
@@ -389,6 +583,11 @@ function doMove(s: LudoState, piece: number, at: number, events: LudoEvent[]) {
     events.push({ type: 'homed', seat, piece, spot: to - b.track });
     if (s.shield[seat] === piece) s.shield[seat] = null;
   }
+  afterMove(s, seat, d, at, events);
+}
+
+/** Kraj poteza: završena figura, šestica baca ponovo, ili sljedeći igrač. */
+function afterMove(s: LudoState, seat: number, d: number, at: number, events: LudoEvent[]) {
   if (seatHome(s, seat) && !s.finished.includes(seat)) {
     s.finished.push(seat);
     events.push({ type: 'seatFinished', seat, place: s.finished.length });

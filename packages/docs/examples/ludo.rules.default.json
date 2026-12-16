@@ -40,6 +40,20 @@
       "freeze"
     ]
   },
+  "trail": {
+    "length": 40,
+    "fields": [],
+    "bounce": false,
+    "fog": 0,
+    "avalanche": {
+      "every": 0,
+      "zone": 6
+    }
+  },
+  "opponents": {
+    "count": 1,
+    "level": "medium"
+  },
   "room": {
     "minPlayers": 2,
     "maxPlayers": 4,

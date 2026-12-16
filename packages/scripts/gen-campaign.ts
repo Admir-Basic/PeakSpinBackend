@@ -17,10 +17,13 @@ import { decorate, golfTiles, peaksTiles, pyramidTiles, type Deco } from '@peaks
 import { createRng } from '@peakspin/rng';
 import { blockFitChapters, calibrateBlockFit } from './blockfit-campaign';
 import { blocksChapters } from './blocks-campaign';
+import { LUDO_BOSS, ludoChapters, suggestLudoGoals } from './ludo-campaign';
 import {
   BLOCKFIT_DEFAULT_RULES,
   BLOCKS_DEFAULT_RULES,
   BlockFitRulesSchema,
+  LudoRulesSchema,
+  LUDO_DEFAULT_RULES,
   BlocksRulesSchema,
   CAMPAIGN_GUIDES,
   CampaignSchema,
@@ -1265,6 +1268,11 @@ const BLOCKFIT_BOSS = { boss: { stoneEvery: 4, stones: 2 } };
 const blockfitChapters = withUnlocks(blockFitChapters());
 const blockfit: Campaign = calibrateBlockFit({ ...STARTER_CAMPAIGNS.blockfit, chapters: blockfitChapters }, Math.min(RUNS, 40), (ci, li) => (ci > 0 && li === blockfitChapters[ci]!.levels.length - 1 ? BLOCKFIT_BOSS : {}));
 
+// ─────────────────────────── Ne ljuti se, Planinska staza (PLAN A16.8 faza 6, 2026-12-16) ───────────────────────────
+// Prvo poglavlje (Brdo iznad sela) je ugrađeno, ostala po poljima staze u `ludo-campaign.ts`; ciljeve predloži bot.
+
+const ludo: Campaign = { ...STARTER_CAMPAIGNS.ludo, chapters: withUnlocks([...STARTER_CAMPAIGNS.ludo.chapters, ...ludoChapters()]) };
+
 // ─────────────────────────── ciljevi (model od 2026-12-01) ───────────────────────────
 //
 // Svaki nivo dobija uslov pobjede (bez `win` = zadani za igru) i tri cilja iz mješavine (bodovi, niz, vrijeme,
@@ -1277,7 +1285,7 @@ const TWIST_WIN_GAMES = new Set(['peaks', 'mahjong', 'kockice']);
 
 function levelGoals(c: Campaign, l: CampaignLevel, ci: number, li: number): Pick<CampaignLevel, 'win' | 'goals'> {
   // boss nivo nema obrnut cilj (dosta mu je njegovo pravilo)
-  const twist: GoalMixOptions['twist'] = ci === 0 || l.boss ? undefined : li === 3 ? 'star' : li === 8 && TWIST_WIN_GAMES.has(c.game) ? 'win' : undefined;
+  const twist: GoalMixOptions['twist'] = ci === 0 || l.boss || c.game === 'ludo' ? undefined : li === 3 ? 'star' : li === 8 && TWIST_WIN_GAMES.has(c.game) ? 'win' : undefined;
   // mjesto nivoa u kampanji (0 = prvi, 1 = zadnji): ciljevi rastu od laganih ka težim (2026-12-02)
   const all = c.chapters.flatMap((ch) => ch.levels);
   const level = all.length > 1 ? all.findIndex((x) => x.id === l.id) / (all.length - 1) : 0;
@@ -1292,6 +1300,7 @@ function levelGoals(c: Campaign, l: CampaignLevel, ci: number, li: number): Pick
   else if (c.game === 'spider') sug = suggestSpiderGoals(SpiderRulesSchema.parse(mergeRules(SPIDER_DEFAULT_RULES, l.rules)), l.seed!, 30, opts);
   else if (c.game === 'kockice') sug = suggestKockiceGoals(KockiceRulesSchema.parse(mergeRules(KOCKICE_DEFAULT_RULES, l.rules)), RUNS, cal, opts);
   else if (c.game === 'blocks') sug = suggestBlocksGoals(BlocksRulesSchema.parse(mergeRules(BLOCKS_DEFAULT_RULES, l.rules)), Math.min(RUNS, 40), cal, opts);
+  else if (c.game === 'ludo') sug = ci === 0 ? { goals: l.goals, summary: ['ugrađeno'] } : suggestLudoGoals(l.rules ?? {}, Math.min(RUNS, 40), cal);
   else if (c.game === 'blockfit') sug = suggestBlockFitGoals(withBoosters(BlockFitRulesSchema.parse(mergeRules(BLOCKFIT_DEFAULT_RULES, l.rules)), 'campaign'), Math.min(RUNS, 40), cal, opts);
   else sug = suggestSpinYambGoals(SpinYambRulesSchema.parse(mergeRules(SPINYAMB_DEFAULT_RULES, l.rules)), RUNS, cal, opts);
   log(`  ${l.id.padEnd(18)} ${sug.win ? `pobjeda: ${sug.win.map((g) => `${g.metric} ${g.op} ${g.value}`).join(' & ')}  ` : ''}★ ${sug.goals.map((g) => `${g.metric} ${g.op} ${g.value}`).join(' | ')}${twist ? `  (obrnuto: ${twist})` : ''}`);
@@ -1326,6 +1335,7 @@ const BOSS_RULES: Record<Campaign['game'], Record<string, unknown>> = {
   spinyamb: { boss: { requiredCombo: 'full_house' } },
   blocks: { boss: { riseSec: 25 } },
   blockfit: BLOCKFIT_BOSS,
+  ludo: LUDO_BOSS,
 };
 
 /** tema poglavlja (PLAN A12.3, kampanja kao izlog): poglavlje se igra u kupovnoj temi */
@@ -1406,14 +1416,14 @@ function withBoss(c: Campaign): Campaign {
 // ─────────────────────────── upis ───────────────────────────
 
 // verzija +5: +1 mješoviti ciljevi, +2 boss nivoi, +3 teme poglavlja (PLAN A12.3), +4 talas 1 tema, +5 talas 2 tema (A12.6)
-const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb, blocks, blockfit].map((c) => withGoals(withBoss({ ...c, version: c.version + 7 })));
+const campaigns = [peaks, mahjong, freecell, spider, kockice, spinyamb, blocks, blockfit, ludo].map((c) => withGoals(withBoss({ ...c, version: c.version + 7 })));
 for (const c of campaigns) {
   const p = CampaignSchema.safeParse(c);
   if (!p.success) throw new Error(`${c.id}: ${JSON.stringify(p.error.issues.slice(0, 5))}`);
 }
 // pravila svakog nivoa moraju proći šemu igre
-const schemas = { peaks: PeaksRulesSchema, mahjong: PeaksRulesSchema, freecell: FreeCellRulesSchema, spider: SpiderRulesSchema, kockice: KockiceRulesSchema, spinyamb: SpinYambRulesSchema, blocks: BlocksRulesSchema, blockfit: BlockFitRulesSchema } as const;
-const bases = { peaks: PEAKS_DEFAULT_RULES, mahjong: PEAKS_DEFAULT_RULES, freecell: FREECELL_DEFAULT_RULES, spider: SPIDER_DEFAULT_RULES, kockice: KOCKICE_DEFAULT_RULES, spinyamb: SPINYAMB_DEFAULT_RULES, blocks: BLOCKS_DEFAULT_RULES, blockfit: BLOCKFIT_DEFAULT_RULES } as const;
+const schemas = { peaks: PeaksRulesSchema, mahjong: PeaksRulesSchema, freecell: FreeCellRulesSchema, spider: SpiderRulesSchema, kockice: KockiceRulesSchema, spinyamb: SpinYambRulesSchema, blocks: BlocksRulesSchema, blockfit: BlockFitRulesSchema, ludo: LudoRulesSchema } as const;
+const bases = { peaks: PEAKS_DEFAULT_RULES, mahjong: PEAKS_DEFAULT_RULES, freecell: FREECELL_DEFAULT_RULES, spider: SPIDER_DEFAULT_RULES, kockice: KOCKICE_DEFAULT_RULES, spinyamb: SPINYAMB_DEFAULT_RULES, blocks: BLOCKS_DEFAULT_RULES, blockfit: BLOCKFIT_DEFAULT_RULES, ludo: LUDO_DEFAULT_RULES } as const;
 for (const c of campaigns)
   for (const l of c.chapters.flatMap((ch) => ch.levels))
     if (!(schemas[c.game] as { safeParse: (x: unknown) => { success: boolean } }).safeParse(mergeRules(bases[c.game], l.rules)).success) throw new Error(`${c.id}/${l.id}: pravila nisu ispravna`);

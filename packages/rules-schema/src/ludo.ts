@@ -18,12 +18,35 @@ import { m } from './meta';
 export const LUDO_POWERS = ['shield', 'reroll', 'exit', 'freeze'] as const;
 export type LudoPower = (typeof LUDO_POWERS)[number];
 
+/**
+ * Polja planinske staze (kampanja Planinska staza, PLAN A16.8 faza 6). Polje 0 (polazak) je uvijek kamp.
+ * - `camp`: sigurno polje (više figura, i tuđih, bez jedenja); pojedena figura se vraća na zadnji kamp ispod sebe;
+ * - `rockfall`: odron, figura sklizne 3 polja nazad;
+ * - `ice`: led, figura klizi naprijed dok ne stane na polje bez leda;
+ * - `bridge`: most koji izdrži `hold` prelazaka, pa je rupa (ko stane na nju ili stoji na mostu kad pukne, pada do kampa);
+ * - `lift`: žičara, figura koja stane tačno na nju odveze se na polje `to`;
+ * - `wind`: vjetar gurne figuru na sljedeće slobodno polje;
+ * - `crystal`: kristal, prva figura koja stane na njega ga uzme (cilj za zvjezdicu).
+ */
+export const LUDO_TRAIL_FIELDS = ['camp', 'rockfall', 'ice', 'bridge', 'lift', 'wind', 'crystal'] as const;
+export type LudoTrailKind = (typeof LUDO_TRAIL_FIELDS)[number];
+
+export const LudoTrailFieldSchema = z.object({
+  at: z.number().int().min(1).max(99).meta(m('Polje', 'Field', { helpBs: 'Broj polja na stazi (0 = polazak).', helpEn: 'Field number on the trail (0 = trailhead).' })),
+  kind: z.enum(LUDO_TRAIL_FIELDS).meta(m('Vrsta', 'Kind')),
+  /** žičara: polje na koje vozi (dalje od `at`) */
+  to: z.number().int().min(1).max(99).optional().meta(m('Žičara vozi do', 'Lift goes to', { helpBs: 'Samo za žičaru.', helpEn: 'Lift only.' })),
+  /** most: koliko prelazaka izdrži */
+  hold: z.number().int().min(1).max(12).optional().meta(m('Most izdrži prelazaka', 'Bridge holds crossings', { unit: 'count', helpBs: 'Samo za most.', helpEn: 'Bridge only.' })),
+});
+export type LudoTrailField = z.infer<typeof LudoTrailFieldSchema>;
+
 export const LudoRulesSchema = z.object({
   board: z.object({
-    shape: z.enum(['plus']).meta(
+    shape: z.enum(['plus', 'trail']).meta(
       m('Oblik table', 'Board shape', {
-        helpBs: 'Plus je klasičan krst od 40 polja. Ostali oblici dolaze kao dodaci.',
-        helpEn: 'Plus is the classic cross with 40 fields. Other shapes come later as add-ons.',
+        helpBs: 'Plus je klasičan krst od 40 polja. trail = planinska staza iz kampanje (svi kreću odozdo i utrkuju se do vrha).',
+        helpEn: 'Plus is the classic cross with 40 fields. trail = the campaign mountain trail (everyone starts at the bottom and races to the summit).',
         lockedInRanked: true,
       }),
     ),
@@ -150,6 +173,35 @@ export const LudoRulesSchema = z.object({
     .default({ enabled: false, fields: 4, pocket: 2, list: [...LUDO_POWERS] })
     .meta(m('Zabava', 'Fun')),
 
+  /**
+   * Planinska staza (kampanja, faza 6): važi samo uz `board.shape = 'trail'`. Staza ima `length` polja (0 = polazak,
+   * kamp), vrh je polje `length` i prima sve figure, ali samo tačnim brojem (ili se višak odbije nazad, `bounce`).
+   */
+  trail: z
+    .object({
+      length: z.number().int().min(12).max(99).meta(m('Dužina staze', 'Trail length', { unit: 'count', helpBs: 'Broj polja do vrha.', helpEn: 'Number of fields up to the summit.' })),
+      fields: z.array(LudoTrailFieldSchema).max(80).meta(m('Posebna polja', 'Special fields')),
+      bounce: z.boolean().meta(m('Višak se odbije od vrha', 'Overshoot bounces back', { helpBs: 'Uključeno: prevelik broj ide do vrha pa nazad. Isključeno: potez ne može.', helpEn: 'On: a roll that is too big goes to the summit and back. Off: the move is not possible.' })),
+      fog: z.number().int().min(0).max(20).meta(m('Magla', 'Fog', { unit: 'count', helpBs: 'Vide se samo polja do ovoliko ispred tvoje najdalje figure. 0 = bez magle.', helpEn: 'Only fields up to this far ahead of your leading piece are visible. 0 = no fog.' })),
+      avalanche: z
+        .object({
+          every: z.number().int().min(0).max(30).meta(m('Lavina svakih krugova', 'Avalanche every rounds', { unit: 'count', helpBs: '0 = bez lavine (boss).', helpEn: '0 = no avalanche (boss).' })),
+          zone: z.number().int().min(1).max(30).meta(m('Zona lavine (polja ispod vrha)', 'Avalanche zone (fields below the summit)', { unit: 'count' })),
+        })
+        .meta(m('Lavina', 'Avalanche')),
+    })
+    .default({ length: 40, fields: [], bounce: false, fog: 0, avalanche: { every: 0, zone: 6 } })
+    .meta(m('Planinska staza', 'Mountain trail')),
+
+  /** protivnici u kampanji (broj botova i težina); brza igra i soba ih biraju same */
+  opponents: z
+    .object({
+      count: z.number().int().min(1).max(3).meta(m('Broj botova', 'Number of bots', { unit: 'count' })),
+      level: z.enum(['easy', 'medium', 'hard']).meta(m('Težina botova', 'Bot difficulty')),
+    })
+    .default({ count: 1, level: 'medium' })
+    .meta(m('Protivnici u kampanji', 'Campaign opponents')),
+
   /** soba na poteze (faza 3): 2–4 mjesta; prazna mjesta mogu popuniti botovi (postavke sobe) */
   room: RoomRulesSchema,
 });
@@ -168,6 +220,8 @@ export const LUDO_DEFAULT_RULES: LudoRules = {
   turn: { timeSec: 15 },
   end: { mode: 'ranking' },
   powers: { enabled: false, fields: 4, pocket: 2, list: [...LUDO_POWERS] },
+  trail: { length: 40, fields: [], bounce: false, fog: 0, avalanche: { every: 0, zone: 6 } },
+  opponents: { count: 1, level: 'medium' },
   room: { ...DEFAULT_ROOM, maxPlayers: 4, reconnectGraceSec: 60 },
 };
 
@@ -204,4 +258,31 @@ export function ludoPoints(places: readonly number[], kinds: readonly LudoOppone
   let sum = 0;
   for (let i = 0; i < places.length; i++) if (i !== seat && (places[i] ?? 0) > mine) sum += LUDO_POINTS[kinds[i] ?? 'human'];
   return sum;
+}
+
+/**
+ * Kampanja Planinska staza (faza 6): osnova svakog nivoa (staza, bez sata poteza, prvi na vrhu pobjeđuje,
+ * polazak je kamp pa se start ne mora osloboditi). `patch` = izmjena nivoa (staza, figure, protivnici ...).
+ */
+export const LUDO_TRAIL_PATCH = {
+  board: { shape: 'trail' },
+  turn: { timeSec: 0 },
+  end: { mode: 'firstFinish' },
+  start: { mustClearStart: false },
+} as const;
+
+export function ludoTrailRules(patch: Partial<{ [K in keyof LudoRules]: Partial<LudoRules[K]> }> = {}): LudoRules {
+  const base: LudoRules = { ...LUDO_SOLO_RULES, board: { shape: 'trail' }, end: { mode: 'firstFinish' }, start: { ...LUDO_SOLO_RULES.start, mustClearStart: false } };
+  const out = { ...base } as Record<string, unknown>;
+  for (const [k, v] of Object.entries(patch)) out[k] = { ...(base as unknown as Record<string, object>)[k], ...(v as object) };
+  return out as LudoRules;
+}
+
+/**
+ * Bodovi nivoa kampanje (najbolji rezultat na mapi): pobjeda 500, svaka figura na vrhu 50, kristal 25,
+ * pojedena tuđa figura 10. Isto računa i aplikacija.
+ */
+export function ludoCampaignScore(r: { places: number[]; home: number[]; stats: { captures: number; crystals?: number }[] }): number {
+  const me = r.stats[0];
+  return (r.places[0] === 1 ? 500 : 0) + (r.home[0] ?? 0) * 50 + (me?.crystals ?? 0) * 25 + (me?.captures ?? 0) * 10;
 }

@@ -8,7 +8,8 @@
         "shape": {
           "type": "string",
           "enum": [
-            "plus"
+            "plus",
+            "trail"
           ],
           "title": "Board shape",
           "label": {
@@ -16,8 +17,8 @@
             "en": "Board shape"
           },
           "help": {
-            "bs": "Plus je klasičan krst od 40 polja. Ostali oblici dolaze kao dodaci.",
-            "en": "Plus is the classic cross with 40 fields. Other shapes come later as add-ons."
+            "bs": "Plus je klasičan krst od 40 polja. trail = planinska staza iz kampanje (svi kreću odozdo i utrkuju se do vrha).",
+            "en": "Plus is the classic cross with 40 fields. trail = the campaign mountain trail (everyone starts at the bottom and races to the summit)."
           },
           "lockedInRanked": true
         }
@@ -348,6 +349,235 @@
         "fields",
         "pocket",
         "list"
+      ]
+    },
+    "trail": {
+      "default": {
+        "length": 40,
+        "fields": [],
+        "bounce": false,
+        "fog": 0,
+        "avalanche": {
+          "every": 0,
+          "zone": 6
+        }
+      },
+      "title": "Mountain trail",
+      "label": {
+        "bs": "Planinska staza",
+        "en": "Mountain trail"
+      },
+      "type": "object",
+      "properties": {
+        "length": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 99,
+          "title": "Trail length",
+          "label": {
+            "bs": "Dužina staze",
+            "en": "Trail length"
+          },
+          "help": {
+            "bs": "Broj polja do vrha.",
+            "en": "Number of fields up to the summit."
+          },
+          "unit": "count"
+        },
+        "fields": {
+          "maxItems": 80,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 99,
+                "title": "Field",
+                "label": {
+                  "bs": "Polje",
+                  "en": "Field"
+                },
+                "help": {
+                  "bs": "Broj polja na stazi (0 = polazak).",
+                  "en": "Field number on the trail (0 = trailhead)."
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "camp",
+                  "rockfall",
+                  "ice",
+                  "bridge",
+                  "lift",
+                  "wind",
+                  "crystal"
+                ],
+                "title": "Kind",
+                "label": {
+                  "bs": "Vrsta",
+                  "en": "Kind"
+                }
+              },
+              "to": {
+                "title": "Lift goes to",
+                "label": {
+                  "bs": "Žičara vozi do",
+                  "en": "Lift goes to"
+                },
+                "help": {
+                  "bs": "Samo za žičaru.",
+                  "en": "Lift only."
+                },
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 99
+              },
+              "hold": {
+                "title": "Bridge holds crossings",
+                "label": {
+                  "bs": "Most izdrži prelazaka",
+                  "en": "Bridge holds crossings"
+                },
+                "help": {
+                  "bs": "Samo za most.",
+                  "en": "Bridge only."
+                },
+                "unit": "count",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              }
+            },
+            "required": [
+              "at",
+              "kind"
+            ]
+          },
+          "title": "Special fields",
+          "label": {
+            "bs": "Posebna polja",
+            "en": "Special fields"
+          }
+        },
+        "bounce": {
+          "type": "boolean",
+          "title": "Overshoot bounces back",
+          "label": {
+            "bs": "Višak se odbije od vrha",
+            "en": "Overshoot bounces back"
+          },
+          "help": {
+            "bs": "Uključeno: prevelik broj ide do vrha pa nazad. Isključeno: potez ne može.",
+            "en": "On: a roll that is too big goes to the summit and back. Off: the move is not possible."
+          }
+        },
+        "fog": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "title": "Fog",
+          "label": {
+            "bs": "Magla",
+            "en": "Fog"
+          },
+          "help": {
+            "bs": "Vide se samo polja do ovoliko ispred tvoje najdalje figure. 0 = bez magle.",
+            "en": "Only fields up to this far ahead of your leading piece are visible. 0 = no fog."
+          },
+          "unit": "count"
+        },
+        "avalanche": {
+          "type": "object",
+          "properties": {
+            "every": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30,
+              "title": "Avalanche every rounds",
+              "label": {
+                "bs": "Lavina svakih krugova",
+                "en": "Avalanche every rounds"
+              },
+              "help": {
+                "bs": "0 = bez lavine (boss).",
+                "en": "0 = no avalanche (boss)."
+              },
+              "unit": "count"
+            },
+            "zone": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "title": "Avalanche zone (fields below the summit)",
+              "label": {
+                "bs": "Zona lavine (polja ispod vrha)",
+                "en": "Avalanche zone (fields below the summit)"
+              },
+              "unit": "count"
+            }
+          },
+          "required": [
+            "every",
+            "zone"
+          ],
+          "title": "Avalanche",
+          "label": {
+            "bs": "Lavina",
+            "en": "Avalanche"
+          }
+        }
+      },
+      "required": [
+        "length",
+        "fields",
+        "bounce",
+        "fog",
+        "avalanche"
+      ]
+    },
+    "opponents": {
+      "default": {
+        "count": 1,
+        "level": "medium"
+      },
+      "title": "Campaign opponents",
+      "label": {
+        "bs": "Protivnici u kampanji",
+        "en": "Campaign opponents"
+      },
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "title": "Number of bots",
+          "label": {
+            "bs": "Broj botova",
+            "en": "Number of bots"
+          },
+          "unit": "count"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ],
+          "title": "Bot difficulty",
+          "label": {
+            "bs": "Težina botova",
+            "en": "Bot difficulty"
+          }
+        }
+      },
+      "required": [
+        "count",
+        "level"
       ]
     },
     "room": {

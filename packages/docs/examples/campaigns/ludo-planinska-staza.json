@@ -1,0 +1,6319 @@
+{
+  "id": "ludo-planinska-staza",
+  "game": "ludo",
+  "version": 8,
+  "name": {
+    "bs": "Planinska staza",
+    "en": "The Mountain Trail"
+  },
+  "guide": {
+    "id": "kremen",
+    "name": {
+      "bs": "Kremen",
+      "en": "Flint"
+    }
+  },
+  "chapters": [
+    {
+      "id": "brdo-iznad-sela",
+      "name": {
+        "bs": "Brdo iznad sela",
+        "en": "The Hill Above the Village"
+      },
+      "starsToUnlock": 0,
+      "intro": [
+        {
+          "text": {
+            "bs": "Zdravo, penjaču! Ja sam Kremen, planinski vodič. Ovdje nema krsta ni kućica: samo staza od kampa dole do vrha gore.",
+            "en": "Hello, climber! I’m Flint, a mountain guide. No cross and no homes here: just a trail from the camp below to the summit above."
+          },
+          "show": "ldTrail"
+        },
+        {
+          "text": {
+            "bs": "Svi kreću iz istog kampa. Ko prvi dovede sve svoje figure na vrh, pobjeđuje. Na vrh se ulazi samo tačnim brojem.",
+            "en": "Everyone starts from the same camp. Whoever brings all their pieces to the summit first wins. You can only step onto the summit with an exact roll."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pazi: ko stane na tuđu figuru, šalje je nazad. Polazni kamp je siguran, tamo stoje svi zajedno.",
+            "en": "Careful: stepping on someone else’s piece sends it back. The starting camp is safe, everyone stands there together."
+          },
+          "show": "ldCamp"
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Prvi vrh je tvoj! Sljedeće: šumski greben, gdje kamenje zna kliznuti pod nogama.",
+            "en": "The first summit is yours! Next: the forest ridge, where stones can slide under your feet."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "ld-brdo-1",
+          "version": 2,
+          "name": {
+            "bs": "Uspon 1",
+            "en": "Climb 1"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "oneOrSix"
+            },
+            "pieces": {
+              "count": 1
+            },
+            "trail": {
+              "length": 18,
+              "fields": [],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 11
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-brdo-2",
+          "version": 2,
+          "name": {
+            "bs": "Uspon 2",
+            "en": "Climb 2"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "oneOrSix"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 20,
+              "fields": [],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 23
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-brdo-3",
+          "version": 2,
+          "name": {
+            "bs": "Uspon 3",
+            "en": "Climb 3"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "oneOrSix"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 22,
+              "fields": [],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 25
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-brdo-4",
+          "version": 2,
+          "name": {
+            "bs": "Uspon 4",
+            "en": "Climb 4"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 22,
+              "fields": [],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 25
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Od sada iz kampa izlaziš samo sa šesticom. Kad nemaš nijednu figuru na stazi, bacaš do tri puta.",
+                "en": "From now on you leave the camp only with a six. With no piece on the trail, you roll up to three times."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ld-brdo-5",
+          "version": 2,
+          "name": {
+            "bs": "Uspon 5",
+            "en": "Climb 5"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 24,
+              "fields": [],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 27
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-brdo-6",
+          "version": 2,
+          "name": {
+            "bs": "Uspon 6",
+            "en": "Climb 6"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 24,
+              "fields": [
+                {
+                  "at": 9,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 27
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Vidiš ono što svjetluca? Kristal! Stani na njega i tvoj je. Kristali donose zvjezdice.",
+                "en": "See that sparkle? A crystal! Step on it and it’s yours. Crystals bring stars."
+              },
+              "show": "ldCrystal"
+            }
+          ]
+        },
+        {
+          "id": "ld-brdo-7",
+          "version": 2,
+          "name": {
+            "bs": "Uspon 7",
+            "en": "Climb 7"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 26,
+              "fields": [
+                {
+                  "at": 8,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 17,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 29
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "ld-brdo-8",
+          "version": 2,
+          "name": {
+            "bs": "Uspon 8",
+            "en": "Climb 8"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 26,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 14,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 21,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 29
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "ld-brdo-9",
+          "version": 2,
+          "name": {
+            "bs": "Uspon 9",
+            "en": "Climb 9"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 28,
+              "fields": [
+                {
+                  "at": 10,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 19,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 31
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "ld-brdo-10",
+          "version": 2,
+          "name": {
+            "bs": "Uspon 10",
+            "en": "Climb 10"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 30,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 15,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 24,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 34
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 150,
+        "xp": 80,
+        "hints": 2
+      }
+    },
+    {
+      "id": "sumski-greben",
+      "name": {
+        "bs": "Šumski greben",
+        "en": "The Forest Ridge"
+      },
+      "starsToUnlock": 13,
+      "intro": [
+        {
+          "text": {
+            "bs": "Šumski greben! Vidiš one kamenčiće? To je odron: ko stane na njega, sklizne tri polja nazad.",
+            "en": "The forest ridge! See those pebbles? That’s a rockfall: step on it and you slide three fields back."
+          },
+          "show": "ldRock"
+        },
+        {
+          "text": {
+            "bs": "Ako ti nazad stoji svoja figura, sklizneš još niže. Gledaj gdje staješ.",
+            "en": "If your own piece stands back there, you slide even lower. Watch where you step."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Greben je iza nas. Gore je hladnije: sljedeća je ledena padina.",
+            "en": "The ridge is behind us. It’s colder up there: next is the icy slope."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "ld-greben-1",
+          "version": 2,
+          "name": {
+            "bs": "Greben 1",
+            "en": "Ridge 1"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 30,
+              "fields": [
+                {
+                  "at": 9,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 19,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 31
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-greben-2",
+          "version": 2,
+          "name": {
+            "bs": "Greben 2",
+            "en": "Ridge 2"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 32,
+              "fields": [
+                {
+                  "at": 8,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 14,
+                  "kind": "camp"
+                },
+                {
+                  "at": 22,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 37
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Šator na stazi je kamp. Na kampu te niko ne može pojesti, a kad te pojedu, vraćaš se na najbliži kamp ispod.",
+                "en": "A tent on the trail is a camp. Nobody can capture you on a camp, and when you’re captured you go back to the nearest camp below."
+              },
+              "show": "ldCamp"
+            }
+          ]
+        },
+        {
+          "id": "ld-greben-3",
+          "version": 2,
+          "name": {
+            "bs": "Greben 3",
+            "en": "Ridge 3"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 32,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "camp"
+                },
+                {
+                  "at": 9,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 14,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 21,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 26,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 33
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-greben-4",
+          "version": 2,
+          "name": {
+            "bs": "Greben 4",
+            "en": "Ridge 4"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 34,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 11,
+                  "kind": "camp"
+                },
+                {
+                  "at": 15,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 21,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 26,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 33
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-greben-5",
+          "version": 2,
+          "name": {
+            "bs": "Greben 5",
+            "en": "Ridge 5"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 34,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 8,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 14,
+                  "kind": "camp"
+                },
+                {
+                  "at": 17,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 23,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 28,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 35
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "ld-greben-6",
+          "version": 2,
+          "name": {
+            "bs": "Greben 6",
+            "en": "Ridge 6"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 36,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "camp"
+                },
+                {
+                  "at": 9,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 14,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 18,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 23,
+                  "kind": "camp"
+                },
+                {
+                  "at": 30,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 35
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-greben-7",
+          "version": 2,
+          "name": {
+            "bs": "Greben 7",
+            "en": "Ridge 7"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 36,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 11,
+                  "kind": "camp"
+                },
+                {
+                  "at": 14,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 19,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 25,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 29,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 40
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-greben-8",
+          "version": 2,
+          "name": {
+            "bs": "Greben 8",
+            "en": "Ridge 8"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 38,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 8,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 14,
+                  "kind": "camp"
+                },
+                {
+                  "at": 18,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 22,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 26,
+                  "kind": "camp"
+                },
+                {
+                  "at": 33,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 37
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-greben-9",
+          "version": 2,
+          "name": {
+            "bs": "Greben 9",
+            "en": "Ridge 9"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 38,
+              "fields": [
+                {
+                  "at": 4,
+                  "kind": "camp"
+                },
+                {
+                  "at": 9,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 13,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 18,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 24,
+                  "kind": "camp"
+                },
+                {
+                  "at": 27,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 33,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 38
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "ld-greben-10",
+          "version": 3,
+          "name": {
+            "bs": "Greben 10",
+            "en": "Ridge 10"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 40,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 10,
+                  "kind": "camp"
+                },
+                {
+                  "at": 14,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 19,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 25,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 30,
+                  "kind": "camp"
+                },
+                {
+                  "at": 34,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 5,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 47
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Svakih 5 krugova lavina vrati sve figure sa zadnjih 6 polja ispod vrha do kampa ispod. Na kampu si siguran.",
+                "en": "Boss level! Avalanche: Every 5 rounds an avalanche sweeps every piece on the last 6 fields below the summit down to the camp below. A camp keeps you safe."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "xp": 100,
+        "hints": 2
+      }
+    },
+    {
+      "id": "ledena-padina",
+      "name": {
+        "bs": "Ledena padina",
+        "en": "The Icy Slope"
+      },
+      "starsToUnlock": 27,
+      "intro": [
+        {
+          "text": {
+            "bs": "Ledena padina! Stani na led i kliziš naprijed sve dok led ne prestane.",
+            "en": "The icy slope! Step on ice and you slide forward until the ice ends."
+          },
+          "show": "ldIce"
+        },
+        {
+          "text": {
+            "bs": "Led pomaže, ali ako na kraju klizanja stoji protivnik, pojedeš ga. A ako stoji tvoja figura, taj potez ne možeš igrati.",
+            "en": "Ice helps, and if an opponent waits where you stop, you capture it. If your own piece is there, you can’t make that move."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Kakvo klizanje! Dalje vodi stari kameni most preko klanca.",
+            "en": "What a slide! Next, an old stone bridge across the gorge."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "ld-padina-1",
+          "version": 2,
+          "name": {
+            "bs": "Padina 1",
+            "en": "Slope 1"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 34,
+              "fields": [
+                {
+                  "at": 10,
+                  "kind": "ice"
+                },
+                {
+                  "at": 11,
+                  "kind": "ice"
+                },
+                {
+                  "at": 22,
+                  "kind": "ice"
+                },
+                {
+                  "at": 23,
+                  "kind": "ice"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 41
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-padina-2",
+          "version": 2,
+          "name": {
+            "bs": "Padina 2",
+            "en": "Slope 2"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 36,
+              "fields": [
+                {
+                  "at": 9,
+                  "kind": "ice"
+                },
+                {
+                  "at": 10,
+                  "kind": "ice"
+                },
+                {
+                  "at": 11,
+                  "kind": "ice"
+                },
+                {
+                  "at": 18,
+                  "kind": "camp"
+                },
+                {
+                  "at": 27,
+                  "kind": "ice"
+                },
+                {
+                  "at": 28,
+                  "kind": "ice"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 31
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-padina-3",
+          "version": 2,
+          "name": {
+            "bs": "Padina 3",
+            "en": "Slope 3"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 36,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "ice"
+                },
+                {
+                  "at": 8,
+                  "kind": "ice"
+                },
+                {
+                  "at": 15,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 19,
+                  "kind": "ice"
+                },
+                {
+                  "at": 20,
+                  "kind": "ice"
+                },
+                {
+                  "at": 21,
+                  "kind": "ice"
+                },
+                {
+                  "at": 27,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 34
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-padina-4",
+          "version": 2,
+          "name": {
+            "bs": "Padina 4",
+            "en": "Slope 4"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 38,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "ice"
+                },
+                {
+                  "at": 8,
+                  "kind": "ice"
+                },
+                {
+                  "at": 9,
+                  "kind": "ice"
+                },
+                {
+                  "at": 11,
+                  "kind": "camp"
+                },
+                {
+                  "at": 17,
+                  "kind": "ice"
+                },
+                {
+                  "at": 18,
+                  "kind": "ice"
+                },
+                {
+                  "at": 25,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 29,
+                  "kind": "ice"
+                },
+                {
+                  "at": 30,
+                  "kind": "ice"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 48
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-padina-5",
+          "version": 2,
+          "name": {
+            "bs": "Padina 5",
+            "en": "Slope 5"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 38,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "ice"
+                },
+                {
+                  "at": 8,
+                  "kind": "ice"
+                },
+                {
+                  "at": 12,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 17,
+                  "kind": "ice"
+                },
+                {
+                  "at": 18,
+                  "kind": "ice"
+                },
+                {
+                  "at": 19,
+                  "kind": "ice"
+                },
+                {
+                  "at": 25,
+                  "kind": "camp"
+                },
+                {
+                  "at": 30,
+                  "kind": "ice"
+                },
+                {
+                  "at": 31,
+                  "kind": "ice"
+                },
+                {
+                  "at": 32,
+                  "kind": "ice"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 57
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-padina-6",
+          "version": 2,
+          "name": {
+            "bs": "Padina 6",
+            "en": "Slope 6"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 40,
+              "fields": [
+                {
+                  "at": 4,
+                  "kind": "camp"
+                },
+                {
+                  "at": 10,
+                  "kind": "ice"
+                },
+                {
+                  "at": 11,
+                  "kind": "ice"
+                },
+                {
+                  "at": 14,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 18,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 25,
+                  "kind": "ice"
+                },
+                {
+                  "at": 26,
+                  "kind": "ice"
+                },
+                {
+                  "at": 27,
+                  "kind": "ice"
+                },
+                {
+                  "at": 29,
+                  "kind": "camp"
+                },
+                {
+                  "at": 33,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 50
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što si naučio, na jednoj stazi. Prije bacanja pogledaj šta te čeka.",
+                "en": "Now everything you’ve learned, on one trail. Look at what’s ahead before you roll."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ld-padina-7",
+          "version": 2,
+          "name": {
+            "bs": "Padina 7",
+            "en": "Slope 7"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 40,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 12,
+                  "kind": "ice"
+                },
+                {
+                  "at": 13,
+                  "kind": "ice"
+                },
+                {
+                  "at": 14,
+                  "kind": "ice"
+                },
+                {
+                  "at": 16,
+                  "kind": "camp"
+                },
+                {
+                  "at": 21,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 26,
+                  "kind": "ice"
+                },
+                {
+                  "at": 27,
+                  "kind": "ice"
+                },
+                {
+                  "at": 33,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 58
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-padina-8",
+          "version": 2,
+          "name": {
+            "bs": "Padina 8",
+            "en": "Slope 8"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 42,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "ice"
+                },
+                {
+                  "at": 6,
+                  "kind": "ice"
+                },
+                {
+                  "at": 9,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 15,
+                  "kind": "camp"
+                },
+                {
+                  "at": 19,
+                  "kind": "ice"
+                },
+                {
+                  "at": 20,
+                  "kind": "ice"
+                },
+                {
+                  "at": 21,
+                  "kind": "ice"
+                },
+                {
+                  "at": 25,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 30,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 34,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 56
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-padina-9",
+          "version": 2,
+          "name": {
+            "bs": "Padina 9",
+            "en": "Slope 9"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 42,
+              "fields": [
+                {
+                  "at": 4,
+                  "kind": "camp"
+                },
+                {
+                  "at": 8,
+                  "kind": "ice"
+                },
+                {
+                  "at": 9,
+                  "kind": "ice"
+                },
+                {
+                  "at": 10,
+                  "kind": "ice"
+                },
+                {
+                  "at": 14,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 19,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 23,
+                  "kind": "ice"
+                },
+                {
+                  "at": 24,
+                  "kind": "ice"
+                },
+                {
+                  "at": 26,
+                  "kind": "camp"
+                },
+                {
+                  "at": 32,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 37,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 60
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "ld-padina-10",
+          "version": 3,
+          "name": {
+            "bs": "Padina 10",
+            "en": "Slope 10"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 44,
+              "fields": [
+                {
+                  "at": 4,
+                  "kind": "ice"
+                },
+                {
+                  "at": 5,
+                  "kind": "ice"
+                },
+                {
+                  "at": 9,
+                  "kind": "camp"
+                },
+                {
+                  "at": 14,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 19,
+                  "kind": "ice"
+                },
+                {
+                  "at": 20,
+                  "kind": "ice"
+                },
+                {
+                  "at": 21,
+                  "kind": "ice"
+                },
+                {
+                  "at": 22,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 29,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 34,
+                  "kind": "camp"
+                },
+                {
+                  "at": 37,
+                  "kind": "ice"
+                },
+                {
+                  "at": 38,
+                  "kind": "ice"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 5,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 70
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Svakih 5 krugova lavina vrati sve figure sa zadnjih 6 polja ispod vrha do kampa ispod. Na kampu si siguran.",
+                "en": "Boss level! Avalanche: Every 5 rounds an avalanche sweeps every piece on the last 6 fields below the summit down to the camp below. A camp keeps you safe."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 220,
+        "xp": 110,
+        "hints": 2
+      }
+    },
+    {
+      "id": "kameni-most",
+      "name": {
+        "bs": "Kameni most",
+        "en": "The Stone Bridge"
+      },
+      "starsToUnlock": 40,
+      "intro": [
+        {
+          "text": {
+            "bs": "Kameni most je star. Svaki prelazak ga troši: kad izdrži svoje, sruši se i ostane rupa.",
+            "en": "The stone bridge is old. Every crossing wears it down: when it has held its share, it collapses and leaves a hole."
+          },
+          "show": "ldBridge"
+        },
+        {
+          "text": {
+            "bs": "Ko stoji na mostu kad se sruši, ili poslije stane u rupu, pada nazad na kamp ispod. Preko rupe se može preskočiti.",
+            "en": "Whoever stands on the bridge when it falls, or steps into the hole later, drops back to the camp below. You can still jump over the hole."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Prešli smo prije nego se srušio! Gore nas čeka žičara.",
+            "en": "We crossed before it fell! Up ahead, a cable car is waiting."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "ld-most-1",
+          "version": 2,
+          "name": {
+            "bs": "Most 1",
+            "en": "Bridge 1"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 2
+            },
+            "trail": {
+              "length": 36,
+              "fields": [
+                {
+                  "at": 10,
+                  "kind": "camp"
+                },
+                {
+                  "at": 23,
+                  "kind": "bridge",
+                  "hold": 4
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 42
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-most-2",
+          "version": 2,
+          "name": {
+            "bs": "Most 2",
+            "en": "Bridge 2"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 38,
+              "fields": [
+                {
+                  "at": 10,
+                  "kind": "camp"
+                },
+                {
+                  "at": 17,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 27,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 49
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-most-3",
+          "version": 2,
+          "name": {
+            "bs": "Most 3",
+            "en": "Bridge 3"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 38,
+              "fields": [
+                {
+                  "at": 10,
+                  "kind": "bridge",
+                  "hold": 4
+                },
+                {
+                  "at": 17,
+                  "kind": "camp"
+                },
+                {
+                  "at": 27,
+                  "kind": "bridge",
+                  "hold": 3
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 51
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-most-4",
+          "version": 2,
+          "name": {
+            "bs": "Most 4",
+            "en": "Bridge 4"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 40,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "camp"
+                },
+                {
+                  "at": 14,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 20,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 25,
+                  "kind": "camp"
+                },
+                {
+                  "at": 33,
+                  "kind": "bridge",
+                  "hold": 2
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 56
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-most-5",
+          "version": 2,
+          "name": {
+            "bs": "Most 5",
+            "en": "Bridge 5"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 40,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "bridge",
+                  "hold": 4
+                },
+                {
+                  "at": 14,
+                  "kind": "camp"
+                },
+                {
+                  "at": 20,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 24,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 31,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 53
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-most-6",
+          "version": 2,
+          "name": {
+            "bs": "Most 6",
+            "en": "Bridge 6"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 42,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "camp"
+                },
+                {
+                  "at": 9,
+                  "kind": "ice"
+                },
+                {
+                  "at": 10,
+                  "kind": "ice"
+                },
+                {
+                  "at": 15,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 19,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 26,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 29,
+                  "kind": "camp"
+                },
+                {
+                  "at": 34,
+                  "kind": "bridge",
+                  "hold": 3
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 52
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što si naučio, na jednoj stazi. Prije bacanja pogledaj šta te čeka.",
+                "en": "Now everything you’ve learned, on one trail. Look at what’s ahead before you roll."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ld-most-7",
+          "version": 2,
+          "name": {
+            "bs": "Most 7",
+            "en": "Bridge 7"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 42,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 10,
+                  "kind": "camp"
+                },
+                {
+                  "at": 18,
+                  "kind": "bridge",
+                  "hold": 4
+                },
+                {
+                  "at": 24,
+                  "kind": "ice"
+                },
+                {
+                  "at": 25,
+                  "kind": "ice"
+                },
+                {
+                  "at": 26,
+                  "kind": "ice"
+                },
+                {
+                  "at": 28,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 34,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 64
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-most-8",
+          "version": 2,
+          "name": {
+            "bs": "Most 8",
+            "en": "Bridge 8"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 44,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "camp"
+                },
+                {
+                  "at": 11,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 17,
+                  "kind": "ice"
+                },
+                {
+                  "at": 18,
+                  "kind": "ice"
+                },
+                {
+                  "at": 20,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 26,
+                  "kind": "camp"
+                },
+                {
+                  "at": 31,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 38,
+                  "kind": "bridge",
+                  "hold": 2
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 60
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-most-9",
+          "version": 2,
+          "name": {
+            "bs": "Most 9",
+            "en": "Bridge 9"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 44,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "ice"
+                },
+                {
+                  "at": 7,
+                  "kind": "ice"
+                },
+                {
+                  "at": 10,
+                  "kind": "camp"
+                },
+                {
+                  "at": 16,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 22,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 26,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 31,
+                  "kind": "camp"
+                },
+                {
+                  "at": 38,
+                  "kind": "ice"
+                },
+                {
+                  "at": 39,
+                  "kind": "ice"
+                },
+                {
+                  "at": 40,
+                  "kind": "ice"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 59
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-most-10",
+          "version": 3,
+          "name": {
+            "bs": "Most 10",
+            "en": "Bridge 10"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 46,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "camp"
+                },
+                {
+                  "at": 11,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 14,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 20,
+                  "kind": "ice"
+                },
+                {
+                  "at": 21,
+                  "kind": "ice"
+                },
+                {
+                  "at": 24,
+                  "kind": "camp"
+                },
+                {
+                  "at": 29,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 35,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 38,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 5,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 104
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Svakih 5 krugova lavina vrati sve figure sa zadnjih 6 polja ispod vrha do kampa ispod. Na kampu si siguran.",
+                "en": "Boss level! Avalanche: Every 5 rounds an avalanche sweeps every piece on the last 6 fields below the summit down to the camp below. A camp keeps you safe."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 240,
+        "xp": 120,
+        "hints": 2
+      }
+    },
+    {
+      "id": "zicara",
+      "name": {
+        "bs": "Žičara",
+        "en": "The Cable Car"
+      },
+      "starsToUnlock": 54,
+      "intro": [
+        {
+          "text": {
+            "bs": "Žičara! Stani tačno na stanicu i kabina te odveze daleko naprijed.",
+            "en": "A cable car! Land exactly on the station and the cabin carries you far ahead."
+          },
+          "show": "ldLift"
+        },
+        {
+          "text": {
+            "bs": "Ako na gornjoj stanici stoji protivnik, pojedeš ga. Ako tvoja figura, kabina čeka.",
+            "en": "If an opponent waits at the top station, you capture it. If it’s your own piece, the cabin waits."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Kakav pogled! Dalje su sedla gdje vjetar puše i magla pada.",
+            "en": "What a view! Next come the saddles, where the wind blows and the fog rolls in."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "ld-zicara-1",
+          "version": 2,
+          "name": {
+            "bs": "Žičara 1",
+            "en": "Cable car 1"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 40,
+              "fields": [
+                {
+                  "at": 14,
+                  "kind": "lift",
+                  "to": 21
+                },
+                {
+                  "at": 26,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 51
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-zicara-2",
+          "version": 2,
+          "name": {
+            "bs": "Žičara 2",
+            "en": "Cable car 2"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 42,
+              "fields": [
+                {
+                  "at": 8,
+                  "kind": "camp"
+                },
+                {
+                  "at": 16,
+                  "kind": "lift",
+                  "to": 21
+                },
+                {
+                  "at": 24,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 33,
+                  "kind": "lift",
+                  "to": 39
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 51
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-zicara-3",
+          "version": 2,
+          "name": {
+            "bs": "Žičara 3",
+            "en": "Cable car 3"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 42,
+              "fields": [
+                {
+                  "at": 9,
+                  "kind": "lift",
+                  "to": 15
+                },
+                {
+                  "at": 17,
+                  "kind": "camp"
+                },
+                {
+                  "at": 24,
+                  "kind": "lift",
+                  "to": 32
+                },
+                {
+                  "at": 33,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 56
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-zicara-4",
+          "version": 2,
+          "name": {
+            "bs": "Žičara 4",
+            "en": "Cable car 4"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 44,
+              "fields": [
+                {
+                  "at": 8,
+                  "kind": "camp"
+                },
+                {
+                  "at": 15,
+                  "kind": "lift",
+                  "to": 20
+                },
+                {
+                  "at": 21,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 27,
+                  "kind": "lift",
+                  "to": 33
+                },
+                {
+                  "at": 34,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 51
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-zicara-5",
+          "version": 2,
+          "name": {
+            "bs": "Žičara 5",
+            "en": "Cable car 5"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 44,
+              "fields": [
+                {
+                  "at": 8,
+                  "kind": "lift",
+                  "to": 15
+                },
+                {
+                  "at": 16,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 20,
+                  "kind": "camp"
+                },
+                {
+                  "at": 28,
+                  "kind": "lift",
+                  "to": 33
+                },
+                {
+                  "at": 34,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 59
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "ld-zicara-6",
+          "version": 2,
+          "name": {
+            "bs": "Žičara 6",
+            "en": "Cable car 6"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 46,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "camp"
+                },
+                {
+                  "at": 11,
+                  "kind": "lift",
+                  "to": 19
+                },
+                {
+                  "at": 16,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 23,
+                  "kind": "ice"
+                },
+                {
+                  "at": 24,
+                  "kind": "ice"
+                },
+                {
+                  "at": 28,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 33,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 39,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 59
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što si naučio, na jednoj stazi. Prije bacanja pogledaj šta te čeka.",
+                "en": "Now everything you’ve learned, on one trail. Look at what’s ahead before you roll."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ld-zicara-7",
+          "version": 2,
+          "name": {
+            "bs": "Žičara 7",
+            "en": "Cable car 7"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 46,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "lift",
+                  "to": 12
+                },
+                {
+                  "at": 13,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 18,
+                  "kind": "camp"
+                },
+                {
+                  "at": 26,
+                  "kind": "ice"
+                },
+                {
+                  "at": 27,
+                  "kind": "ice"
+                },
+                {
+                  "at": 28,
+                  "kind": "ice"
+                },
+                {
+                  "at": 31,
+                  "kind": "lift",
+                  "to": 38
+                },
+                {
+                  "at": 37,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 54
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-zicara-8",
+          "version": 2,
+          "name": {
+            "bs": "Žičara 8",
+            "en": "Cable car 8"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 48,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "camp"
+                },
+                {
+                  "at": 13,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 17,
+                  "kind": "lift",
+                  "to": 22
+                },
+                {
+                  "at": 24,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 29,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 35,
+                  "kind": "camp"
+                },
+                {
+                  "at": 41,
+                  "kind": "ice"
+                },
+                {
+                  "at": 42,
+                  "kind": "ice"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 63
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-zicara-9",
+          "version": 2,
+          "name": {
+            "bs": "Žičara 9",
+            "en": "Cable car 9"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 48,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "lift",
+                  "to": 15
+                },
+                {
+                  "at": 13,
+                  "kind": "camp"
+                },
+                {
+                  "at": 17,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 22,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 30,
+                  "kind": "ice"
+                },
+                {
+                  "at": 31,
+                  "kind": "ice"
+                },
+                {
+                  "at": 35,
+                  "kind": "lift",
+                  "to": 40
+                },
+                {
+                  "at": 41,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 58
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-zicara-10",
+          "version": 3,
+          "name": {
+            "bs": "Žičara 10",
+            "en": "Cable car 10"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 50,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "camp"
+                },
+                {
+                  "at": 10,
+                  "kind": "lift",
+                  "to": 18
+                },
+                {
+                  "at": 15,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 21,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 27,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 31,
+                  "kind": "ice"
+                },
+                {
+                  "at": 32,
+                  "kind": "ice"
+                },
+                {
+                  "at": 33,
+                  "kind": "ice"
+                },
+                {
+                  "at": 36,
+                  "kind": "camp"
+                },
+                {
+                  "at": 43,
+                  "kind": "lift",
+                  "to": 47
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 5,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 72
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Svakih 5 krugova lavina vrati sve figure sa zadnjih 6 polja ispod vrha do kampa ispod. Na kampu si siguran.",
+                "en": "Boss level! Avalanche: Every 5 rounds an avalanche sweeps every piece on the last 6 fields below the summit down to the camp below. A camp keeps you safe."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 260,
+        "xp": 130,
+        "hints": 2
+      }
+    },
+    {
+      "id": "vjetrovita-sedla",
+      "name": {
+        "bs": "Vjetrovita sedla",
+        "en": "The Windy Saddles"
+      },
+      "starsToUnlock": 67,
+      "intro": [
+        {
+          "text": {
+            "bs": "Vjetrovita sedla! Stani na vjetar i gurne te naprijed, na prvo polje gdje nema nijedne figure.",
+            "en": "The windy saddles! Step on the wind and it pushes you forward to the first field with no piece on it."
+          },
+          "show": "ldWind"
+        },
+        {
+          "text": {
+            "bs": "Vjetar nikoga ne jede: preleti preko svih i spusti te na prazno.",
+            "en": "The wind captures no one: it carries you over everyone and sets you down on an empty field."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Još samo vrh. Tamo gore se igra do kraja: tri penjača, sve figure.",
+            "en": "Only the summit is left. Up there it goes to the end: three climbers, every piece."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "ld-sedla-1",
+          "version": 2,
+          "name": {
+            "bs": "Sedlo 1",
+            "en": "Saddle 1"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 44,
+              "fields": [
+                {
+                  "at": 10,
+                  "kind": "wind"
+                },
+                {
+                  "at": 21,
+                  "kind": "camp"
+                },
+                {
+                  "at": 31,
+                  "kind": "wind"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 63
+            },
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "id": "ld-sedla-2",
+          "version": 2,
+          "name": {
+            "bs": "Sedlo 2",
+            "en": "Saddle 2"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 46,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "camp"
+                },
+                {
+                  "at": 14,
+                  "kind": "wind"
+                },
+                {
+                  "at": 22,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 30,
+                  "kind": "wind"
+                },
+                {
+                  "at": 38,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 54
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-sedla-3",
+          "version": 2,
+          "name": {
+            "bs": "Sedlo 3",
+            "en": "Saddle 3"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 3
+            },
+            "trail": {
+              "length": 46,
+              "fields": [
+                {
+                  "at": 9,
+                  "kind": "wind"
+                },
+                {
+                  "at": 18,
+                  "kind": "camp"
+                },
+                {
+                  "at": 26,
+                  "kind": "wind"
+                },
+                {
+                  "at": 36,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": false,
+              "fog": 6,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 66
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Pala je magla. Polja dalje od nekoliko koraka se ne vide dok ne priđeš.",
+                "en": "The fog is down. Fields more than a few steps ahead stay hidden until you get closer."
+              },
+              "show": "ldFog"
+            }
+          ]
+        },
+        {
+          "id": "ld-sedla-4",
+          "version": 2,
+          "name": {
+            "bs": "Sedlo 4",
+            "en": "Saddle 4"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 48,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "camp"
+                },
+                {
+                  "at": 13,
+                  "kind": "wind"
+                },
+                {
+                  "at": 19,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 25,
+                  "kind": "wind"
+                },
+                {
+                  "at": 33,
+                  "kind": "camp"
+                },
+                {
+                  "at": 39,
+                  "kind": "wind"
+                }
+              ],
+              "bounce": false,
+              "fog": 6,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 85
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-sedla-5",
+          "version": 2,
+          "name": {
+            "bs": "Sedlo 5",
+            "en": "Saddle 5"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 48,
+              "fields": [
+                {
+                  "at": 8,
+                  "kind": "wind"
+                },
+                {
+                  "at": 13,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 20,
+                  "kind": "camp"
+                },
+                {
+                  "at": 25,
+                  "kind": "wind"
+                },
+                {
+                  "at": 34,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 39,
+                  "kind": "wind"
+                }
+              ],
+              "bounce": false,
+              "fog": 5,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 83
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "ld-sedla-6",
+          "version": 2,
+          "name": {
+            "bs": "Sedlo 6",
+            "en": "Saddle 6"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 50,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "camp"
+                },
+                {
+                  "at": 11,
+                  "kind": "wind"
+                },
+                {
+                  "at": 18,
+                  "kind": "lift",
+                  "to": 26
+                },
+                {
+                  "at": 23,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 31,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 37,
+                  "kind": "ice"
+                },
+                {
+                  "at": 38,
+                  "kind": "ice"
+                },
+                {
+                  "at": 41,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 81
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Sad sve što si naučio, na jednoj stazi. Prije bacanja pogledaj šta te čeka.",
+                "en": "Now everything you’ve learned, on one trail. Look at what’s ahead before you roll."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ld-sedla-7",
+          "version": 2,
+          "name": {
+            "bs": "Sedlo 7",
+            "en": "Saddle 7"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 50,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "wind"
+                },
+                {
+                  "at": 13,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 20,
+                  "kind": "camp"
+                },
+                {
+                  "at": 26,
+                  "kind": "lift",
+                  "to": 32
+                },
+                {
+                  "at": 33,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 40,
+                  "kind": "wind"
+                }
+              ],
+              "bounce": false,
+              "fog": 6,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 1,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 76
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-sedla-8",
+          "version": 2,
+          "name": {
+            "bs": "Sedlo 8",
+            "en": "Saddle 8"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 52,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "camp"
+                },
+                {
+                  "at": 14,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 20,
+                  "kind": "wind"
+                },
+                {
+                  "at": 24,
+                  "kind": "ice"
+                },
+                {
+                  "at": 25,
+                  "kind": "ice"
+                },
+                {
+                  "at": 26,
+                  "kind": "ice"
+                },
+                {
+                  "at": 31,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 39,
+                  "kind": "camp"
+                },
+                {
+                  "at": 45,
+                  "kind": "lift",
+                  "to": 49
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 86
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-sedla-9",
+          "version": 2,
+          "name": {
+            "bs": "Sedlo 9",
+            "en": "Saddle 9"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 52,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "wind"
+                },
+                {
+                  "at": 12,
+                  "kind": "camp"
+                },
+                {
+                  "at": 19,
+                  "kind": "lift",
+                  "to": 27
+                },
+                {
+                  "at": 25,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 30,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 39,
+                  "kind": "wind"
+                },
+                {
+                  "at": 43,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": false,
+              "fog": 6,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 9
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 88
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-sedla-10",
+          "version": 3,
+          "name": {
+            "bs": "Sedlo 10",
+            "en": "Saddle 10"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 54,
+              "fields": [
+                {
+                  "at": 4,
+                  "kind": "camp"
+                },
+                {
+                  "at": 10,
+                  "kind": "wind"
+                },
+                {
+                  "at": 15,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 22,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 26,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 30,
+                  "kind": "lift",
+                  "to": 36
+                },
+                {
+                  "at": 37,
+                  "kind": "ice"
+                },
+                {
+                  "at": 38,
+                  "kind": "ice"
+                },
+                {
+                  "at": 42,
+                  "kind": "camp"
+                },
+                {
+                  "at": 47,
+                  "kind": "wind"
+                }
+              ],
+              "bounce": false,
+              "fog": 5,
+              "avalanche": {
+                "every": 5,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 109
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Svakih 5 krugova lavina vrati sve figure sa zadnjih 6 polja ispod vrha do kampa ispod. Na kampu si siguran.",
+                "en": "Boss level! Avalanche: Every 5 rounds an avalanche sweeps every piece on the last 6 fields below the summit down to the camp below. A camp keeps you safe."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 280,
+        "xp": 140,
+        "hints": 3
+      }
+    },
+    {
+      "id": "vrh-nad-oblacima",
+      "name": {
+        "bs": "Vrh nad oblacima",
+        "en": "The Summit Above the Clouds"
+      },
+      "starsToUnlock": 81,
+      "intro": [
+        {
+          "text": {
+            "bs": "Vrh nad oblacima! Ovdje je sve: odroni, led, mostovi, žičare, vjetar i magla.",
+            "en": "The summit above the clouds! Everything is here: rockfalls, ice, bridges, cable cars, wind and fog."
+          },
+          "show": "ldTrail"
+        },
+        {
+          "text": {
+            "bs": "Tri penjača, po četiri figure. Ko prvi dovede sve na vrh, osvojio je planinu.",
+            "en": "Three climbers, four pieces each. Whoever brings them all to the summit first has conquered the mountain."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Osvojio si planinu! Ja, Kremen, skidam kapu. Vidimo se na sljedećoj stazi.",
+            "en": "You conquered the mountain! I, Flint, tip my hat. See you on the next trail."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "ld-vrh-1",
+          "version": 2,
+          "name": {
+            "bs": "Vrh 1",
+            "en": "Summit 1"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 52,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "camp"
+                },
+                {
+                  "at": 12,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 17,
+                  "kind": "ice"
+                },
+                {
+                  "at": 18,
+                  "kind": "ice"
+                },
+                {
+                  "at": 22,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 28,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 32,
+                  "kind": "camp"
+                },
+                {
+                  "at": 40,
+                  "kind": "lift",
+                  "to": 46
+                },
+                {
+                  "at": 45,
+                  "kind": "wind"
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 9
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 92
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-vrh-2",
+          "version": 2,
+          "name": {
+            "bs": "Vrh 2",
+            "en": "Summit 2"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 54,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "camp"
+                },
+                {
+                  "at": 13,
+                  "kind": "wind"
+                },
+                {
+                  "at": 18,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 23,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 28,
+                  "kind": "lift",
+                  "to": 36
+                },
+                {
+                  "at": 34,
+                  "kind": "camp"
+                },
+                {
+                  "at": 40,
+                  "kind": "ice"
+                },
+                {
+                  "at": 41,
+                  "kind": "ice"
+                },
+                {
+                  "at": 42,
+                  "kind": "ice"
+                },
+                {
+                  "at": 45,
+                  "kind": "bridge",
+                  "hold": 3
+                }
+              ],
+              "bounce": false,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 85
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-vrh-3",
+          "version": 2,
+          "name": {
+            "bs": "Vrh 3",
+            "en": "Summit 3"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 54,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 11,
+                  "kind": "camp"
+                },
+                {
+                  "at": 17,
+                  "kind": "lift",
+                  "to": 22
+                },
+                {
+                  "at": 23,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 29,
+                  "kind": "wind"
+                },
+                {
+                  "at": 34,
+                  "kind": "ice"
+                },
+                {
+                  "at": 35,
+                  "kind": "ice"
+                },
+                {
+                  "at": 40,
+                  "kind": "camp"
+                },
+                {
+                  "at": 46,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": true,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 11
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 113
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Ovdje na vrh ne smiješ preletjeti: ko baci previše, odbije se od vrha i vrati nazad za višak.",
+                "en": "Here you can’t overshoot the summit: roll too much and you bounce off it and back down by the extra."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ld-vrh-4",
+          "version": 2,
+          "name": {
+            "bs": "Vrh 4",
+            "en": "Summit 4"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 56,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "camp"
+                },
+                {
+                  "at": 12,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 19,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 23,
+                  "kind": "wind"
+                },
+                {
+                  "at": 30,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 35,
+                  "kind": "camp"
+                },
+                {
+                  "at": 43,
+                  "kind": "lift",
+                  "to": 51
+                },
+                {
+                  "at": 48,
+                  "kind": "ice"
+                },
+                {
+                  "at": 49,
+                  "kind": "ice"
+                }
+              ],
+              "bounce": false,
+              "fog": 6,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 91
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-vrh-5",
+          "version": 2,
+          "name": {
+            "bs": "Vrh 5",
+            "en": "Summit 5"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 58,
+              "fields": [
+                {
+                  "at": 7,
+                  "kind": "camp"
+                },
+                {
+                  "at": 10,
+                  "kind": "ice"
+                },
+                {
+                  "at": 11,
+                  "kind": "ice"
+                },
+                {
+                  "at": 12,
+                  "kind": "ice"
+                },
+                {
+                  "at": 17,
+                  "kind": "lift",
+                  "to": 24
+                },
+                {
+                  "at": 22,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 29,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 33,
+                  "kind": "wind"
+                },
+                {
+                  "at": 38,
+                  "kind": "camp"
+                },
+                {
+                  "at": 44,
+                  "kind": "bridge",
+                  "hold": 2
+                },
+                {
+                  "at": 51,
+                  "kind": "crystal"
+                }
+              ],
+              "bounce": true,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 11
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 124
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "ld-vrh-6",
+          "version": 2,
+          "name": {
+            "bs": "Vrh 6",
+            "en": "Summit 6"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 60,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "camp"
+                },
+                {
+                  "at": 12,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 18,
+                  "kind": "wind"
+                },
+                {
+                  "at": 22,
+                  "kind": "lift",
+                  "to": 30
+                },
+                {
+                  "at": 28,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 36,
+                  "kind": "camp"
+                },
+                {
+                  "at": 41,
+                  "kind": "ice"
+                },
+                {
+                  "at": 42,
+                  "kind": "ice"
+                },
+                {
+                  "at": 46,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 51,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 6,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 101
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-vrh-7",
+          "version": 2,
+          "name": {
+            "bs": "Vrh 7",
+            "en": "Summit 7"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 62,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "camp"
+                },
+                {
+                  "at": 12,
+                  "kind": "lift",
+                  "to": 17
+                },
+                {
+                  "at": 18,
+                  "kind": "ice"
+                },
+                {
+                  "at": 19,
+                  "kind": "ice"
+                },
+                {
+                  "at": 20,
+                  "kind": "ice"
+                },
+                {
+                  "at": 25,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 30,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 37,
+                  "kind": "camp"
+                },
+                {
+                  "at": 43,
+                  "kind": "wind"
+                },
+                {
+                  "at": 48,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 55,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": true,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 2,
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 6
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 105
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-vrh-8",
+          "version": 2,
+          "name": {
+            "bs": "Vrh 8",
+            "en": "Summit 8"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 64,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "camp"
+                },
+                {
+                  "at": 10,
+                  "kind": "wind"
+                },
+                {
+                  "at": 18,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 24,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 28,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 34,
+                  "kind": "camp"
+                },
+                {
+                  "at": 39,
+                  "kind": "lift",
+                  "to": 45
+                },
+                {
+                  "at": 43,
+                  "kind": "ice"
+                },
+                {
+                  "at": 44,
+                  "kind": "ice"
+                },
+                {
+                  "at": 51,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 57,
+                  "kind": "rockfall"
+                }
+              ],
+              "bounce": false,
+              "fog": 5,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 115
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "ld-vrh-9",
+          "version": 2,
+          "name": {
+            "bs": "Vrh 9",
+            "en": "Summit 9"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 66,
+              "fields": [
+                {
+                  "at": 6,
+                  "kind": "camp"
+                },
+                {
+                  "at": 11,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 18,
+                  "kind": "lift",
+                  "to": 24
+                },
+                {
+                  "at": 25,
+                  "kind": "ice"
+                },
+                {
+                  "at": 26,
+                  "kind": "ice"
+                },
+                {
+                  "at": 27,
+                  "kind": "ice"
+                },
+                {
+                  "at": 28,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 36,
+                  "kind": "camp"
+                },
+                {
+                  "at": 42,
+                  "kind": "wind"
+                },
+                {
+                  "at": 46,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 52,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 58,
+                  "kind": "camp"
+                }
+              ],
+              "bounce": true,
+              "fog": 0,
+              "avalanche": {
+                "every": 0,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 109
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "ld-vrh-10",
+          "version": 3,
+          "name": {
+            "bs": "Vrh 10",
+            "en": "Summit 10"
+          },
+          "rules": {
+            "board": {
+              "shape": "trail"
+            },
+            "turn": {
+              "timeSec": 0
+            },
+            "end": {
+              "mode": "firstFinish"
+            },
+            "start": {
+              "mustClearStart": false,
+              "exitOn": "six"
+            },
+            "pieces": {
+              "count": 4
+            },
+            "trail": {
+              "length": 70,
+              "fields": [
+                {
+                  "at": 5,
+                  "kind": "camp"
+                },
+                {
+                  "at": 11,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 16,
+                  "kind": "ice"
+                },
+                {
+                  "at": 17,
+                  "kind": "ice"
+                },
+                {
+                  "at": 20,
+                  "kind": "lift",
+                  "to": 27
+                },
+                {
+                  "at": 28,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 31,
+                  "kind": "camp"
+                },
+                {
+                  "at": 36,
+                  "kind": "wind"
+                },
+                {
+                  "at": 43,
+                  "kind": "bridge",
+                  "hold": 3
+                },
+                {
+                  "at": 47,
+                  "kind": "rockfall"
+                },
+                {
+                  "at": 53,
+                  "kind": "crystal"
+                },
+                {
+                  "at": 59,
+                  "kind": "camp"
+                },
+                {
+                  "at": 64,
+                  "kind": "lift",
+                  "to": 67
+                }
+              ],
+              "bounce": true,
+              "fog": 6,
+              "avalanche": {
+                "every": 5,
+                "zone": 6
+              }
+            },
+            "opponents": {
+              "count": 3,
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "captured",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "rolls",
+              "op": "lte",
+              "value": 132
+            },
+            {
+              "metric": "crystals",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Lavina: Svakih 5 krugova lavina vrati sve figure sa zadnjih 6 polja ispod vrha do kampa ispod. Na kampu si siguran.",
+                "en": "Boss level! Avalanche: Every 5 rounds an avalanche sweeps every piece on the last 6 fields below the summit down to the camp below. A camp keeps you safe."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 400,
+        "xp": 200,
+        "hints": 3,
+        "theme": "night"
+      }
+    }
+  ]
+}

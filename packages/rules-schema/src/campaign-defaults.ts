@@ -1,5 +1,6 @@
 import { CAMPAIGN_GUIDES, type Campaign, type CampaignGoal, type CampaignLevel } from './campaign';
 import { SPINYAMB_DEFAULT_RULES } from './defaults';
+import { LUDO_TRAIL_PATCH, type LudoTrailField } from './ludo';
 import type { LocalizedText } from './meta';
 
 /**
@@ -248,6 +249,72 @@ export const BLOCKFIT_STARTER_CAMPAIGN: Campaign = {
   ],
 };
 
+/**
+ * Pravila nivoa Planinske staze: osnova staze (`LUDO_TRAIL_PATCH`), staza, figure, izlazak i protivnici.
+ * Isto koristi generator (`packages/scripts/ludo-campaign.ts`).
+ */
+export function ludoLevelRules(o: { length: number; fields?: LudoTrailField[]; pieces: number; exitOn?: 'six' | 'oneOrSix'; bots: number; level: 'easy' | 'medium' | 'hard'; bounce?: boolean; fog?: number; avalanche?: { every: number; zone: number } }): Record<string, unknown> {
+  return {
+    ...LUDO_TRAIL_PATCH,
+    start: { ...LUDO_TRAIL_PATCH.start, exitOn: o.exitOn ?? 'six' },
+    pieces: { count: o.pieces },
+    trail: { length: o.length, fields: o.fields ?? [], bounce: o.bounce ?? false, fog: o.fog ?? 0, avalanche: o.avalanche ?? { every: 0, zone: 6 } },
+    opponents: { count: o.bots, level: o.level },
+  };
+}
+
+const crystals = (...at: number[]): LudoTrailField[] => at.map((a) => ({ at: a, kind: 'crystal' as const }));
+
+/**
+ * Ne ljuti se, Planinska staza (PLAN A16.8 faza 6): prvo poglavlje je čista staza (1 lak bot, 1–2 figure),
+ * od 6. nivoa kristali. Ostala poglavlja (odron i kamp, led, most, žičara, vjetar i magla, vrh) pravi generator.
+ */
+export const LUDO_STARTER_CAMPAIGN: Campaign = {
+  id: 'ludo-planinska-staza',
+  game: 'ludo',
+  version: 1,
+  name: t('Planinska staza', 'The Mountain Trail'),
+  guide: CAMPAIGN_GUIDES.ludo,
+  chapters: [
+    {
+      id: 'brdo-iznad-sela',
+      name: t('Brdo iznad sela', 'The Hill Above the Village'),
+      starsToUnlock: 0,
+      intro: [
+        { text: t('Zdravo, penjaču! Ja sam Kremen, planinski vodič. Ovdje nema krsta ni kućica: samo staza od kampa dole do vrha gore.', 'Hello, climber! I’m Flint, a mountain guide. No cross and no homes here: just a trail from the camp below to the summit above.'), show: 'ldTrail' },
+        { text: t('Svi kreću iz istog kampa. Ko prvi dovede sve svoje figure na vrh, pobjeđuje. Na vrh se ulazi samo tačnim brojem.', 'Everyone starts from the same camp. Whoever brings all their pieces to the summit first wins. You can only step onto the summit with an exact roll.') },
+        { text: t('Pazi: ko stane na tuđu figuru, šalje je nazad. Polazni kamp je siguran, tamo stoje svi zajedno.', 'Careful: stepping on someone else’s piece sends it back. The starting camp is safe, everyone stands there together.'), show: 'ldCamp' },
+      ],
+      outro: [{ text: t('Prvi vrh je tvoj! Sljedeće: šumski greben, gdje kamenje zna kliznuti pod nogama.', 'The first summit is yours! Next: the forest ridge, where stones can slide under your feet.') }],
+      levels: (
+        [
+          [18, 1, 'oneOrSix', []],
+          [20, 2, 'oneOrSix', []],
+          [22, 2, 'oneOrSix', []],
+          [22, 2, 'six', []],
+          [24, 2, 'six', []],
+          [24, 2, 'six', [9]],
+          [26, 2, 'six', [8, 17]],
+          [26, 2, 'six', [6, 14, 21]],
+          [28, 2, 'six', [10, 19]],
+          [30, 2, 'six', [7, 15, 24]],
+        ] as const
+      ).map(
+        ([length, pieces, exitOn, cr], i): CampaignLevel => ({
+          id: `ld-brdo-${i + 1}`,
+          version: 1,
+          name: t(`Uspon ${i + 1}`, `Climb ${i + 1}`),
+          rules: ludoLevelRules({ length, pieces, exitOn, bots: 1, level: 'easy', fields: crystals(...cr) }),
+          goals: cr.length ? [lte('captured', 1), lte('rolls', Math.round((length * pieces) / 1.9) + 2), gte('crystals', cr.length)] : [lte('captured', 1), lte('rolls', Math.round((length * pieces) / 1.9) + 2), lte('captured', 0)],
+          ...(i === 3 ? { story: [{ text: t('Od sada iz kampa izlaziš samo sa šesticom. Kad nemaš nijednu figuru na stazi, bacaš do tri puta.', 'From now on you leave the camp only with a six. With no piece on the trail, you roll up to three times.') }] } : {}),
+          ...(i === 5 ? { story: [{ text: t('Vidiš ono što svjetluca? Kristal! Stani na njega i tvoj je. Kristali donose zvjezdice.', 'See that sparkle? A crystal! Step on it and it’s yours. Crystals bring stars.'), show: 'ldCrystal' }] } : {}),
+        }),
+      ),
+      reward: { coins: 150, xp: 80, hints: 2 },
+    },
+  ],
+};
+
 /** Ugrađene kampanje po igri (Peaks i Mahjong nastaju iz rasporeda: campaignFromLayouts). */
 export const STARTER_CAMPAIGNS = {
   freecell: FREECELL_STARTER_CAMPAIGN,
@@ -256,4 +323,5 @@ export const STARTER_CAMPAIGNS = {
   spinyamb: SPINYAMB_STARTER_CAMPAIGN,
   blocks: BLOCKS_STARTER_CAMPAIGN,
   blockfit: BLOCKFIT_STARTER_CAMPAIGN,
+  ludo: LUDO_STARTER_CAMPAIGN,
 } as const;

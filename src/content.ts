@@ -497,7 +497,7 @@ export class ContentStore {
   clientContent(): { etag: string; body: ClientContent } {
     const pick = (rs: StoredRuleSet) => ({ id: rs.id, version: rs.version, rulesHash: rs.rulesHash, rules: rs.rules });
     const modes = (g: GameId) => ({ quick: pick(this.resolve(g as 'peaks', 'quick')), race: pick(this.resolve(g as 'peaks', 'race')), campaign: pick(this.resolve(g as 'peaks', 'campaign')) });
-    const games: CampaignGame[] = ['peaks', 'mahjong', 'freecell', 'spider', 'kockice', 'spinyamb', 'blocks', 'blockfit'];
+    const games: CampaignGame[] = ['peaks', 'mahjong', 'freecell', 'spider', 'kockice', 'spinyamb', 'blocks', 'blockfit', 'ludo'];
     const body: ClientContent = {
       rules: { peaks: modes('peaks'), spinyamb: modes('spinyamb'), freecell: modes('freecell'), kockice: modes('kockice'), spider: modes('spider'), blocks: modes('blocks'), blockfit: modes('blockfit'), ludo: modes('ludo') },
       layouts: this.listLayouts().filter((l) => l.pools.includes('quick') || l.pools.includes('campaign')),

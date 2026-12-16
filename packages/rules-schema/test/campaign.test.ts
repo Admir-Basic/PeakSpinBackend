@@ -33,12 +33,14 @@ import {
   DEFAULT_WIN,
   chapterUnlocked,
   mergeRules,
+  LUDO_DEFAULT_RULES,
+  LudoRulesSchema,
   type Campaign,
   type CampaignProgressMap,
 } from '../src/index';
 
 test('kampanje: ugrađene prolaze šemu, a pravila svakog nivoa prolaze šemu igre', () => {
-  const base = { freecell: [FREECELL_DEFAULT_RULES, FreeCellRulesSchema], spider: [SPIDER_DEFAULT_RULES, SpiderRulesSchema], kockice: [KOCKICE_DEFAULT_RULES, KockiceRulesSchema], spinyamb: [SPINYAMB_DEFAULT_RULES, SpinYambRulesSchema], blocks: [BLOCKS_DEFAULT_RULES, BlocksRulesSchema], blockfit: [BLOCKFIT_DEFAULT_RULES, BlockFitRulesSchema] } as const;
+  const base = { freecell: [FREECELL_DEFAULT_RULES, FreeCellRulesSchema], spider: [SPIDER_DEFAULT_RULES, SpiderRulesSchema], kockice: [KOCKICE_DEFAULT_RULES, KockiceRulesSchema], spinyamb: [SPINYAMB_DEFAULT_RULES, SpinYambRulesSchema], blocks: [BLOCKS_DEFAULT_RULES, BlocksRulesSchema], blockfit: [BLOCKFIT_DEFAULT_RULES, BlockFitRulesSchema], ludo: [LUDO_DEFAULT_RULES, LudoRulesSchema] } as const;
   for (const [game, c] of Object.entries(STARTER_CAMPAIGNS)) {
     const p = CampaignSchema.safeParse(c);
     assert.ok(p.success, `${game}: ${JSON.stringify(!p.success && p.error.issues)}`);

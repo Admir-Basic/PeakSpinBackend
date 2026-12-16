@@ -1,17 +1,19 @@
 import { BlockFitEngine, type BlockFitResult } from '@peakspin/engine-blockfit';
-import { LudoEngine } from '@peakspin/engine-ludo';
+import { LudoEngine, type LudoAction, type LudoResult } from '@peakspin/engine-ludo';
+import { ludoBotAction, type LudoBotLevel } from '@peakspin/bots';
+import { stableStringify } from '@peakspin/net';
 import { BlocksEngine, type BlocksResult } from '@peakspin/engine-blocks';
 import { FreeCellEngine, type FreeCellResult } from '@peakspin/engine-freecell';
 import { KockiceEngine, type KockiceResult } from '@peakspin/engine-kockice';
 import { PeaksEngine, type PeaksResult } from '@peakspin/engine-peaks';
 import { SpiderEngine, type SpiderResult } from '@peakspin/engine-spider';
 import { SpinYambEngine, type SpinYambResult } from '@peakspin/engine-spinyamb';
-import type { GameId, PeaksLayout } from '@peakspin/rules-schema';
+import { ludoColors, type GameId, type LudoRules, type PeaksLayout } from '@peakspin/rules-schema';
 
 /** Stream rolni u solo Spin Yambu (isto kao SpinYambSession u aplikaciji). */
 export const SOLO_STREAM = 'solo';
 
-export type AnyResult = PeaksResult | FreeCellResult | KockiceResult | SpiderResult | SpinYambResult | BlocksResult | BlockFitResult;
+export type AnyResult = PeaksResult | FreeCellResult | KockiceResult | SpiderResult | SpinYambResult | BlocksResult | BlockFitResult | LudoResult;
 
 export class ReplayError extends Error {
   constructor(
@@ -59,4 +61,31 @@ export function replayGame(game: GameId, rules: unknown, seed: string, actions: 
   const res = engine.getResult(state as never);
   if (!res) throw new ReplayError('NOT_FINISHED', 'Partija nije završena');
   return res;
+}
+
+/**
+ * Ne ljuti se protiv botova (solo i kampanja): igrač je mjesto 0, botovi sjede na ostalim mjestima
+ * (`ludoColors(bots + 1)`). Svaki potez bota se ponovo izračuna (`ludoBotAction` sa `${seed}/bot`) i mora biti isti;
+ * igrač ne smije poslati `timeout` ni `resign`.
+ */
+export function replayLudoBots(rules: LudoRules, seed: string, actions: readonly { at: number }[], bots: number, level: LudoBotLevel): { result: LudoResult; seats: number } {
+  let s = LudoEngine.createGame({ rules, seed, setup: { colors: ludoColors(bots + 1) } });
+  const botSeed = `${seed}/bot`;
+  let last = 0;
+  for (const [i, w] of actions.entries()) {
+    if (w.at < last) throw new ReplayError('INVALID_REPLAY', `akcija #${i}: vrijeme ide unazad`);
+    last = w.at;
+    const a = w as unknown as LudoAction;
+    if (a.type !== 'start') {
+      if (s.status !== 'playing' || a.seat !== s.current) throw new ReplayError('INVALID_REPLAY', `akcija #${i}: nije na potezu`);
+      if (a.seat !== 0 && stableStringify(ludoBotAction(s, level, a.at, botSeed)) !== stableStringify(a)) throw new ReplayError('INVALID_REPLAY', `akcija #${i}: potez bota se ne slaže`);
+      if (a.seat === 0 && (a.type === 'timeout' || a.type === 'resign')) throw new ReplayError('INVALID_REPLAY', `akcija #${i}: ${a.type}`);
+    }
+    const r = LudoEngine.applyAction(s, a);
+    if (!r.ok) throw new ReplayError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
+    s = r.state;
+  }
+  const result = LudoEngine.getResult(s);
+  if (!result) throw new ReplayError('NOT_FINISHED', 'Partija nije završena');
+  return { result, seats: s.colors.length };
 }

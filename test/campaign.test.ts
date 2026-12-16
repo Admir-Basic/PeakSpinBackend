@@ -1,6 +1,8 @@
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { playBlockFitBot, playFreeCell, playKockice, playPeaks } from '@peakspin/bots';
+import { ludoBotAction, playBlockFitBot, playFreeCell, playKockice, playPeaks } from '@peakspin/bots';
+import { LudoEngine, type LudoAction } from '@peakspin/engine-ludo';
+import { LUDO_DEFAULT_RULES, LudoRulesSchema, ludoColors, ludoCampaignScore } from '@peakspin/rules-schema';
 import { BLOCKFIT_DEFAULT_RULES, FREECELL_DEFAULT_RULES, KOCKICE_DEFAULT_RULES, PEAKS_DEFAULT_RULES, campaignFacts, withBoosters, campaignStars, mergeRules, type Campaign, type CampaignLevel } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { testDatabase } from './db';
@@ -84,7 +86,7 @@ test('kampanja: server odigra replay, čuva najbolji, odbija podmetnut i zastari
 test('kampanje svih igara (PLAN A8): FreeCell fiksno dijeljenje, zvjezdice po ciljevima, nagrada za poglavlje', async () => {
   const g = (await call('POST', '/auth/guest', {})).body;
   const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
-  assert.deepEqual(content.campaigns.map((c: any) => c.game).sort(), ['blockfit', 'blocks', 'freecell', 'kockice', 'mahjong', 'peaks', 'spider', 'spinyamb']);
+  assert.deepEqual(content.campaigns.map((c: any) => c.game).sort(), ['blockfit', 'blocks', 'freecell', 'kockice', 'ludo', 'mahjong', 'peaks', 'spider', 'spinyamb']);
   // generisane kampanje (pnpm gen:campaign) su objavljene: više poglavlja, prvo isto kao ugrađeno
   assert.ok(content.campaigns.every((c: any) => c.chapters.length >= 2), 'svaka igra ima bar 2 poglavlja');
   assert.ok(content.layouts.some((l: any) => l.id.startsWith('c-')), 'rasporedi kampanja su u sadržaju');
@@ -173,6 +175,67 @@ test('Slagalica (PLAN A17 faza 5): server odigra nivo sa ciljem i boosterom, zvj
   const me1 = (await call('GET', '/me', undefined, g.accessToken)).body;
   assert.equal(me1.wallet.boosters.undo, me0.wallet.boosters.undo - 1);
   assert.equal(me1.wallet.boosters.hammer, me0.wallet.boosters.hammer);
+});
+
+test('Ne ljuti se, Planinska staza (PLAN A16.8 faza 6): server ponovi partiju sa botovima nivoa, zvjezdice iste, lažan bot odbijen', async () => {
+  const g = (await call('POST', '/auth/guest', {})).body;
+  const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;
+  const ld = content.campaigns.find((c: any) => c.game === 'ludo') as Campaign;
+  assert.equal(ld.chapters.length, 7);
+  const base = content.rules.ludo.campaign;
+  const rulesOf = (level: CampaignLevel) => LudoRulesSchema.parse(mergeRules({ ...LUDO_DEFAULT_RULES, ...base.rules }, level.rules));
+  /** igrač (mjesto 0) kao težak bot, botovi nivoa sa seedom `${seed}/bot` (kao telefon) */
+  const play = (level: CampaignLevel, seed: string, botLevel?: 'easy' | 'medium' | 'hard') => {
+    const rules = rulesOf(level);
+    let s = LudoEngine.createGame({ rules, seed, setup: { colors: ludoColors(rules.opponents.count + 1) } });
+    const actions: LudoAction[] = [{ type: 'start', at: 0 }];
+    s = (LudoEngine.applyAction(s, actions[0]!) as { state: typeof s }).state;
+    for (let at = 0; s.status === 'playing'; ) {
+      at += 600;
+      const a = s.current === 0 ? ludoBotAction(s, 'hard', at, 'me') : ludoBotAction(s, botLevel ?? rules.opponents.level, at, `${seed}/bot`);
+      const r = LudoEngine.applyAction(s, a);
+      assert.ok(r.ok, JSON.stringify(a));
+      s = r.state;
+      actions.push(a);
+    }
+    return { actions, result: LudoEngine.getResult(s)!, rules };
+  };
+  const body = (level: CampaignLevel, seed: string, actions: LudoAction[]) => ({ game: 'ludo', levelId: level.id, levelVersion: level.version, ruleSetId: base.id, rulesVersion: base.version, seed, actions });
+
+  const first = ld.chapters[0]!.levels[0]!;
+  assert.equal(rulesOf(first).board.shape, 'trail');
+  // seed sa pobjedom (nivo uzima nov seed u svakom pokušaju)
+  let seed = '';
+  let run: ReturnType<typeof play> | null = null;
+  for (let i = 1; i <= 20 && run?.result.places[0] !== 1; i++) run = play(first, (seed = `ld-test-${i}`));
+  assert.equal(run!.result.places[0], 1, 'bot pobijedi prvi nivo');
+  const r = await call('POST', '/campaign/results', body(first, seed, run!.actions), g.accessToken);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.passed, true);
+  assert.equal(r.body.stars, campaignStars(first, campaignFacts('ludo', run!.result)), 'server izračunao iste zvjezdice');
+  assert.equal(r.body.progress.bestScore, ludoCampaignScore(run!.result));
+
+  // boss nivo drugog poglavlja: lavina u pravilima, partija se provjeri do kraja
+  const boss = ld.chapters[1]!.levels.at(-1)!;
+  assert.equal(boss.boss, true);
+  assert.ok(rulesOf(boss).trail.avalanche.every > 0);
+  const br = play(boss, 'ld-boss-1');
+  const b = await call('POST', '/campaign/results', body(boss, 'ld-boss-1', br.actions), g.accessToken);
+  assert.equal(b.status, 200, JSON.stringify(b.body));
+  assert.equal(b.body.passed, br.result.places[0] === 1);
+
+  // telefon igra protiv lakših botova nego što nivo kaže: potezi se ne slažu
+  // (na stazi sa malo figura lak i srednji bot često igraju isto, pa se traži seed na kojem se razlikuju)
+  const lvl = ld.chapters.flatMap((ch) => ch.levels).find((l) => rulesOf(l).opponents.level !== 'easy' && rulesOf(l).pieces.count >= 3)!;
+  let lieSeed = '';
+  let lie: ReturnType<typeof play> | null = null;
+  for (let i = 1; i <= 20; i++) {
+    lieSeed = `ld-lie-${i}`;
+    lie = play(lvl, lieSeed, 'easy');
+    if (JSON.stringify(lie.actions) !== JSON.stringify(play(lvl, lieSeed).actions)) break;
+  }
+  const lr = await call('POST', '/campaign/results', body(lvl, lieSeed, lie!.actions), g.accessToken);
+  assert.equal(lr.status, 422, JSON.stringify(lr.body));
 });
 
 test('admin kampanje: provjera pravila nivoa, nacrt → objava, novo poglavlje u /content', async () => {

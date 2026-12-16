@@ -5,6 +5,8 @@ import {
   LudoEngine,
   absField,
   boardOf,
+  isTrail,
+  trailCamp,
   ludoCaptures,
   ludoMoves,
   ludoPowerOptions,
@@ -23,6 +25,8 @@ export type LudoBotLevel = 'easy' | 'medium' | 'hard';
  */
 export function ludoDanger(s: LudoState, seat: number, field: number): number {
   const b = boardOf(s);
+  // planinska staza: na kampu se ne jede
+  if (isTrail(s) && trailCamp(s, field)) return 0;
   let danger = 0;
   s.pieces.forEach((ps, other) => {
     if (other === seat || s.resigned[other] || s.finished.includes(other)) return;
@@ -48,6 +52,8 @@ function scoreMove(s: LudoState, seat: number, piece: number, d: number, level: 
   const from = s.pieces[seat]![piece]!;
   const to = ludoTarget(s, seat, piece, d)!;
   const victim = ludoCaptures(s, seat, to);
+  // planinska staza: kristal (srednji ga voli više, težak ga uzme kad nije skupo)
+  const crystal = isTrail(s) && to >= 0 && s.crystals.includes(to);
   if (level === 'medium') {
     // jednostavan redoslijed: jedi, izađi, uđi u kućicu, bježi iz opasnosti, pa figura koja je najdalje
     let score = to;
@@ -55,6 +61,7 @@ function scoreMove(s: LudoState, seat: number, piece: number, d: number, level: 
     if (from === IN_BASE) score += 600;
     if (to >= b.track && from < b.track) score += 500;
     if (from >= 0 && from < b.track && ludoDanger(s, seat, absField(b, color, from)) > 0) score += 200;
+    if (crystal) score += 150;
     return score;
   }
   // težak: dobitak napretka, vrijednost pojedene figure, rizik na novom i starom polju
@@ -70,8 +77,9 @@ function scoreMove(s: LudoState, seat: number, piece: number, d: number, level: 
     const riskNow = ludoDanger(s, seat, absField(b, color, from));
     score += riskNow * (5 + from * 0.45);
   }
-  // ne ostavljaj figuru na svom startu dok čekaju druge u kolibi
-  if (from === 0 && s.pieces[seat]!.some((p) => p === IN_BASE)) score += 4;
+  // ne ostavljaj figuru na svom startu dok čekaju druge u kolibi (na stazi je polazak kamp, pa svejedno)
+  if (from === 0 && !isTrail(s) && s.pieces[seat]!.some((p) => p === IN_BASE)) score += 4;
+  if (crystal) score += 5;
   return score;
 }
 

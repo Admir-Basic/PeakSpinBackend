@@ -1,9 +1,10 @@
 import { FreeCellEngine } from '@peakspin/engine-freecell';
-import type { BlockFitRules, BlocksRules, CampaignGoal, FreeCellRules, KockiceRules, PeaksLayout, PeaksRules, SpiderRules, SpinYambRules } from '@peakspin/rules-schema';
+import { ludoColors, type BlockFitRules, type BlocksRules, type CampaignGoal, type FreeCellRules, type KockiceRules, type LudoRules, type PeaksLayout, type PeaksRules, type SpiderRules, type SpinYambRules } from '@peakspin/rules-schema';
 import { playBlockFitBot } from './blockfit';
 import { playBlocks } from './blocks';
 import { planFreeCell } from './freecell';
 import { playKockice } from './kockice';
+import { playLudoBots, type LudoBotLevel } from './ludo';
 import { playPeaks } from './peaks';
 import { playSpider } from './spider';
 import { playSpinYamb } from './spinyamb';
@@ -415,5 +416,37 @@ export function suggestBlockFitGoals(rules: BlockFitRules, runs = 40, seedPrefix
     winRate,
     goals,
     summary: [`bot pobijedi u ${pct(winRate)} partija (${runs})`, `p50 komada: ${q(res.map((x) => x.placed), 0.5)}, p50 linija: ${q(res.map((x) => x.lines), 0.5)}`],
+  };
+}
+
+/**
+ * Ne ljuti se, Planinska staza (PLAN A16.8 faza 6): "igrač" je težak bot na mjestu 0, protiv botova nivoa
+ * (`rules.opponents`). 1★ pobjeda sa malo pojedenih figura, 2★ malo bacanja (60 % pobjeda), 3★ svi kristali
+ * (bez kristala: pobjeda bez ijedne pojedene figure).
+ */
+export function suggestLudoGoals(rules: LudoRules, runs = 40, seedPrefix = 'cal-ludo'): GoalSuggestion {
+  const n = rules.opponents.count + 1;
+  const levels: LudoBotLevel[] = ['hard', ...Array.from({ length: n - 1 }, () => rules.opponents.level)];
+  const crystals = rules.trail.fields.filter((f) => f.kind === 'crystal').length;
+  const wins: { rolls: number; captured: number; crystals: number }[] = [];
+  for (let i = 0; i < runs; i++) {
+    const g = playLudoBots(rules, `${seedPrefix}-${i}`, ludoColors(n), levels);
+    const me = g.result.stats[0]!;
+    if (g.result.places[0] === 1) wins.push({ rolls: me.rolls, captured: me.captured, crystals: me.crystals });
+  }
+  const q = (xs: number[], p: number) => {
+    if (!xs.length) return 0;
+    const s = [...xs].sort((a, b) => a - b);
+    return s[Math.min(s.length - 1, Math.floor(p * (s.length - 1)))]!;
+  };
+  const captured = Math.max(0, q(wins.map((w) => w.captured), 0.5));
+  const rolls = Math.max(10, q(wins.map((w) => w.rolls), 0.6));
+  const third: CampaignGoal = crystals ? { metric: 'crystals', op: 'gte', value: crystals } : { metric: 'captured', op: 'lte', value: 0 };
+  const goals: CampaignGoal[] = [{ metric: 'captured', op: 'lte', value: crystals ? captured : Math.max(1, captured) }, { metric: 'rolls', op: 'lte', value: rolls }, third];
+  const winRate = wins.length / Math.max(1, runs);
+  return {
+    goals,
+    winRate,
+    summary: [`težak bot pobijedi ${Math.round(winRate * 100)} %`, `bacanja ${q(wins.map((w) => w.rolls), 0.2)}–${q(wins.map((w) => w.rolls), 0.8)}`, `pojeden ≤ ${captured}`, crystals ? `kristali ${q(wins.map((w) => w.crystals), 0.5)}/${crystals}` : 'bez kristala'],
   };
 }

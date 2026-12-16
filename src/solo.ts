@@ -5,9 +5,7 @@ import { KockiceEngine, type KockiceAction } from '@peakspin/engine-kockice';
 import { SpiderEngine, type SpiderAction } from '@peakspin/engine-spider';
 import { BlockFitEngine, type BlockFitAction } from '@peakspin/engine-blockfit';
 import { BlocksEngine, type BlocksAction } from '@peakspin/engine-blocks';
-import { LudoEngine, type LudoAction } from '@peakspin/engine-ludo';
-import { ludoBotAction } from '@peakspin/bots';
-import { hashJson, stableStringify, timingReport } from '@peakspin/net';
+import { hashJson, timingReport } from '@peakspin/net';
 import { WireActionSchema } from '@peakspin/protocol';
 import { generateSeed } from '@peakspin/rng';
 import {
@@ -55,7 +53,7 @@ import type { GameFacts, Completed, ProgressService } from './progress';
 import { walletOf, type RewardService } from './rewards';
 
 import { wonOf, type ActivityService } from './activity';
-import { SOLO_STREAM } from './replay';
+import { ReplayError, SOLO_STREAM, replayLudoBots } from './replay';
 export { SOLO_STREAM };
 
 export const SoloResultSchema = z.object({
@@ -305,25 +303,15 @@ export class SoloService {
     if (!o) throw new SoloError('INVALID_REPLAY', 'nema podataka o botovima');
     if (input.ruleSetId !== 'builtin') throw new SoloError('UNKNOWN_RULES', `Nema pravila ${input.ruleSetId}`);
     const rules = o.fun ? withLudoPowers(LUDO_SOLO_RULES) : LUDO_SOLO_RULES;
-    let s = LudoEngine.createGame({ rules, seed: input.seed, setup: { colors: ludoColors(o.bots + 1) } });
-    const botSeed = `${input.seed}/bot`;
-    let last = 0;
-    for (const [i, w] of input.actions.entries()) {
-      if (w.at < last) throw new SoloError('INVALID_REPLAY', `akcija #${i}: vrijeme ide unazad`);
-      last = w.at;
-      const a = w as unknown as LudoAction;
-      if (a.type !== 'start') {
-        if (s.status !== 'playing' || a.seat !== s.current) throw new SoloError('INVALID_REPLAY', `akcija #${i}: nije na potezu`);
-        if (a.seat !== 0 && stableStringify(ludoBotAction(s, o.level, a.at, botSeed)) !== stableStringify(a)) throw new SoloError('INVALID_REPLAY', `akcija #${i}: potez bota se ne slaže`);
-        if (a.seat === 0 && (a.type === 'timeout' || a.type === 'resign')) throw new SoloError('INVALID_REPLAY', `akcija #${i}: ${a.type}`);
-      }
-      const r = LudoEngine.applyAction(s, a);
-      if (!r.ok) throw new SoloError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
-      s = r.state;
+    let res: ReturnType<typeof replayLudoBots>['result'];
+    let seats: number;
+    try {
+      ({ result: res, seats } = replayLudoBots(rules, input.seed, input.actions, o.bots, o.level));
+    } catch (e) {
+      if (e instanceof ReplayError) throw new SoloError(e.code, e.message);
+      throw e;
     }
-    const res = LudoEngine.getResult(s);
-    if (!res) throw new SoloError('NOT_FINISHED');
-    const kinds: LudoOpponentKind[] = s.colors.map((_, seat) => (seat === 0 ? 'human' : o.level));
+    const kinds: LudoOpponentKind[] = Array.from({ length: seats }, (_, seat) => (seat === 0 ? 'human' : o.level));
     return { gameId: 'ludo', board: 'ludo', score: ludoPoints(res.places, kinds, 0), ludoWin: res.places[0] === 1, captures: res.stats[0]?.captures ?? 0, fun: !!o.fun };
   }
 

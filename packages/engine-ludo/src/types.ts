@@ -17,7 +17,7 @@ export type LudoPhase = 'roll' | 'move';
 
 /**
  * Položaj figure je napredak od svog starta: -1 = u kolibi, 0..track-1 = na stazi (0 = svoj start),
- * track..track+home-1 = mjesto u kućici.
+ * track..track+home-1 = mjesto u kućici. Na planinskoj stazi svi kreću sa polja 0, a vrh je `track` za sve figure.
  */
 export const IN_BASE = -1;
 
@@ -33,6 +33,8 @@ export interface LudoSeatStats {
   picked: number;
   /** iskorištena pojačanja */
   powers: number;
+  /** skupljeni kristali (planinska staza) */
+  crystals: number;
 }
 
 export interface LudoState {
@@ -81,6 +83,14 @@ export interface LudoState {
   /** brojači za rng: izvučena pojačanja i nova "?" polja */
   powerDraws: number;
   fieldSpawns: number;
+
+  // ── Planinska staza (faza 6): prazno kad `rules.board.shape` nije `trail` ──
+  /** preostali prelasci po polju staze (važi samo za mostove; 0 = most je pukao) */
+  bridgeLeft: number[];
+  /** polja sa kristalom koji još niko nije uzeo */
+  crystals: number[];
+  /** krugovi: koliko puta je mjesto 0 počelo potez (lavina ide po krugovima) */
+  round: number;
 }
 
 export type LudoAction =
@@ -121,7 +131,8 @@ export type LudoEvent =
   /** pomjerena figura; `path` = napredak polje po polje (za animaciju) */
   | { type: 'moved'; seat: number; piece: number; from: number; to: number; path: number[] }
   | { type: 'entered'; seat: number; piece: number }
-  | { type: 'captured'; seat: number; piece: number; victimSeat: number; victimPiece: number; field: number }
+  /** `to` = gdje pojedena figura ide (na stazi zadnji kamp ispod nje; bez polja = kolibu) */
+  | { type: 'captured'; seat: number; piece: number; victimSeat: number; victimPiece: number; field: number; to?: number }
   | { type: 'homed'; seat: number; piece: number; spot: number }
   | { type: 'seatFinished'; seat: number; place: number }
   /** šestica: isti igrač baca ponovo */
@@ -138,7 +149,21 @@ export type LudoEvent =
   /** štit je istekao (počeo je sljedeći potez vlasnika) */
   | { type: 'shieldEnded'; seat: number; piece: number }
   /** zaleđeno mjesto je preskočilo potez */
-  | { type: 'skipped'; seat: number };
+  | { type: 'skipped'; seat: number }
+  /**
+   * Planinska staza: polje je pomjerilo figuru poslije koraka (`moved` ima `to` = konačno polje, a `path` samo
+   * korake do polja na kojem je stala). `fall` = most je pukao, figura pada do kampa (`to` = IN_BASE ili kamp).
+   */
+  | { type: 'trail'; seat: number; piece: number; effect: TrailEffect; from: number; to: number }
+  /** most je pukao (ko stoji na njemu pada, svako dobije svoj `trail` događaj sa `fall`) */
+  | { type: 'bridgeBroke'; field: number }
+  /** figura je uzela kristal */
+  | { type: 'crystal'; seat: number; piece: number; field: number }
+  /** lavina: figure u zoni ispod vrha se vraćaju do kampa ispod zone */
+  | { type: 'avalanche'; moves: { seat: number; piece: number; from: number; to: number }[] };
+
+/** šta je polje staze uradilo figuri */
+export type TrailEffect = 'rockfall' | 'ice' | 'lift' | 'wind' | 'fall';
 
 export interface LudoResult {
   /** mjesta po plasmanu (prvi = pobjednik) */

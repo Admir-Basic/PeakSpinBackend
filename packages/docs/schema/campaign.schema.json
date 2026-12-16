@@ -25,7 +25,8 @@
         "kockice",
         "spinyamb",
         "blocks",
-        "blockfit"
+        "blockfit",
+        "ludo"
       ]
     },
     "version": {
@@ -256,7 +257,17 @@
                     "bfGold",
                     "bfKey",
                     "bfBomb",
-                    "bfLimit"
+                    "bfLimit",
+                    "ldTrail",
+                    "ldCamp",
+                    "ldRock",
+                    "ldIce",
+                    "ldBridge",
+                    "ldLift",
+                    "ldWind",
+                    "ldFog",
+                    "ldCrystal",
+                    "ldAvalanche"
                   ]
                 }
               },
@@ -368,7 +379,17 @@
                     "bfGold",
                     "bfKey",
                     "bfBomb",
-                    "bfLimit"
+                    "bfLimit",
+                    "ldTrail",
+                    "ldCamp",
+                    "ldRock",
+                    "ldIce",
+                    "ldBridge",
+                    "ldLift",
+                    "ldWind",
+                    "ldFog",
+                    "ldCrystal",
+                    "ldAvalanche"
                   ]
                 }
               },
@@ -515,7 +536,14 @@
                           "quads",
                           "pieces",
                           "perfectClears",
-                          "placed"
+                          "placed",
+                          "won",
+                          "place",
+                          "captured",
+                          "captures",
+                          "rolls",
+                          "crystals",
+                          "home"
                         ],
                         "title": "Metric",
                         "label": {
@@ -597,7 +625,14 @@
                           "quads",
                           "pieces",
                           "perfectClears",
-                          "placed"
+                          "placed",
+                          "won",
+                          "place",
+                          "captured",
+                          "captures",
+                          "rolls",
+                          "crystals",
+                          "home"
                         ],
                         "title": "Metric",
                         "label": {
@@ -754,7 +789,17 @@
                           "bfGold",
                           "bfKey",
                           "bfBomb",
-                          "bfLimit"
+                          "bfLimit",
+                          "ldTrail",
+                          "ldCamp",
+                          "ldRock",
+                          "ldIce",
+                          "ldBridge",
+                          "ldLift",
+                          "ldWind",
+                          "ldFog",
+                          "ldCrystal",
+                          "ldAvalanche"
                         ]
                       }
                     },

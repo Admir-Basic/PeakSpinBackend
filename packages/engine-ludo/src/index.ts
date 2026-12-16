@@ -5,10 +5,10 @@ import type { LudoAction, LudoEvent, LudoResult, LudoSetup, LudoState } from './
 
 export * from './types';
 export * from './board';
-export { applyLudoAction, boardOf, buildLudoResult, createLudo, defaultMove, ludoCaptures, ludoDie, ludoLegalActions, ludoMoves, ludoPowerOptions, ludoTarget, occupant, powerProblem, seatHome } from './engine';
+export { applyLudoAction, avalancheIn, boardOf, buildLudoResult, createLudo, defaultMove, isTrail, ludoCaptures, ludoDie, ludoLegalActions, ludoMoves, ludoPowerOptions, ludoTarget, occupant, powerProblem, seatHome, trailCamp, trailMove, trailReturn, type TrailMove } from './engine';
 
-/** Ne ljuti se čovječe (PLAN A16.4, A16.8). Svaka izmjena logike povećava verziju. */
-export const LUDO_ENGINE_VERSION = 2;
+/** Ne ljuti se čovječe (PLAN A16.4, A16.8). Svaka izmjena logike povećava verziju. v3: planinska staza (kampanja). */
+export const LUDO_ENGINE_VERSION = 3;
 
 export const LudoEngine: GameEngine<LudoRules, LudoSetup, LudoState, LudoAction, LudoEvent, LudoResult> = {
   gameId: 'ludo',
