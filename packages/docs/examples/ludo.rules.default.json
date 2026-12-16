@@ -8,8 +8,8 @@
   "start": {
     "exitOn": "six",
     "threeTries": true,
-    "mustExit": true,
-    "mustClearStart": true
+    "mustExit": false,
+    "mustClearStart": false
   },
   "dice": {
     "sixAgain": true,
@@ -39,6 +39,11 @@
       "exit",
       "freeze"
     ]
+  },
+  "traps": {
+    "enabled": true,
+    "bombs": 1,
+    "beds": 1
   },
   "trail": {
     "length": 40,

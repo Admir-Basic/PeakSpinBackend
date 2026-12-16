@@ -351,6 +351,71 @@
         "list"
       ]
     },
+    "traps": {
+      "default": {
+        "enabled": true,
+        "bombs": 1,
+        "beds": 1
+      },
+      "title": "Traps",
+      "label": {
+        "bs": "Zamke",
+        "en": "Traps"
+      },
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Traps: bomb and bed",
+          "label": {
+            "bs": "Zamke: bomba i krevet",
+            "en": "Traps: bomb and bed"
+          },
+          "help": {
+            "bs": "Bomba vrati figuru u kolibu, krevet je uspava za tvoj sljedeći potez.",
+            "en": "A bomb sends the piece back to its base, a bed puts it to sleep for your next turn."
+          },
+          "lockedInRanked": true
+        },
+        "bombs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "title": "Bombs on the board",
+          "label": {
+            "bs": "Bombe na tabli",
+            "en": "Bombs on the board"
+          },
+          "help": {
+            "bs": "Sa 3–4 igrača jedna više.",
+            "en": "One more with 3–4 players."
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        },
+        "beds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "title": "Beds on the board",
+          "label": {
+            "bs": "Kreveti na tabli",
+            "en": "Beds on the board"
+          },
+          "help": {
+            "bs": "Sa 3–4 igrača jedan više.",
+            "en": "One more with 3–4 players."
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "enabled",
+        "bombs",
+        "beds"
+      ]
+    },
     "trail": {
       "default": {
         "length": 40,

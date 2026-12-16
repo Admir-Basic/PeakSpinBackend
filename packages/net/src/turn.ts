@@ -56,16 +56,19 @@ export const LUDO_BOT_MOVE_MS = 700;
  * Koliko telefoni animiraju događaje jednog poteza (kocka, figura polje po polje, jedenje); domaćin toliko čeka
  * prije poteza bota ili isteka sata, da igrač vidi šta se desilo. Isti brojevi kao u `LudoScreen`.
  */
-export function ludoAnimMs(events: readonly { type: string; path?: readonly number[] }[]): number {
+export function ludoAnimMs(events: readonly { type: string; path?: readonly number[]; kind?: string; blocked?: boolean }[]): number {
   let ms = 0;
   for (const e of events) {
     if (e.type === 'rolled') ms += 650;
     if (e.type === 'moved') ms += Math.max(1, e.path?.length ?? 1) * 150 + 120;
     if (e.type === 'captured') ms += 560;
     // Zabava: uzeto pojačanje, iskorišteno pojačanje, preskočen potez
-    if (e.type === 'powerPicked') ms += 500;
-    if (e.type === 'powerUsed') ms += 600;
+    // kartica pojačanja: iskoči nasred table i odleti igraču; tuđe pojačanje kartica pa efekat
+    if (e.type === 'powerPicked') ms += 1400;
+    if (e.type === 'powerUsed') ms += 1000;
     if (e.type === 'skipped') ms += 700;
+    // zamke: bomba (eksplozija i let u kolibu), krevet, štit
+    if (e.type === 'trap') ms += e.kind === 'bomb' && !e.blocked ? 1050 : 500;
   }
   return ms;
 }
@@ -75,8 +78,9 @@ export class LudoTurn implements TurnGame {
   state: LudoState;
   log: WireAction[] = [];
 
-  constructor(rules: LudoRules, seed: string, colors: number[]) {
-    const s = LudoEngine.createGame({ rules, seed, setup: { colors } });
+  /** `bots`: mjesta botova iz postavki sobe; kad ljudi završe, partija se završi bez čekanja botova */
+  constructor(rules: LudoRules, seed: string, colors: number[], bots: number[] = []) {
+    const s = LudoEngine.createGame({ rules, seed, setup: { colors, bots } });
     const r = LudoEngine.applyAction(s, { type: 'start', at: 0 });
     if (!r.ok) throw new Error(r.error.code);
     this.state = r.state;

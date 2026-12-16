@@ -1,6 +1,6 @@
 import type { ActionResult } from '@peakspin/engine-core';
 import { createRng } from '@peakspin/rng';
-import type { LudoPower, LudoRules } from '@peakspin/rules-schema';
+import { ludoTrapCount, type LudoPower, type LudoRules, type LudoTrap } from '@peakspin/rules-schema';
 import { absField, ludoBoardOf, trailCells, type LudoBoard } from './board';
 import { IN_BASE, type LudoAction, type LudoEvent, type LudoRejectionCode, type LudoResult, type LudoSetup, type LudoState, type TrailEffect } from './types';
 
@@ -41,8 +41,9 @@ export function createLudo(rules: LudoRules, seed: string, setup: LudoSetup): Lu
     triesLeft: 1,
     sixesInRow: 0,
     finished: [],
+    bots: [...new Set(setup.bots ?? [])].filter((i) => Number.isInteger(i) && i >= 0 && i < colors.length).sort((a, b) => a - b),
     resigned: colors.map(() => false),
-    stats: colors.map(() => ({ rolls: 0, sixes: 0, moves: 0, captures: 0, captured: 0, picked: 0, powers: 0, crystals: 0 })),
+    stats: colors.map(() => ({ rolls: 0, sixes: 0, moves: 0, captures: 0, captured: 0, picked: 0, powers: 0, crystals: 0, bombed: 0, slept: 0 })),
     turns: 0,
     powerFields: [],
     pockets: colors.map(() => []),
@@ -55,23 +56,96 @@ export function createLudo(rules: LudoRules, seed: string, setup: LudoSetup): Lu
     bridgeLeft: cells.map((c) => (c?.kind === 'bridge' ? (c.hold ?? 3) : 0)),
     crystals: cells.flatMap((c, i) => (c?.kind === 'crystal' ? [i] : [])),
     round: 0,
+    traps: [],
+    sleep: colors.map(() => Array.from({ length: rules.pieces.count }, () => 0)),
+    trapSpawns: 0,
   };
   if (powersOn(s)) for (let i = 0; i < rules.powers.fields; i++) spawnField(s, []);
+  if (trapsOn(s)) {
+    for (let i = 0; i < ludoTrapCount(rules.traps.bombs, colors.length); i++) spawnTrap(s, 'bomb', null);
+    for (let i = 0; i < ludoTrapCount(rules.traps.beds, colors.length); i++) spawnTrap(s, 'bed', null);
+  }
   return s;
 }
 
 const powersOn = (s: Pick<LudoState, 'rules'>) => !!s.rules.powers?.enabled;
+/** zamke (v5): samo na plus tabli */
+const trapsOn = (s: Pick<LudoState, 'rules'>) => !!s.rules.traps?.enabled && !isTrail(s);
+
+/** Slobodna polja staze: nisu startovi, "?" ni zamke i na njima ne stoji figura. */
+function freeFields(s: LudoState): number[] {
+  const b = boardOf(s);
+  const taken = new Set<number>([...b.starts, ...s.powerFields, ...(s.traps ?? []).map((t) => t.field)]);
+  s.pieces.forEach((ps, seat) => ps.forEach((p) => p >= 0 && p < b.track && taken.add(absField(b, s.colors[seat]!, p))));
+  const free: number[] = [];
+  for (let f = 0; f < b.track; f++) if (!taken.has(f)) free.push(f);
+  return free;
+}
+
+/** Nova zamka na slobodnom polju (seed + redni broj); nema mjesta = nema zamke. */
+function spawnTrap(s: LudoState, kind: LudoTrap, events: LudoEvent[] | null) {
+  const free = freeFields(s);
+  const k = s.trapSpawns;
+  s.trapSpawns += 1;
+  if (free.length === 0) return;
+  const field = createRng(s.seed, 'ludo-trap', k).pick(free);
+  s.traps.push({ field, kind });
+  events?.push({ type: 'trapSpawned', field, kind });
+}
+
+/** Zamka na apsolutnom polju staze, ili null. */
+export function trapAt(s: Pick<LudoState, 'traps'>, field: number): LudoTrap | null {
+  return s.traps?.find((t) => t.field === field)?.kind ?? null;
+}
+
+/** Figura spava (ne može se pomjeriti). */
+export const asleep = (s: Pick<LudoState, 'sleep'>, seat: number, piece: number) => (s.sleep?.[seat]?.[piece] ?? 0) > 0;
+
+/**
+ * Figura je stala na stazi: bomba = nazad u kolibu, krevet = zaspi. Zamka nestane i nikne nova.
+ * Figura pod štitom je zaštićena (zamka ipak nestane).
+ */
+function stepOnTrap(s: LudoState, seat: number, piece: number, events: LudoEvent[]) {
+  if (!trapsOn(s)) return;
+  const b = boardOf(s);
+  const p = s.pieces[seat]![piece]!;
+  if (p < 0 || p >= b.track) return;
+  const field = absField(b, s.colors[seat]!, p);
+  const idx = s.traps.findIndex((t) => t.field === field);
+  if (idx < 0) return;
+  const kind = s.traps[idx]!.kind;
+  s.traps.splice(idx, 1);
+  const blocked = s.shield[seat] === piece;
+  events.push({ type: 'trap', seat, piece, field, kind, ...(blocked ? { blocked: true } : {}) });
+  if (!blocked) {
+    if (kind === 'bomb') {
+      s.pieces[seat]![piece] = IN_BASE;
+      s.stats[seat]!.bombed += 1;
+    } else {
+      s.sleep[seat]![piece] = 2;
+      s.stats[seat]!.slept += 1;
+    }
+  }
+  spawnTrap(s, kind, events);
+}
+
+/** Potez mjesta je prošao (odigran ili preskočen): san njegovih figura se smanji, na 0 se bude. */
+function passSleep(s: LudoState, seat: number, events: LudoEvent[]) {
+  const z = s.sleep?.[seat];
+  if (!z) return;
+  z.forEach((v, piece) => {
+    if (v <= 0) return;
+    z[piece] = v - 1;
+    if (v === 1) events.push({ type: 'woke', seat, piece });
+  });
+}
 
 /**
  * Novo "?" polje: nasumično (seed + redni broj) među poljima staze koja nisu startovi, nisu već "?" i
  * na kojima ne stoji figura. Nema mjesta = nema novog polja.
  */
 function spawnField(s: LudoState, events: LudoEvent[] | null) {
-  const b = boardOf(s);
-  const taken = new Set<number>([...b.starts, ...s.powerFields]);
-  s.pieces.forEach((ps, seat) => ps.forEach((p) => p >= 0 && p < b.track && taken.add(absField(b, s.colors[seat]!, p))));
-  const free: number[] = [];
-  for (let f = 0; f < b.track; f++) if (!taken.has(f)) free.push(f);
+  const free = freeFields(s);
   const k = s.fieldSpawns;
   s.fieldSpawns += 1;
   if (free.length === 0) return;
@@ -111,6 +185,8 @@ const draft = (s: LudoState): LudoState => ({
   skipped: [...s.skipped],
   bridgeLeft: [...s.bridgeLeft],
   crystals: [...s.crystals],
+  traps: (s.traps ?? []).map((t) => ({ ...t })),
+  sleep: (s.sleep ?? s.pieces.map((p) => p.map(() => 0))).map((z) => [...z]),
 });
 
 const exitValue = (r: LudoRules, d: number) => d === 6 || (r.start.exitOn === 'oneOrSix' && d === 1);
@@ -140,6 +216,8 @@ export function occupant(s: LudoState, field: number): { seat: number; piece: nu
  * Ne gleda obavezne poteze (izlazak, start, jedenje); to radi `ludoMoves`.
  */
 export function ludoTarget(s: LudoState, seat: number, piece: number, d: number): number | null {
+  // zamke: figura koja spava se ne pomjera
+  if (asleep(s, seat, piece)) return null;
   if (isTrail(s)) return trailMove(s, seat, piece, d)?.final ?? null;
   const b = boardOf(s);
   const r = s.rules;
@@ -425,7 +503,10 @@ export function defaultMove(s: LudoState, seat: number, d: number): number | nul
   const score = (i: number) => {
     const to = ludoTarget(s, seat, i, d)!;
     const p = s.pieces[seat]![i]!;
-    return (ludoCaptures(s, seat, to) ? 1000 : 0) + (p === IN_BASE ? 500 : 0) + p;
+    const b = boardOf(s);
+    const trap = to >= 0 && to < b.track && !isTrail(s) ? trapAt(s, absField(b, s.colors[seat]!, to)) : null;
+    const trapCost = trap === 'bomb' ? 2000 : trap === 'bed' ? 300 : 0;
+    return (ludoCaptures(s, seat, to) ? 1000 : 0) + (p === IN_BASE ? 500 : 0) + p - trapCost;
   };
   return [...moves].sort((a, c) => score(c) - score(a) || a - c)[0]!;
 }
@@ -438,9 +519,11 @@ export function ludoLegalActions(s: LudoState): LudoAction[] {
   return ludoMoves(s, seat, s.dice!).map((piece) => ({ type: 'move', at: s.nowMs, seat, piece }));
 }
 
-/** progres za poredak onih koji nisu završili: figure u kućici i pređena polja */
+/** progres za poredak onih koji nisu završili: prvo broj figura u kućici, pa pređena polja (v4) */
 function progress(s: LudoState, seat: number): number {
-  return s.pieces[seat]!.reduce((a, p) => a + (p + 1), 0);
+  const ps = s.pieces[seat]!;
+  const track = boardOf(s).track;
+  return ps.filter((p) => p >= track).length * 10000 + ps.reduce((a, p) => a + (p + 1), 0);
 }
 
 export function buildLudoResult(s: LudoState): LudoResult | null {
@@ -464,11 +547,16 @@ export function buildLudoResult(s: LudoState): LudoResult | null {
   };
 }
 
-/** Kraj kad ostane najviše jedan igrač koji igra (ili prvi završi, firstFinish). */
+/**
+ * Kraj kad ostane najviše jedan igrač koji igra (ili prvi završi, firstFinish), ili kad su svi ljudi gotovi a igraju
+ * još samo botovi (`setup.bots`): ostatak poretka je po napretku, bez čekanja.
+ */
 function checkEnd(s: LudoState, events: LudoEvent[]): boolean {
   const active = s.colors.map((_, i) => i).filter((i) => !isDone(s, i));
   const anyResigned = s.resigned.some(Boolean);
-  if ((s.rules.end.mode === 'firstFinish' && s.finished.length > 0) || active.length <= 1) {
+  const bots = s.bots ?? [];
+  const onlyBotsLeft = bots.length > 0 && bots.length < s.colors.length && active.every((i) => bots.includes(i));
+  if ((s.rules.end.mode === 'firstFinish' && s.finished.length > 0) || active.length <= 1 || onlyBotsLeft) {
     s.status = 'ended';
     s.endReason = s.finished.length > 0 || !anyResigned ? 'finished' : 'resigned';
     s.phase = 'roll';
@@ -489,16 +577,19 @@ function endShield(s: LudoState, seat: number, events: LudoEvent[]) {
 
 function nextTurn(s: LudoState, at: number, events: LudoEvent[]) {
   const n = s.colors.length;
+  // potez igrača koji je bio na redu je prošao: njegove figure se bude (ili spavaju još jedan potez)
+  passSleep(s, s.current, events);
   let seat = s.current;
   for (let k = 0; k < 2 * n; k++) {
     seat = (seat + 1) % n;
     if (isDone(s, seat)) continue;
     if (s.frozen[seat]) {
-      // zaleđen: preskače ovaj potez (i ne može biti ponovo zaleđen dok ne odigra)
+      // zaleđen: preskače ovaj potez (i ne može biti ponovo zaleđen dok ne odigra); preskočen potez je i potez sna
       s.frozen[seat] = false;
       s.skipped[seat] = true;
       endShield(s, seat, events);
       events.push({ type: 'skipped', seat });
+      passSleep(s, seat, events);
       continue;
     }
     break;
@@ -564,7 +655,10 @@ function placePiece(s: LudoState, seat: number, piece: number, from: number, to:
     s.stats[seat]!.captures += 1;
     s.stats[victim.seat]!.captured += 1;
     events.push({ type: 'captured', seat, piece, victimSeat: victim.seat, victimPiece: victim.piece, field: absField(b, s.colors[seat]!, to) });
+    // pojedena figura se budi
+    if (s.sleep[victim.seat]) s.sleep[victim.seat]![victim.piece] = 0;
   }
+  stepOnTrap(s, seat, piece, events);
   pickPower(s, seat, piece, events);
 }
 
@@ -630,6 +724,7 @@ export function applyLudoAction(state: LudoState, action: LudoAction): Result {
     s.pieces[action.seat] = s.pieces[action.seat]!.map(() => IN_BASE);
     s.shield[action.seat] = null;
     s.frozen[action.seat] = false;
+    if (s.sleep[action.seat]) s.sleep[action.seat] = s.sleep[action.seat]!.map(() => 0);
     const events: LudoEvent[] = [{ type: 'resigned', seat: action.seat }];
     if (checkEnd(s, events)) return { ok: true, state: s, events };
     if (s.current === action.seat) nextTurn(s, action.at, events);

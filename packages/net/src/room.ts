@@ -565,8 +565,10 @@ export class RoomHost {
     const colors = m.gameId === 'ludo' ? ludoColors(n) : Array.from({ length: n }, (_, i) => i);
     this.turnSeats = seats;
     if (m.gameId === 'ludo') {
-      this._match = { ...m, setup: { colors, seats } };
-      this.turn = new LudoTurn(m.rules, this._seed, colors);
+      // botovi iz postavki idu u setup (i u replay), da se partija završi čim ljudi završe
+      const bots = seats.flatMap((x, i) => (x.bot ? [i] : []));
+      this._match = { ...m, setup: { colors, seats, bots } };
+      this.turn = new LudoTurn(m.rules, this._seed, colors, bots);
     } else if (m.gameId === 'tictac') {
       this._match = { ...m, setup: { colors, seats } };
       this.turn = new TictacTurn(m.rules, this._seed, colors);

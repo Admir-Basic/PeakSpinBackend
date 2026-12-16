@@ -36,7 +36,8 @@ const code = (s: LudoState, a: LudoAction) => {
 /** sto sa ručno postavljenim figurama i bacanjem (faza move) */
 function table(r: LudoRules, colors: number[], pieces: number[][], dice: number, current = 0): LudoState {
   const s = LudoEngine.createGame({ rules: r, seed: 's', setup: { colors } });
-  return { ...s, status: 'playing', pieces: pieces.map((p) => [...p]), current, phase: 'move', dice, triesLeft: 1, turns: 1 };
+  // zamke (v5) imaju svoj test (ludo-traps.test.ts)
+  return { ...s, status: 'playing', pieces: pieces.map((p) => [...p]), current, phase: 'move', dice, triesLeft: 1, turns: 1, traps: [] };
 }
 /** seed kod kojeg je prvo bacanje `v` */
 function seedWithFirst(v: number): string {
@@ -119,12 +120,17 @@ test('ludo: obavezno jedenje i obavezan izlazak', () => {
   const s = table(must, [0, 1], [[1, 20, IN_BASE, IN_BASE], [33, IN_BASE, IN_BASE, IN_BASE]], 2);
   assert.deepEqual(ludoMoves(s, 0, 2), [0]);
   assert.deepEqual(ludoMoves(table(R, [0, 1], s.pieces, 2), 0, 2), [0, 1]);
-  // šestica sa figurama u kolibi: mora izaći
+  // zadano (2026-12-16): izlazak i start nisu obavezni, igrač bira
   const ex = table(R, [0, 2], [[12, IN_BASE, IN_BASE, IN_BASE], [IN_BASE, IN_BASE, IN_BASE, IN_BASE]], 6);
-  assert.deepEqual(ludoMoves(ex, 0, 6), [1, 2, 3]);
-  // start zauzet svojom figurom: ona mora prva dalje
+  assert.deepEqual(ludoMoves(ex, 0, 6), [0, 1, 2, 3]);
   const clr = table(R, [0, 2], [[0, 15, IN_BASE, IN_BASE], [IN_BASE, IN_BASE, IN_BASE, IN_BASE]], 4);
-  assert.deepEqual(ludoMoves(clr, 0, 4), [0]);
+  assert.deepEqual(ludoMoves(clr, 0, 4), [0, 1]);
+  // šestica sa figurama u kolibi: uz "mustExit" mora izaći
+  const mustOut = rules((x) => (x.start.mustExit = true));
+  assert.deepEqual(ludoMoves(table(mustOut, [0, 2], ex.pieces, 6), 0, 6), [1, 2, 3]);
+  // start zauzet svojom figurom: uz "mustClearStart" ona mora prva dalje
+  const mustClear = rules((x) => (x.start.mustClearStart = true));
+  assert.deepEqual(ludoMoves(table(mustClear, [0, 2], clr.pieces, 4), 0, 4), [0]);
 });
 
 test('ludo: kućica traži tačan broj i nema preskakanja', () => {
@@ -221,4 +227,24 @@ test('ludo: opasnost polja broji tuđe figure iza', () => {
   assert.equal(ludoDanger(s, 0, 20), 0);
   // tuđi start sa figurama u kolibi
   assert.equal(ludoDanger(s, 0, 10), 0.5);
+});
+
+test('ludo: kad igrač završi, a ostali su botovi, partija se završi (botovi po napretku)', () => {
+  const pieces = [[43, 42, 41, 39], [10, IN_BASE, IN_BASE, IN_BASE], [20, 3, IN_BASE, IN_BASE]];
+  // bez botova u setupu: igra se do kraja
+  const plain = act(table(R, [0, 1, 2], pieces, 1), { type: 'move', at: 1, seat: 0, piece: 3 }).s;
+  assert.equal(plain.status, 'playing');
+  // setup.bots = [1, 2]: igrač je stigao, kraj odmah; drugi je bot sa više pređenih polja
+  const withBots = { ...table(R, [0, 1, 2], pieces, 1), bots: [1, 2] };
+  const { s, ev } = act(withBots, { type: 'move', at: 1, seat: 0, piece: 3 });
+  assert.equal(s.status, 'ended');
+  assert.ok(ev.some((e) => e.type === 'ended'));
+  const res = LudoEngine.getResult(s)!;
+  assert.deepEqual(res.order, [0, 2, 1]);
+  assert.deepEqual(res.places, [1, 3, 2]);
+  // poredak botova: prvo figure u kućici, pa pređena polja (bot sa 1 u kućici je ispred bota sa dalekom figurom)
+  const homeFirst = { ...table(R, [0, 1, 2], [[43, 42, 41, 39], [38, 37, 36, IN_BASE], [40, IN_BASE, IN_BASE, IN_BASE]], 1), bots: [1, 2] };
+  assert.deepEqual(LudoEngine.getResult(act(homeFirst, { type: 'move', at: 1, seat: 0, piece: 3 }).s)!.order, [0, 2, 1]);
+  // createGame prima setup.bots (bez duplikata i mjesta van stola)
+  assert.deepEqual(LudoEngine.createGame({ rules: R, seed: 'b', setup: { colors: [0, 2], bots: [1, 1, 5] } }).bots, [1]);
 });

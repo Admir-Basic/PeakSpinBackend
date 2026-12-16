@@ -11,6 +11,7 @@ import {
   ludoMoves,
   ludoPowerOptions,
   ludoTarget,
+  trapAt,
   type LudoAction,
   type LudoResult,
   type LudoState,
@@ -54,6 +55,9 @@ function scoreMove(s: LudoState, seat: number, piece: number, d: number, level: 
   const victim = ludoCaptures(s, seat, to);
   // planinska staza: kristal (srednji ga voli više, težak ga uzme kad nije skupo)
   const crystal = isTrail(s) && to >= 0 && s.crystals.includes(to);
+  // zamke: srednji bježi od bombe, težak računa i šta gubi (napredak figure) i san
+  const trap = !isTrail(s) && to >= 0 && to < b.track ? trapAt(s, absField(b, color, to)) : null;
+  const shielded = s.shield[seat] === piece;
   if (level === 'medium') {
     // jednostavan redoslijed: jedi, izađi, uđi u kućicu, bježi iz opasnosti, pa figura koja je najdalje
     let score = to;
@@ -62,6 +66,8 @@ function scoreMove(s: LudoState, seat: number, piece: number, d: number, level: 
     if (to >= b.track && from < b.track) score += 500;
     if (from >= 0 && from < b.track && ludoDanger(s, seat, absField(b, color, from)) > 0) score += 200;
     if (crystal) score += 150;
+    if (trap === 'bomb' && !shielded) score -= 1500;
+    if (trap === 'bed' && !shielded) score -= 250;
     return score;
   }
   // težak: dobitak napretka, vrijednost pojedene figure, rizik na novom i starom polju
@@ -80,6 +86,8 @@ function scoreMove(s: LudoState, seat: number, piece: number, d: number, level: 
   // ne ostavljaj figuru na svom startu dok čekaju druge u kolibi (na stazi je polazak kamp, pa svejedno)
   if (from === 0 && !isTrail(s) && s.pieces[seat]!.some((p) => p === IN_BASE)) score += 4;
   if (crystal) score += 5;
+  if (trap === 'bomb' && !shielded) score -= 40 + to * 1.2;
+  if (trap === 'bed' && !shielded) score -= 10;
   return score;
 }
 

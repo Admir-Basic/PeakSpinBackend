@@ -45,6 +45,7 @@ import {
   ludoColors,
   ludoPoints,
   withLudoPowers,
+  withLudoTraps,
   type LudoOpponentKind,
   FIVE_SOLO_RULES,
   TICTAC_SOLO_RULES,
@@ -348,7 +349,17 @@ export class SoloService {
     let res: ReturnType<typeof replayLudoBots>['result'];
     let seats: number;
     try {
-      ({ result: res, seats } = replayLudoBots(rules, input.seed, input.actions, o.bots, o.level));
+      try {
+        ({ result: res, seats } = replayLudoBots(rules, input.seed, input.actions, o.bots, o.level));
+      } catch (e) {
+        // aplikacija prije zamki (2026-12-16): ista partija bez bombe i kreveta
+        if (!(e instanceof ReplayError)) throw e;
+        try {
+          ({ result: res, seats } = replayLudoBots(withLudoTraps(rules, false), input.seed, input.actions, o.bots, o.level));
+        } catch {
+          throw e;
+        }
+      }
     } catch (e) {
       if (e instanceof ReplayError) throw new SoloError(e.code, e.message);
       throw e;

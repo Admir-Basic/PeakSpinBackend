@@ -30,9 +30,9 @@ test('staza: pravila i tabla (svi kreću sa polja 0, kamp)', () => {
   assert.equal(n.pieces[0]![0], 0);
   assert.equal(n.pieces[1]![0], 0);
   assert.ok(!ev.some((e) => e.type === 'captured'));
-  // druga svoja figura smije na polazak (kamp; izlazak je obavezan)
+  // druga svoja figura smije na polazak (kamp); izlazak nije obavezan, pa bira igrač
   const s2 = table(r, [[0, IN_BASE], [IN_BASE, IN_BASE]], 6);
-  assert.deepEqual(ludoMoves(s2, 0, 6), [1]);
+  assert.deepEqual(ludoMoves(s2, 0, 6), [0, 1]);
 });
 
 test('staza: odron vrati 3 polja, led klizi, žičara vozi, vjetar gura', () => {

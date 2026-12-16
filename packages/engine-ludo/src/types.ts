@@ -1,5 +1,5 @@
 import type { ActionRejection } from '@peakspin/engine-core';
-import type { LudoPower, LudoRules } from '@peakspin/rules-schema';
+import type { LudoPower, LudoRules, LudoTrap } from '@peakspin/rules-schema';
 
 /**
  * Ko sjedi za stolom: boja svakog mjesta (0 zelena, 1 ljubičasta, 2 žuta, 3 plava; na plusu startovi 0, 10, 20, 30).
@@ -7,6 +7,11 @@ import type { LudoPower, LudoRules } from '@peakspin/rules-schema';
  */
 export interface LudoSetup {
   colors: number[];
+  /**
+   * Mjesta koja igraju botovi (engine v4, 2026-12-16). Kad svi ostali (ljudi) završe ili odustanu, partija se odmah
+   * završi, a botovi koji nisu stigli dobiju mjesta po napretku (`buildLudoResult`), da igrač ne čeka botove.
+   */
+  bots?: number[];
 }
 
 export type LudoStatus = 'ready' | 'playing' | 'ended';
@@ -35,6 +40,9 @@ export interface LudoSeatStats {
   powers: number;
   /** skupljeni kristali (planinska staza) */
   crystals: number;
+  /** koliko puta je figura ovog igrača nagazila bombu / zaspala na krevetu */
+  bombed: number;
+  slept: number;
 }
 
 export interface LudoState {
@@ -61,6 +69,8 @@ export interface LudoState {
   sixesInRow: number;
   /** mjesta koja su završila, redom */
   finished: number[];
+  /** mjesta botova iz `setup.bots` (prazno = svi su ljudi, igra se do kraja kao prije) */
+  bots: number[];
   /** mjesta koja su odustala (figure su vraćene u kolibu, preskaču se) */
   resigned: boolean[];
   stats: LudoSeatStats[];
@@ -83,6 +93,17 @@ export interface LudoState {
   /** brojači za rng: izvučena pojačanja i nova "?" polja */
   powerDraws: number;
   fieldSpawns: number;
+
+  // ── Zamke (v5): prazno kad `rules.traps.enabled` nije uključeno ili je tabla staza ──
+  /** zamke na stazi (apsolutno polje) */
+  traps: { field: number; kind: LudoTrap }[];
+  /**
+   * San figure po mjestu: 0 = budna, 2 = upravo zaspala (ovaj potez), 1 = spava kroz sljedeći potez vlasnika.
+   * Kad potez vlasnika prođe (ili ga preskoči), broj se smanji; na 0 se budi (događaj `woke`).
+   */
+  sleep: number[][];
+  /** brojač za rng novih zamki */
+  trapSpawns: number;
 
   // ── Planinska staza (faza 6): prazno kad `rules.board.shape` nije `trail` ──
   /** preostali prelasci po polju staze (važi samo za mostove; 0 = most je pukao) */
@@ -146,6 +167,15 @@ export type LudoEvent =
   /** novo "?" polje na stazi */
   | { type: 'powerSpawned'; field: number }
   | { type: 'powerUsed'; seat: number; power: LudoPower; piece?: number; target?: number }
+  /** nova zamka na stazi */
+  | { type: 'trapSpawned'; field: number; kind: LudoTrap }
+  /**
+   * Figura je stala na zamku: bomba = figura ide u kolibu, krevet = zaspi. `blocked` = štit ju je zaštitio
+   * (zamka nestane bez posljedica).
+   */
+  | { type: 'trap'; seat: number; piece: number; field: number; kind: LudoTrap; blocked?: boolean }
+  /** figura se probudila (prošao je potez vlasnika u kojem je spavala) */
+  | { type: 'woke'; seat: number; piece: number }
   /** štit je istekao (počeo je sljedeći potez vlasnika) */
   | { type: 'shieldEnded'; seat: number; piece: number }
   /** zaleđeno mjesto je preskočilo potez */

@@ -73,9 +73,25 @@ export function replayGame(game: GameId, rules: unknown, seed: string, actions: 
  * Ne ljuti se protiv botova (solo i kampanja): igrač je mjesto 0, botovi sjede na ostalim mjestima
  * (`ludoColors(bots + 1)`). Svaki potez bota se ponovo izračuna (`ludoBotAction` sa `${seed}/bot`) i mora biti isti;
  * igrač ne smije poslati `timeout` ni `resign`.
+ * Od engine v4 (2026-12-16) botovi su u `setup.bots`, pa partija završi čim igrač završi; partije starijih
+ * aplikacija (botovi igraju do kraja) se provjere bez toga.
  */
 export function replayLudoBots(rules: LudoRules, seed: string, actions: readonly { at: number }[], bots: number, level: LudoBotLevel): { result: LudoResult; seats: number } {
-  let s = LudoEngine.createGame({ rules, seed, setup: { colors: ludoColors(bots + 1) } });
+  try {
+    return replayLudoBotsWith(rules, seed, actions, bots, level, true);
+  } catch (e) {
+    if (!(e instanceof ReplayError)) throw e;
+    try {
+      return replayLudoBotsWith(rules, seed, actions, bots, level, false);
+    } catch {
+      throw e;
+    }
+  }
+}
+
+function replayLudoBotsWith(rules: LudoRules, seed: string, actions: readonly { at: number }[], bots: number, level: LudoBotLevel, endWithPlayer: boolean): { result: LudoResult; seats: number } {
+  const botSeats = endWithPlayer ? Array.from({ length: bots }, (_, i) => i + 1) : [];
+  let s = LudoEngine.createGame({ rules, seed, setup: { colors: ludoColors(bots + 1), bots: botSeats } });
   const botSeed = `${seed}/bot`;
   let last = 0;
   for (const [i, w] of actions.entries()) {

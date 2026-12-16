@@ -2,7 +2,7 @@ import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { ludoBotAction, type LudoBotLevel } from '@peakspin/bots';
 import { LudoEngine, type LudoAction } from '@peakspin/engine-ludo';
-import { DEFAULT_REWARD_RULES as R, LUDO_SOLO_RULES, ludoColors, ludoPoints, withLudoPowers } from '@peakspin/rules-schema';
+import { DEFAULT_REWARD_RULES as R, LUDO_SOLO_RULES, ludoColors, ludoPoints, withLudoPowers, withLudoTraps } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { testDatabase } from './db';
 
@@ -29,9 +29,15 @@ const call = async (method: string, path: string, body?: unknown, token?: string
   return { status: res.status, body: (await res.json().catch(() => ({}))) as any };
 };
 
-/** Partija kao na telefonu: igrač (mjesto 0) igra kao bot `me`, botovi sa seedom `${seed}/bot`. */
-function playLudo(seed: string, bots: number, level: LudoBotLevel, fun = false, me: LudoBotLevel = 'hard') {
-  let s = LudoEngine.createGame({ rules: fun ? withLudoPowers(LUDO_SOLO_RULES) : LUDO_SOLO_RULES, seed, setup: { colors: ludoColors(bots + 1) } });
+/**
+ * Partija kao na telefonu: igrač (mjesto 0) igra kao bot `me`, botovi sa seedom `${seed}/bot`.
+ * `early` = kao nova aplikacija (botovi u `setup.bots`, kraj čim igrač završi); false = starija aplikacija (do kraja).
+ */
+function playLudo(seed: string, bots: number, level: LudoBotLevel, fun = false, me: LudoBotLevel = 'hard', early = true) {
+  const botSeats = early ? Array.from({ length: bots }, (_, i) => i + 1) : [];
+  // starija aplikacija (`early` = false) nije imala ni zamke
+  const base = early ? LUDO_SOLO_RULES : withLudoTraps(LUDO_SOLO_RULES, false);
+  let s = LudoEngine.createGame({ rules: fun ? withLudoPowers(base) : base, seed, setup: { colors: ludoColors(bots + 1), bots: botSeats } });
   const actions: LudoAction[] = [{ type: 'start', at: 0 }];
   let r = LudoEngine.applyAction(s, actions[0]!);
   assert.ok(r.ok);
@@ -56,6 +62,8 @@ test('Ne ljuti se: solo protiv botova ide na rang listu sa zbirom bodova, lažan
     const st = (await call('POST', '/solo/start', { gameId: 'ludo' }, g)).body;
     assert.ok(st.token && st.seed);
     const run = playLudo(st.seed, bots, level);
+    // igrač je završio: partija je gotova, botovi ne igraju do kraja
+    assert.equal(run.result.order.filter((x) => x !== 0).length, bots);
     const points = ludoPoints(run.result.places, run.result.places.map((_, i) => (i === 0 ? 'human' : level)), 0);
     total += points;
     const res = await call('POST', '/solo/results', { token: st.token, gameId: 'ludo', ruleSetId: 'builtin', rulesVersion: 0, seed: st.seed, actions: run.actions, ludo: { bots, level } }, g);
@@ -81,11 +89,12 @@ test('Ne ljuti se: solo protiv botova ide na rang listu sa zbirom bodova, lažan
   assert.equal(fr.status, 200, JSON.stringify(fr.body));
   assert.equal(fr.body.leaderboard, false);
 
-  // drugi igrač sa jednom partijom: `me` i redoslijed po zbiru
+  // drugi igrač sa jednom partijom: `me` i redoslijed po zbiru; starija aplikacija (botovi igraju do kraja) i dalje prolazi
   const g2 = (await call('POST', '/auth/guest', {})).body.accessToken as string;
   const s2 = (await call('POST', '/solo/start', { gameId: 'ludo' }, g2)).body;
-  const r2 = playLudo(s2.seed, 1, 'medium', false, 'easy');
-  assert.equal((await call('POST', '/solo/results', { token: s2.token, gameId: 'ludo', ruleSetId: 'builtin', rulesVersion: 0, seed: s2.seed, actions: r2.actions, ludo: { bots: 1, level: 'medium' } }, g2)).status, 200);
+  const r2 = playLudo(s2.seed, 3, 'medium', false, 'easy', false);
+  const p2 = await call('POST', '/solo/results', { token: s2.token, gameId: 'ludo', ruleSetId: 'builtin', rulesVersion: 0, seed: s2.seed, actions: r2.actions, ludo: { bots: 3, level: 'medium' } }, g2);
+  assert.equal(p2.status, 200, JSON.stringify(p2.body));
   const b2 = (await call('GET', '/leaderboard?game=ludo&period=week&scope=global', undefined, g2)).body;
   assert.equal(b2.rows.length, 2);
   assert.ok(b2.rows[0].score >= b2.rows[1].score);

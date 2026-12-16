@@ -81,6 +81,8 @@ export const RoomSettingsSchema = z.object({
   bots: z.enum(['easy', 'medium', 'hard']).optional(),
   /** Ne ljuti se, Zabava (faza 4): "?" polja i pojačanja (bez polja = kako kažu pravila) */
   powers: z.boolean().optional(),
+  /** Ne ljuti se: zamke na stazi, bomba i krevet (bez polja = kako kažu pravila; zadano uključeno) */
+  traps: z.boolean().optional(),
 });
 export type RoomSettings = z.infer<typeof RoomSettingsSchema>;
 export type RoomVisibility = NonNullable<RoomSettings['visibility']>;
@@ -201,7 +203,7 @@ export function defaultRoomSettings(game: RoomGame, rules: unknown, sub?: string
     case 'ludo': {
       // Ne ljuti se: vrijeme = sat poteza, "prvi završi" = prvi koji dovede sve figure pobjeđuje; 4 mjesta, prazna popune botovi
       const r = rules as LudoRules;
-      return { ...base, timeSec: r.turn.timeSec || 15, firstEnds: r.end.mode === 'firstFinish', seats: 4, bots: 'medium', powers: !!r.powers?.enabled };
+      return { ...base, timeSec: r.turn.timeSec || 15, firstEnds: r.end.mode === 'firstFinish', seats: 4, bots: 'medium', powers: !!r.powers?.enabled, traps: r.traps?.enabled ?? true };
     }
     case 'five': {
       // Pet u nizu (PLAN A18.3): vrijeme = sat poteza; dva mjesta, prazno mjesto popuni bot
@@ -296,7 +298,8 @@ export function applyRoomSettings<R>(game: RoomGame, rules: R, s: RoomSettings):
     case 'ludo': {
       const r = rules as unknown as LudoRules;
       const powers = { ...LUDO_DEFAULT_RULES.powers, ...r.powers, ...(s.powers !== undefined ? { enabled: s.powers } : {}) };
-      return { ...r, turn: { ...r.turn, timeSec: clampTime(s.timeSec, 5, 120) }, end: { ...r.end, mode: s.firstEnds ? 'firstFinish' : 'ranking' }, powers } as unknown as R;
+      const traps = { ...LUDO_DEFAULT_RULES.traps, ...r.traps, ...(s.traps !== undefined ? { enabled: s.traps } : {}) };
+      return { ...r, turn: { ...r.turn, timeSec: clampTime(s.timeSec, 5, 120) }, end: { ...r.end, mode: s.firstEnds ? 'firstFinish' : 'ranking' }, powers, traps } as unknown as R;
     }
     case 'five': {
       const r = rules as unknown as FiveRules;

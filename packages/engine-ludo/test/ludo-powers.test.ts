@@ -33,6 +33,8 @@ function table(o: { rules?: LudoRules; colors?: number[]; pieces: number[][]; di
     turns: 1,
     powerFields: o.fields ?? [],
     pockets: o.pockets ?? colors.map(() => []),
+    // zamke (v5) se ovdje ne testiraju
+    traps: [],
   };
 }
 /** seed kod kojeg je bacanje broj `k` jednako `v` */
@@ -50,7 +52,7 @@ test('ludo zabava: isključeno nema polja ni pojačanja, stara pravila dobiju za
   assert.deepEqual(parsed.powers.list, ['shield', 'reroll', 'exit', 'freeze']);
   const t = table({ rules: LUDO_SOLO_RULES, pieces: [[5, -1, -1, -1], [-1, -1, -1, -1]], pockets: [['shield'], []] });
   assert.equal(code(t, { type: 'power', at: 1, seat: 0, power: 'shield', piece: 0 }), 'NO_POWERS');
-  assert.equal(LUDO_ENGINE_VERSION, 3);
+  assert.equal(LUDO_ENGINE_VERSION, 5);
 });
 
 test('ludo zabava: "?" polja su ista za isti seed, nisu na startovima', () => {

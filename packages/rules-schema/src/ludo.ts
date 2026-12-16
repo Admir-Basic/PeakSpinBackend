@@ -19,6 +19,21 @@ export const LUDO_POWERS = ['shield', 'reroll', 'exit', 'freeze'] as const;
 export type LudoPower = (typeof LUDO_POWERS)[number];
 
 /**
+ * Zamke na stazi (2026-12-16, Admir: i u Klasiku, "treba malo i sreće"). Svi ih vide; zamka koja se aktivira
+ * nestane i odmah nikne nova na drugom slobodnom polju (isti seed = ista polja):
+ * - `bomb`: figura koja stane na bombu ide nazad u kolibu (kao pojedena);
+ * - `bed`: figura koja stane na krevet zaspi i ne može se pomjeriti do kraja tvog sljedećeg poteza.
+ * Figura pod štitom (Zabava) je zaštićena: zamka nestane, figuri se ništa ne desi.
+ */
+export const LUDO_TRAPS = ['bomb', 'bed'] as const;
+export type LudoTrap = (typeof LUDO_TRAPS)[number];
+
+/** koliko zamki jedne vrste stoji na tabli: sa 3–4 igrača jedna više (kad ih uopšte ima) */
+export function ludoTrapCount(perKind: number, players: number): number {
+  return perKind > 0 && players >= 3 ? perKind + 1 : perKind;
+}
+
+/**
  * Polja planinske staze (kampanja Planinska staza, PLAN A16.8 faza 6). Polje 0 (polazak) je uvijek kamp.
  * - `camp`: sigurno polje (više figura, i tuđih, bez jedenja); pojedena figura se vraća na zadnji kamp ispod sebe;
  * - `rockfall`: odron, figura sklizne 3 polja nazad;
@@ -173,6 +188,16 @@ export const LudoRulesSchema = z.object({
     .default({ enabled: false, fields: 4, pocket: 2, list: [...LUDO_POWERS] })
     .meta(m('Zabava', 'Fun')),
 
+  /** Zamke na stazi (bomba i krevet), samo na plus tabli; staza iz kampanje ima svoja polja. */
+  traps: z
+    .object({
+      enabled: z.boolean().meta(m('Zamke: bomba i krevet', 'Traps: bomb and bed', { helpBs: 'Bomba vrati figuru u kolibu, krevet je uspava za tvoj sljedeći potez.', helpEn: 'A bomb sends the piece back to its base, a bed puts it to sleep for your next turn.', lockedInRanked: true })),
+      bombs: z.number().int().min(0).max(4).meta(m('Bombe na tabli', 'Bombs on the board', { unit: 'count', helpBs: 'Sa 3–4 igrača jedna više.', helpEn: 'One more with 3–4 players.', lockedInRanked: true })),
+      beds: z.number().int().min(0).max(4).meta(m('Kreveti na tabli', 'Beds on the board', { unit: 'count', helpBs: 'Sa 3–4 igrača jedan više.', helpEn: 'One more with 3–4 players.', lockedInRanked: true })),
+    })
+    .default({ enabled: true, bombs: 1, beds: 1 })
+    .meta(m('Zamke', 'Traps')),
+
   /**
    * Planinska staza (kampanja, faza 6): važi samo uz `board.shape = 'trail'`. Staza ima `length` polja (0 = polazak,
    * kamp), vrh je polje `length` i prima sve figure, ali samo tačnim brojem (ili se višak odbije nazad, `bounce`).
@@ -209,17 +234,21 @@ export const LudoRulesSchema = z.object({
 export type LudoRules = z.infer<typeof LudoRulesSchema>;
 export type LudoBoardShape = LudoRules['board']['shape'];
 
-/** Klasična pravila: plus, 4 figure, izlazak na 6, šestica baca ponovo (najviše 3), tri bacanja, sat 15 s. */
+/**
+ * Klasična pravila: plus, 4 figure, izlazak na 6, šestica baca ponovo (najviše 3), tri bacanja, sat 15 s.
+ * Izlazak i oslobađanje starta nisu obavezni (Admir 2026-12-16): kad ima više poteza, igrač bira sam.
+ */
 export const LUDO_DEFAULT_RULES: LudoRules = {
   board: { shape: 'plus' },
   pieces: { count: 4 },
-  start: { exitOn: 'six', threeTries: true, mustExit: true, mustClearStart: true },
+  start: { exitOn: 'six', threeTries: true, mustExit: false, mustClearStart: false },
   dice: { sixAgain: true, sixLimit: 3 },
   capture: { mustCapture: false, safeStart: false },
   home: { exactRoll: true, jumpInHome: false },
   turn: { timeSec: 15 },
   end: { mode: 'ranking' },
   powers: { enabled: false, fields: 4, pocket: 2, list: [...LUDO_POWERS] },
+  traps: { enabled: true, bombs: 1, beds: 1 },
   trail: { length: 40, fields: [], bounce: false, fog: 0, avalanche: { every: 0, zone: 6 } },
   opponents: { count: 1, level: 'medium' },
   room: { ...DEFAULT_ROOM, maxPlayers: 4, reconnectGraceSec: 60 },
@@ -231,6 +260,11 @@ export const LUDO_SOLO_RULES: LudoRules = { ...LUDO_DEFAULT_RULES, turn: { timeS
 /** Zabava: klasična pravila sa "?" poljima i pojačanjima. */
 export function withLudoPowers(r: LudoRules, on = true): LudoRules {
   return { ...r, powers: { ...r.powers, enabled: on } };
+}
+
+/** Zamke uključene / isključene (postavka sobe; stare solo partije bez zamki server provjeri sa `false`). */
+export function withLudoTraps(r: LudoRules, on = true): LudoRules {
+  return { ...r, traps: { ...r.traps, enabled: on } };
 }
 
 /** Soba (online i LAN): klasična pravila sa satom poteza 15 s. */
@@ -269,10 +303,12 @@ export const LUDO_TRAIL_PATCH = {
   turn: { timeSec: 0 },
   end: { mode: 'firstFinish' },
   start: { mustClearStart: false },
+  traps: { enabled: false },
 } as const;
 
 export function ludoTrailRules(patch: Partial<{ [K in keyof LudoRules]: Partial<LudoRules[K]> }> = {}): LudoRules {
-  const base: LudoRules = { ...LUDO_SOLO_RULES, board: { shape: 'trail' }, end: { mode: 'firstFinish' }, start: { ...LUDO_SOLO_RULES.start, mustClearStart: false } };
+  // staza ima svoja polja, zamke sa plus table su isključene
+  const base: LudoRules = { ...LUDO_SOLO_RULES, board: { shape: 'trail' }, end: { mode: 'firstFinish' }, start: { ...LUDO_SOLO_RULES.start, mustClearStart: false }, traps: { ...LUDO_SOLO_RULES.traps, enabled: false } };
   const out = { ...base } as Record<string, unknown>;
   for (const [k, v] of Object.entries(patch)) out[k] = { ...(base as unknown as Record<string, object>)[k], ...(v as object) };
   return out as LudoRules;
