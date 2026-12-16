@@ -90,13 +90,20 @@ export interface LudoState {
   skipped: boolean[];
   /** igrač na potezu je već iskoristio pojačanje u ovom potezu */
   powerUsed: boolean;
+  /** v6: igrač na potezu je iskoristio Odigraj opet, pa kad potez završi baca još jednom */
+  extra?: boolean;
+  /**
+   * v6: igrač na potezu je upravo izvukao Odigraj opet, a potez bi prešao na sljedećeg: čeka se izbor
+   * (pojačanje `extra` = baca odmah, `pass` = sačuva kartu i potez ide dalje). Faza je tada `roll`, ali bacanja nema.
+   */
+  offer?: boolean;
   /** brojači za rng: izvučena pojačanja i nova "?" polja */
   powerDraws: number;
   fieldSpawns: number;
 
   // ── Zamke (v5): prazno kad `rules.traps.enabled` nije uključeno ili je tabla staza ──
-  /** zamke na stazi (apsolutno polje) */
-  traps: { field: number; kind: LudoTrap }[];
+  /** zamke na stazi (apsolutno polje; `by` = mjesto koje ju je postavilo pojačanjem, v6: ne obnavlja se) */
+  traps: { field: number; kind: LudoTrap; by?: number }[];
   /**
    * San figure po mjestu: 0 = budna, 2 = upravo zaspala (ovaj potez), 1 = spava kroz sljedeći potez vlasnika.
    * Kad potez vlasnika prođe (ili ga preskoči), broj se smanji; na 0 se budi (događaj `woke`).
@@ -122,8 +129,13 @@ export type LudoAction =
   | { type: 'timeout'; at: number; seat: number }
   /** igrač je napustio partiju (u sobi ga obično preuzme bot, pa ovo dolazi samo kad bota nema) */
   | { type: 'resign'; at: number; seat: number }
-  /** Zabava: iskoristi pojačanje iz džepa (`piece` za štit i izlazak, `target` = protivnik za zaleđivanje) */
-  | { type: 'power'; at: number; seat: number; power: LudoPower; piece?: number; target?: number };
+  /** v6: ne koristi sada izvučeno Odigraj opet (karta ostaje u džepu), potez ide dalje */
+  | { type: 'pass'; at: number; seat: number }
+  /**
+   * Zabava: iskoristi pojačanje iz džepa (`piece` za štit i izlazak, `target` = protivnik za zaleđivanje,
+   * `field` = apsolutno polje staze za bombu i krevet, v6)
+   */
+  | { type: 'power'; at: number; seat: number; power: LudoPower; piece?: number; target?: number; field?: number };
 
 export type LudoRejectionCode =
   | 'NOT_STARTED'
@@ -140,7 +152,9 @@ export type LudoRejectionCode =
   | 'NO_POWERS'
   | 'NO_POWER'
   | 'POWER_USED'
-  | 'BAD_TARGET';
+  | 'BAD_TARGET'
+  | 'BAD_FIELD'
+  | 'NO_OFFER';
 
 export type LudoRejection = ActionRejection<LudoRejectionCode>;
 
@@ -156,8 +170,12 @@ export type LudoEvent =
   | { type: 'captured'; seat: number; piece: number; victimSeat: number; victimPiece: number; field: number; to?: number }
   | { type: 'homed'; seat: number; piece: number; spot: number }
   | { type: 'seatFinished'; seat: number; place: number }
-  /** šestica: isti igrač baca ponovo */
-  | { type: 'rollAgain'; seat: number }
+  /** šestica (ili Odigraj opet, `extra`): isti igrač baca ponovo */
+  | { type: 'rollAgain'; seat: number; extra?: boolean }
+  /** v6: izvučeno Odigraj opet, igrač bira da li ga koristi odmah */
+  | { type: 'extraOffer'; seat: number }
+  /** v6: igrač nije iskoristio ponuđeno Odigraj opet */
+  | { type: 'passed'; seat: number }
   | { type: 'turn'; seat: number }
   | { type: 'timedOut'; seat: number; phase: LudoPhase }
   | { type: 'resigned'; seat: number }
@@ -166,9 +184,9 @@ export type LudoEvent =
   | { type: 'powerPicked'; seat: number; piece: number; field: number; power: LudoPower }
   /** novo "?" polje na stazi */
   | { type: 'powerSpawned'; field: number }
-  | { type: 'powerUsed'; seat: number; power: LudoPower; piece?: number; target?: number }
-  /** nova zamka na stazi */
-  | { type: 'trapSpawned'; field: number; kind: LudoTrap }
+  | { type: 'powerUsed'; seat: number; power: LudoPower; piece?: number; target?: number; field?: number }
+  /** nova zamka na stazi (`by` = postavio ju je igrač pojačanjem) */
+  | { type: 'trapSpawned'; field: number; kind: LudoTrap; by?: number }
   /**
    * Figura je stala na zamku: bomba = figura ide u kolibu, krevet = zaspi. `blocked` = štit ju je zaštitio
    * (zamka nestane bez posljedica).

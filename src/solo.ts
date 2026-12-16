@@ -45,6 +45,8 @@ import {
   ludoColors,
   ludoPoints,
   withLudoPowers,
+  withLudoPowersV5,
+  withLudoSixLimit3,
   withLudoTraps,
   type LudoOpponentKind,
   FIVE_SOLO_RULES,
@@ -346,24 +348,25 @@ export class SoloService {
     if (!o) throw new SoloError('INVALID_REPLAY', 'nema podataka o botovima');
     if (input.ruleSetId !== 'builtin') throw new SoloError('UNKNOWN_RULES', `Nema pravila ${input.ruleSetId}`);
     const rules = o.fun ? withLudoPowers(LUDO_SOLO_RULES) : LUDO_SOLO_RULES;
-    let res: ReturnType<typeof replayLudoBots>['result'];
-    let seats: number;
-    try {
+    // starije aplikacije (najviše 3 šestice zaredom): v5 (zamke, pojačanja bez novih kartica), prije v5 (ni zamki); prva koja prođe
+    const v5 = withLudoSixLimit3(o.fun ? withLudoPowersV5(rules) : rules);
+    const variants = [rules, v5, withLudoTraps(v5, false)];
+    let replayed: ReturnType<typeof replayLudoBots> | null = null;
+    let first: unknown = null;
+    for (const r of variants) {
       try {
-        ({ result: res, seats } = replayLudoBots(rules, input.seed, input.actions, o.bots, o.level));
+        replayed = replayLudoBots(r, input.seed, input.actions, o.bots, o.level);
+        break;
       } catch (e) {
-        // aplikacija prije zamki (2026-12-16): ista partija bez bombe i kreveta
         if (!(e instanceof ReplayError)) throw e;
-        try {
-          ({ result: res, seats } = replayLudoBots(withLudoTraps(rules, false), input.seed, input.actions, o.bots, o.level));
-        } catch {
-          throw e;
-        }
+        first ??= e;
       }
-    } catch (e) {
-      if (e instanceof ReplayError) throw new SoloError(e.code, e.message);
-      throw e;
     }
+    if (!replayed) {
+      const e = first as ReplayError;
+      throw new SoloError(e.code, e.message);
+    }
+    const { result: res, seats } = replayed;
     const kinds: LudoOpponentKind[] = Array.from({ length: seats }, (_, seat) => (seat === 0 ? 'human' : o.level));
     return { gameId: 'ludo', board: 'ludo', score: ludoPoints(res.places, kinds, 0), ludoWin: res.places[0] === 1, captures: res.stats[0]?.captures ?? 0, fun: !!o.fun };
   }

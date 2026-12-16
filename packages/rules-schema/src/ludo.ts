@@ -13,10 +13,20 @@ import { m } from './meta';
  * - `shield`: izabrana figura na stazi se ne može pojesti do tvog sljedećeg poteza (prije ili poslije bacanja);
  * - `reroll`: poslije bacanja baciš ponovo (staro bacanje se ne igra);
  * - `exit`: prije bacanja izvedeš figuru iz kolibe na start bez šestice (jede ko tu stoji);
- * - `freeze`: prije bacanja izabrani protivnik preskače svoj sljedeći potez (ne isti igrač dva puta zaredom).
+ * - `freeze`: prije bacanja izabrani protivnik preskače svoj sljedeći potez (ne isti igrač dva puta zaredom);
+ * - `bomb`, `bed` (engine v6, 2026-12-16, Admir): u svom potezu postaviš bombu ili krevet na slobodno polje staze
+ *   po izboru. Postavljena zamka radi kao obična (i na tvoje figure), ali se poslije ne obnavlja. Ne na planinskoj stazi;
+ * - `extra` (v6): odigraj opet. Kad potez završi, bacaš još jednom. Ko je izvuče na "?" polju, odmah bira: iskoristi
+ *   je (baca ponovo, npr. da pobjegne) ili je sačuva za kasnije (`pass`).
  */
-export const LUDO_POWERS = ['shield', 'reroll', 'exit', 'freeze'] as const;
+export const LUDO_POWERS = ['shield', 'reroll', 'exit', 'freeze', 'bomb', 'bed', 'extra'] as const;
 export type LudoPower = (typeof LUDO_POWERS)[number];
+/** pojačanja do engine v5 (stara aplikacija: server tako ponovi Zabava partiju) */
+export const LUDO_POWERS_V5 = ['shield', 'reroll', 'exit', 'freeze'] as const satisfies readonly LudoPower[];
+/** pojačanja koja postavljaju zamku na polje */
+export const LUDO_PLANT_POWERS = ['bomb', 'bed'] as const satisfies readonly LudoPower[];
+/** nova pojačanja u engine v6 */
+export const LUDO_V6_POWERS = ['bomb', 'bed', 'extra'] as const satisfies readonly LudoPower[];
 
 /**
  * Zamke na stazi (2026-12-16, Admir: i u Klasiku, "treba malo i sreće"). Svi ih vide; zamka koja se aktivira
@@ -105,13 +115,13 @@ export const LudoRulesSchema = z.object({
     sixLimit: z
       .number()
       .int()
-      .min(1)
+      .min(0)
       .max(5)
       .meta(
         m('Najviše šestica zaredom', 'Max sixes in a row', {
           unit: 'count',
-          helpBs: 'Poslije ovoliko šestica zaredom igrač odigra zadnju i potez ide dalje.',
-          helpEn: 'After this many sixes in a row the player moves once more and the turn passes.',
+          helpBs: 'Poslije ovoliko šestica zaredom igrač odigra zadnju i potez ide dalje. 0 = bez ograničenja: baca se dok god pada šestica (zadano od engine v6).',
+          helpEn: 'After this many sixes in a row the player moves once more and the turn passes. 0 = no limit: roll again as long as you get a six (default since engine v6).',
           lockedInRanked: true,
         }),
       ),
@@ -183,7 +193,7 @@ export const LudoRulesSchema = z.object({
       list: z
         .array(z.enum(LUDO_POWERS))
         .min(1)
-        .meta(m('Pojačanja', 'Power-ups', { helpBs: 'shield = štit figuri do tvog sljedećeg poteza, reroll = baci ponovo, exit = izvedi figuru bez šestice, freeze = protivnik preskače potez.', helpEn: 'shield = a piece is safe until your next turn, reroll = roll again, exit = bring a piece out without a six, freeze = an opponent skips a turn.' })),
+        .meta(m('Pojačanja', 'Power-ups', { helpBs: 'shield = štit figuri do tvog sljedećeg poteza, reroll = baci ponovo, exit = izvedi figuru bez šestice, freeze = protivnik preskače potez, bomb / bed = postavi bombu / krevet na slobodno polje, extra = još jedno bacanje poslije poteza.', helpEn: 'shield = a piece is safe until your next turn, reroll = roll again, exit = bring a piece out without a six, freeze = an opponent skips a turn, bomb / bed = place a bomb / bed on a free field, extra = one more roll after your turn.' })),
     })
     .default({ enabled: false, fields: 4, pocket: 2, list: [...LUDO_POWERS] })
     .meta(m('Zabava', 'Fun')),
@@ -242,7 +252,7 @@ export const LUDO_DEFAULT_RULES: LudoRules = {
   board: { shape: 'plus' },
   pieces: { count: 4 },
   start: { exitOn: 'six', threeTries: true, mustExit: false, mustClearStart: false },
-  dice: { sixAgain: true, sixLimit: 3 },
+  dice: { sixAgain: true, sixLimit: 0 },
   capture: { mustCapture: false, safeStart: false },
   home: { exactRoll: true, jumpInHome: false },
   turn: { timeSec: 15 },
@@ -257,9 +267,18 @@ export const LUDO_DEFAULT_RULES: LudoRules = {
 /** Solo protiv botova i Zen: bez sata poteza. */
 export const LUDO_SOLO_RULES: LudoRules = { ...LUDO_DEFAULT_RULES, turn: { timeSec: 0 } };
 
-/** Zabava: klasična pravila sa "?" poljima i pojačanjima. */
+/**
+ * Zabava: klasična pravila sa "?" poljima i pojačanjima. Stara lista bez bombe i kreveta (pravila snimljena
+ * prije v6, npr. RuleSet u bazi) dobije i njih.
+ */
 export function withLudoPowers(r: LudoRules, on = true): LudoRules {
-  return { ...r, powers: { ...r.powers, enabled: on } };
+  const list = r.powers.list.some((p) => (LUDO_V6_POWERS as readonly string[]).includes(p)) ? r.powers.list : [...r.powers.list, ...LUDO_V6_POWERS];
+  return { ...r, powers: { ...r.powers, enabled: on, list } };
+}
+
+/** Pojačanja kao do engine v5 (bez bombe, kreveta i Odigraj opet): server tako provjeri Zabava partiju stare aplikacije. */
+export function withLudoPowersV5(r: LudoRules): LudoRules {
+  return { ...r, powers: { ...r.powers, list: r.powers.list.filter((p) => !(LUDO_V6_POWERS as readonly string[]).includes(p)) } };
 }
 
 /** Zamke uključene / isključene (postavka sobe; stare solo partije bez zamki server provjeri sa `false`). */
@@ -269,6 +288,14 @@ export function withLudoTraps(r: LudoRules, on = true): LudoRules {
 
 /** Soba (online i LAN): klasična pravila sa satom poteza 15 s. */
 export const LUDO_RACE_RULES: LudoRules = LUDO_DEFAULT_RULES;
+
+/** Kampanja (Planinska staza) zadržava najviše 3 šestice zaredom: nivoi i pragovi zvjezdica su računati tako. */
+export const LUDO_CAMPAIGN_RULES: LudoRules = { ...LUDO_DEFAULT_RULES, dice: { ...LUDO_DEFAULT_RULES.dice, sixLimit: 3 } };
+
+/** Pravila kao prije engine v6 (najviše 3 šestice zaredom): server tako provjeri partiju starije aplikacije. */
+export function withLudoSixLimit3(r: LudoRules): LudoRules {
+  return { ...r, dice: { ...r.dice, sixLimit: 3 } };
+}
 
 export const LudoRuleSetSchema = ruleSetSchema('ludo', LudoRulesSchema);
 
@@ -308,7 +335,8 @@ export const LUDO_TRAIL_PATCH = {
 
 export function ludoTrailRules(patch: Partial<{ [K in keyof LudoRules]: Partial<LudoRules[K]> }> = {}): LudoRules {
   // staza ima svoja polja, zamke sa plus table su isključene
-  const base: LudoRules = { ...LUDO_SOLO_RULES, board: { shape: 'trail' }, end: { mode: 'firstFinish' }, start: { ...LUDO_SOLO_RULES.start, mustClearStart: false }, traps: { ...LUDO_SOLO_RULES.traps, enabled: false } };
+  // staza zadržava 3 šestice zaredom (nivoi i pragovi zvjezdica su računati tako)
+  const base: LudoRules = { ...LUDO_SOLO_RULES, dice: { ...LUDO_SOLO_RULES.dice, sixLimit: 3 }, board: { shape: 'trail' }, end: { mode: 'firstFinish' }, start: { ...LUDO_SOLO_RULES.start, mustClearStart: false }, traps: { ...LUDO_SOLO_RULES.traps, enabled: false } };
   const out = { ...base } as Record<string, unknown>;
   for (const [k, v] of Object.entries(patch)) out[k] = { ...(base as unknown as Record<string, object>)[k], ...(v as object) };
   return out as LudoRules;

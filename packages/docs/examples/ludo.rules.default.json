@@ -13,7 +13,7 @@
   },
   "dice": {
     "sixAgain": true,
-    "sixLimit": 3
+    "sixLimit": 0
   },
   "capture": {
     "mustCapture": false,
@@ -37,7 +37,10 @@
       "shield",
       "reroll",
       "exit",
-      "freeze"
+      "freeze",
+      "bomb",
+      "bed",
+      "extra"
     ]
   },
   "traps": {

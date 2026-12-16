@@ -6,7 +6,7 @@ import { HEXA_DEFAULT_RULES, type HexaRules } from './hexa';
 import type { BlocksRules } from './blocks';
 import type { FreeCellRules } from './freecell';
 import type { KockiceRules } from './kockice';
-import { LUDO_DEFAULT_RULES, type LudoRules } from './ludo';
+import { LUDO_DEFAULT_RULES, withLudoPowers, type LudoRules } from './ludo';
 import type { FiveRules } from './five';
 import { TICTAC_MODES, withTictacMode, type TictacMode, type TictacRules } from './tictac';
 import type { PeaksRules } from './peaks';
@@ -297,7 +297,9 @@ export function applyRoomSettings<R>(game: RoomGame, rules: R, s: RoomSettings):
     }
     case 'ludo': {
       const r = rules as unknown as LudoRules;
-      const powers = { ...LUDO_DEFAULT_RULES.powers, ...r.powers, ...(s.powers !== undefined ? { enabled: s.powers } : {}) };
+      const merged = { ...LUDO_DEFAULT_RULES.powers, ...r.powers, ...(s.powers !== undefined ? { enabled: s.powers } : {}) };
+      // Zabava u sobi: i kartice bomba i krevet (v6), i kad su pravila iz baze snimljena sa starom listom
+      const powers = merged.enabled ? withLudoPowers({ ...r, powers: merged }).powers : merged;
       const traps = { ...LUDO_DEFAULT_RULES.traps, ...r.traps, ...(s.traps !== undefined ? { enabled: s.traps } : {}) };
       return { ...r, turn: { ...r.turn, timeSec: clampTime(s.timeSec, 5, 120) }, end: { ...r.end, mode: s.firstEnds ? 'firstFinish' : 'ranking' }, powers, traps } as unknown as R;
     }

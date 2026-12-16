@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LUDO_DEFAULT_RULES, LUDO_SOLO_RULES, LudoRulesSchema, withLudoPowers, type LudoPower, type LudoRules } from '@peakspin/rules-schema';
+import { LUDO_DEFAULT_RULES, LUDO_SOLO_RULES, LudoRulesSchema, withLudoPowers, withLudoPowersV5, withLudoTraps, type LudoPower, type LudoRules } from '@peakspin/rules-schema';
 import { verifyReplay, type Replay } from '@peakspin/engine-core';
-import { IN_BASE, LUDO_ENGINE_VERSION, LudoEngine, ludoBoard, ludoDie, ludoMoves, ludoPowerOptions, type LudoAction, type LudoEvent, type LudoState } from '@peakspin/engine-ludo';
-import { playLudoBots, type LudoBotLevel } from '@peakspin/bots';
+import { IN_BASE, LUDO_ENGINE_VERSION, LudoEngine, asleep, ludoBoard, ludoDie, ludoMoves, ludoPlantFields, ludoPowerOptions, trapAt, type LudoAction, type LudoEvent, type LudoState } from '@peakspin/engine-ludo';
+import { ludoBotAction, playLudoBots, type LudoBotLevel } from '@peakspin/bots';
 
 // Zabava (PLAN A16.8 faza 4): "?" polja i pojačanja
 
@@ -49,10 +49,10 @@ test('ludo zabava: isključeno nema polja ni pojačanja, stara pravila dobiju za
   const { powers: _p, ...old } = LUDO_DEFAULT_RULES;
   const parsed = LudoRulesSchema.parse(old);
   assert.equal(parsed.powers.enabled, false);
-  assert.deepEqual(parsed.powers.list, ['shield', 'reroll', 'exit', 'freeze']);
+  assert.deepEqual(parsed.powers.list, ['shield', 'reroll', 'exit', 'freeze', 'bomb', 'bed', 'extra']);
   const t = table({ rules: LUDO_SOLO_RULES, pieces: [[5, -1, -1, -1], [-1, -1, -1, -1]], pockets: [['shield'], []] });
   assert.equal(code(t, { type: 'power', at: 1, seat: 0, power: 'shield', piece: 0 }), 'NO_POWERS');
-  assert.equal(LUDO_ENGINE_VERSION, 5);
+  assert.equal(LUDO_ENGINE_VERSION, 6);
 });
 
 test('ludo zabava: "?" polja su ista za isti seed, nisu na startovima', () => {
@@ -166,4 +166,152 @@ test('ludo zabava: botovi koriste pojačanja, partije završe, replay se poklapa
   }
   assert.ok(picked > 30, `uzeto ${picked}`);
   assert.ok(used > 20, `iskorišteno ${used}`);
+});
+
+// ── kartice bomba i krevet (engine v6): igrač postavlja zamku na slobodno polje ──
+
+test('ludo bomba i krevet: postavi na slobodno polje, odbij zauzeto, start i "?"', () => {
+  const b = ludoBoard('plus');
+  // bez zamki iz pravila: postavljena zamka ipak radi
+  const rules = withLudoTraps(FUN, false);
+  const t = table({ rules, pieces: [[5, -1, -1, -1], [3, -1, -1, -1]], fields: [12], pockets: [['bomb', 'bed'], []] });
+  const opts = ludoPowerOptions(t);
+  const bomb = opts.find((o) => o.power === 'bomb')!;
+  assert.ok(bomb.fields && bomb.fields.length > 0);
+  // zelena (boja 0) figura je na polju 5, žuta (boja 2) na 3 od svog starta = apsolutno 23; start 0, 10, 20, 30; "?" na 12
+  for (const f of [5, 23, ...b.starts, 12]) assert.equal(bomb.fields!.includes(f), false, `polje ${f}`);
+  assert.equal(code(t, { type: 'power', at: 1, seat: 0, power: 'bomb', field: 0 }), 'BAD_FIELD');
+  assert.equal(code(t, { type: 'power', at: 1, seat: 0, power: 'bomb' }), 'BAD_FIELD');
+  assert.equal(code(t, { type: 'power', at: 1, seat: 0, power: 'bomb', field: 99 }), 'BAD_FIELD');
+  const r = act(t, { type: 'power', at: 1, seat: 0, power: 'bomb', field: 25 });
+  assert.equal(trapAt(r.s, 25), 'bomb');
+  assert.deepEqual(r.s.traps, [{ field: 25, kind: 'bomb', by: 0 }]);
+  assert.ok(r.ev.some((e) => e.type === 'powerUsed' && e.power === 'bomb' && e.field === 25));
+  assert.ok(r.ev.some((e) => e.type === 'trapSpawned' && e.field === 25 && e.by === 0));
+  assert.deepEqual(r.s.pockets[0], ['bed']);
+  // jedno pojačanje po potezu
+  assert.equal(code(r.s, { type: 'power', at: 2, seat: 0, power: 'bed', field: 26 }), 'POWER_USED');
+  assert.equal(ludoPlantFields(r.s).includes(25), false);
+});
+
+test('ludo bomba: protivnik nagazi postavljenu bombu, ide u kolibu, nova se ne pojavi', () => {
+  const rules = withLudoTraps(FUN, false);
+  // žuta (mjesto 1, boja 2) na 3 od starta = apsolutno 23; bomba na 25; žuta baca 2
+  let s = table({ rules, pieces: [[5, -1, -1, -1], [3, 0, -1, -1]], pockets: [['bomb'], []] });
+  s = act(s, { type: 'power', at: 1, seat: 0, power: 'bomb', field: 25 }).s;
+  s = { ...s, current: 1, phase: 'move', dice: 2, powerUsed: false };
+  const r = act(s, { type: 'move', at: 2, seat: 1, piece: 0 });
+  assert.equal(r.s.pieces[1]![0], IN_BASE);
+  assert.ok(r.ev.some((e) => e.type === 'trap' && e.kind === 'bomb' && e.field === 25));
+  assert.equal(r.ev.some((e) => e.type === 'trapSpawned'), false);
+  assert.deepEqual(r.s.traps, []);
+});
+
+test('ludo krevet: postavljen krevet uspava i figuru onoga ko ga je postavio, obične zamke se i dalje obnavljaju', () => {
+  // zamke iz pravila uključene: obična zamka nikne nova, postavljena ne
+  let s = table({ rules: FUN, pieces: [[5, -1, -1, -1], [-1, -1, -1, -1]], pockets: [['bed'], []] });
+  s = { ...s, traps: [{ field: 30 + 5, kind: 'bomb' }] };
+  s = act(s, { type: 'power', at: 1, seat: 0, power: 'bed', field: 8 }).s;
+  s = { ...s, phase: 'move', dice: 3 };
+  const r = act(s, { type: 'move', at: 2, seat: 0, piece: 0 });
+  assert.equal(r.s.pieces[0]![0], 8);
+  assert.equal(asleep(r.s, 0, 0), true);
+  assert.equal(r.ev.some((e) => e.type === 'trapSpawned'), false);
+  assert.equal(trapAt(r.s, 35), 'bomb');
+});
+
+test('ludo bomba i krevet: planinska staza ih nema, stara lista (v5) ih ne izvlači', () => {
+  assert.deepEqual(withLudoPowersV5(FUN).powers.list, ['shield', 'reroll', 'exit', 'freeze']);
+  assert.deepEqual(withLudoPowers({ ...FUN, powers: { ...FUN.powers, list: ['shield'] } }).powers.list, ['shield', 'bomb', 'bed', 'extra']);
+  const trail: LudoRules = { ...FUN, board: { shape: 'trail' }, trail: { ...FUN.trail, length: 30 } };
+  const t = table({ rules: trail, colors: [0, 1], pieces: [[5, -1, -1, -1], [-1, -1, -1, -1]], pockets: [['bomb'], []] });
+  assert.deepEqual(ludoPlantFields(t), []);
+  assert.equal(code(t, { type: 'power', at: 1, seat: 0, power: 'bomb', field: 8 }), 'BAD_FIELD');
+});
+
+test('ludo bot postavi bombu ispred protivnika, a ne ispred svoje figure', () => {
+  const rules = withLudoTraps(FUN, false);
+  // bot = mjesto 0 (zelena, figura na 30); protivnik žuta (boja 2) na 15 od starta = apsolutno 35
+  const s = table({ rules, pieces: [[30, -1, -1, -1], [15, -1, -1, -1]], pockets: [['bomb'], []] });
+  for (const level of ['medium', 'hard'] as const) {
+    const a = ludoBotAction(s, level, 1, 'bot');
+    assert.equal(a.type, 'power');
+    const f = (a as { field: number }).field;
+    // 1–6 polja ispred žute (36–41 → 36–39 i 0–1; 0 je start), a ne 31–36 ispred svoje (zelena je na 30)
+    assert.ok([37, 38, 39, 1].includes(f), `polje ${f}`);
+  }
+});
+
+test('ludo zabava v6: bot partije sa bombom i krevetom prolaze replay', () => {
+  let used = 0;
+  for (let i = 0; i < 8; i++) {
+    const g = playLudoBots(FUN, `plant-${i}`, [0, 1, 2, 3], ['hard', 'medium', 'easy', 'hard']);
+    used += g.actions.filter((a) => a.type === 'power' && (a.power === 'bomb' || a.power === 'bed')).length;
+    const replay: Replay<LudoAction, { colors: number[] }> = {
+      gameId: 'ludo', engineVersion: LUDO_ENGINE_VERSION, matchId: 'm', playerId: 'p', ruleSetId: 'r', rulesVersion: 1, rulesHash: '', seed: `plant-${i}`,
+      setup: { colors: [0, 1, 2, 3] }, setupHash: '', actions: g.actions, claimedResult: g.result,
+    };
+    const v = verifyReplay(LudoEngine, replay, FUN, (a, b) => JSON.stringify(a) === JSON.stringify(b));
+    assert.ok(v.valid, `replay ${i}: ${!v.valid ? v.reason : ''}`);
+  }
+  assert.ok(used > 0, 'botovi bar nekad postave zamku');
+});
+
+// ── Odigraj opet (v6) ──
+
+test('ludo odigraj opet: izvučeno na "?" daje izbor, iskorišteno baca odmah, sačuvano ide u džep', () => {
+  const rules = withLudoTraps({ ...FUN, powers: { ...FUN.powers, list: ['extra'] } }, false);
+  // zelena na 5, "?" na 8, baca 3 (nije šestica): potez bi prešao na žutu
+  const base = table({ rules, pieces: [[5, -1, -1, -1], [3, -1, -1, -1]], fields: [8], dice: 3 });
+  const r = act(base, { type: 'move', at: 1, seat: 0, piece: 0 });
+  assert.ok(r.ev.some((e) => e.type === 'powerPicked' && e.power === 'extra'));
+  assert.ok(r.ev.some((e) => e.type === 'extraOffer' && e.seat === 0));
+  assert.equal(r.s.current, 0);
+  assert.equal(r.s.offer, true);
+  assert.deepEqual(ludoPowerOptions(r.s), [{ power: 'extra' }]);
+  // dok traje ponuda nema bacanja
+  assert.equal(code(r.s, { type: 'roll', at: 2, seat: 0 }), 'WRONG_PHASE');
+  // iskoristi: baca odmah
+  const u = act(r.s, { type: 'power', at: 2, seat: 0, power: 'extra' });
+  assert.equal(u.s.current, 0);
+  assert.equal(u.s.phase, 'roll');
+  assert.equal(u.s.offer, false);
+  assert.deepEqual(u.s.pockets[0], []);
+  assert.ok(u.ev.some((e) => e.type === 'rollAgain' && e.extra));
+  assert.equal(code(u.s, { type: 'roll', at: 3, seat: 0 }), 'OK');
+  // sačuvaj: karta ostaje, potez ide žutoj
+  const p = act(r.s, { type: 'pass', at: 2, seat: 0 });
+  assert.equal(p.s.current, 1);
+  assert.deepEqual(p.s.pockets[0], ['extra']);
+  assert.equal(code(base, { type: 'pass', at: 1, seat: 0 }), 'NO_OFFER');
+});
+
+test('ludo odigraj opet iz džepa: poslije poteza još jedno bacanje', () => {
+  const rules = withLudoTraps(FUN, false);
+  let s = table({ rules, pieces: [[5, -1, -1, -1], [3, -1, -1, -1]], pockets: [['extra'], []] });
+  s = act(s, { type: 'power', at: 1, seat: 0, power: 'extra' }).s;
+  assert.equal(s.extra, true);
+  // bacanje i potez (bez šestice): umjesto žute ponovo zelena
+  s = { ...s, phase: 'move', dice: 2 };
+  const r = act(s, { type: 'move', at: 2, seat: 0, piece: 0 });
+  assert.equal(r.s.current, 0);
+  assert.equal(r.s.phase, 'roll');
+  assert.equal(r.s.extra, false);
+  assert.ok(r.ev.some((e) => e.type === 'rollAgain' && e.extra));
+  // drugi put nema: potez ide dalje
+  const r2 = act({ ...r.s, phase: 'move', dice: 1 }, { type: 'move', at: 3, seat: 0, piece: 0 });
+  assert.equal(r2.s.current, 1);
+});
+
+test('ludo odigraj opet: sat poteza za vrijeme ponude sačuva kartu, bot bira', () => {
+  const rules = withLudoTraps({ ...LUDO_DEFAULT_RULES, powers: { ...LUDO_DEFAULT_RULES.powers, enabled: true, list: ['extra'] } }, false);
+  const base = table({ rules, pieces: [[5, -1, -1, -1], [3, -1, -1, -1]], fields: [8], dice: 3 });
+  const r = act(base, { type: 'move', at: 1000, seat: 0, piece: 0 });
+  assert.equal(r.s.offer, true);
+  const t = act(r.s, { type: 'timeout', at: 1000 + rules.turn.timeSec * 1000, seat: 0 });
+  assert.equal(t.s.current, 1);
+  assert.deepEqual(t.s.pockets[0], ['extra']);
+  assert.equal(ludoBotAction(r.s, 'medium', 2000, 'b').type, 'power');
+  const hard = ludoBotAction(r.s, 'hard', 2000, 'b');
+  assert.ok(hard.type === 'power' || hard.type === 'pass');
 });

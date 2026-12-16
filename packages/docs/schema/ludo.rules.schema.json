@@ -126,7 +126,7 @@
         },
         "sixLimit": {
           "type": "integer",
-          "minimum": 1,
+          "minimum": 0,
           "maximum": 5,
           "title": "Max sixes in a row",
           "label": {
@@ -134,8 +134,8 @@
             "en": "Max sixes in a row"
           },
           "help": {
-            "bs": "Poslije ovoliko šestica zaredom igrač odigra zadnju i potez ide dalje.",
-            "en": "After this many sixes in a row the player moves once more and the turn passes."
+            "bs": "Poslije ovoliko šestica zaredom igrač odigra zadnju i potez ide dalje. 0 = bez ograničenja: baca se dok god pada šestica (zadano od engine v6).",
+            "en": "After this many sixes in a row the player moves once more and the turn passes. 0 = no limit: roll again as long as you get a six (default since engine v6)."
           },
           "unit": "count",
           "lockedInRanked": true
@@ -268,7 +268,10 @@
           "shield",
           "reroll",
           "exit",
-          "freeze"
+          "freeze",
+          "bomb",
+          "bed",
+          "extra"
         ]
       },
       "title": "Fun",
@@ -330,7 +333,10 @@
               "shield",
               "reroll",
               "exit",
-              "freeze"
+              "freeze",
+              "bomb",
+              "bed",
+              "extra"
             ]
           },
           "title": "Power-ups",
@@ -339,8 +345,8 @@
             "en": "Power-ups"
           },
           "help": {
-            "bs": "shield = štit figuri do tvog sljedećeg poteza, reroll = baci ponovo, exit = izvedi figuru bez šestice, freeze = protivnik preskače potez.",
-            "en": "shield = a piece is safe until your next turn, reroll = roll again, exit = bring a piece out without a six, freeze = an opponent skips a turn."
+            "bs": "shield = štit figuri do tvog sljedećeg poteza, reroll = baci ponovo, exit = izvedi figuru bez šestice, freeze = protivnik preskače potez, bomb / bed = postavi bombu / krevet na slobodno polje, extra = još jedno bacanje poslije poteza.",
+            "en": "shield = a piece is safe until your next turn, reroll = roll again, exit = bring a piece out without a six, freeze = an opponent skips a turn, bomb / bed = place a bomb / bed on a free field, extra = one more roll after your turn."
           }
         }
       },

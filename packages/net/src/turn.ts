@@ -64,7 +64,7 @@ export function ludoAnimMs(events: readonly { type: string; path?: readonly numb
     if (e.type === 'captured') ms += 560;
     // Zabava: uzeto pojačanje, iskorišteno pojačanje, preskočen potez
     // kartica pojačanja: iskoči nasred table i odleti igraču; tuđe pojačanje kartica pa efekat
-    if (e.type === 'powerPicked') ms += 1400;
+    if (e.type === 'powerPicked') ms += 1700;
     if (e.type === 'powerUsed') ms += 1000;
     if (e.type === 'skipped') ms += 700;
     // zamke: bomba (eksplozija i let u kolibu), krevet, štit
@@ -101,6 +101,7 @@ export class LudoTurn implements TurnGame {
 
   fromClient(action: WireAction, seat: number, at: number): WireAction | null {
     if (action.type === 'roll') return { type: 'roll', at, seat };
+    if (action.type === 'pass') return { type: 'pass', at, seat };
     if (action.type === 'move' && typeof action.piece === 'number') return { type: 'move', at, seat, piece: action.piece };
     if (action.type === 'power' && typeof action.power === 'string' && (LUDO_POWERS as readonly string[]).includes(action.power))
       return {
@@ -110,6 +111,7 @@ export class LudoTurn implements TurnGame {
         power: action.power as LudoPower,
         ...(typeof action.piece === 'number' ? { piece: action.piece } : {}),
         ...(typeof action.target === 'number' ? { target: action.target } : {}),
+        ...(typeof action.field === 'number' ? { field: action.field } : {}),
       };
     return null;
   }

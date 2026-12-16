@@ -2,7 +2,7 @@ import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { ludoBotAction, type LudoBotLevel } from '@peakspin/bots';
 import { LudoEngine, type LudoAction } from '@peakspin/engine-ludo';
-import { DEFAULT_REWARD_RULES as R, LUDO_SOLO_RULES, ludoColors, ludoPoints, withLudoPowers, withLudoTraps } from '@peakspin/rules-schema';
+import { DEFAULT_REWARD_RULES as R, LUDO_SOLO_RULES, ludoColors, ludoPoints, withLudoPowers, withLudoSixLimit3, withLudoTraps } from '@peakspin/rules-schema';
 import { createServer } from '../src/app';
 import { testDatabase } from './db';
 
@@ -35,8 +35,8 @@ const call = async (method: string, path: string, body?: unknown, token?: string
  */
 function playLudo(seed: string, bots: number, level: LudoBotLevel, fun = false, me: LudoBotLevel = 'hard', early = true) {
   const botSeats = early ? Array.from({ length: bots }, (_, i) => i + 1) : [];
-  // starija aplikacija (`early` = false) nije imala ni zamke
-  const base = early ? LUDO_SOLO_RULES : withLudoTraps(LUDO_SOLO_RULES, false);
+  // starija aplikacija (`early` = false) nije imala ni zamke, a šestica je bacala ponovo najviše 3 puta zaredom
+  const base = early ? LUDO_SOLO_RULES : withLudoSixLimit3(withLudoTraps(LUDO_SOLO_RULES, false));
   let s = LudoEngine.createGame({ rules: fun ? withLudoPowers(base) : base, seed, setup: { colors: ludoColors(bots + 1), bots: botSeats } });
   const actions: LudoAction[] = [{ type: 'start', at: 0 }];
   let r = LudoEngine.applyAction(s, actions[0]!);

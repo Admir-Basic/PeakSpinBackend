@@ -35,6 +35,7 @@ import {
   HexaRulesSchema,
   type HexaRules,
   LUDO_DEFAULT_RULES,
+  LUDO_CAMPAIGN_RULES,
   FIVE_DEFAULT_RULES,
   FiveRulesSchema,
   type FiveRules,
@@ -144,7 +145,7 @@ export function builtinRules(game: GameId, mode: GameMode): GameRules {
   // Slagalica (PLAN A17): solo dok ima mjesta, utrka 3 min bez pomoći table
   if (game === 'blockfit') return mode === 'race' || mode === 'tournament' ? BLOCKFIT_RACE_RULES : BLOCKFIT_DEFAULT_RULES;
   // Ne ljuti se (PLAN A16.8): klasična pravila, sat poteza 15 s u sobi (solo ga u aplikaciji isključi)
-  if (game === 'ludo') return mode === 'race' || mode === 'tournament' ? LUDO_RACE_RULES : LUDO_DEFAULT_RULES;
+  if (game === 'ludo') return mode === 'race' || mode === 'tournament' ? LUDO_RACE_RULES : mode === 'campaign' ? LUDO_CAMPAIGN_RULES : LUDO_DEFAULT_RULES;
   // Saće (PLAN A18.2): solo dok ima mjesta, utrka 3 min bez pomoći table
   if (game === 'hexa') return mode === 'race' || mode === 'tournament' ? HEXA_RACE_RULES : HEXA_DEFAULT_RULES;
   // Pet u nizu (PLAN A18.3): ista pravila za solo i sobu (solo u aplikaciji isključi sat poteza)

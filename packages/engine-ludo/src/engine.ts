@@ -1,6 +1,6 @@
 import type { ActionResult } from '@peakspin/engine-core';
 import { createRng } from '@peakspin/rng';
-import { ludoTrapCount, type LudoPower, type LudoRules, type LudoTrap } from '@peakspin/rules-schema';
+import { LUDO_PLANT_POWERS, ludoTrapCount, type LudoPower, type LudoRules, type LudoTrap } from '@peakspin/rules-schema';
 import { absField, ludoBoardOf, trailCells, type LudoBoard } from './board';
 import { IN_BASE, type LudoAction, type LudoEvent, type LudoRejectionCode, type LudoResult, type LudoSetup, type LudoState, type TrailEffect } from './types';
 
@@ -51,6 +51,8 @@ export function createLudo(rules: LudoRules, seed: string, setup: LudoSetup): Lu
     frozen: colors.map(() => false),
     skipped: colors.map(() => false),
     powerUsed: false,
+    extra: false,
+    offer: false,
     powerDraws: 0,
     fieldSpawns: 0,
     bridgeLeft: cells.map((c) => (c?.kind === 'bridge' ? (c.hold ?? 3) : 0)),
@@ -102,18 +104,19 @@ export function trapAt(s: Pick<LudoState, 'traps'>, field: number): LudoTrap | n
 export const asleep = (s: Pick<LudoState, 'sleep'>, seat: number, piece: number) => (s.sleep?.[seat]?.[piece] ?? 0) > 0;
 
 /**
- * Figura je stala na stazi: bomba = nazad u kolibu, krevet = zaspi. Zamka nestane i nikne nova.
- * Figura pod štitom je zaštićena (zamka ipak nestane).
+ * Figura je stala na stazi: bomba = nazad u kolibu, krevet = zaspi. Zamka nestane i nikne nova (zamka koju je
+ * postavio igrač, v6, se ne obnavlja). Figura pod štitom je zaštićena (zamka ipak nestane).
  */
 function stepOnTrap(s: LudoState, seat: number, piece: number, events: LudoEvent[]) {
-  if (!trapsOn(s)) return;
+  // postavljene zamke (v6) postoje i kad zamke u pravilima nisu uključene
+  if (isTrail(s) || !s.traps?.length) return;
   const b = boardOf(s);
   const p = s.pieces[seat]![piece]!;
   if (p < 0 || p >= b.track) return;
   const field = absField(b, s.colors[seat]!, p);
   const idx = s.traps.findIndex((t) => t.field === field);
   if (idx < 0) return;
-  const kind = s.traps[idx]!.kind;
+  const { kind, by } = s.traps[idx]!;
   s.traps.splice(idx, 1);
   const blocked = s.shield[seat] === piece;
   events.push({ type: 'trap', seat, piece, field, kind, ...(blocked ? { blocked: true } : {}) });
@@ -126,7 +129,14 @@ function stepOnTrap(s: LudoState, seat: number, piece: number, events: LudoEvent
       s.stats[seat]!.slept += 1;
     }
   }
-  spawnTrap(s, kind, events);
+  if (by === undefined && trapsOn(s)) spawnTrap(s, kind, events);
+}
+
+const isPlant = (p: LudoPower): p is LudoTrap => (LUDO_PLANT_POWERS as readonly string[]).includes(p);
+
+/** Polja na koja igrač sada smije postaviti bombu ili krevet (v6): slobodna polja staze, ne na planinskoj stazi. */
+export function ludoPlantFields(s: LudoState): number[] {
+  return isTrail(s) ? [] : freeFields(s);
 }
 
 /** Potez mjesta je prošao (odigran ili preskočen): san njegovih figura se smanji, na 0 se bude. */
@@ -164,7 +174,9 @@ function pickPower(s: LudoState, seat: number, piece: number, events: LudoEvent[
   const idx = s.powerFields.indexOf(field);
   if (idx < 0 || s.pockets[seat]!.length >= s.rules.powers.pocket) return;
   s.powerFields.splice(idx, 1);
-  const power = createRng(s.seed, 'ludo-power', s.powerDraws).pick(s.rules.powers.list) as LudoPower;
+  // planinska staza nema bombu ni krevet (izvlači se samo iz ostalih)
+  const list = isTrail(s) ? s.rules.powers.list.filter((p) => !isPlant(p)) : s.rules.powers.list;
+  const power = createRng(s.seed, 'ludo-power', s.powerDraws).pick(list.length ? list : s.rules.powers.list) as LudoPower;
   s.powerDraws += 1;
   s.pockets[seat]!.push(power);
   s.stats[seat]!.picked += 1;
@@ -515,6 +527,7 @@ export function ludoLegalActions(s: LudoState): LudoAction[] {
   if (s.status === 'ready') return [{ type: 'start', at: 0 }];
   if (s.status !== 'playing') return [];
   const seat = s.current;
+  if (s.offer) return [{ type: 'pass', at: s.nowMs, seat }, { type: 'power', at: s.nowMs, seat, power: 'extra' }];
   if (s.phase === 'roll') return [{ type: 'roll', at: s.nowMs, seat }];
   return ludoMoves(s, seat, s.dice!).map((piece) => ({ type: 'move', at: s.nowMs, seat, piece }));
 }
@@ -575,8 +588,43 @@ function endShield(s: LudoState, seat: number, events: LudoEvent[]) {
   events.push({ type: 'shieldEnded', seat, piece });
 }
 
+/**
+ * Potez bi prešao na sljedećeg (v6): Odigraj opet iskorišteno u ovom potezu = još jedno bacanje; upravo izvučeno
+ * Odigraj opet (u ovom potezu još bez pojačanja) = ponuda (igrač bira). Inače sljedeći igrač.
+ */
+function endTurn(s: LudoState, at: number, events: LudoEvent[]) {
+  const seat = s.current;
+  if (s.extra) {
+    s.extra = false;
+    againRoll(s, seat, at);
+    events.push({ type: 'rollAgain', seat, extra: true });
+    return;
+  }
+  const picked = events.some((e) => e.type === 'powerPicked' && e.seat === seat && e.power === 'extra');
+  if (picked && !s.powerUsed && s.pockets[seat]!.includes('extra')) {
+    s.offer = true;
+    s.phase = 'roll';
+    s.dice = null;
+    s.phaseStartMs = at;
+    events.push({ type: 'extraOffer', seat });
+    return;
+  }
+  nextTurn(s, at, events);
+}
+
+/** Isti igrač baca ponovo kao na početku poteza (Odigraj opet). */
+function againRoll(s: LudoState, seat: number, at: number) {
+  s.phase = 'roll';
+  s.dice = null;
+  s.sixesInRow = 0;
+  s.triesLeft = triesFor(s, seat);
+  s.phaseStartMs = at;
+}
+
 function nextTurn(s: LudoState, at: number, events: LudoEvent[]) {
   const n = s.colors.length;
+  s.extra = false;
+  s.offer = false;
   // potez igrača koji je bio na redu je prošao: njegove figure se bude (ili spavaju još jedan potez)
   passSleep(s, s.current, events);
   let seat = s.current;
@@ -630,7 +678,7 @@ function doRoll(s: LudoState, at: number, events: LudoEvent[]) {
     return;
   }
   s.triesLeft -= 1;
-  const sixAgain = value === 6 && s.rules.dice.sixAgain && s.sixesInRow < s.rules.dice.sixLimit;
+  const sixAgain = value === 6 && moreSixes(s);
   const again = s.triesLeft > 0 || sixAgain;
   events.push({ type: 'noMove', seat, value, again });
   if (again) {
@@ -639,7 +687,7 @@ function doRoll(s: LudoState, at: number, events: LudoEvent[]) {
     s.phaseStartMs = at;
     return;
   }
-  nextTurn(s, at, events);
+  endTurn(s, at, events);
 }
 
 /** Figura staje na `to`: jedenje i "?" polje. */
@@ -680,6 +728,11 @@ function doMove(s: LudoState, piece: number, at: number, events: LudoEvent[]) {
   afterMove(s, seat, d, at, events);
 }
 
+/** Šestica baca ponovo: `sixLimit` 0 = dok god pada šestica (v6), inače najviše toliko zaredom. */
+function moreSixes(s: LudoState): boolean {
+  return s.rules.dice.sixAgain && (s.rules.dice.sixLimit === 0 || s.sixesInRow < s.rules.dice.sixLimit);
+}
+
 /** Kraj poteza: završena figura, šestica baca ponovo, ili sljedeći igrač. */
 function afterMove(s: LudoState, seat: number, d: number, at: number, events: LudoEvent[]) {
   if (seatHome(s, seat) && !s.finished.includes(seat)) {
@@ -689,7 +742,7 @@ function afterMove(s: LudoState, seat: number, d: number, at: number, events: Lu
     nextTurn(s, at, events);
     return;
   }
-  if (d === 6 && s.rules.dice.sixAgain && s.sixesInRow < s.rules.dice.sixLimit) {
+  if (d === 6 && moreSixes(s)) {
     s.phase = 'roll';
     s.dice = null;
     s.triesLeft = 1;
@@ -697,7 +750,7 @@ function afterMove(s: LudoState, seat: number, d: number, at: number, events: Lu
     events.push({ type: 'rollAgain', seat });
     return;
   }
-  nextTurn(s, at, events);
+  endTurn(s, at, events);
 }
 
 export function applyLudoAction(state: LudoState, action: LudoAction): Result {
@@ -738,8 +791,14 @@ export function applyLudoAction(state: LudoState, action: LudoAction): Result {
 
   switch (action.type) {
     case 'roll':
-      if (state.phase !== 'roll') return reject(state, 'WRONG_PHASE');
+      if (state.phase !== 'roll' || state.offer) return reject(state, 'WRONG_PHASE');
       doRoll(s, action.at, events);
+      break;
+    case 'pass':
+      if (!state.offer) return reject(state, 'NO_OFFER');
+      s.offer = false;
+      events.push({ type: 'passed', seat: action.seat });
+      nextTurn(s, action.at, events);
       break;
     case 'move': {
       if (state.phase !== 'move') return reject(state, 'WRONG_PHASE');
@@ -753,7 +812,12 @@ export function applyLudoAction(state: LudoState, action: LudoAction): Result {
       if (limit <= 0) return reject(state, 'NO_TIMER');
       if (action.at < state.phaseStartMs + limit) return reject(state, 'TOO_EARLY');
       events.push({ type: 'timedOut', seat: action.seat, phase: state.phase });
-      if (state.phase === 'roll') doRoll(s, action.at, events);
+      if (state.offer) {
+        // ponuda Odigraj opet: karta ostaje, potez ide dalje
+        s.offer = false;
+        events.push({ type: 'passed', seat: action.seat });
+        nextTurn(s, action.at, events);
+      } else if (state.phase === 'roll') doRoll(s, action.at, events);
       else doMove(s, defaultMove(state, action.seat, state.dice!)!, action.at, events);
       break;
     }
@@ -768,15 +832,19 @@ export function applyLudoAction(state: LudoState, action: LudoAction): Result {
 }
 
 /** Zašto pojačanje sada ne može (null = može). */
-export function powerProblem(s: LudoState, a: { seat: number; power: LudoPower; piece?: number; target?: number }): LudoRejectionCode | null {
+export function powerProblem(s: LudoState, a: { seat: number; power: LudoPower; piece?: number; target?: number; field?: number }): LudoRejectionCode | null {
   if (!powersOn(s)) return 'NO_POWERS';
   if (s.status !== 'playing') return s.status === 'ready' ? 'NOT_STARTED' : 'ENDED';
   if (a.seat !== s.current) return 'NOT_YOUR_TURN';
   if (!s.pockets[a.seat]?.includes(a.power)) return 'NO_POWER';
   if (s.powerUsed) return 'POWER_USED';
+  // ponuda Odigraj opet: sada samo ono (ili pass)
+  if (s.offer && a.power !== 'extra') return 'WRONG_PHASE';
   const b = boardOf(s);
   const own = s.pieces[a.seat]!;
   switch (a.power) {
+    case 'extra':
+      return null;
     case 'shield': {
       const p = a.piece === undefined ? undefined : own[a.piece];
       if (p === undefined || !Number.isInteger(a.piece)) return 'BAD_PIECE';
@@ -798,15 +866,24 @@ export function powerProblem(s: LudoState, a: { seat: number; power: LudoPower; 
       if (isDone(s, t) || s.frozen[t] || s.skipped[t]) return 'BAD_TARGET';
       return null;
     }
+    case 'bomb':
+    case 'bed': {
+      // u bilo kojoj fazi svog poteza, na slobodno polje staze
+      const f = a.field;
+      if (f === undefined || !Number.isInteger(f)) return 'BAD_FIELD';
+      return ludoPlantFields(s).includes(f) ? null : 'BAD_FIELD';
+    }
   }
   return 'NO_POWER';
 }
 
 /** Pojačanja koja igrač na potezu sada može iskoristiti (sa mogućim figurama / metama). */
-export function ludoPowerOptions(s: LudoState): { power: LudoPower; pieces?: number[]; targets?: number[] }[] {
+export function ludoPowerOptions(s: LudoState): { power: LudoPower; pieces?: number[]; targets?: number[]; fields?: number[] }[] {
   if (!powersOn(s) || s.status !== 'playing' || s.powerUsed) return [];
   const seat = s.current;
-  const out: { power: LudoPower; pieces?: number[]; targets?: number[] }[] = [];
+  // ponuda Odigraj opet: samo ono
+  if (s.offer) return s.pockets[seat]!.includes('extra') ? [{ power: 'extra' }] : [];
+  const out: { power: LudoPower; pieces?: number[]; targets?: number[]; fields?: number[] }[] = [];
   for (const power of new Set(s.pockets[seat]!)) {
     if (power === 'shield' || power === 'exit') {
       const pieces = s.pieces[seat]!.map((_, i) => i).filter((piece) => powerProblem(s, { seat, power, piece }) === null);
@@ -814,6 +891,9 @@ export function ludoPowerOptions(s: LudoState): { power: LudoPower; pieces?: num
     } else if (power === 'freeze') {
       const targets = s.colors.map((_, i) => i).filter((target) => powerProblem(s, { seat, power, target }) === null);
       if (targets.length) out.push({ power, targets });
+    } else if (isPlant(power)) {
+      const fields = ludoPlantFields(s);
+      if (fields.length) out.push({ power, fields });
     } else if (powerProblem(s, { seat, power }) === null) out.push({ power });
   }
   return out;
@@ -850,6 +930,21 @@ function usePower(s: LudoState, a: Extract<LudoAction, { type: 'power' }>, event
     case 'freeze':
       s.frozen[a.target!] = true;
       events.push({ type: 'powerUsed', seat, power: a.power, target: a.target! });
+      return;
+    case 'extra':
+      events.push({ type: 'powerUsed', seat, power: a.power });
+      if (s.offer) {
+        // izvučeno upravo sada: baca odmah
+        s.offer = false;
+        againRoll(s, seat, a.at);
+        events.push({ type: 'rollAgain', seat, extra: true });
+      } else s.extra = true;
+      return;
+    case 'bomb':
+    case 'bed':
+      s.traps.push({ field: a.field!, kind: a.power, by: seat });
+      events.push({ type: 'powerUsed', seat, power: a.power, field: a.field! });
+      events.push({ type: 'trapSpawned', field: a.field!, kind: a.power, by: seat });
       return;
   }
 }

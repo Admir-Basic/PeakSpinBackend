@@ -165,6 +165,10 @@ test('ludo: šestica baca ponovo najviše sixLimit puta', () => {
   const s = { ...table(r, [0, 2], [[5, IN_BASE, IN_BASE, IN_BASE], [IN_BASE, IN_BASE, IN_BASE, IN_BASE]], 6), sixesInRow: 1 };
   const { s: n } = act(s, { type: 'move', at: 1, seat: 0, piece: 1 });
   assert.equal(n.current, 1, 'potez ide dalje');
+  // v6: zadano bez ograničenja (0), baca se dok god pada šestica
+  assert.equal(R.dice.sixLimit, 0);
+  const { s: m } = act({ ...table(R, [0, 2], [[5, IN_BASE, IN_BASE, IN_BASE], [IN_BASE, IN_BASE, IN_BASE, IN_BASE]], 6), sixesInRow: 9 }, { type: 'move', at: 1, seat: 0, piece: 1 });
+  assert.equal(m.current, 0, 'i deseta šestica baca ponovo');
 });
 
 test('ludo: sat poteza odigra zadani potez', () => {
