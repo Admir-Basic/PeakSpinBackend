@@ -27,7 +27,7 @@ import {
   FREECELL_DEFAULT_RULES,
   FREECELL_MULTIPLAYER_RULES,
   FreeCellRuleSetSchema,
-  FreeCellRulesSchema, KOCKICE_DEFAULT_RULES, KockiceRulesSchema, KockiceRuleSetSchema, SPIDER_DEFAULT_RULES, SPIDER_MULTIPLAYER_RULES, SpiderRulesSchema, SpiderRuleSetSchema, CampaignSchema, BLOCKS_DEFAULT_RULES, BlocksRulesSchema, LUDO_DEFAULT_RULES, LudoRulesSchema, HEXA_DEFAULT_RULES, HexaRulesSchema, FIVE_DEFAULT_RULES, FiveRulesSchema } from '@peakspin/rules-schema';
+  FreeCellRulesSchema, KOCKICE_DEFAULT_RULES, KockiceRulesSchema, KockiceRuleSetSchema, SPIDER_DEFAULT_RULES, SPIDER_MULTIPLAYER_RULES, SpiderRulesSchema, SpiderRuleSetSchema, CampaignSchema, BLOCKS_DEFAULT_RULES, BlocksRulesSchema, LUDO_DEFAULT_RULES, LudoRulesSchema, HEXA_DEFAULT_RULES, HexaRulesSchema, FIVE_DEFAULT_RULES, FiveRulesSchema, TICTAC_DEFAULT_RULES, TictacRulesSchema } from '@peakspin/rules-schema';
 
 // putanje ispod su relativne na folder packages/
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
@@ -48,6 +48,7 @@ write('docs/examples/blocks.rules.default.json', BlocksRulesSchema.parse(BLOCKS_
 write('docs/examples/ludo.rules.default.json', LudoRulesSchema.parse(LUDO_DEFAULT_RULES));
 write('docs/examples/hexa.rules.default.json', HexaRulesSchema.parse(HEXA_DEFAULT_RULES));
 write('docs/examples/five.rules.default.json', FiveRulesSchema.parse(FIVE_DEFAULT_RULES));
+write('docs/examples/tictac.rules.default.json', TictacRulesSchema.parse(TICTAC_DEFAULT_RULES));
 
 const opts = { unrepresentable: 'any', io: 'input' } as const;
 write('docs/schema/peaks.rules.schema.json', z.toJSONSchema(PeaksRulesSchema, opts));
@@ -64,6 +65,7 @@ write('docs/schema/spider.ruleset.schema.json', z.toJSONSchema(SpiderRuleSetSche
 write('docs/schema/ludo.rules.schema.json', z.toJSONSchema(LudoRulesSchema, opts));
 write('docs/schema/hexa.rules.schema.json', z.toJSONSchema(HexaRulesSchema, opts));
 write('docs/schema/five.rules.schema.json', z.toJSONSchema(FiveRulesSchema, opts));
+write('docs/schema/tictac.rules.schema.json', z.toJSONSchema(TictacRulesSchema, opts));
 write('docs/schema/blocks.rules.schema.json', z.toJSONSchema(BlocksRulesSchema, opts));
 
 write('docs/examples/rewards.default.json', RewardRulesSchema.parse(DEFAULT_REWARD_RULES));

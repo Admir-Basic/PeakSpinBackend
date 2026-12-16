@@ -590,6 +590,46 @@
         "en": "Five in a Row: win against bots"
       }
     },
+    "tictacWin": {
+      "default": {
+        "coins": 15,
+        "xp": 6
+      },
+      "type": "object",
+      "properties": {
+        "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Tic-Tac-Toe: win against the bot: coins",
+          "label": {
+            "bs": "Iks-oks: pobjeda protiv bota: coinsi",
+            "en": "Tic-Tac-Toe: win against the bot: coins"
+          },
+          "unit": "count"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000,
+          "title": "Tic-Tac-Toe: win against the bot: XP",
+          "label": {
+            "bs": "Iks-oks: pobjeda protiv bota: XP",
+            "en": "Tic-Tac-Toe: win against the bot: XP"
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "coins",
+        "xp"
+      ],
+      "title": "Tic-Tac-Toe: win against the bot",
+      "label": {
+        "bs": "Iks-oks: pobjeda protiv bota",
+        "en": "Tic-Tac-Toe: win against the bot"
+      }
+    },
     "dailyPlayed": {
       "default": {
         "coins": 40,

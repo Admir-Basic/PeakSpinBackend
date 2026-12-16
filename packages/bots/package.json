@@ -17,6 +17,7 @@
     "@peakspin/engine-ludo": "workspace:*",
     "@peakspin/engine-hexa": "workspace:*",
     "@peakspin/engine-five": "workspace:*",
+    "@peakspin/engine-tictac": "workspace:*",
     "@peakspin/engine-spider": "workspace:*",
     "@peakspin/engine-peaks": "workspace:*",
     "@peakspin/engine-spinyamb": "workspace:*",

@@ -1,18 +1,19 @@
-import { fiveBotAction, ludoBotAction, type FiveBotLevel, type LudoBotLevel } from '@peakspin/bots';
+import { fiveBotAction, ludoBotAction, tictacBotAction, type FiveBotLevel, type LudoBotLevel, type TictacBotLevel } from '@peakspin/bots';
 import { FiveEngine, type FiveAction, type FiveState } from '@peakspin/engine-five';
 import { LudoEngine, boardOf, type LudoAction, type LudoState } from '@peakspin/engine-ludo';
+import { TictacEngine, type TictacAction, type TictacState } from '@peakspin/engine-tictac';
 import type { RankingRow, WireAction } from '@peakspin/protocol';
-import { LUDO_POWERS, type FiveOpponentKind, type FiveRules, type LudoOpponentKind, type LudoPower, type LudoRules } from '@peakspin/rules-schema';
+import { LUDO_POWERS, type FiveOpponentKind, type FiveRules, type LudoOpponentKind, type LudoPower, type LudoRules, type TictacOpponentKind, type TictacRules } from '@peakspin/rules-schema';
 
 /**
  * Igre na poteze u sobi (PLAN A18.1): jedno zajedničko stanje kod domaćina, telefoni šalju samo akcije,
  * domaćin svima šalje stanje i događaje (poruka `shared`). `RoomHost` vodi mjesta, botove i sat poteza,
- * a adapter igre zna pravila (engine, bot, sat, poredak). Ne ljuti se je prvi adapter, Pet u nizu drugi.
+ * a adapter igre zna pravila (engine, bot, sat, poredak). Ne ljuti se je prvi adapter, Pet u nizu drugi, Iks-oks treći.
  */
 
 export type TurnBotLevel = 'easy' | 'medium' | 'hard';
 export type TurnSeat = { playerId: string; name: string; bot?: TurnBotLevel };
-export type TurnGameId = 'ludo' | 'five';
+export type TurnGameId = 'ludo' | 'five' | 'tictac';
 
 type Ev = { type: string; path?: readonly number[]; seat?: number };
 type Applied = { ok: true; events: Ev[] } | { ok: false; code: string; message: string };
@@ -285,5 +286,117 @@ export class FiveTurn implements TurnGame {
     const res = this.state.status === 'ended' ? FiveEngine.getResult(this.state) : null;
     if (!res) return null;
     return { seats: seats.map((x, seat) => ({ playerId: x.playerId, place: res.places[seat] ?? seat + 1 })), kinds: seats.map((x) => x.bot ?? 'human'), draw: res.draw };
+  }
+}
+
+// ─────────────────────────── Iks-oks ───────────────────────────
+
+/** Iks-oks: bot "misli" ovoliko poslije animacije poteza. */
+export const TICTAC_BOT_MS = 600;
+
+/** Animacija na telefonu: znak se iscrta, figura sleti, mala tabla se osvoji, niz zasvijetli. Isto kao `TictacScreen`. */
+export function tictacAnimMs(events: readonly { type: string }[]): number {
+  let ms = 0;
+  for (const e of events) {
+    if (e.type === 'placed') ms += 380;
+    if (e.type === 'moved') ms += 450;
+    if (e.type === 'faded') ms += 300;
+    if (e.type === 'boardWon') ms += 450;
+    if (e.type === 'boardDrawn') ms += 250;
+    if (e.type === 'skipped') ms += 500;
+  }
+  return ms;
+}
+
+export class TictacTurn implements TurnGame {
+  readonly gameId = 'tictac' as const;
+  state: TictacState;
+  log: WireAction[] = [];
+
+  constructor(rules: TictacRules, seed: string, colors: number[]) {
+    const s = TictacEngine.createGame({ rules, seed, setup: { colors } });
+    const r = TictacEngine.applyAction(s, { type: 'start', at: 0 });
+    if (!r.ok) throw new Error(r.error.code);
+    this.state = r.state;
+  }
+
+  publicState() {
+    const { seed: _seed, ...state } = this.state;
+    return state as unknown as { status: string };
+  }
+
+  apply(a: WireAction): Applied {
+    const res = TictacEngine.applyAction(this.state, a as unknown as TictacAction);
+    if (!res.ok) return { ok: false, code: res.error.code, message: res.error.message };
+    this.state = res.state;
+    this.log.push(a);
+    return { ok: true, events: res.events as unknown as Ev[] };
+  }
+
+  fromClient(action: WireAction, seat: number, at: number): WireAction | null {
+    if (action.type === 'place' && typeof action.cell === 'number') return { type: 'place', at, seat, cell: action.cell, ...(typeof action.size === 'number' ? { size: action.size } : {}) };
+    if (action.type === 'move' && typeof action.from === 'number' && typeof action.to === 'number') return { type: 'move', at, seat, from: action.from, to: action.to };
+    if (action.type === 'resign') return { type: 'resign', at, seat };
+    return null;
+  }
+
+  botAction(level: TurnBotLevel, at: number, seed: string): WireAction {
+    return tictacBotAction(this.state, level as TictacBotLevel, at, seed) as unknown as WireAction;
+  }
+
+  botThinkMs() {
+    return TICTAC_BOT_MS;
+  }
+
+  turnClock() {
+    const limit = this.state.rules.turn.timeSec * 1000;
+    return limit > 0 ? { startMs: this.state.phaseStartMs, limitMs: limit } : null;
+  }
+
+  timeoutAction(seat: number, at: number): WireAction {
+    return { type: 'timeout', at, seat };
+  }
+
+  animMs(events: readonly Ev[]) {
+    return tictacAnimMs(events);
+  }
+
+  seatEnded(seat: number) {
+    return this.state.status === 'ended' || this.state.resigned[seat] === true;
+  }
+
+  progress(seat: number) {
+    const s = this.state;
+    const st = s.stats[seat];
+    if (s.mode === 'ultimate') return { score: st?.boards ?? 0, progress: Math.min(1, (st?.boards ?? 0) / 5) };
+    return { score: st?.moves ?? 0, progress: s.status === 'ended' && s.winner === seat ? 1 : 0 };
+  }
+
+  resultRows(seats: readonly TurnSeat[]): RankingRow[] {
+    const s = this.state;
+    const res = TictacEngine.getResult(s);
+    return seats
+      .map((x, seat) => {
+        const place = res?.places[seat] ?? seat + 1;
+        // bodovi: pobjeda 10, neriješeno 5; detalj = osvojene male table (Tabla u tabli) ili potezi
+        const score = res?.draw ? 5 : place === 1 ? 10 : 0;
+        return { playerId: x.playerId, name: x.name, place, score, detail: s.mode === 'ultimate' ? (s.stats[seat]?.boards ?? 0) : (s.stats[seat]?.moves ?? 0) };
+      })
+      .sort((a, b) => a.place - b.place);
+  }
+
+  claimedResult() {
+    return TictacEngine.getResult(this.state);
+  }
+
+  startEvents(): Ev[] {
+    return [{ type: 'started' }, { type: 'turn', seat: this.state.current }];
+  }
+
+  /** ishod za rang listu (PLAN A18.4) */
+  outcome(seats: readonly TurnSeat[]): { seats: { playerId: string; place: number }[]; kinds: TictacOpponentKind[]; draw: boolean; mode: TictacState['mode'] } | null {
+    const res = this.state.status === 'ended' ? TictacEngine.getResult(this.state) : null;
+    if (!res) return null;
+    return { seats: seats.map((x, seat) => ({ playerId: x.playerId, place: res.places[seat] ?? seat + 1 })), kinds: seats.map((x) => x.bot ?? 'human'), draw: res.draw, mode: this.state.mode };
   }
 }

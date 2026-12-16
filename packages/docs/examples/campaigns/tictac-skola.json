@@ -1,0 +1,3265 @@
+{
+  "id": "tictac-skola",
+  "game": "tictac",
+  "version": 8,
+  "name": {
+    "bs": "Škola iksa i oksa",
+    "en": "Chalk School"
+  },
+  "guide": {
+    "id": "kreda",
+    "name": {
+      "bs": "Kreda",
+      "en": "Chalky"
+    }
+  },
+  "chapters": [
+    {
+      "id": "klupa",
+      "name": {
+        "bs": "Klupa",
+        "en": "The Desk"
+      },
+      "starsToUnlock": 0,
+      "intro": [
+        {
+          "text": {
+            "bs": "Dobar dan, đače! Ja sam Kreda, a ovo je moja ploča. Danas učimo iks-oks.",
+            "en": "Good morning, pupil! I’m Chalky, and this is my blackboard. Today we learn noughts and crosses."
+          },
+          "show": "ttLine"
+        },
+        {
+          "text": {
+            "bs": "Ti crtaš X, bot crta O, naizmjenično. Tri svoja znaka u nizu, vodoravno, uspravno ili ukoso, i partija je tvoja.",
+            "en": "You draw X, the bot draws O, in turns. Three of your marks in a row, across, down or diagonally, and the game is yours."
+          }
+        },
+        {
+          "text": {
+            "bs": "Pazi i na njegove znakove: kad ima dva u nizu, zatvori mu treće polje!",
+            "en": "Watch its marks too: when it has two in a row, block the third square!"
+          },
+          "show": "ttBlock"
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Odlično! Sljedeći čas je za pločom: pametniji bot i moja spužva.",
+            "en": "Excellent! Next lesson is at the blackboard: a smarter bot and my sponge."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "tt-klupa-1",
+          "version": 2,
+          "name": {
+            "bs": "Čas 1",
+            "en": "Lesson 1"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "tt-klupa-2",
+          "version": 2,
+          "name": {
+            "bs": "Čas 2",
+            "en": "Lesson 2"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "tt-klupa-3",
+          "version": 2,
+          "name": {
+            "bs": "Čas 3",
+            "en": "Lesson 3"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "tt-klupa-4",
+          "version": 2,
+          "name": {
+            "bs": "Čas 4",
+            "en": "Lesson 4"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "tt-klupa-5",
+          "version": 2,
+          "name": {
+            "bs": "Čas 5",
+            "en": "Lesson 5"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 5
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "tt-klupa-6",
+          "version": 2,
+          "name": {
+            "bs": "Zadatak 1",
+            "en": "Puzzle 1"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [
+              {
+                "cell": 0,
+                "seat": 0
+              },
+              {
+                "cell": 3,
+                "seat": 1
+              },
+              {
+                "cell": 2,
+                "seat": 0
+              },
+              {
+                "cell": 8,
+                "seat": 1
+              }
+            ],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Zadatak! Na ploči su već neki znakovi. Ti si na potezu: nađi pobjedu.",
+                "en": "A puzzle! Some marks are already on the board. It’s your move: find the win."
+              },
+              "show": "ttPuzzle"
+            }
+          ]
+        },
+        {
+          "id": "tt-klupa-7",
+          "version": 2,
+          "name": {
+            "bs": "Zadatak 2",
+            "en": "Puzzle 2"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [
+              {
+                "cell": 4,
+                "seat": 0
+              },
+              {
+                "cell": 5,
+                "seat": 1
+              },
+              {
+                "cell": 7,
+                "seat": 0
+              },
+              {
+                "cell": 8,
+                "seat": 1
+              }
+            ],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 2
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-klupa-8",
+          "version": 2,
+          "name": {
+            "bs": "Zadatak 3",
+            "en": "Puzzle 3"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [
+              {
+                "cell": 3,
+                "seat": 0
+              },
+              {
+                "cell": 5,
+                "seat": 1
+              },
+              {
+                "cell": 2,
+                "seat": 0
+              },
+              {
+                "cell": 1,
+                "seat": 1
+              }
+            ],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tt-klupa-9",
+          "version": 2,
+          "name": {
+            "bs": "Zadatak 4",
+            "en": "Puzzle 4"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [
+              {
+                "cell": 0,
+                "seat": 0
+              },
+              {
+                "cell": 6,
+                "seat": 1
+              },
+              {
+                "cell": 1,
+                "seat": 0
+              },
+              {
+                "cell": 2,
+                "seat": 1
+              }
+            ],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tt-klupa-10",
+          "version": 2,
+          "name": {
+            "bs": "Zadatak 5",
+            "en": "Puzzle 5"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [
+              {
+                "cell": 5,
+                "seat": 0
+              },
+              {
+                "cell": 4,
+                "seat": 1
+              },
+              {
+                "cell": 7,
+                "seat": 0
+              },
+              {
+                "cell": 3,
+                "seat": 1
+              }
+            ],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 150,
+        "xp": 80,
+        "hints": 2
+      }
+    },
+    {
+      "id": "ploca",
+      "name": {
+        "bs": "Za pločom",
+        "en": "At the Blackboard"
+      },
+      "starsToUnlock": 13,
+      "intro": [
+        {
+          "text": {
+            "bs": "Sad igraš protiv boljeg đaka. On rijetko griješi, pa neriješeno nije sramota: bitno je da ne izgubiš.",
+            "en": "Now you play a better pupil. It rarely slips, so a draw is no shame: what matters is not losing."
+          },
+          "show": "ttBlock"
+        },
+        {
+          "text": {
+            "bs": "Pobjeda donosi zvjezdicu. Gledaj kad bot ostavi rupu, i zgrabi je!",
+            "en": "A win earns a star. Watch for the moment the bot leaves a gap, and grab it!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Ploča je čista! Sljedeći čas: Babuške, figure koje se pokrivaju.",
+            "en": "The board is clean! Next lesson: Nesting dolls, pieces that cover each other."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "tt-ploca-1",
+          "version": 2,
+          "name": {
+            "bs": "Pitanje 1",
+            "en": "Question 1"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "win": [
+            {
+              "metric": "lost",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "tt-ploca-2",
+          "version": 2,
+          "name": {
+            "bs": "Pitanje 2",
+            "en": "Question 2"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "win": [
+            {
+              "metric": "lost",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "tt-ploca-3",
+          "version": 2,
+          "name": {
+            "bs": "Zadatak: pobjeda u 3",
+            "en": "Puzzle: win in 3"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [
+              {
+                "cell": 0,
+                "seat": 0
+              },
+              {
+                "cell": 8,
+                "seat": 1
+              },
+              {
+                "cell": 7,
+                "seat": 0
+              },
+              {
+                "cell": 5,
+                "seat": 1
+              }
+            ],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Zadatak sa ploče: pobijedi za tri poteza, a protivnik je najbolji đak u razredu. Traži potez koji pravi dvije prijetnje odjednom!",
+                "en": "A blackboard puzzle: win in three moves against the best pupil in class. Look for the move that makes two threats at once!"
+              },
+              "show": "ttPuzzle"
+            }
+          ]
+        },
+        {
+          "id": "tt-ploca-4",
+          "version": 2,
+          "name": {
+            "bs": "Pitanje 4",
+            "en": "Question 4"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "win": [
+            {
+              "metric": "lost",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "tt-ploca-5",
+          "version": 2,
+          "name": {
+            "bs": "Zadatak: pobjeda u 3",
+            "en": "Puzzle: win in 3"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [
+              {
+                "cell": 6,
+                "seat": 0
+              },
+              {
+                "cell": 1,
+                "seat": 1
+              },
+              {
+                "cell": 5,
+                "seat": 0
+              },
+              {
+                "cell": 2,
+                "seat": 1
+              }
+            ],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "tt-ploca-6",
+          "version": 2,
+          "name": {
+            "bs": "Pitanje 6",
+            "en": "Question 6"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 3,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Moja spužva! Svako drži najviše tri znaka. Kad nacrtaš četvrti, najstariji se obriše.",
+                "en": "My sponge! Everyone keeps at most three marks. When you draw a fourth, your oldest is wiped away."
+              },
+              "show": "ttSponge"
+            }
+          ]
+        },
+        {
+          "id": "tt-ploca-7",
+          "version": 2,
+          "name": {
+            "bs": "Zadatak: pobjeda u 3",
+            "en": "Puzzle: win in 3"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [
+              {
+                "cell": 5,
+                "seat": 0
+              },
+              {
+                "cell": 7,
+                "seat": 1
+              },
+              {
+                "cell": 1,
+                "seat": 0
+              },
+              {
+                "cell": 8,
+                "seat": 1
+              }
+            ],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "tt-ploca-8",
+          "version": 2,
+          "name": {
+            "bs": "Pitanje 8",
+            "en": "Question 8"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 3,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 9
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "id": "tt-ploca-9",
+          "version": 2,
+          "name": {
+            "bs": "Zadatak: pobjeda u 3",
+            "en": "Puzzle: win in 3"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [
+              {
+                "cell": 3,
+                "seat": 0
+              },
+              {
+                "cell": 2,
+                "seat": 1
+              },
+              {
+                "cell": 7,
+                "seat": 0
+              },
+              {
+                "cell": 5,
+                "seat": 1
+              }
+            ],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "tt-ploca-10",
+          "version": 3,
+          "name": {
+            "bs": "Pitanje 10",
+            "en": "Question 10"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 3,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Spužva: Svako drži najviše 3 znaka. Kad nacrtaš sljedeći, spužva obriše tvoj najstariji.",
+                "en": "Boss level! Sponge: Each player keeps at most 3 marks. When you draw another, the sponge wipes your oldest."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "xp": 100,
+        "hints": 2
+      }
+    },
+    {
+      "id": "babuske",
+      "name": {
+        "bs": "Babuške",
+        "en": "Nesting Dolls"
+      },
+      "starsToUnlock": 27,
+      "intro": [
+        {
+          "text": {
+            "bs": "Babuške! Imaš po dvije figure svake veličine: male, srednje i velike.",
+            "en": "Nesting dolls! You have two pieces of each size: small, medium and large."
+          },
+          "show": "ttDolls"
+        },
+        {
+          "text": {
+            "bs": "Veća figura smije pokriti manju, i tvoju i protivnikovu. Pokrivena se ne računa dok se ne otkrije.",
+            "en": "A bigger piece may cover a smaller one, yours or the opponent’s. A covered piece doesn’t count until it’s uncovered."
+          },
+          "show": "ttCover"
+        },
+        {
+          "text": {
+            "bs": "Figuru sa table možeš i premjestiti. Tri svoje vidljive u nizu i pobijedio si.",
+            "en": "You can also move a piece already on the board. Three of your visible pieces in a row and you win."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Lutke su na mjestu! Sljedeći čas: još više lutaka.",
+            "en": "The dolls are in place! Next lesson: even more dolls."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "tt-babuske-1",
+          "version": 2,
+          "name": {
+            "bs": "Lutka 1",
+            "en": "Doll 1"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-babuske-2",
+          "version": 2,
+          "name": {
+            "bs": "Lutka 2",
+            "en": "Doll 2"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-babuske-3",
+          "version": 2,
+          "name": {
+            "bs": "Lutka 3",
+            "en": "Doll 3"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Pazi kad pomjeraš svoju figuru: ako ispod nje otkriješ protivnikov niz, on pobjeđuje!",
+                "en": "Careful when you move a piece: if you uncover the opponent’s line underneath, they win!"
+              },
+              "show": "ttReveal"
+            }
+          ]
+        },
+        {
+          "id": "tt-babuske-4",
+          "version": 2,
+          "name": {
+            "bs": "Lutka 4",
+            "en": "Doll 4"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-babuske-5",
+          "version": 2,
+          "name": {
+            "bs": "Lutka 5",
+            "en": "Doll 5"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 15
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tt-babuske-6",
+          "version": 2,
+          "name": {
+            "bs": "Lutka 6",
+            "en": "Doll 6"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-babuske-7",
+          "version": 2,
+          "name": {
+            "bs": "Lutka 7",
+            "en": "Doll 7"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-babuske-8",
+          "version": 2,
+          "name": {
+            "bs": "Lutka 8",
+            "en": "Doll 8"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 9
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-babuske-9",
+          "version": 2,
+          "name": {
+            "bs": "Lutka 9",
+            "en": "Doll 9"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-babuske-10",
+          "version": 3,
+          "name": {
+            "bs": "Lutka 10",
+            "en": "Doll 10"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Direktor igra prvi: Pametan protivnik počinje partiju. Prvo se brani, pa napadni.",
+                "en": "Boss level! The principal moves first: A smart opponent opens the game. Defend first, then attack."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 220,
+        "xp": 110,
+        "hints": 2
+      }
+    },
+    {
+      "id": "velike-babuske",
+      "name": {
+        "bs": "Velike babuške",
+        "en": "Big Nesting Dolls"
+      },
+      "starsToUnlock": 40,
+      "intro": [
+        {
+          "text": {
+            "bs": "Sad svako ima po tri lutke svake veličine. Više figura znači duže partije i više zamki.",
+            "en": "Now everyone has three dolls of each size. More pieces mean longer games and more traps."
+          },
+          "show": "ttDolls"
+        },
+        {
+          "text": {
+            "bs": "U nekim partijama je obrnuto: samo jedna lutka svake veličine. Tada svaka velika vrijedi zlata!",
+            "en": "In some games it’s the other way round: only one doll of each size. Then every large one is worth gold!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Prava porodica lutaka! Sljedeće: devet tabli u jednoj.",
+            "en": "A real doll family! Next: nine boards in one."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "tt-velike-1",
+          "version": 2,
+          "name": {
+            "bs": "Porodica 1",
+            "en": "Family 1"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            },
+            "nesting": {
+              "perSize": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "tt-velike-2",
+          "version": 2,
+          "name": {
+            "bs": "Porodica 2",
+            "en": "Family 2"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            },
+            "nesting": {
+              "perSize": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-velike-3",
+          "version": 2,
+          "name": {
+            "bs": "Porodica 3",
+            "en": "Family 3"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            },
+            "nesting": {
+              "perSize": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 9
+            }
+          ]
+        },
+        {
+          "id": "tt-velike-4",
+          "version": 2,
+          "name": {
+            "bs": "Porodica 4",
+            "en": "Family 4"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            },
+            "nesting": {
+              "perSize": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-velike-5",
+          "version": 2,
+          "name": {
+            "bs": "Porodica 5",
+            "en": "Family 5"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            },
+            "nesting": {
+              "perSize": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 9
+            }
+          ]
+        },
+        {
+          "id": "tt-velike-6",
+          "version": 2,
+          "name": {
+            "bs": "Porodica 6",
+            "en": "Family 6"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            },
+            "nesting": {
+              "perSize": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "id": "tt-velike-7",
+          "version": 2,
+          "name": {
+            "bs": "Porodica 7",
+            "en": "Family 7"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            },
+            "nesting": {
+              "perSize": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "tt-velike-8",
+          "version": 2,
+          "name": {
+            "bs": "Porodica 8",
+            "en": "Family 8"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            },
+            "nesting": {
+              "perSize": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "id": "tt-velike-9",
+          "version": 2,
+          "name": {
+            "bs": "Porodica 9",
+            "en": "Family 9"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            },
+            "nesting": {
+              "perSize": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-velike-10",
+          "version": 3,
+          "name": {
+            "bs": "Porodica 10",
+            "en": "Family 10"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            },
+            "nesting": {
+              "perSize": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Direktor igra prvi: Pametan protivnik počinje partiju. Prvo se brani, pa napadni.",
+                "en": "Boss level! The principal moves first: A smart opponent opens the game. Defend first, then attack."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 240,
+        "xp": 120,
+        "hints": 2
+      }
+    },
+    {
+      "id": "tabla-u-tabli",
+      "name": {
+        "bs": "Tabla u tabli",
+        "en": "Board in Board"
+      },
+      "starsToUnlock": 54,
+      "intro": [
+        {
+          "text": {
+            "bs": "Velika tabla od devet malih! Osvoji malu tablu sa tri u nizu, a tri osvojene male table u nizu osvajaju sve.",
+            "en": "A big board made of nine small ones! Win a small board with three in a row, and three won boards in a row win it all."
+          },
+          "show": "ttUltimate"
+        },
+        {
+          "text": {
+            "bs": "Svijetli tabla na kojoj moraš igrati. Ako je ona već gotova, biraš bilo koju.",
+            "en": "The board you must play on lights up. If it’s already finished, you may pick any."
+          },
+          "show": "ttBoard"
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Devet tabli, jedan prvak! Sad dolazi školsko takmičenje.",
+            "en": "Nine boards, one champion! Now comes the school contest."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "tt-tabla-1",
+          "version": 2,
+          "name": {
+            "bs": "Tabla 1",
+            "en": "Board 1"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 33
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "tt-tabla-2",
+          "version": 2,
+          "name": {
+            "bs": "Tabla 2",
+            "en": "Board 2"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 36
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Polje koje izabereš šalje protivnika na tu malu tablu. Ne šalji ga tamo gdje mu fali jedan znak!",
+                "en": "The square you pick sends your opponent to that small board. Don’t send it where it needs just one more mark!"
+              },
+              "show": "ttSend"
+            }
+          ]
+        },
+        {
+          "id": "tt-tabla-3",
+          "version": 2,
+          "name": {
+            "bs": "Tabla 3",
+            "en": "Board 3"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 36
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "tt-tabla-4",
+          "version": 2,
+          "name": {
+            "bs": "Tabla 4",
+            "en": "Board 4"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 33
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "tt-tabla-5",
+          "version": 2,
+          "name": {
+            "bs": "Tabla 5",
+            "en": "Board 5"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 44
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "tt-tabla-6",
+          "version": 2,
+          "name": {
+            "bs": "Tabla 6",
+            "en": "Board 6"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "easy"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 34
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "tt-tabla-7",
+          "version": 2,
+          "name": {
+            "bs": "Tabla 7",
+            "en": "Board 7"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 45
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "tt-tabla-8",
+          "version": 2,
+          "name": {
+            "bs": "Tabla 8",
+            "en": "Board 8"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 45
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "tt-tabla-9",
+          "version": 2,
+          "name": {
+            "bs": "Tabla 9",
+            "en": "Board 9"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 44
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "tt-tabla-10",
+          "version": 3,
+          "name": {
+            "bs": "Tabla 10",
+            "en": "Board 10"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 41
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Direktor igra prvi: Pametan protivnik počinje partiju. Prvo se brani, pa napadni.",
+                "en": "Boss level! The principal moves first: A smart opponent opens the game. Defend first, then attack."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 260,
+        "xp": 130,
+        "hints": 2
+      }
+    },
+    {
+      "id": "skolsko-takmicenje",
+      "name": {
+        "bs": "Školsko takmičenje",
+        "en": "The School Contest"
+      },
+      "starsToUnlock": 67,
+      "intro": [
+        {
+          "text": {
+            "bs": "Školsko takmičenje! Svaki krug je drugi način: Klasik, Babuške, Tabla u tabli i Spužva.",
+            "en": "The school contest! Every round is a different mode: Classic, Nesting dolls, Board in board and the Sponge."
+          },
+          "show": "ttLine"
+        },
+        {
+          "text": {
+            "bs": "Prije prvog poteza pogledaj koji je način. Isti potez nije jednako dobar svuda!",
+            "en": "Before your first move, check which mode it is. The same move isn’t equally good everywhere!"
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Pobijedio si na takmičenju! Ostalo je samo finale, protiv direktora škole.",
+            "en": "You won the contest! Only the final is left, against the head teacher."
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "tt-takmicenje-1",
+          "version": 2,
+          "name": {
+            "bs": "Krug 1",
+            "en": "Round 1"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "win": [
+            {
+              "metric": "lost",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "tt-takmicenje-2",
+          "version": 2,
+          "name": {
+            "bs": "Krug 2",
+            "en": "Round 2"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-takmicenje-3",
+          "version": 2,
+          "name": {
+            "bs": "Krug 3",
+            "en": "Round 3"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 47
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "tt-takmicenje-4",
+          "version": 2,
+          "name": {
+            "bs": "Krug 4",
+            "en": "Round 4"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 4,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "id": "tt-takmicenje-5",
+          "version": 2,
+          "name": {
+            "bs": "Zadatak: pobjeda u 2",
+            "en": "Puzzle: win in 2"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [
+              {
+                "cell": 0,
+                "seat": 0
+              },
+              {
+                "cell": 5,
+                "seat": 1
+              },
+              {
+                "cell": 7,
+                "seat": 0
+              },
+              {
+                "cell": 1,
+                "seat": 1
+              },
+              {
+                "cell": 2,
+                "seat": 0
+              },
+              {
+                "cell": 3,
+                "seat": 1
+              }
+            ],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tt-takmicenje-6",
+          "version": 2,
+          "name": {
+            "bs": "Krug 6",
+            "en": "Round 6"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            },
+            "nesting": {
+              "perSize": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "tt-takmicenje-7",
+          "version": 2,
+          "name": {
+            "bs": "Krug 7",
+            "en": "Round 7"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 45
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "tt-takmicenje-8",
+          "version": 2,
+          "name": {
+            "bs": "Krug 8",
+            "en": "Round 8"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 3,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "id": "tt-takmicenje-9",
+          "version": 2,
+          "name": {
+            "bs": "Krug 9",
+            "en": "Round 9"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tt-takmicenje-10",
+          "version": 3,
+          "name": {
+            "bs": "Krug 10",
+            "en": "Round 10"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 3,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 7
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Spužva: Svako drži najviše 3 znaka. Kad nacrtaš sljedeći, spužva obriše tvoj najstariji.",
+                "en": "Boss level! Sponge: Each player keeps at most 3 marks. When you draw another, the sponge wipes your oldest."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 280,
+        "xp": 140,
+        "hints": 3
+      }
+    },
+    {
+      "id": "finale",
+      "name": {
+        "bs": "Finale",
+        "en": "The Final"
+      },
+      "starsToUnlock": 81,
+      "intro": [
+        {
+          "text": {
+            "bs": "Finale! Direktor škole igra savršen Klasik: protiv njega je neriješeno već uspjeh.",
+            "en": "The final! The head teacher plays perfect Classic: a draw against them is already a success."
+          },
+          "show": "ttLine"
+        },
+        {
+          "text": {
+            "bs": "U ostalim načinima i direktor griješi. Napravi dvije prijetnje odjednom, jednu ne može zatvoriti.",
+            "en": "In the other modes even the head teacher slips. Make two threats at once: they can’t block both."
+          }
+        }
+      ],
+      "outro": [
+        {
+          "text": {
+            "bs": "Diploma Škole iksa i oksa je tvoja! Ja, Kreda, ponosno je potpisujem. Vidimo se na odmoru!",
+            "en": "The Chalk School diploma is yours! I, Chalky, proudly sign it. See you at break time!"
+          }
+        }
+      ],
+      "levels": [
+        {
+          "id": "tt-finale-1",
+          "version": 2,
+          "name": {
+            "bs": "Finale 1",
+            "en": "Final 1"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "win": [
+            {
+              "metric": "lost",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "tt-finale-2",
+          "version": 2,
+          "name": {
+            "bs": "Finale 2",
+            "en": "Final 2"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            },
+            "nesting": {
+              "perSize": 3
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 13
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-finale-3",
+          "version": 2,
+          "name": {
+            "bs": "Finale 3",
+            "en": "Final 3"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 44
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "tt-finale-4",
+          "version": 2,
+          "name": {
+            "bs": "Zadatak: pobjeda u 2",
+            "en": "Puzzle: win in 2"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [
+              {
+                "cell": 0,
+                "seat": 0
+              },
+              {
+                "cell": 1,
+                "seat": 1
+              },
+              {
+                "cell": 5,
+                "seat": 0
+              },
+              {
+                "cell": 7,
+                "seat": 1
+              }
+            ],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "tt-finale-5",
+          "version": 2,
+          "name": {
+            "bs": "Finale 5",
+            "en": "Final 5"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 3,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "id": "tt-finale-6",
+          "version": 2,
+          "name": {
+            "bs": "Finale 6",
+            "en": "Final 6"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 12
+            },
+            {
+              "metric": "covers",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "tt-finale-7",
+          "version": 2,
+          "name": {
+            "bs": "Finale 7",
+            "en": "Final 7"
+          },
+          "rules": {
+            "mode": "classic",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "hard"
+            }
+          },
+          "win": [
+            {
+              "metric": "lost",
+              "op": "lte",
+              "value": 0
+            }
+          ],
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 4
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "tt-finale-8",
+          "version": 2,
+          "name": {
+            "bs": "Finale 8",
+            "en": "Final 8"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 48
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "id": "tt-finale-9",
+          "version": 2,
+          "name": {
+            "bs": "Finale 9",
+            "en": "Final 9"
+          },
+          "rules": {
+            "mode": "nesting",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 0,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            },
+            "nesting": {
+              "perSize": 1
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 10
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "id": "tt-finale-10",
+          "version": 3,
+          "name": {
+            "bs": "Finale 10",
+            "en": "Final 10"
+          },
+          "rules": {
+            "mode": "ultimate",
+            "turn": {
+              "timeSec": 0
+            },
+            "first": 1,
+            "fade": 0,
+            "preset": [],
+            "opponents": {
+              "level": "medium"
+            }
+          },
+          "goals": [
+            {
+              "metric": "won",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "metric": "moves",
+              "op": "lte",
+              "value": 43
+            },
+            {
+              "metric": "boards",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "story": [
+            {
+              "text": {
+                "bs": "Boss nivo! Direktor igra prvi: Pametan protivnik počinje partiju. Prvo se brani, pa napadni.",
+                "en": "Boss level! The principal moves first: A smart opponent opens the game. Defend first, then attack."
+              }
+            }
+          ],
+          "boss": true
+        }
+      ],
+      "reward": {
+        "coins": 400,
+        "xp": 200,
+        "hints": 3,
+        "theme": "night"
+      }
+    }
+  ]
+}

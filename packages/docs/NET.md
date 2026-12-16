@@ -167,6 +167,14 @@ pnpm lan:bot online quick spinyamb   # bot traži brzi meč
 - Tempo: bot baca poslije `LUDO_BOT_ROLL_MS` (900) i pomjera poslije `LUDO_BOT_MOVE_MS` (700) + trajanje animacije prethodnog (`ludoAnimMs(events)`); sat poteza (`rules.turn.timeSec`, iz `timeSec` sobe) šalje `timeout` poslije `phaseStartMs + limit + animacija`. Kraj `rules.end.mode` = `ranking` (do kraja) ili `firstFinish` (`firstEnds` sobe).
 - Poredak: bodovi 10 × (broj igrača − mjesto) + pojedene figure, `detail` = figure u kućici; `progress` šalje pojedene (score) i udio figura u kućici. Replay: jedan zajednički (start + sve akcije) za svakog čovjeka, `verifyMatch` ga ponovi `LudoEngine`-om bez provjere brzine.
 
+## Iks-oks: igra na poteze (protokol v18, 2026-12-16, PLAN A18.4)
+- Adapter `TictacTurn` u `net/src/turn.ts`: `MatchSetup` `{ gameId: 'tictac', rules: TictacRules, setup: { colors: [0, 1], seats? } }`, uvijek dva mjesta (prazno mjesto i igrača koji izađe zamijeni bot), start sa `seed: 'hidden'`.
+- Način je `variant` sobe (`classic` | `nesting` | `ultimate`, `validRoomSub`); brzi meč spaja samo isti način. Pravila sobe = `tictac-default` + `withTictacMode`.
+- Telefon šalje `{ type: 'place', cell, size? }`, `{ type: 'move', from, to }` (Babuške) ili `{ type: 'resign' }`.
+- `RoomSettings`: `bots` (težina bota), `timeSec` (zadano 15): sat poteza istekne = `timeout` (potez se preskače). Nema reda Mjesta ni Kraj.
+- Tempo: bot igra poslije `TICTAC_BOT_MS` (600) + `tictacAnimMs(events)` (znak 380, premještanje 450, Spužva 300, osvojena mala tabla 450, puna 250, preskok 500).
+- Poredak: pobjednik prvi; neriješeno = oba prva. Online rang lista `tictac` je zbir `tictacPoints`: `RaceRoom.onEnd` uzme `host.tictacOutcome`.
+
 ## Pet u nizu: igra na poteze (protokol v17, 2026-12-16, PLAN A18.3)
 - Isto kao Ne ljuti se (adapter `FiveTurn`): `MatchSetup` `{ gameId: 'five', rules: FiveRules, setup: { colors, seats? } }`, boje po mjestu redom (0 tirkizna, 1 koralna, 2 žuta, 3 ljubičasta), start sa `seed: 'hidden'` (seed ne treba telefonu, ali isto pravilo).
 - Telefon šalje `{ type: 'place', x, y }` (polje u trenutnoj tabli, `x`/`y` od 0 do `state.size - 1`) ili `{ type: 'resign' }`.

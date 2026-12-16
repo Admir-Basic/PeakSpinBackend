@@ -59,6 +59,10 @@
     "coins": 20,
     "xp": 8
   },
+  "tictacWin": {
+    "coins": 15,
+    "xp": 6
+  },
   "dailyPlayed": {
     "coins": 40,
     "xp": 20

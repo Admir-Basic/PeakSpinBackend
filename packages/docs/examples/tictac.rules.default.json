@@ -1,0 +1,27 @@
+{
+  "mode": "classic",
+  "nesting": {
+    "perSize": 2
+  },
+  "ultimate": {
+    "boardsDecide": true
+  },
+  "first": 0,
+  "fade": 0,
+  "turn": {
+    "timeSec": 15
+  },
+  "end": {
+    "maxMoves": 60
+  },
+  "preset": [],
+  "opponents": {
+    "level": "medium"
+  },
+  "room": {
+    "minPlayers": 2,
+    "maxPlayers": 2,
+    "reconnectGraceSec": 60,
+    "leaveCountsAsLoss": true
+  }
+}

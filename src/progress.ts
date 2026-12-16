@@ -18,7 +18,7 @@ import type { RewardService } from './rewards';
 
 /** Šta se desilo u jednoj provjerenoj partiji (iz replaya ili rezultata utrke). */
 export interface GameFacts {
-  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa' | 'five';
+  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa' | 'five' | 'tictac';
   score?: number;
   cleared?: boolean;
   /** FreeCell: sve karte u kućama */
@@ -37,6 +37,7 @@ export interface GameFacts {
   ludoWin?: boolean;
   /** Pet u nizu (PLAN A18.3): pobjeda */
   fiveWin?: boolean;
+  tictacWin?: boolean;
   captures?: number;
   goalsReached?: number;
   yambs?: number;
@@ -83,6 +84,7 @@ export function contribution(g: Goal, f: GameFacts): number {
     ludoWins: f.countsAsGame !== false && f.gameId === 'ludo' && f.ludoWin ? 1 : 0,
     ludoCaptures: f.countsAsGame !== false && f.gameId === 'ludo' ? (f.captures ?? 0) : 0,
     fiveWins: f.countsAsGame !== false && f.gameId === 'five' && f.fiveWin ? 1 : 0,
+    tictacWins: f.countsAsGame !== false && f.gameId === 'tictac' && f.tictacWin ? 1 : 0,
   };
   return m[g.metric];
 }

@@ -28,7 +28,8 @@
         "blockfit",
         "ludo",
         "hexa",
-        "five"
+        "five",
+        "tictac"
       ]
     },
     "version": {
@@ -283,7 +284,17 @@
                     "fvStar",
                     "fvSand",
                     "fvDouble",
-                    "fvGrow"
+                    "fvGrow",
+                    "ttLine",
+                    "ttBlock",
+                    "ttPuzzle",
+                    "ttSponge",
+                    "ttDolls",
+                    "ttCover",
+                    "ttReveal",
+                    "ttUltimate",
+                    "ttSend",
+                    "ttBoard"
                   ]
                 }
               },
@@ -419,7 +430,17 @@
                     "fvStar",
                     "fvSand",
                     "fvDouble",
-                    "fvGrow"
+                    "fvGrow",
+                    "ttLine",
+                    "ttBlock",
+                    "ttPuzzle",
+                    "ttSponge",
+                    "ttDolls",
+                    "ttCover",
+                    "ttReveal",
+                    "ttUltimate",
+                    "ttSend",
+                    "ttBoard"
                   ]
                 }
               },
@@ -578,7 +599,10 @@
                           "flowersLeft",
                           "draw",
                           "starsTaken",
-                          "longest"
+                          "longest",
+                          "lost",
+                          "boards",
+                          "covers"
                         ],
                         "title": "Metric",
                         "label": {
@@ -672,7 +696,10 @@
                           "flowersLeft",
                           "draw",
                           "starsTaken",
-                          "longest"
+                          "longest",
+                          "lost",
+                          "boards",
+                          "covers"
                         ],
                         "title": "Metric",
                         "label": {
@@ -853,7 +880,17 @@
                           "fvStar",
                           "fvSand",
                           "fvDouble",
-                          "fvGrow"
+                          "fvGrow",
+                          "ttLine",
+                          "ttBlock",
+                          "ttPuzzle",
+                          "ttSponge",
+                          "ttDolls",
+                          "ttCover",
+                          "ttReveal",
+                          "ttUltimate",
+                          "ttSend",
+                          "ttBoard"
                         ]
                       }
                     },

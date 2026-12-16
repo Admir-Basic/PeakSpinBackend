@@ -38,12 +38,12 @@ import {
 } from '@peakspin/protocol';
 import { ludoColors, playerSeed, seriesGameSettings, seriesGames, type RoomSettings } from '@peakspin/rules-schema';
 import type { Clock } from './clock';
-import { FiveTurn, LudoTurn, type TurnGame, type TurnSeat } from './turn';
+import { FiveTurn, LudoTurn, TictacTurn, type TurnGame, type TurnSeat } from './turn';
 
-export { FIVE_BOT_MS, LUDO_BOT_MOVE_MS, LUDO_BOT_ROLL_MS, fiveAnimMs, ludoAnimMs, type TurnBotLevel, type TurnSeat } from './turn';
+export { FIVE_BOT_MS, LUDO_BOT_MOVE_MS, LUDO_BOT_ROLL_MS, TICTAC_BOT_MS, fiveAnimMs, ludoAnimMs, tictacAnimMs, type TurnBotLevel, type TurnSeat } from './turn';
 
 /** igre na poteze (jedno stanje kod domaćina, PLAN A18.1) */
-const isTurnGame = (g: string): g is 'ludo' | 'five' => g === 'ludo' || g === 'five';
+const isTurnGame = (g: string): g is 'ludo' | 'five' | 'tictac' => g === 'ludo' || g === 'five' || g === 'tictac';
 
 /** Veza prema jednom klijentu (TCP socket, loopback, kasnije Colyseus klijent). */
 export interface PeerLink {
@@ -555,11 +555,11 @@ export class RoomHost {
    */
   private setupTurn() {
     const m = this.match;
-    if (m.gameId !== 'ludo' && m.gameId !== 'five') return;
-    const humans = [...this.slots.values()].slice(0, 4);
+    if (m.gameId !== 'ludo' && m.gameId !== 'five' && m.gameId !== 'tictac') return;
+    const humans = [...this.slots.values()].slice(0, m.gameId === 'tictac' ? 2 : 4);
     const level = this._settings?.bots;
-    const want = this._settings?.seats ?? (m.gameId === 'five' ? 2 : 4);
-    const n = Math.min(4, Math.max(humans.length, level ? Math.max(2, want) : humans.length));
+    const want = m.gameId === 'tictac' ? 2 : (this._settings?.seats ?? (m.gameId === 'five' ? 2 : 4));
+    const n = Math.min(m.gameId === 'tictac' ? 2 : 4, Math.max(humans.length, level ? Math.max(2, want) : humans.length));
     let bot = 0;
     const seats: TurnSeat[] = Array.from({ length: n }, (_, i) => (humans[i] ? { playerId: humans[i]!.playerId, name: humans[i]!.name } : { playerId: `bot:${i}`, name: `Bot ${++bot}`, bot: level! }));
     const colors = m.gameId === 'ludo' ? ludoColors(n) : Array.from({ length: n }, (_, i) => i);
@@ -567,6 +567,9 @@ export class RoomHost {
     if (m.gameId === 'ludo') {
       this._match = { ...m, setup: { colors, seats } };
       this.turn = new LudoTurn(m.rules, this._seed, colors);
+    } else if (m.gameId === 'tictac') {
+      this._match = { ...m, setup: { colors, seats } };
+      this.turn = new TictacTurn(m.rules, this._seed, colors);
     } else {
       this._match = { ...m, setup: { colors, seats } };
       this.turn = new FiveTurn(m.rules, this._seed, colors);
@@ -669,6 +672,11 @@ export class RoomHost {
     return this.turn instanceof FiveTurn ? this.turn.outcome(this.turnSeats) : null;
   }
 
+  /** Iks-oks: ishod za rang listu (PLAN A18.4) */
+  get tictacOutcome() {
+    return this.turn instanceof TictacTurn ? this.turn.outcome(this.turnSeats) : null;
+  }
+
   /** igrač je završio (dovodi figure, ili cijela partija gotova); za zabavni mod */
   private slotEnded(s: Slot): boolean {
     if (!isTurnGame(this.match.gameId)) return s.state?.status === 'ended';
@@ -725,7 +733,7 @@ export class RoomHost {
       if (!r.ok) throw new Error(r.error.code);
       return r.state;
     }
-    if (m.gameId === 'ludo' || m.gameId === 'five') throw new Error('Igra na poteze nema stanje po igraču (setupTurn)');
+    if (m.gameId === 'ludo' || m.gameId === 'five' || m.gameId === 'tictac') throw new Error('Igra na poteze nema stanje po igraču (setupTurn)');
     const s = SpinYambEngine.createGame({ rules: m.rules, seed: this.seedFor(playerId), setup: m.setup });
     const r = SpinYambEngine.applyAction(s, { type: 'start', at: 0 });
     if (!r.ok) throw new Error(r.error.code);

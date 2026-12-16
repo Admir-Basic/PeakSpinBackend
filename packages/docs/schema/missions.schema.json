@@ -59,7 +59,8 @@
               "hexaLines",
               "hexaCombo",
               "hexaPerfect",
-              "fiveWins"
+              "fiveWins",
+              "tictacWins"
             ],
             "title": "Metric",
             "label": {
@@ -94,7 +95,8 @@
               "blockfit",
               "ludo",
               "hexa",
-              "five"
+              "five",
+              "tictac"
             ]
           },
           "target": {
@@ -249,7 +251,8 @@
               "hexaLines",
               "hexaCombo",
               "hexaPerfect",
-              "fiveWins"
+              "fiveWins",
+              "tictacWins"
             ],
             "title": "Metric",
             "label": {
@@ -284,7 +287,8 @@
               "blockfit",
               "ludo",
               "hexa",
-              "five"
+              "five",
+              "tictac"
             ]
           },
           "target": {
@@ -448,7 +452,8 @@
             "hexaLines",
             "hexaCombo",
             "hexaPerfect",
-            "fiveWins"
+            "fiveWins",
+            "tictacWins"
           ],
           "title": "Metric",
           "label": {
@@ -483,7 +488,8 @@
             "blockfit",
             "ludo",
             "hexa",
-            "five"
+            "five",
+            "tictac"
           ]
         },
         "target": {

@@ -11,6 +11,7 @@ export * from './blockfit';
 export * from './ludo';
 export * from './hexa';
 export * from './five';
+export * from './tictac';
 export * from './difficulty';
 export * from './defaults';
 export * from './resolve';

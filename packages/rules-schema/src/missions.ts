@@ -29,6 +29,7 @@ export const METRICS = [
   'hexaCombo', //        Saće: partije sa nizom ≥ param
   'hexaPerfect', //      Saće: prazne table
   'fiveWins', //         Pet u nizu: pobjede (solo protiv botova i online; PLAN A18.3)
+  'tictacWins', //       Iks-oks: pobjede (solo protiv bota i online; PLAN A18.4)
 ] as const;
 export const MetricSchema = z.enum(METRICS);
 export type Metric = z.infer<typeof MetricSchema>;
@@ -48,7 +49,7 @@ const goal = {
   metric: MetricSchema.meta(m('Šta se broji', 'Metric')),
   /** prag za peaksStreak i score */
   param: z.number().int().min(0).max(10_000_000).optional().meta(m('Prag (niz / bodovi)', 'Threshold (streak / score)')),
-  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo', 'hexa', 'five']).optional().meta(m('Samo za igru', 'Game only')),
+  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo', 'hexa', 'five', 'tictac']).optional().meta(m('Samo za igru', 'Game only')),
   target: z.number().int().min(1).max(1_000_000).meta(m('Cilj', 'Target', { unit: 'count' })),
   reward,
   enabled: z.boolean().meta(m('Uključeno', 'Enabled')),
@@ -79,7 +80,7 @@ export const GroupChallengeSchema = z.object({
   name: LocalizedTextSchema,
   metric: MetricSchema.meta(m('Šta grupa skuplja', 'Metric')),
   param: z.number().int().min(0).max(10_000_000).optional().meta(m('Prag (niz / bodovi)', 'Threshold (streak / score)')),
-  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo', 'hexa', 'five']).optional().meta(m('Samo za igru', 'Game only')),
+  gameId: z.enum(['peaks', 'spinyamb', 'freecell', 'kockice', 'spider', 'blocks', 'blockfit', 'ludo', 'hexa', 'five', 'tictac']).optional().meta(m('Samo za igru', 'Game only')),
   target: z.number().int().min(1).max(10_000_000).meta(m('Cilj grupe', 'Group target', { unit: 'count' })),
   minContribution: z
     .number()
@@ -112,6 +113,7 @@ export const DEFAULT_MISSION_RULES: MissionRules = {
     { id: 'd-ludo1', period: 'daily', name: t('Pobijedi u igri Ne ljuti se', 'Win a game of Don\'t Get Mad'), metric: 'ludoWins', target: 1, reward: { coins: 40, xp: 20 }, enabled: true },
     { id: 'w-ludocap15', period: 'weekly', name: t('Pojedi 15 figura u igri Ne ljuti se', 'Capture 15 pawns in Don\'t Get Mad'), metric: 'ludoCaptures', target: 15, reward: { coins: 150, xp: 60 }, enabled: true },
     { id: 'd-five1', period: 'daily', name: t('Pobijedi u igri Pet u nizu', 'Win a game of Five in a Row'), metric: 'fiveWins', target: 1, reward: { coins: 40, xp: 20 }, enabled: true },
+    { id: 'd-tictac2', period: 'daily', name: t('Pobijedi dvaput u Iks-oksu', 'Win two Tic-Tac-Toe games'), metric: 'tictacWins', target: 2, reward: { coins: 40, xp: 20 }, enabled: true },
     { id: 'w-hx60', period: 'weekly', name: t('Očisti 60 redova u Saću', 'Clear 60 lines in Honeycomb'), metric: 'hexaLines', target: 60, reward: { coins: 150, xp: 60 }, enabled: true },
     { id: 'w-race3', period: 'weekly', name: t('Pobijedi u 3 online utrke', 'Win 3 online races'), metric: 'raceWins', target: 3, reward: { coins: 200, xp: 80 }, enabled: true },
   ],
@@ -131,6 +133,7 @@ export const DEFAULT_MISSION_RULES: MissionRules = {
     { id: 'a-bf100', tier: 'bronze', icon: '🧩', name: t('Slagač: 100 linija u Slagalici', 'Fitter: 100 lines in Block Fit'), metric: 'blockfitLines', target: 100, reward: { coins: 100, xp: 50 }, enabled: true },
     { id: 'a-bfcombo5', tier: 'bronze', icon: '🔗', name: t('Lančanik: niz ×5 u Slagalici', 'Chain maker: ×5 combo in Block Fit'), metric: 'blockfitCombo', param: 5, target: 1, reward: { coins: 100, xp: 50 }, enabled: true },
     { id: 'a-hx100', tier: 'bronze', icon: '🐝', name: t('Vrijedna pčela: 100 redova u Saću', 'Busy bee: 100 lines in Honeycomb'), metric: 'hexaLines', target: 100, reward: { coins: 100, xp: 50 }, enabled: true },
+    { id: 'a-tictac1', tier: 'bronze', icon: '❌', name: t('Prvi potez kredom: pobjeda u Iks-oksu', 'First chalk mark: a Tic-Tac-Toe win'), metric: 'tictacWins', target: 1, reward: { coins: 100, xp: 50 }, enabled: true },
     { id: 'a-five1', tier: 'bronze', icon: '🔵', name: t('Prvi niz: pobjeda u igri Pet u nizu', 'First line: a Five in a Row win'), metric: 'fiveWins', target: 1, reward: { coins: 100, xp: 50 }, enabled: true },
     { id: 'a-hxcombo5', tier: 'bronze', icon: '🍯', name: t('Medeni niz: niz ×5 u Saću', 'Honey chain: ×5 combo in Honeycomb'), metric: 'hexaCombo', param: 5, target: 1, reward: { coins: 100, xp: 50 }, enabled: true },
     { id: 'a-ludo1', tier: 'bronze', icon: '♟️', name: t('Prva pobjeda u igri Ne ljuti se', 'First Don\'t Get Mad win'), metric: 'ludoWins', target: 1, reward: { coins: 100, xp: 50 }, enabled: true },
@@ -150,6 +153,8 @@ export const DEFAULT_MISSION_RULES: MissionRules = {
     { id: 'a-bf1000', tier: 'silver', icon: '🟧', name: t('Majstor slaganja: 1.000 linija', 'Fit master: 1,000 lines'), metric: 'blockfitLines', target: 1000, reward: { coins: 400, xp: 150 }, enabled: true },
     { id: 'a-bfclean1', tier: 'silver', icon: '🫧', name: t('Čista tabla: sve očišćeno u Slagalici', 'Clean board: everything cleared in Block Fit'), metric: 'blockfitPerfect', target: 1, reward: { coins: 300, xp: 120 }, enabled: true },
     { id: 'a-hx1000', tier: 'silver', icon: '🌼', name: t('Graditeljka saća: 1.000 redova', 'Comb builder: 1,000 lines'), metric: 'hexaLines', target: 1000, reward: { coins: 400, xp: 150 }, enabled: true },
+    { id: 'a-tictac25', tier: 'silver', icon: '⭕', name: t('Školski prvak: 25 pobjeda u Iks-oksu', 'School champion: 25 Tic-Tac-Toe wins'), metric: 'tictacWins', target: 25, reward: { coins: 400, xp: 150 }, enabled: true },
+    { id: 'a-tictacult', tier: 'silver', icon: '🧩', name: t('Tabla u tabli: pobjeda protiv teškog bota', 'Board in Board: beat the hard bot'), metric: 'score', gameId: 'tictac', param: 30, target: 1, reward: { coins: 300, xp: 120 }, enabled: true },
     { id: 'a-five25', tier: 'silver', icon: '🪨', name: t('Majstor kamenčića: 25 pobjeda u igri Pet u nizu', 'Pebble master: 25 Five in a Row wins'), metric: 'fiveWins', target: 25, reward: { coins: 400, xp: 150 }, enabled: true },
     { id: 'a-fivehard', tier: 'silver', icon: '🧠', name: t('Pametniji od bota: pobjeda protiv teškog bota u igri Pet u nizu', 'Smarter than the bot: beat the hard bot in Five in a Row'), metric: 'score', gameId: 'five', param: 15, target: 1, reward: { coins: 300, xp: 120 }, enabled: true },
     { id: 'a-hxclean1', tier: 'silver', icon: '🫙', name: t('Prazno saće: sve očišćeno u Saću', 'Empty comb: everything cleared in Honeycomb'), metric: 'hexaPerfect', target: 1, reward: { coins: 300, xp: 120 }, enabled: true },
@@ -169,6 +174,7 @@ export const DEFAULT_MISSION_RULES: MissionRules = {
     { id: 'a-bf4000', tier: 'gold', icon: '🏆', name: t('Tabla bez mrlje: 4.000 linija', 'Spotless board: 4,000 lines'), metric: 'blockfitLines', target: 4000, reward: { coins: 1500, xp: 500 }, enabled: true },
     { id: 'a-bfcombo10', tier: 'gold', icon: '⛓️', name: t('Neprekinut lanac: niz ×10', 'Unbroken chain: ×10 combo'), metric: 'blockfitCombo', param: 10, target: 1, reward: { coins: 800, xp: 300 }, enabled: true },
     { id: 'a-bfclean10', tier: 'gold', icon: '✨', name: t('Uredna radionica: 10 čistih tabli', 'Tidy workshop: 10 clean boards'), metric: 'blockfitPerfect', target: 10, reward: { coins: 1200, xp: 400 }, enabled: true },
+    { id: 'a-tictac100', tier: 'gold', icon: '🎓', name: t('Profesor krede: 100 pobjeda u Iks-oksu', 'Professor of chalk: 100 Tic-Tac-Toe wins'), metric: 'tictacWins', target: 100, reward: { coins: 1500, xp: 500 }, enabled: true },
     { id: 'a-five100', tier: 'gold', icon: '🏆', name: t('Velemajstor: 100 pobjeda u igri Pet u nizu', 'Grandmaster: 100 Five in a Row wins'), metric: 'fiveWins', target: 100, reward: { coins: 1500, xp: 500 }, enabled: true },
     { id: 'a-hx4000', tier: 'gold', icon: '👑', name: t('Matica: 4.000 redova u Saću', 'Queen bee: 4,000 lines in Honeycomb'), metric: 'hexaLines', target: 4000, reward: { coins: 1500, xp: 500 }, enabled: true },
     { id: 'a-ludo100', tier: 'gold', icon: '🎩', name: t('Kralj table: 100 pobjeda u igri Ne ljuti se', 'King of the board: 100 Don\'t Get Mad wins'), metric: 'ludoWins', target: 100, reward: { coins: 1500, xp: 500 }, enabled: true },

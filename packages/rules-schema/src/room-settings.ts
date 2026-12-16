@@ -8,6 +8,7 @@ import type { FreeCellRules } from './freecell';
 import type { KockiceRules } from './kockice';
 import { LUDO_DEFAULT_RULES, type LudoRules } from './ludo';
 import type { FiveRules } from './five';
+import { TICTAC_MODES, withTictacMode, type TictacMode, type TictacRules } from './tictac';
 import type { PeaksRules } from './peaks';
 import type { SpiderRules } from './spider';
 import type { SpinYambRules } from './spinyamb';
@@ -87,7 +88,7 @@ export type RoomVisibility = NonNullable<RoomSettings['visibility']>;
 /** Šifra zaključane sobe (PLAN A13.1): 4–12 znakova, bez razmaka na krajevima. */
 export const RoomPasswordSchema = z.string().trim().min(4).max(12);
 
-export type RoomGame = 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa' | 'five';
+export type RoomGame = 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa' | 'five' | 'tictac';
 
 /** Ponuđene vrijednosti u lobiju (trenutna vrijednost se doda ako je nema, npr. admin je postavio drugačije). */
 export const ROOM_TIME_OPTIONS: Record<RoomGame | 'mahjong', number[]> = {
@@ -104,6 +105,8 @@ export const ROOM_TIME_OPTIONS: Record<RoomGame | 'mahjong', number[]> = {
   ludo: [10, 15, 20, 30, 60],
   /** Pet u nizu: sat poteza (s) */
   five: [5, 10, 15, 20, 30],
+  /** Iks-oks: sat poteza (s) */
+  tictac: [5, 10, 15, 20, 30],
 };
 export const ROOM_ROUND_OPTIONS = [1, 3, 5, 7, 10];
 /** serija (A13.2): broj partija i skraćivanje vremena po partiji */
@@ -205,6 +208,11 @@ export function defaultRoomSettings(game: RoomGame, rules: unknown, sub?: string
       const r = rules as FiveRules;
       return { ...base, timeSec: r.turn.timeSec || 10, firstEnds: true, seats: 2, bots: 'medium' };
     }
+    case 'tictac': {
+      // Iks-oks (PLAN A18.4): vrijeme = sat poteza, način = sub; dva mjesta, prazno popuni bot
+      const r = rules as TictacRules;
+      return { ...base, sub: sub ?? r.mode, timeSec: r.turn.timeSec || 15, firstEnds: true, seats: 2, bots: 'medium' };
+    }
   }
 }
 
@@ -294,6 +302,11 @@ export function applyRoomSettings<R>(game: RoomGame, rules: R, s: RoomSettings):
       const r = rules as unknown as FiveRules;
       return { ...r, turn: { ...r.turn, timeSec: clampTime(s.timeSec, 5, 120) } } as unknown as R;
     }
+    case 'tictac': {
+      let r = rules as unknown as TictacRules;
+      if (TICTAC_MODES.includes(s.sub as TictacMode)) r = withTictacMode(r, s.sub as TictacMode);
+      return { ...r, turn: { ...r.turn, timeSec: clampTime(s.timeSec, 5, 120) } } as unknown as R;
+    }
   }
 }
 
@@ -303,6 +316,7 @@ export const playerSeed = (seed: string, playerId: string, sameDeal: boolean | u
 /** Da li je `sub` poznat način ili težina za igru (server ne vjeruje klijentu). */
 export function validRoomSub(game: RoomGame, sub: string | undefined): boolean {
   if (sub === undefined) return game === 'kockice' || game === 'blocks' || game === 'blockfit' || game === 'ludo' || game === 'hexa' || game === 'five';
+  if (game === 'tictac') return TICTAC_MODES.includes(sub as TictacMode);
   if (game === 'peaks') return PEAKS_SUBS.includes(sub);
   if (game === 'freecell' || game === 'spider') return DifficultySchema.safeParse(sub).success;
   if (game === 'spinyamb') return sub === 'sprint' || sub === 'classic';

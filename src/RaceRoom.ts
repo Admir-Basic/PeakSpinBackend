@@ -4,7 +4,7 @@ import { ONLINE_MESSAGE, RoomHost, randomRoomCode, systemClock, type PeerHandle 
 import { ClientMessageSchema, VOICE_MESSAGE, VoiceClientMessageSchema, type ClientMessage, type MatchSetup, type RoomInfo, type VoiceHostMessage } from '@peakspin/protocol';
 import { generateSeed } from '@peakspin/rng';
 import { seriesLayout, type SeriesVariant } from '@peakspin/engine-peaks';
-import { applyRoomSettings, defaultRoomSettings, fivePoints, ludoPoints, seriesMahjongLayout, seriesRampGame, validRoomSub, type PeaksVariant, type RoomSettings } from '@peakspin/rules-schema';
+import { applyRoomSettings, defaultRoomSettings, fivePoints, ludoPoints, tictacPoints, seriesMahjongLayout, seriesRampGame, validRoomSub, type PeaksVariant, type RoomSettings } from '@peakspin/rules-schema';
 import type { ServerConfig } from './config';
 import type { ContentStore } from './content';
 import type { ResultStore } from './results';
@@ -15,7 +15,7 @@ import type { RewardService } from './rewards';
 import { pairKey, type VoiceService } from './voice';
 
 export interface RaceRoomOptions {
-  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa' | 'five';
+  gameId: 'peaks' | 'spinyamb' | 'freecell' | 'kockice' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'hexa' | 'five' | 'tictac';
   /** quick = javni brzi meč (joinOrCreate), private = soba sa kodom (create + joinById) */
   mode: 'quick' | 'private';
   /**
@@ -73,7 +73,7 @@ export interface RaceRoomDeps {
   /** pozivi u sobu: pozvani ulazi u zaključanu sobu bez šifre */
   social?: { invitedTo(toId: string, roomCode: string, fromIds: string[]): Promise<boolean> };
   /** rang lista Ne ljuti se (zbir bodova): upis bodova online partije; bez njega (testovi) nema upisa */
-  scores?: { add(playerId: string, board: 'ludo' | 'five', score: number, seed: string): Promise<void> };
+  scores?: { add(playerId: string, board: 'ludo' | 'five' | 'tictac', score: number, seed: string): Promise<void> };
 }
 
 /** Deps se postavljaju jednom pri pokretanju servera (Colyseus sam pravi instance soba). */
@@ -101,7 +101,7 @@ export class RaceRoom extends Room {
   onCreate(options: RaceRoomOptions) {
     if (!deps) throw new Error('RaceRoom: deps nisu postavljeni');
     const { results, content } = deps;
-    const gameId = options.gameId === 'peaks' || options.gameId === 'freecell' || options.gameId === 'kockice' || options.gameId === 'spider' || options.gameId === 'blocks' || options.gameId === 'blockfit' || options.gameId === 'ludo' || options.gameId === 'hexa' || options.gameId === 'five' ? options.gameId : 'spinyamb';
+    const gameId = options.gameId === 'peaks' || options.gameId === 'freecell' || options.gameId === 'kockice' || options.gameId === 'spider' || options.gameId === 'blocks' || options.gameId === 'blockfit' || options.gameId === 'ludo' || options.gameId === 'hexa' || options.gameId === 'five' || options.gameId === 'tictac' ? options.gameId : 'spinyamb';
     this.mode = options.mode === 'private' ? 'private' : 'quick';
     const code = randomRoomCode(5);
     this.roomId = code;
@@ -109,7 +109,7 @@ export class RaceRoom extends Room {
     const variant = gameId === 'peaks' && options.variant === 'mahjong' ? 'mahjong' : undefined;
     // način / težina iz opcija (provjeren); stari Peaks klijent šalje 'classic' = bilo koji raspored osim Mahjonga
     const legacyPeaks = gameId === 'peaks' && options.variant === 'classic';
-    const sub = legacyPeaks ? undefined : validRoomSub(gameId, options.variant) ? options.variant : gameId === 'peaks' ? 'tripeaks' : gameId === 'spinyamb' ? 'sprint' : gameId === 'kockice' || gameId === 'blocks' || gameId === 'blockfit' || gameId === 'ludo' || gameId === 'hexa' || gameId === 'five' ? undefined : 'medium';
+    const sub = legacyPeaks ? undefined : validRoomSub(gameId, options.variant) ? options.variant : gameId === 'peaks' ? 'tripeaks' : gameId === 'spinyamb' ? 'sprint' : gameId === 'tictac' ? 'classic' : gameId === 'kockice' || gameId === 'blocks' || gameId === 'blockfit' || gameId === 'ludo' || gameId === 'hexa' || gameId === 'five' ? undefined : 'medium';
     // pravila: objavljeni RuleSet za mod "race" (admin), inače ugrađeni default, pa postavke sobe
     const rs = content.resolve(gameId as 'peaks', 'race');
     const ruleSet: { id: string; version: number } = rs;
@@ -136,7 +136,7 @@ export class RaceRoom extends Room {
       if (gameId === 'spinyamb') return { gameId, rules, setup: { streamKey: 'shared' } };
       // Ne ljuti se: mjesta i boje postavlja RoomHost pri startu (ko je u sobi, botovi u praznim mjestima)
       if (gameId === 'ludo') return { gameId, rules, setup: { colors: [0, 2] } };
-      if (gameId === 'five') return { gameId, rules, setup: { colors: [0, 1] } };
+      if (gameId === 'five' || gameId === 'tictac') return { gameId, rules, setup: { colors: [0, 1] } } as MatchSetup;
       return { gameId, rules, setup: {} } as MatchSetup;
     };
     const settings = defaultRoomSettings(gameId, rs.rules, sub);
@@ -183,6 +183,8 @@ export class RaceRoom extends Room {
         const ludo = h.match.gameId === 'ludo' ? this.host.ludoOutcome : null;
         // Pet u nizu (PLAN A18.3): isto, zbir bodova; neriješeno nije pobjeda
         const five = h.match.gameId === 'five' ? this.host.fiveOutcome : null;
+        // Iks-oks (PLAN A18.4): bodovi po načinu i protivniku (Klasik neriješeno 0, Tabla u tabli ×2)
+        const tictac = h.match.gameId === 'tictac' ? this.host.tictacOutcome : null;
         void results
           .record({ matchId: h.matchId, seed: h.seed, rulesVersion: h.rulesVersion, ruleSetId: ruleSet.id, match: h.match }, 'online', ranking, replays, this.accounts)
           .then(async (rec) => {
@@ -206,8 +208,13 @@ export class RaceRoom extends Room {
                 score = fivePoints(five.seats.map((x) => x.place), five.kinds, fiveSeat, five.draw);
                 await deps!.scores?.add(r.playerId, 'five', score, `five:${h.matchId}:${r.playerId}`).catch((e) => console.error('[race] five rang lista', e));
               }
-              const ludoFacts = ludo && seat >= 0 ? { ludoWin: ludo.seats[seat]!.place === 1, captures: ludo.seats[seat]!.captures } : five && fiveSeat >= 0 ? { fiveWin: !five.draw && five.seats[fiveSeat]!.place === 1 } : {};
-              await deps!.progress.record(r.playerId, { gameId: h.match.gameId, score, raceWin: r.place === 1 && rows.length > 1 && !five?.draw, ...ludoFacts });
+              const ttSeat = tictac ? tictac.seats.findIndex((x) => x.playerId === r.playerId) : -1;
+              if (tictac && ttSeat >= 0) {
+                score = tictacPoints({ places: tictac.seats.map((x) => x.place), draw: tictac.draw }, tictac.kinds[1 - ttSeat] ?? 'human', ttSeat, tictac.mode);
+                await deps!.scores?.add(r.playerId, 'tictac', score, `tictac:${h.matchId}:${r.playerId}`).catch((e) => console.error('[race] tictac rang lista', e));
+              }
+              const ludoFacts = tictac && ttSeat >= 0 ? { tictacWin: !tictac.draw && tictac.seats[ttSeat]!.place === 1 } : ludo && seat >= 0 ? { ludoWin: ludo.seats[seat]!.place === 1, captures: ludo.seats[seat]!.captures } : five && fiveSeat >= 0 ? { fiveWin: !five.draw && five.seats[fiveSeat]!.place === 1 } : {};
+              await deps!.progress.record(r.playerId, { gameId: h.match.gameId, score, raceWin: r.place === 1 && rows.length > 1 && !five?.draw && !tictac?.draw, ...ludoFacts });
               const layoutVariant = (h.match.setup as { layout?: { variant?: string } }).layout?.variant;
               await deps!.activity?.played(r.playerId, { game: playGame(h.match.gameId, layoutVariant), mode: 'race', won: r.place === 1 && rows.length > 1, score: score ?? 0, ref: `race:${h.matchId}` });
             }

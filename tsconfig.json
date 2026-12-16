@@ -38,6 +38,9 @@
       "@peakspin/engine-five": [
         "./packages/engine-five/src/index.ts"
       ],
+      "@peakspin/engine-tictac": [
+        "./packages/engine-tictac/src/index.ts"
+      ],
       "@peakspin/engine-hexa": [
         "./packages/engine-hexa/src/index.ts"
       ],

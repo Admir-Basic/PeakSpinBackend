@@ -32,7 +32,7 @@ export const playGame = (game: string, variant?: string | null) => {
 };
 
 /** Pobjeda u partiji: pređeno / riješeno / cilj / pobjeda u utrci; Spin Yamb solo nema pobjede (null). */
-export const wonOf = (f: { cleared?: boolean; solved?: boolean; targetReached?: boolean; raceWin?: boolean; ludoWin?: boolean; fiveWin?: boolean }) => f.cleared ?? f.solved ?? f.targetReached ?? f.raceWin ?? f.ludoWin ?? f.fiveWin ?? null;
+export const wonOf = (f: { cleared?: boolean; solved?: boolean; targetReached?: boolean; raceWin?: boolean; ludoWin?: boolean; fiveWin?: boolean; tictacWin?: boolean }) => f.cleared ?? f.solved ?? f.targetReached ?? f.raceWin ?? f.ludoWin ?? f.fiveWin ?? f.tictacWin ?? null;
 
 const BOT_UA = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|curl|wget|python/i;
 

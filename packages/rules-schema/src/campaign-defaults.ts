@@ -422,6 +422,65 @@ export const FIVE_STARTER_CAMPAIGN: Campaign = {
   ],
 };
 
+/** Pravila nivoa Škole iksa i oksa (isto koristi generator `packages/scripts/tictac-campaign.ts`). */
+export function tictacLevelRules(o: {
+  mode: 'classic' | 'nesting' | 'ultimate';
+  level: 'easy' | 'medium' | 'hard';
+  preset?: { cell: number; seat: number; size?: number }[];
+  fade?: number;
+  first?: number;
+  perSize?: number;
+}): Record<string, unknown> {
+  return { mode: o.mode, turn: { timeSec: 0 }, first: o.first ?? 0, fade: o.fade ?? 0, preset: o.preset ?? [], opponents: { level: o.level }, ...(o.perSize ? { nesting: { perSize: o.perSize } } : {}) };
+}
+
+/** Zagonetke prvog poglavlja: X na potezu sigurno pobjeđuje u `n` poteza (provjerava test sa `tictacForcedWin`). */
+export const TICTAC_STARTER_PUZZLES: { n: number; preset: { cell: number; seat: number }[] }[] = [
+  { n: 1, preset: [{ cell: 0, seat: 0 }, { cell: 3, seat: 1 }, { cell: 2, seat: 0 }, { cell: 8, seat: 1 }] },
+  { n: 1, preset: [{ cell: 4, seat: 0 }, { cell: 5, seat: 1 }, { cell: 7, seat: 0 }, { cell: 8, seat: 1 }] },
+  { n: 2, preset: [{ cell: 3, seat: 0 }, { cell: 5, seat: 1 }, { cell: 2, seat: 0 }, { cell: 1, seat: 1 }] },
+  { n: 2, preset: [{ cell: 0, seat: 0 }, { cell: 6, seat: 1 }, { cell: 1, seat: 0 }, { cell: 2, seat: 1 }] },
+  { n: 2, preset: [{ cell: 5, seat: 0 }, { cell: 4, seat: 1 }, { cell: 7, seat: 0 }, { cell: 3, seat: 1 }] },
+];
+
+/**
+ * Iks-oks, Škola iksa i oksa (PLAN A18.4): prvo poglavlje (Klupa) je Klasik protiv lakog bota, od 6. nivoa
+ * zagonetke (pobijedi iz zadane pozicije). Ostala poglavlja (Ploča, Babuške, Velike babuške, Tabla u tabli,
+ * Školsko takmičenje, Finale) pravi generator.
+ */
+export const TICTAC_STARTER_CAMPAIGN: Campaign = {
+  id: 'tictac-skola',
+  game: 'tictac',
+  version: 1,
+  name: t('Škola iksa i oksa', 'Chalk School'),
+  guide: CAMPAIGN_GUIDES.tictac,
+  chapters: [
+    {
+      id: 'klupa',
+      name: t('Klupa', 'The Desk'),
+      starsToUnlock: 0,
+      intro: [
+        { text: t('Dobar dan, đače! Ja sam Kreda, a ovo je moja ploča. Danas učimo iks-oks.', 'Good morning, pupil! I’m Chalky, and this is my blackboard. Today we learn noughts and crosses.'), show: 'ttLine' },
+        { text: t('Ti crtaš X, bot crta O, naizmjenično. Tri svoja znaka u nizu, vodoravno, uspravno ili ukoso, i partija je tvoja.', 'You draw X, the bot draws O, in turns. Three of your marks in a row, across, down or diagonally, and the game is yours.') },
+        { text: t('Pazi i na njegove znakove: kad ima dva u nizu, zatvori mu treće polje!', 'Watch its marks too: when it has two in a row, block the third square!'), show: 'ttBlock' },
+      ],
+      outro: [{ text: t('Odlično! Sljedeći čas je za pločom: pametniji bot i moja spužva.', 'Excellent! Next lesson is at the blackboard: a smarter bot and my sponge.') }],
+      levels: Array.from({ length: 10 }, (_, i): CampaignLevel => {
+        const pz = i >= 5 ? TICTAC_STARTER_PUZZLES[i - 5]! : null;
+        return {
+          id: `tt-klupa-${i + 1}`,
+          version: 1,
+          name: pz ? t(`Zadatak ${i - 4}`, `Puzzle ${i - 4}`) : t(`Čas ${i + 1}`, `Lesson ${i + 1}`),
+          rules: tictacLevelRules({ mode: 'classic', level: pz ? 'hard' : 'easy', preset: pz?.preset ?? [], first: !pz && i % 2 === 1 ? 1 : 0 }),
+          goals: pz ? [gte('won', 1), lte('moves', pz.n + 1), lte('moves', pz.n)] : [gte('won', 1), lte('moves', 5), lte('moves', 4 - (i >= 3 ? 1 : 0))],
+          ...(i === 5 ? { story: [{ text: t('Zadatak! Na ploči su već neki znakovi. Ti si na potezu: nađi pobjedu.', 'A puzzle! Some marks are already on the board. It’s your move: find the win.'), show: 'ttPuzzle' }] } : {}),
+        };
+      }),
+      reward: { coins: 150, xp: 80, hints: 2 },
+    },
+  ],
+};
+
 /** Ugrađene kampanje po igri (Peaks i Mahjong nastaju iz rasporeda: campaignFromLayouts). */
 export const STARTER_CAMPAIGNS = {
   freecell: FREECELL_STARTER_CAMPAIGN,
@@ -433,4 +492,5 @@ export const STARTER_CAMPAIGNS = {
   ludo: LUDO_STARTER_CAMPAIGN,
   hexa: HEXA_STARTER_CAMPAIGN,
   five: FIVE_STARTER_CAMPAIGN,
+  tictac: TICTAC_STARTER_CAMPAIGN,
 } as const;

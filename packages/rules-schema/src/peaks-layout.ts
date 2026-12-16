@@ -44,11 +44,12 @@ export const BOARD_IDS = [
   'ludo',
   'hexa',
   'five',
+  'tictac',
 ] as const;
 export const BoardIdSchema = z.enum(BOARD_IDS);
 export type BoardId = z.infer<typeof BoardIdSchema>;
 /** Liste koje sabiraju bodove u periodu (Ne ljuti se: bodovi po partiji, `ludoPoints`); ostale pamte najbolji rezultat. */
-export const SUM_BOARDS: readonly BoardId[] = ['ludo', 'five'];
+export const SUM_BOARDS: readonly BoardId[] = ['ludo', 'five', 'tictac'];
 export const boardSums = (b: BoardId) => SUM_BOARDS.includes(b);
 export const peaksBoard = (variant: PeaksVariant): BoardId => (variant === 'tripeaks' ? 'peaks' : `peaks-${variant}`);
 

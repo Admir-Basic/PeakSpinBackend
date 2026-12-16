@@ -407,6 +407,18 @@ Paket `@peakspin/engine-five` (`gameId: 'five'`, `FIVE_ENGINE_VERSION = 1`). Dru
 - Botovi (`@peakspin/bots`): `fiveBotAction(state, level, at, seed)` (lak: pobijedi kad može, blokira 60 %, inače nasumično blizu; srednji: najbolje polje po prijetnjama uz malo šuma; težak: top 8 sa odgovorom protivnika, dubina 2), `fiveCellValue`, `fiveCandidates` (polja do 2 od kamenčića), `playFiveBots`, `suggestFiveGoals` (kampanja).
 - Bodovi: `fivePoints(places, kinds, seat, draw)` za rang listu (zbir, kao Ne ljuti se), `fiveCampaignScore` za kampanju.
 
+## 7i. Iks-oks: stanje, akcije, događaji (PLAN A18.4)
+
+Paket `@peakspin/engine-tictac` (`gameId: 'tictac'`, `TICTAC_ENGINE_VERSION = 1`). Treća igra na poteze (soba kao Pet u nizu), dva mjesta: 0 = ✕, 1 = ◯; prvi na potezu je `rules.first`. Bez slučajnosti u pravilima (seed koriste samo botovi).
+
+- Načini (`rules.mode`, `withTictacMode`): `classic` (3 × 3), `nesting` (Babuške: `nesting.perSize` figura svake od tri veličine po igraču, `reserve[seat][size]`; figura ide na prazno polje ili preko manje, i tuđe; svoju gornju figuru igrač smije premjestiti; broji se samo gornja figura, `stacks` odozdo prema gore), `ultimate` (Tabla u tabli: 81 polje, `boards[9]` = −1 otvorena / 0–1 osvojio / `DRAWN` 2; polje u maloj tabli određuje `next` za protivnika, završena tabla = bilo koja otvorena; `ultimate.boardsDecide`: kad su sve table završene bez niza, pobjeđuje ko ima više osvojenih).
+- Akcije (sa `at` i `seat`): `start`, `place { cell, size? }` (Babuške: `size` iz zalihe), `move { from, to }` (Babuške), `timeout` (sat `turn.timeSec` istekao: potez se preskače), `resign`. `canPlace`, `canMove`, `tictacLegalActions`, `tictacMoves`.
+- Kampanja: `preset` (početni znakovi / figure, `TictacPresetSchema`), `fade` (Spužva, samo Klasik: svako drži najviše n znakova, kad stavi n+1-vi, najstariji se obriše, događaj `faded`, `history` po mjestu), `first` (boss Direktor igra prvi), `opponents.level` (server i aplikacija čitaju).
+- Babuške, otkriven niz: ako premještanje otkrije protivnikov niz, protivnik pobjeđuje (`won { revealed: true }`), i kad isti potez napravi i tvoj niz.
+- Kraj: niz (`won { seat, line }`; Tabla u tabli `line` = indeksi malih tabli, `byBoards` kad odluči broj tabli), puna tabla / igrač bez poteza / `end.maxMoves` (`draw`), odustajanje. Rezultat `TictacResult`: `places`, `draw`, `winner`, `endReason` (`line` | `boards` | `draw` | `resigned`), po mjestu `moves`, `boards`, `covers`, `durationMs`.
+- Botovi (`@peakspin/bots`): `tictacBotAction(state, level, at, seed)`: lak (pobijedi u 85 %, blokira u 45 %, inače nasumično; u Babuškama češće stavlja nego pomjera), srednji (pobijedi i blokira uvijek; Klasik 30 % nasumično, inače savršen potez; ostalo `rankMoves` dubina 2, budžet 4000 čvorova, sa šumom), težak (Klasik bez Spužve: savršen, cijelo stablo; ostalo negamax sa alfa-beta: Klasik sa Spužvom dubina 8, Babuške 4, Tabla u tabli 5; budžet čvorova je ukupan za sve dubine, 6000 / 3000, jer telefon u debug buildu ima ~10× sporiji JS). `playTictacBots`, `tictacForcedWin(s, n)` (zagonetke: pobjeda u n svojih poteza protiv svakog odgovora), `suggestTictacGoals` (kampanja).
+- Bodovi: `tictacPoints(result, opponent, seat, mode)` za rang listu (zbir): pobjeda protiv lakog bota 5, srednjeg 10, teškog ili čovjeka 15, Tabla u tabli × 2, neriješeno pola, a neriješen Klasik 0 (savršena igra uvijek završi neriješeno). `tictacCampaignScore` za kampanju.
+
 ## 8. Replay i validacija
 
 ```ts

@@ -21,7 +21,7 @@ import { SoloError, type SoloService } from './solo';
  * Izazov dana samo na osnovnoj listi: Spider i FreeCell srednje, Spin Yamb Sprint (liste po težini i Klasik su samo za brzu igru).
  * Slagalica ima izazov dana (PLAN A17, pravila brze igre bez boostera), Blokovi još nemaju.
  */
-export const DAILY_BOARDS: readonly BoardId[] = BOARD_IDS.filter((b) => !b.endsWith('-easy') && !b.endsWith('-hard') && b !== 'spinyamb-classic' && b !== 'blocks' && b !== 'ludo' && b !== 'five');
+export const DAILY_BOARDS: readonly BoardId[] = BOARD_IDS.filter((b) => !b.endsWith('-easy') && !b.endsWith('-hard') && b !== 'spinyamb-classic' && b !== 'blocks' && b !== 'ludo' && b !== 'five' && b !== 'tictac');
 const DailyBoardSchema = BoardIdSchema.refine((b) => DAILY_BOARDS.includes(b));
 
 /** Igra i način (Peaks) iza rang liste. */

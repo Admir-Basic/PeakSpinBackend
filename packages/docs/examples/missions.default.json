@@ -169,6 +169,21 @@
       "period": "daily"
     },
     {
+      "id": "d-tictac2",
+      "name": {
+        "bs": "Pobijedi dvaput u Iks-oksu",
+        "en": "Win two Tic-Tac-Toe games"
+      },
+      "metric": "tictacWins",
+      "target": 2,
+      "reward": {
+        "coins": 40,
+        "xp": 20
+      },
+      "enabled": true,
+      "period": "daily"
+    },
+    {
       "id": "w-hx60",
       "name": {
         "bs": "Očisti 60 redova u Saću",
@@ -431,6 +446,22 @@
       "enabled": true,
       "tier": "bronze",
       "icon": "🐝"
+    },
+    {
+      "id": "a-tictac1",
+      "name": {
+        "bs": "Prvi potez kredom: pobjeda u Iks-oksu",
+        "en": "First chalk mark: a Tic-Tac-Toe win"
+      },
+      "metric": "tictacWins",
+      "target": 1,
+      "reward": {
+        "coins": 100,
+        "xp": 50
+      },
+      "enabled": true,
+      "tier": "bronze",
+      "icon": "❌"
     },
     {
       "id": "a-five1",
@@ -726,6 +757,40 @@
       "icon": "🌼"
     },
     {
+      "id": "a-tictac25",
+      "name": {
+        "bs": "Školski prvak: 25 pobjeda u Iks-oksu",
+        "en": "School champion: 25 Tic-Tac-Toe wins"
+      },
+      "metric": "tictacWins",
+      "target": 25,
+      "reward": {
+        "coins": 400,
+        "xp": 150
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "⭕"
+    },
+    {
+      "id": "a-tictacult",
+      "name": {
+        "bs": "Tabla u tabli: pobjeda protiv teškog bota",
+        "en": "Board in Board: beat the hard bot"
+      },
+      "metric": "score",
+      "param": 30,
+      "gameId": "tictac",
+      "target": 1,
+      "reward": {
+        "coins": 300,
+        "xp": 120
+      },
+      "enabled": true,
+      "tier": "silver",
+      "icon": "🧩"
+    },
+    {
       "id": "a-five25",
       "name": {
         "bs": "Majstor kamenčića: 25 pobjeda u igri Pet u nizu",
@@ -739,7 +804,7 @@
       },
       "enabled": true,
       "tier": "silver",
-      "icon": "🍬"
+      "icon": "🪨"
     },
     {
       "id": "a-fivehard",
@@ -1021,6 +1086,22 @@
       "enabled": true,
       "tier": "gold",
       "icon": "✨"
+    },
+    {
+      "id": "a-tictac100",
+      "name": {
+        "bs": "Profesor krede: 100 pobjeda u Iks-oksu",
+        "en": "Professor of chalk: 100 Tic-Tac-Toe wins"
+      },
+      "metric": "tictacWins",
+      "target": 100,
+      "reward": {
+        "coins": 1500,
+        "xp": 500
+      },
+      "enabled": true,
+      "tier": "gold",
+      "icon": "🎓"
     },
     {
       "id": "a-five100",

@@ -9,3 +9,4 @@ export * from './ludo';
 export * from './campaign';
 export * from './hexa';
 export * from './five';
+export * from './tictac';

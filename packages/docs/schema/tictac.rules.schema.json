@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "classic",
+        "nesting",
+        "ultimate"
+      ],
+      "title": "Mode",
+      "label": {
+        "bs": "Način",
+        "en": "Mode"
+      },
+      "help": {
+        "bs": "Klasik, Babuške ili Tabla u tabli.",
+        "en": "Classic, Nesting or Board in Board."
+      },
+      "lockedInRanked": true
+    },
+    "nesting": {
+      "default": {
+        "perSize": 2
+      },
+      "title": "Nesting",
+      "label": {
+        "bs": "Babuške",
+        "en": "Nesting"
+      },
+      "type": "object",
+      "properties": {
+        "perSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "title": "Pieces per size",
+          "label": {
+            "bs": "Figura po veličini",
+            "en": "Pieces per size"
+          },
+          "help": {
+            "bs": "Koliko figura svake veličine ima svaki igrač.",
+            "en": "How many pieces of each size each player has."
+          },
+          "unit": "count",
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "perSize"
+      ]
+    },
+    "ultimate": {
+      "default": {
+        "boardsDecide": true
+      },
+      "title": "Board in Board",
+      "label": {
+        "bs": "Tabla u tabli",
+        "en": "Board in Board"
+      },
+      "type": "object",
+      "properties": {
+        "boardsDecide": {
+          "type": "boolean",
+          "title": "More boards wins",
+          "label": {
+            "bs": "Više tabli pobjeđuje",
+            "en": "More boards wins"
+          },
+          "help": {
+            "bs": "Kad niko nema niz tabli, pobjeđuje ko je osvojio više malih tabli.",
+            "en": "When nobody has a line of boards, whoever won more small boards wins."
+          },
+          "lockedInRanked": true
+        }
+      },
+      "required": [
+        "boardsDecide"
+      ]
+    },
+    "first": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "title": "First to play",
+      "label": {
+        "bs": "Prvi igra",
+        "en": "First to play"
+      },
+      "help": {
+        "bs": "0 = X, 1 = O.",
+        "en": "0 = X, 1 = O."
+      }
+    },
+    "fade": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "title": "Sponge wipes",
+      "label": {
+        "bs": "Spužva briše",
+        "en": "Sponge wipes"
+      },
+      "help": {
+        "bs": "Klasik: svaki igrač drži najviše toliko znakova; sljedeći obriše najstariji. 0 = isključeno.",
+        "en": "Classic: each player keeps at most this many marks; the next one wipes the oldest. 0 = off."
+      },
+      "unit": "count",
+      "lockedInRanked": true
+    },
+    "turn": {
+      "type": "object",
+      "properties": {
+        "timeSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "title": "Turn timer",
+          "label": {
+            "bs": "Sat poteza",
+            "en": "Turn timer"
+          },
+          "help": {
+            "bs": "Kad istekne, igrač preskače potez. 0 = bez sata.",
+            "en": "When it runs out, the player skips the move. 0 = no timer."
+          },
+          "unit": "s"
+        }
+      },
+      "required": [
+        "timeSec"
+      ]
+    },
+    "end": {
+      "type": "object",
+      "properties": {
+        "maxMoves": {
+          "type": "integer",
+          "minimum": 9,
+          "maximum": 200,
+          "title": "Max moves",
+          "label": {
+            "bs": "Najviše poteza",
+            "en": "Max moves"
+          },
+          "help": {
+            "bs": "Poslije ovoliko poteza bez pobjednika partija je neriješena (Babuške i Spužva).",
+            "en": "After this many moves without a winner the game is a draw (Nesting and Sponge)."
+          },
+          "unit": "count"
+        }
+      },
+      "required": [
+        "maxMoves"
+      ]
+    },
+    "preset": {
+      "default": [],
+      "title": "Starting pieces",
+      "label": {
+        "bs": "Početne figure",
+        "en": "Starting pieces"
+      },
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cell": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 80,
+            "title": "Field",
+            "label": {
+              "bs": "Polje",
+              "en": "Field"
+            }
+          },
+          "seat": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1,
+            "title": "Player (0 = you)",
+            "label": {
+              "bs": "Igrač (0 = ti)",
+              "en": "Player (0 = you)"
+            }
+          },
+          "size": {
+            "title": "Size",
+            "label": {
+              "bs": "Veličina",
+              "en": "Size"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          }
+        },
+        "required": [
+          "cell",
+          "seat"
+        ]
+      }
+    },
+    "opponents": {
+      "default": {
+        "level": "medium"
+      },
+      "title": "Opponent",
+      "label": {
+        "bs": "Protivnik",
+        "en": "Opponent"
+      },
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ],
+          "title": "Bot difficulty",
+          "label": {
+            "bs": "Težina bota",
+            "en": "Bot difficulty"
+          }
+        }
+      },
+      "required": [
+        "level"
+      ]
+    },
+    "room": {
+      "type": "object",
+      "properties": {
+        "minPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Min players per room",
+          "label": {
+            "bs": "Min. igrača u sobi",
+            "en": "Min players per room"
+          },
+          "unit": "players"
+        },
+        "maxPlayers": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6,
+          "title": "Max players per room",
+          "label": {
+            "bs": "Max. igrača u sobi",
+            "en": "Max players per room"
+          },
+          "unit": "players"
+        },
+        "reconnectGraceSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300,
+          "title": "Reconnect grace",
+          "label": {
+            "bs": "Vrijeme za povratak",
+            "en": "Reconnect grace"
+          },
+          "help": {
+            "bs": "Koliko sekundi igrač ima da se vrati u sync meč prije nego mu se rezultat zamrzne.",
+            "en": "Seconds a player has to reconnect before their result is frozen."
+          },
+          "unit": "s"
+        },
+        "leaveCountsAsLoss": {
+          "type": "boolean",
+          "title": "Leaving counts as loss",
+          "label": {
+            "bs": "Napuštanje = poraz",
+            "en": "Leaving counts as loss"
+          }
+        }
+      },
+      "required": [
+        "minPlayers",
+        "maxPlayers",
+        "reconnectGraceSec",
+        "leaveCountsAsLoss"
+      ]
+    }
+  },
+  "required": [
+    "mode",
+    "first",
+    "fade",
+    "turn",
+    "end",
+    "room"
+  ]
+}

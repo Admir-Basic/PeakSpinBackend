@@ -1,5 +1,5 @@
 import { FreeCellEngine } from '@peakspin/engine-freecell';
-import { ludoColors, type BlockFitRules, type HexaRules, type BlocksRules, type CampaignGoal, type FreeCellRules, type KockiceRules, type FiveRules, type LudoRules, type PeaksLayout, type PeaksRules, type SpiderRules, type SpinYambRules } from '@peakspin/rules-schema';
+import { ludoColors, type BlockFitRules, type HexaRules, type BlocksRules, type CampaignGoal, type FreeCellRules, type KockiceRules, type FiveRules, type TictacRules, type LudoRules, type PeaksLayout, type PeaksRules, type SpiderRules, type SpinYambRules } from '@peakspin/rules-schema';
 import { playBlockFitBot } from './blockfit';
 import { playBlocks } from './blocks';
 import { playHexaBot } from './hexa';
@@ -7,6 +7,7 @@ import { planFreeCell } from './freecell';
 import { playKockice } from './kockice';
 import { playLudoBots, type LudoBotLevel } from './ludo';
 import { playFiveBots, type FiveBotLevel } from './five';
+import { playTictacBots } from './tictac';
 import { playPeaks } from './peaks';
 import { playSpider } from './spider';
 import { playSpinYamb } from './spinyamb';
@@ -559,4 +560,43 @@ export function suggestHexaGoals(rules: HexaRules, runs = 40, seedPrefix = 'cal-
     goals,
     summary: [`bot pobijedi u ${pct(winRate)} partija (${runs})`, `p50 komada: ${q(res.map((x) => x.placed), 0.5)}, p50 redova: ${q(res.map((x) => x.lines), 0.5)}`],
   };
+}
+
+/**
+ * Iks-oks (PLAN A18.4): "igrač" je srednji bot na mjestu 0 (X), protivnik bot nivoa. Klasik bez spužve se protiv
+ * pametnog bota često završi neriješeno, pa je tada uslov pobjede "ne izgubi", a pobjeda je zvjezdica.
+ * Zagonetka (početne figure) traži pobjedu u n poteza (`puzzle`). Ostali načini: pobjeda, malo poteza, pa
+ * osvojene male table (Tabla u tabli), pokrivene figure (Babuške) ili još manje poteza.
+ */
+export function suggestTictacGoals(rules: TictacRules, runs = 16, seedPrefix = 'cal-tictac', puzzle?: number): GoalSuggestion & { win?: CampaignGoal[] } {
+  if (puzzle) return { goals: [{ metric: 'won', op: 'gte', value: 1 }, { metric: 'moves', op: 'lte', value: puzzle + 1 }, { metric: 'moves', op: 'lte', value: puzzle }], winRate: 1, summary: [`zagonetka u ${puzzle}`] };
+  const wins: { moves: number; boards: number; covers: number }[] = [];
+  let draws = 0;
+  for (let i = 0; i < runs; i++) {
+    const g = playTictacBots(rules, `${seedPrefix}-${i}`, ['medium', rules.opponents.level]);
+    if (g.result.draw) draws++;
+    else if (g.result.winner === 0) wins.push({ moves: g.result.moves[0] ?? 0, boards: g.result.boards[0] ?? 0, covers: g.result.covers[0] ?? 0 });
+  }
+  const q = (xs: number[], p: number) => {
+    if (!xs.length) return 0;
+    const s = [...xs].sort((a, b) => a - b);
+    return s[Math.min(s.length - 1, Math.floor(p * (s.length - 1)))]!;
+  };
+  const moves = wins.map((w) => w.moves);
+  const winRate = wins.length / Math.max(1, runs);
+  const summary = [`srednji bot pobijedi ${Math.round(winRate * 100)} %, neriješeno ${Math.round((draws / Math.max(1, runs)) * 100)} %`, `potezi ${q(moves, 0.2)}–${q(moves, 0.8)}`];
+  const won: CampaignGoal = { metric: 'won', op: 'gte', value: 1 };
+  if (rules.mode === 'classic' && !rules.fade) {
+    // ★ pobjeda, ★ pobjeda u najviše 4 poteza, ★ u najviše 3 (najkraće moguće)
+    return { win: [{ metric: 'lost', op: 'lte', value: 0 }], goals: [won, { metric: 'moves', op: 'lte', value: 4 }, { metric: 'moves', op: 'lte', value: 3 }], winRate, summary };
+  }
+  // čovjek treba više poteza od bota; pragovi iznad bot poteza
+  const minMoves = rules.mode === 'ultimate' ? 12 : 3;
+  const some = wins.length >= 3;
+  const a = some ? Math.max(minMoves + 3, Math.round(q(moves, 0.7) * 1.4) + 2) : rules.mode === 'ultimate' ? 40 : 10;
+  const b = some ? Math.max(minMoves + 1, Math.min(a - 2, Math.round(q(moves, 0.35) * 1.15) + 1)) : rules.mode === 'ultimate' ? 30 : 7;
+  let third: CampaignGoal = { metric: 'moves', op: 'lte', value: b };
+  if (rules.mode === 'ultimate') third = { metric: 'boards', op: 'gte', value: Math.max(3, Math.min(5, q(wins.map((w) => w.boards), 0.5) || 3)) };
+  else if (rules.mode === 'nesting' && some && q(wins.map((w) => w.covers), 0.5) > 0) third = { metric: 'covers', op: 'gte', value: Math.max(1, Math.min(3, q(wins.map((w) => w.covers), 0.5))) };
+  return { goals: [won, { metric: 'moves', op: 'lte', value: a }, third], winRate, summary };
 }
