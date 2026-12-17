@@ -1030,7 +1030,8 @@
             "unlimitedMinutes": 0,
             "unlimitedForever": false,
             "oncePerAccount": false,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "energy30": {
             "productId": "peakspin_energy_150",
@@ -1041,7 +1042,8 @@
             "unlimitedMinutes": 0,
             "unlimitedForever": false,
             "oncePerAccount": false,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "hints5": {
             "productId": "peakspin_hints_5",
@@ -1052,7 +1054,8 @@
             "unlimitedMinutes": 0,
             "unlimitedForever": false,
             "oncePerAccount": false,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "hints15": {
             "productId": "peakspin_hints_15",
@@ -1063,7 +1066,8 @@
             "unlimitedMinutes": 0,
             "unlimitedForever": false,
             "oncePerAccount": false,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "hints40": {
             "productId": "peakspin_hints_40",
@@ -1074,7 +1078,8 @@
             "unlimitedMinutes": 0,
             "unlimitedForever": false,
             "oncePerAccount": false,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "noAds": {
             "productId": "peakspin_no_ads",
@@ -1085,18 +1090,20 @@
             "unlimitedMinutes": 0,
             "unlimitedForever": false,
             "oncePerAccount": true,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "starter": {
             "productId": "peakspin_starter",
-            "coins": 0,
-            "energy": 100,
-            "hints": 20,
+            "coins": 3000,
+            "energy": 150,
+            "hints": 25,
             "noAds": true,
             "unlimitedMinutes": 0,
             "unlimitedForever": false,
             "oncePerAccount": true,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "unlimited1h": {
             "productId": "peakspin_unlimited_1h",
@@ -1107,7 +1114,8 @@
             "unlimitedMinutes": 60,
             "unlimitedForever": false,
             "oncePerAccount": false,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "unlimited1d": {
             "productId": "peakspin_unlimited_1d",
@@ -1118,7 +1126,8 @@
             "unlimitedMinutes": 1440,
             "unlimitedForever": false,
             "oncePerAccount": false,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "unlimited30d": {
             "productId": "peakspin_unlimited_30d",
@@ -1129,7 +1138,8 @@
             "unlimitedMinutes": 43200,
             "unlimitedForever": false,
             "oncePerAccount": false,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "unlimitedForever": {
             "productId": "peakspin_unlimited_forever",
@@ -1140,7 +1150,8 @@
             "unlimitedMinutes": 0,
             "unlimitedForever": true,
             "oncePerAccount": true,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "coinsSmall": {
             "productId": "peakspin_coins_1000",
@@ -1151,7 +1162,8 @@
             "unlimitedMinutes": 0,
             "unlimitedForever": false,
             "oncePerAccount": false,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "coinsMedium": {
             "productId": "peakspin_coins_3000",
@@ -1162,7 +1174,8 @@
             "unlimitedMinutes": 0,
             "unlimitedForever": false,
             "oncePerAccount": false,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "coinsLarge": {
             "productId": "peakspin_coins_10000",
@@ -1173,7 +1186,8 @@
             "unlimitedMinutes": 0,
             "unlimitedForever": false,
             "oncePerAccount": false,
-            "themes": []
+            "themes": [],
+            "seasonPass": false
           },
           "themePicture": {
             "productId": "peakspin_theme_picture",
@@ -1186,7 +1200,8 @@
             "oncePerAccount": true,
             "themes": [
               "picture"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeIce": {
             "productId": "peakspin_theme_ice",
@@ -1199,7 +1214,8 @@
             "oncePerAccount": true,
             "themes": [
               "ice"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeForge": {
             "productId": "peakspin_theme_forge",
@@ -1212,7 +1228,8 @@
             "oncePerAccount": true,
             "themes": [
               "forge"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeSpring": {
             "productId": "peakspin_theme_spring",
@@ -1225,7 +1242,8 @@
             "oncePerAccount": true,
             "themes": [
               "spring"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeSailor": {
             "productId": "peakspin_theme_sailor",
@@ -1238,7 +1256,8 @@
             "oncePerAccount": true,
             "themes": [
               "sailor"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeForest": {
             "productId": "peakspin_theme_forest",
@@ -1251,7 +1270,8 @@
             "oncePerAccount": true,
             "themes": [
               "forest"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeGold": {
             "productId": "peakspin_theme_gold",
@@ -1264,7 +1284,8 @@
             "oncePerAccount": true,
             "themes": [
               "gold"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeClock": {
             "productId": "peakspin_theme_clock",
@@ -1277,7 +1298,8 @@
             "oncePerAccount": true,
             "themes": [
               "clock"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeStorm": {
             "productId": "peakspin_theme_storm",
@@ -1290,7 +1312,8 @@
             "oncePerAccount": true,
             "themes": [
               "storm"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeDesert": {
             "productId": "peakspin_theme_desert",
@@ -1303,7 +1326,8 @@
             "oncePerAccount": true,
             "themes": [
               "desert"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeFire": {
             "productId": "peakspin_theme_fire",
@@ -1316,7 +1340,8 @@
             "oncePerAccount": true,
             "themes": [
               "fire"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeFestival": {
             "productId": "peakspin_theme_festival",
@@ -1329,7 +1354,8 @@
             "oncePerAccount": true,
             "themes": [
               "festival"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeRoyal": {
             "productId": "peakspin_theme_royal",
@@ -1342,7 +1368,8 @@
             "oncePerAccount": true,
             "themes": [
               "royal"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeAutumn": {
             "productId": "peakspin_theme_autumn",
@@ -1355,7 +1382,8 @@
             "oncePerAccount": true,
             "themes": [
               "autumn"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeNight": {
             "productId": "peakspin_theme_night",
@@ -1368,7 +1396,8 @@
             "oncePerAccount": true,
             "themes": [
               "night"
-            ]
+            ],
+            "seasonPass": false
           },
           "themeNeon": {
             "productId": "peakspin_theme_neon",
@@ -1381,7 +1410,8 @@
             "oncePerAccount": true,
             "themes": [
               "neon"
-            ]
+            ],
+            "seasonPass": false
           },
           "themePackSeasons": {
             "productId": "peakspin_theme_pack_seasons",
@@ -1397,7 +1427,8 @@
               "autumn",
               "ice",
               "storm"
-            ]
+            ],
+            "seasonPass": false
           },
           "themePackJourney": {
             "productId": "peakspin_theme_pack_journey",
@@ -1413,7 +1444,8 @@
               "forest",
               "desert",
               "clock"
-            ]
+            ],
+            "seasonPass": false
           },
           "themePackSplendor": {
             "productId": "peakspin_theme_pack_splendor",
@@ -1429,7 +1461,20 @@
               "royal",
               "festival",
               "fire"
-            ]
+            ],
+            "seasonPass": false
+          },
+          "seasonPass": {
+            "productId": "peakspin_season_pass",
+            "coins": 0,
+            "energy": 0,
+            "hints": 0,
+            "noAds": false,
+            "unlimitedMinutes": 0,
+            "unlimitedForever": false,
+            "oncePerAccount": false,
+            "themes": [],
+            "seasonPass": true
           },
           "themePackAll": {
             "productId": "peakspin_theme_pack_all",
@@ -1457,7 +1502,8 @@
               "autumn",
               "night",
               "neon"
-            ]
+            ],
+            "seasonPass": false
           }
         },
         "themes": {
@@ -1479,7 +1525,955 @@
           "neon": 4500
         },
         "catalogThemes": [],
-        "themeTrialHours": 24
+        "themeTrialHours": 24,
+        "themeStarsUnlock": true,
+        "freeRetryAfterFails": 3,
+        "refillOnLevelUp": true,
+        "refillOnChapter": true,
+        "dailyGift": {
+          "enabled": true,
+          "days": [
+            {
+              "coins": 100,
+              "hints": 0,
+              "energy": 0,
+              "theme": "",
+              "boosters": {
+                "addTime": 0,
+                "undo": 0,
+                "wildToPile": 0,
+                "hammer": 0,
+                "shuffle": 0
+              }
+            },
+            {
+              "coins": 0,
+              "hints": 0,
+              "energy": 10,
+              "theme": "",
+              "boosters": {
+                "addTime": 0,
+                "undo": 0,
+                "wildToPile": 0,
+                "hammer": 0,
+                "shuffle": 0
+              }
+            },
+            {
+              "coins": 100,
+              "hints": 1,
+              "energy": 0,
+              "theme": "",
+              "boosters": {
+                "addTime": 0,
+                "undo": 0,
+                "wildToPile": 0,
+                "hammer": 0,
+                "shuffle": 0
+              }
+            },
+            {
+              "coins": 0,
+              "hints": 0,
+              "energy": 0,
+              "theme": "",
+              "boosters": {
+                "addTime": 1,
+                "undo": 1,
+                "wildToPile": 0,
+                "hammer": 0,
+                "shuffle": 0
+              }
+            },
+            {
+              "coins": 200,
+              "hints": 0,
+              "energy": 10,
+              "theme": "",
+              "boosters": {
+                "addTime": 0,
+                "undo": 0,
+                "wildToPile": 0,
+                "hammer": 0,
+                "shuffle": 0
+              }
+            },
+            {
+              "coins": 0,
+              "hints": 2,
+              "energy": 0,
+              "theme": "",
+              "boosters": {
+                "addTime": 0,
+                "undo": 0,
+                "wildToPile": 0,
+                "hammer": 0,
+                "shuffle": 0
+              }
+            },
+            {
+              "coins": 500,
+              "hints": 2,
+              "energy": 25,
+              "theme": "",
+              "boosters": {
+                "addTime": 0,
+                "undo": 1,
+                "wildToPile": 1,
+                "hammer": 1,
+                "shuffle": 0
+              }
+            }
+          ]
+        },
+        "starterHours": 48,
+        "pass": {
+          "enabled": true,
+          "xpPerTier": 100,
+          "coins": 5000,
+          "tiers": [
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 150,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 5,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 1,
+                "energy": 15,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 1,
+                  "shuffle": 1
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 100,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 150,
+                "hints": 1,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 400,
+                "hints": 2,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 1,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 5,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 1,
+                "energy": 15,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 1,
+                  "shuffle": 1
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 100,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 150,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 150,
+                "hints": 1,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 400,
+                "hints": 2,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 1,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 1,
+                  "shuffle": 1
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 100,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 150,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 5,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 1,
+                "energy": 15,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 150,
+                "hints": 1,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 400,
+                "hints": 2,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 1,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 100,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 150,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 5,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 1,
+                "energy": 15,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 1,
+                  "shuffle": 1
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 150,
+                "hints": 1,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 400,
+                "hints": 2,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 1,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 150,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 5,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 1,
+                "energy": 15,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 1,
+                  "shuffle": 1
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 100,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 150,
+                "hints": 1,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 400,
+                "hints": 2,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 1,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 5,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 1,
+                "energy": 15,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 1,
+                  "shuffle": 1
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 100,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 50,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 150,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            },
+            {
+              "free": {
+                "coins": 150,
+                "hints": 1,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              "premium": {
+                "coins": 1000,
+                "hints": 0,
+                "energy": 0,
+                "theme": "neon",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              }
+            }
+          ]
+        }
       },
       "type": "object",
       "properties": {
@@ -3379,7 +4373,8 @@
               "unlimitedMinutes": 0,
               "unlimitedForever": false,
               "oncePerAccount": false,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "energy30": {
               "productId": "peakspin_energy_150",
@@ -3390,7 +4385,8 @@
               "unlimitedMinutes": 0,
               "unlimitedForever": false,
               "oncePerAccount": false,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "hints5": {
               "productId": "peakspin_hints_5",
@@ -3401,7 +4397,8 @@
               "unlimitedMinutes": 0,
               "unlimitedForever": false,
               "oncePerAccount": false,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "hints15": {
               "productId": "peakspin_hints_15",
@@ -3412,7 +4409,8 @@
               "unlimitedMinutes": 0,
               "unlimitedForever": false,
               "oncePerAccount": false,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "hints40": {
               "productId": "peakspin_hints_40",
@@ -3423,7 +4421,8 @@
               "unlimitedMinutes": 0,
               "unlimitedForever": false,
               "oncePerAccount": false,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "noAds": {
               "productId": "peakspin_no_ads",
@@ -3434,18 +4433,20 @@
               "unlimitedMinutes": 0,
               "unlimitedForever": false,
               "oncePerAccount": true,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "starter": {
               "productId": "peakspin_starter",
-              "coins": 0,
-              "energy": 100,
-              "hints": 20,
+              "coins": 3000,
+              "energy": 150,
+              "hints": 25,
               "noAds": true,
               "unlimitedMinutes": 0,
               "unlimitedForever": false,
               "oncePerAccount": true,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "unlimited1h": {
               "productId": "peakspin_unlimited_1h",
@@ -3456,7 +4457,8 @@
               "unlimitedMinutes": 60,
               "unlimitedForever": false,
               "oncePerAccount": false,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "unlimited1d": {
               "productId": "peakspin_unlimited_1d",
@@ -3467,7 +4469,8 @@
               "unlimitedMinutes": 1440,
               "unlimitedForever": false,
               "oncePerAccount": false,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "unlimited30d": {
               "productId": "peakspin_unlimited_30d",
@@ -3478,7 +4481,8 @@
               "unlimitedMinutes": 43200,
               "unlimitedForever": false,
               "oncePerAccount": false,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "unlimitedForever": {
               "productId": "peakspin_unlimited_forever",
@@ -3489,7 +4493,8 @@
               "unlimitedMinutes": 0,
               "unlimitedForever": true,
               "oncePerAccount": true,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "coinsSmall": {
               "productId": "peakspin_coins_1000",
@@ -3500,7 +4505,8 @@
               "unlimitedMinutes": 0,
               "unlimitedForever": false,
               "oncePerAccount": false,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "coinsMedium": {
               "productId": "peakspin_coins_3000",
@@ -3511,7 +4517,8 @@
               "unlimitedMinutes": 0,
               "unlimitedForever": false,
               "oncePerAccount": false,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "coinsLarge": {
               "productId": "peakspin_coins_10000",
@@ -3522,7 +4529,8 @@
               "unlimitedMinutes": 0,
               "unlimitedForever": false,
               "oncePerAccount": false,
-              "themes": []
+              "themes": [],
+              "seasonPass": false
             },
             "themePicture": {
               "productId": "peakspin_theme_picture",
@@ -3535,7 +4543,8 @@
               "oncePerAccount": true,
               "themes": [
                 "picture"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeIce": {
               "productId": "peakspin_theme_ice",
@@ -3548,7 +4557,8 @@
               "oncePerAccount": true,
               "themes": [
                 "ice"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeForge": {
               "productId": "peakspin_theme_forge",
@@ -3561,7 +4571,8 @@
               "oncePerAccount": true,
               "themes": [
                 "forge"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeSpring": {
               "productId": "peakspin_theme_spring",
@@ -3574,7 +4585,8 @@
               "oncePerAccount": true,
               "themes": [
                 "spring"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeSailor": {
               "productId": "peakspin_theme_sailor",
@@ -3587,7 +4599,8 @@
               "oncePerAccount": true,
               "themes": [
                 "sailor"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeForest": {
               "productId": "peakspin_theme_forest",
@@ -3600,7 +4613,8 @@
               "oncePerAccount": true,
               "themes": [
                 "forest"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeGold": {
               "productId": "peakspin_theme_gold",
@@ -3613,7 +4627,8 @@
               "oncePerAccount": true,
               "themes": [
                 "gold"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeClock": {
               "productId": "peakspin_theme_clock",
@@ -3626,7 +4641,8 @@
               "oncePerAccount": true,
               "themes": [
                 "clock"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeStorm": {
               "productId": "peakspin_theme_storm",
@@ -3639,7 +4655,8 @@
               "oncePerAccount": true,
               "themes": [
                 "storm"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeDesert": {
               "productId": "peakspin_theme_desert",
@@ -3652,7 +4669,8 @@
               "oncePerAccount": true,
               "themes": [
                 "desert"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeFire": {
               "productId": "peakspin_theme_fire",
@@ -3665,7 +4683,8 @@
               "oncePerAccount": true,
               "themes": [
                 "fire"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeFestival": {
               "productId": "peakspin_theme_festival",
@@ -3678,7 +4697,8 @@
               "oncePerAccount": true,
               "themes": [
                 "festival"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeRoyal": {
               "productId": "peakspin_theme_royal",
@@ -3691,7 +4711,8 @@
               "oncePerAccount": true,
               "themes": [
                 "royal"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeAutumn": {
               "productId": "peakspin_theme_autumn",
@@ -3704,7 +4725,8 @@
               "oncePerAccount": true,
               "themes": [
                 "autumn"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeNight": {
               "productId": "peakspin_theme_night",
@@ -3717,7 +4739,8 @@
               "oncePerAccount": true,
               "themes": [
                 "night"
-              ]
+              ],
+              "seasonPass": false
             },
             "themeNeon": {
               "productId": "peakspin_theme_neon",
@@ -3730,7 +4753,8 @@
               "oncePerAccount": true,
               "themes": [
                 "neon"
-              ]
+              ],
+              "seasonPass": false
             },
             "themePackSeasons": {
               "productId": "peakspin_theme_pack_seasons",
@@ -3746,7 +4770,8 @@
                 "autumn",
                 "ice",
                 "storm"
-              ]
+              ],
+              "seasonPass": false
             },
             "themePackJourney": {
               "productId": "peakspin_theme_pack_journey",
@@ -3762,7 +4787,8 @@
                 "forest",
                 "desert",
                 "clock"
-              ]
+              ],
+              "seasonPass": false
             },
             "themePackSplendor": {
               "productId": "peakspin_theme_pack_splendor",
@@ -3778,7 +4804,20 @@
                 "royal",
                 "festival",
                 "fire"
-              ]
+              ],
+              "seasonPass": false
+            },
+            "seasonPass": {
+              "productId": "peakspin_season_pass",
+              "coins": 0,
+              "energy": 0,
+              "hints": 0,
+              "noAds": false,
+              "unlimitedMinutes": 0,
+              "unlimitedForever": false,
+              "oncePerAccount": false,
+              "themes": [],
+              "seasonPass": true
             },
             "themePackAll": {
               "productId": "peakspin_theme_pack_all",
@@ -3806,7 +4845,8 @@
                 "autumn",
                 "night",
                 "neon"
-              ]
+              ],
+              "seasonPass": false
             }
           },
           "type": "object",
@@ -3924,6 +4964,15 @@
                   "label": {
                     "bs": "Store manji paket ⚡: daje teme",
                     "en": "Store small ⚡ pack: gives themes"
+                  }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store small ⚡ pack: season pass (current month)",
+                  "label": {
+                    "bs": "Store manji paket ⚡: sezonska propusnica (tekući mjesec)",
+                    "en": "Store small ⚡ pack: season pass (current month)"
                   }
                 }
               },
@@ -4055,6 +5104,15 @@
                     "bs": "Store veći paket ⚡: daje teme",
                     "en": "Store large ⚡ pack: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store large ⚡ pack: season pass (current month)",
+                  "label": {
+                    "bs": "Store veći paket ⚡: sezonska propusnica (tekući mjesec)",
+                    "en": "Store large ⚡ pack: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -4184,6 +5242,15 @@
                   "label": {
                     "bs": "Store 5 💡: daje teme",
                     "en": "Store 5 💡: gives themes"
+                  }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store 5 💡: season pass (current month)",
+                  "label": {
+                    "bs": "Store 5 💡: sezonska propusnica (tekući mjesec)",
+                    "en": "Store 5 💡: season pass (current month)"
                   }
                 }
               },
@@ -4315,6 +5382,15 @@
                     "bs": "Store 15 💡: daje teme",
                     "en": "Store 15 💡: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store 15 💡: season pass (current month)",
+                  "label": {
+                    "bs": "Store 15 💡: sezonska propusnica (tekući mjesec)",
+                    "en": "Store 15 💡: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -4444,6 +5520,15 @@
                   "label": {
                     "bs": "Store 40 💡: daje teme",
                     "en": "Store 40 💡: gives themes"
+                  }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store 40 💡: season pass (current month)",
+                  "label": {
+                    "bs": "Store 40 💡: sezonska propusnica (tekući mjesec)",
+                    "en": "Store 40 💡: season pass (current month)"
                   }
                 }
               },
@@ -4575,6 +5660,15 @@
                     "bs": "Store Bez reklama: daje teme",
                     "en": "Store No ads: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store No ads: season pass (current month)",
+                  "label": {
+                    "bs": "Store Bez reklama: sezonska propusnica (tekući mjesec)",
+                    "en": "Store No ads: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -4704,6 +5798,15 @@
                   "label": {
                     "bs": "Store početni paket: daje teme",
                     "en": "Store starter pack: gives themes"
+                  }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store starter pack: season pass (current month)",
+                  "label": {
+                    "bs": "Store početni paket: sezonska propusnica (tekući mjesec)",
+                    "en": "Store starter pack: season pass (current month)"
                   }
                 }
               },
@@ -4835,6 +5938,15 @@
                     "bs": "Store neograničena ⚡ 1 sat: daje teme",
                     "en": "Store unlimited ⚡ 1 hour: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store unlimited ⚡ 1 hour: season pass (current month)",
+                  "label": {
+                    "bs": "Store neograničena ⚡ 1 sat: sezonska propusnica (tekući mjesec)",
+                    "en": "Store unlimited ⚡ 1 hour: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -4861,7 +5973,8 @@
                 "unlimitedMinutes": 1440,
                 "unlimitedForever": false,
                 "oncePerAccount": false,
-                "themes": []
+                "themes": [],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -4976,6 +6089,15 @@
                     "bs": "Store neograničena ⚡ 1 dan: daje teme",
                     "en": "Store unlimited ⚡ 1 day: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store unlimited ⚡ 1 day: season pass (current month)",
+                  "label": {
+                    "bs": "Store neograničena ⚡ 1 dan: sezonska propusnica (tekući mjesec)",
+                    "en": "Store unlimited ⚡ 1 day: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -5002,7 +6124,8 @@
                 "unlimitedMinutes": 43200,
                 "unlimitedForever": false,
                 "oncePerAccount": false,
-                "themes": []
+                "themes": [],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -5117,6 +6240,15 @@
                     "bs": "Store neograničena ⚡ 30 dana: daje teme",
                     "en": "Store unlimited ⚡ 30 days: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store unlimited ⚡ 30 days: season pass (current month)",
+                  "label": {
+                    "bs": "Store neograničena ⚡ 30 dana: sezonska propusnica (tekući mjesec)",
+                    "en": "Store unlimited ⚡ 30 days: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -5143,7 +6275,8 @@
                 "unlimitedMinutes": 0,
                 "unlimitedForever": true,
                 "oncePerAccount": true,
-                "themes": []
+                "themes": [],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -5258,6 +6391,15 @@
                     "bs": "Store neograničena ⚡ zauvijek: daje teme",
                     "en": "Store unlimited ⚡ forever: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store unlimited ⚡ forever: season pass (current month)",
+                  "label": {
+                    "bs": "Store neograničena ⚡ zauvijek: sezonska propusnica (tekući mjesec)",
+                    "en": "Store unlimited ⚡ forever: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -5284,7 +6426,8 @@
                 "unlimitedMinutes": 0,
                 "unlimitedForever": false,
                 "oncePerAccount": false,
-                "themes": []
+                "themes": [],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -5399,6 +6542,15 @@
                     "bs": "Store mali paket 🪙: daje teme",
                     "en": "Store small 🪙 pack: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store small 🪙 pack: season pass (current month)",
+                  "label": {
+                    "bs": "Store mali paket 🪙: sezonska propusnica (tekući mjesec)",
+                    "en": "Store small 🪙 pack: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -5425,7 +6577,8 @@
                 "unlimitedMinutes": 0,
                 "unlimitedForever": false,
                 "oncePerAccount": false,
-                "themes": []
+                "themes": [],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -5540,6 +6693,15 @@
                     "bs": "Store srednji paket 🪙: daje teme",
                     "en": "Store medium 🪙 pack: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store medium 🪙 pack: season pass (current month)",
+                  "label": {
+                    "bs": "Store srednji paket 🪙: sezonska propusnica (tekući mjesec)",
+                    "en": "Store medium 🪙 pack: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -5566,7 +6728,8 @@
                 "unlimitedMinutes": 0,
                 "unlimitedForever": false,
                 "oncePerAccount": false,
-                "themes": []
+                "themes": [],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -5681,6 +6844,15 @@
                     "bs": "Store veliki paket 🪙: daje teme",
                     "en": "Store large 🪙 pack: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store large 🪙 pack: season pass (current month)",
+                  "label": {
+                    "bs": "Store veliki paket 🪙: sezonska propusnica (tekući mjesec)",
+                    "en": "Store large 🪙 pack: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -5709,7 +6881,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "picture"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -5824,6 +6997,15 @@
                     "bs": "Store tema Slikovita: daje teme",
                     "en": "Store Picture theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Picture theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Slikovita: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Picture theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -5852,7 +7034,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "ice"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -5967,6 +7150,15 @@
                     "bs": "Store tema Ledena: daje teme",
                     "en": "Store Frost theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Frost theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Ledena: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Frost theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -5995,7 +7187,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "forge"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -6110,6 +7303,15 @@
                     "bs": "Store tema Kovačnica: daje teme",
                     "en": "Store Forge theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Forge theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Kovačnica: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Forge theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -6138,7 +7340,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "spring"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -6253,6 +7456,15 @@
                     "bs": "Store tema Proljetna: daje teme",
                     "en": "Store Spring theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Spring theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Proljetna: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Spring theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -6281,7 +7493,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "sailor"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -6396,6 +7609,15 @@
                     "bs": "Store tema Mornarska: daje teme",
                     "en": "Store Sailor theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Sailor theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Mornarska: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Sailor theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -6424,7 +7646,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "forest"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -6539,6 +7762,15 @@
                     "bs": "Store tema Šumska: daje teme",
                     "en": "Store Forest theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Forest theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Šumska: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Forest theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -6567,7 +7799,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "gold"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -6682,6 +7915,15 @@
                     "bs": "Store tema Zlatna: daje teme",
                     "en": "Store Golden theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Golden theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Zlatna: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Golden theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -6710,7 +7952,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "clock"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -6825,6 +8068,15 @@
                     "bs": "Store tema Sahat-kula: daje teme",
                     "en": "Store Clock Tower theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Clock Tower theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Sahat-kula: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Clock Tower theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -6853,7 +8105,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "storm"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -6968,6 +8221,15 @@
                     "bs": "Store tema Olujna: daje teme",
                     "en": "Store Storm theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Storm theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Olujna: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Storm theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -6996,7 +8258,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "desert"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -7111,6 +8374,15 @@
                     "bs": "Store tema Pustinja: daje teme",
                     "en": "Store Desert theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Desert theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Pustinja: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Desert theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -7139,7 +8411,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "fire"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -7254,6 +8527,15 @@
                     "bs": "Store tema Vatrena: daje teme",
                     "en": "Store Fire theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Fire theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Vatrena: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Fire theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -7282,7 +8564,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "festival"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -7397,6 +8680,15 @@
                     "bs": "Store tema Festival: daje teme",
                     "en": "Store Festival theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Festival theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Festival: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Festival theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -7425,7 +8717,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "royal"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -7540,6 +8833,15 @@
                     "bs": "Store tema Kraljevska: daje teme",
                     "en": "Store Royal theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Royal theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Kraljevska: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Royal theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -7568,7 +8870,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "autumn"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -7683,6 +8986,15 @@
                     "bs": "Store tema Jesenja: daje teme",
                     "en": "Store Autumn theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Autumn theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Jesenja: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Autumn theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -7711,7 +9023,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "night"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -7826,6 +9139,15 @@
                     "bs": "Store tema Noćna: daje teme",
                     "en": "Store Night theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Night theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Noćna: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Night theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -7854,7 +9176,8 @@
                 "oncePerAccount": true,
                 "themes": [
                   "neon"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -7969,6 +9292,15 @@
                     "bs": "Store tema Neon: daje teme",
                     "en": "Store Neon theme: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store Neon theme: season pass (current month)",
+                  "label": {
+                    "bs": "Store tema Neon: sezonska propusnica (tekući mjesec)",
+                    "en": "Store Neon theme: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -8000,7 +9332,8 @@
                   "autumn",
                   "ice",
                   "storm"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -8115,6 +9448,15 @@
                     "bs": "Store paket tema Godišnja doba: daje teme",
                     "en": "Store theme pack Seasons: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store theme pack Seasons: season pass (current month)",
+                  "label": {
+                    "bs": "Store paket tema Godišnja doba: sezonska propusnica (tekući mjesec)",
+                    "en": "Store theme pack Seasons: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -8146,7 +9488,8 @@
                   "forest",
                   "desert",
                   "clock"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -8261,6 +9604,15 @@
                     "bs": "Store paket tema Putovanje: daje teme",
                     "en": "Store theme pack Journey: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store theme pack Journey: season pass (current month)",
+                  "label": {
+                    "bs": "Store paket tema Putovanje: sezonska propusnica (tekući mjesec)",
+                    "en": "Store theme pack Journey: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -8292,7 +9644,8 @@
                   "royal",
                   "festival",
                   "fire"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -8407,6 +9760,15 @@
                     "bs": "Store paket tema Sjaj: daje teme",
                     "en": "Store theme pack Splendor: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store theme pack Splendor: season pass (current month)",
+                  "label": {
+                    "bs": "Store paket tema Sjaj: sezonska propusnica (tekući mjesec)",
+                    "en": "Store theme pack Splendor: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -8450,7 +9812,8 @@
                   "autumn",
                   "night",
                   "neon"
-                ]
+                ],
+                "seasonPass": false
               },
               "type": "object",
               "properties": {
@@ -8565,6 +9928,15 @@
                     "bs": "Store paket Sve teme: daje teme",
                     "en": "Store pack All themes: gives themes"
                   }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store pack All themes: season pass (current month)",
+                  "label": {
+                    "bs": "Store paket Sve teme: sezonska propusnica (tekući mjesec)",
+                    "en": "Store pack All themes: season pass (current month)"
+                  }
                 }
               },
               "required": [
@@ -8579,6 +9951,157 @@
               "label": {
                 "bs": "Store paket Sve teme",
                 "en": "Store pack All themes"
+              }
+            },
+            "seasonPass": {
+              "default": {
+                "productId": "peakspin_season_pass",
+                "coins": 0,
+                "energy": 0,
+                "hints": 0,
+                "noAds": false,
+                "unlimitedMinutes": 0,
+                "unlimitedForever": false,
+                "oncePerAccount": false,
+                "themes": [],
+                "seasonPass": true
+              },
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "title": "Store season pass: store product id",
+                  "label": {
+                    "bs": "Store sezonska propusnica: id proizvoda u storu",
+                    "en": "Store season pass: store product id"
+                  }
+                },
+                "coins": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "title": "Store season pass: gives 🪙",
+                  "label": {
+                    "bs": "Store sezonska propusnica: daje 🪙",
+                    "en": "Store season pass: gives 🪙"
+                  },
+                  "unit": "count"
+                },
+                "energy": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store season pass: gives ⚡",
+                  "label": {
+                    "bs": "Store sezonska propusnica: daje ⚡",
+                    "en": "Store season pass: gives ⚡"
+                  },
+                  "unit": "count"
+                },
+                "hints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "title": "Store season pass: gives 💡",
+                  "label": {
+                    "bs": "Store sezonska propusnica: daje 💡",
+                    "en": "Store season pass: gives 💡"
+                  },
+                  "unit": "count"
+                },
+                "noAds": {
+                  "type": "boolean",
+                  "title": "Store season pass: removes interstitials (forever)",
+                  "label": {
+                    "bs": "Store sezonska propusnica: ukida međureklame (trajno)",
+                    "en": "Store season pass: removes interstitials (forever)"
+                  }
+                },
+                "unlimitedMinutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 527040,
+                  "title": "Store season pass: unlimited ⚡ (minutes)",
+                  "label": {
+                    "bs": "Store sezonska propusnica: neograničena ⚡ (minuta)",
+                    "en": "Store season pass: unlimited ⚡ (minutes)"
+                  },
+                  "unit": "count"
+                },
+                "unlimitedForever": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store season pass: unlimited ⚡ forever",
+                  "label": {
+                    "bs": "Store sezonska propusnica: neograničena ⚡ zauvijek",
+                    "en": "Store season pass: unlimited ⚡ forever"
+                  }
+                },
+                "oncePerAccount": {
+                  "type": "boolean",
+                  "title": "Store season pass: once per account",
+                  "label": {
+                    "bs": "Store sezonska propusnica: samo jednom po nalogu",
+                    "en": "Store season pass: once per account"
+                  }
+                },
+                "themes": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "classic",
+                      "picture",
+                      "ice",
+                      "forge",
+                      "spring",
+                      "sailor",
+                      "forest",
+                      "gold",
+                      "clock",
+                      "storm",
+                      "desert",
+                      "fire",
+                      "festival",
+                      "royal",
+                      "autumn",
+                      "night",
+                      "neon"
+                    ]
+                  },
+                  "title": "Store season pass: gives themes",
+                  "label": {
+                    "bs": "Store sezonska propusnica: daje teme",
+                    "en": "Store season pass: gives themes"
+                  }
+                },
+                "seasonPass": {
+                  "default": false,
+                  "type": "boolean",
+                  "title": "Store season pass: season pass (current month)",
+                  "label": {
+                    "bs": "Store sezonska propusnica: sezonska propusnica (tekući mjesec)",
+                    "en": "Store season pass: season pass (current month)"
+                  }
+                }
+              },
+              "required": [
+                "productId",
+                "energy",
+                "hints",
+                "noAds",
+                "unlimitedMinutes",
+                "oncePerAccount"
+              ],
+              "title": "Store season pass",
+              "label": {
+                "bs": "Store sezonska propusnica",
+                "en": "Store season pass"
               }
             }
           },
@@ -9147,6 +10670,1509 @@
             "en": "A player who finishes a chapter gets that chapter theme on trial (each theme once)."
           },
           "unit": "count"
+        },
+        "themeStarsUnlock": {
+          "default": true,
+          "type": "boolean",
+          "title": "Chapter theme for all ★ of the chapter",
+          "label": {
+            "bs": "Tema poglavlja za sve ★ poglavlja",
+            "en": "Chapter theme for all ★ of the chapter"
+          },
+          "help": {
+            "bs": "Igrač koji skupi sve zvjezdice poglavlja dobije temu tog poglavlja zauvijek.",
+            "en": "A player who collects every star of a chapter keeps that chapter theme forever."
+          }
+        },
+        "freeRetryAfterFails": {
+          "default": 3,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "title": "Campaign: free attempt after this many failures in a row (0 = off)",
+          "label": {
+            "bs": "Kampanja: besplatan pokušaj poslije ovoliko neuspjeha zaredom (0 = bez)",
+            "en": "Campaign: free attempt after this many failures in a row (0 = off)"
+          },
+          "help": {
+            "bs": "Neuspjesi na istom nivou se broje od zadnjeg prelaska ili besplatnog pokušaja.",
+            "en": "Failures on the same level are counted since the last pass or free attempt."
+          },
+          "unit": "count"
+        },
+        "refillOnLevelUp": {
+          "default": true,
+          "type": "boolean",
+          "title": "Player level up refills ⚡ to max",
+          "label": {
+            "bs": "Novi nivo igrača puni ⚡ do maksimuma",
+            "en": "Player level up refills ⚡ to max"
+          }
+        },
+        "refillOnChapter": {
+          "default": true,
+          "type": "boolean",
+          "title": "Finished chapter refills ⚡ to max",
+          "label": {
+            "bs": "Završeno poglavlje puni ⚡ do maksimuma",
+            "en": "Finished chapter refills ⚡ to max"
+          }
+        },
+        "dailyGift": {
+          "default": {
+            "enabled": true,
+            "days": [
+              {
+                "coins": 100,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              {
+                "coins": 0,
+                "hints": 0,
+                "energy": 10,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              {
+                "coins": 100,
+                "hints": 1,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              {
+                "coins": 0,
+                "hints": 0,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 1,
+                  "undo": 1,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              {
+                "coins": 200,
+                "hints": 0,
+                "energy": 10,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              {
+                "coins": 0,
+                "hints": 2,
+                "energy": 0,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 0,
+                  "wildToPile": 0,
+                  "hammer": 0,
+                  "shuffle": 0
+                }
+              },
+              {
+                "coins": 500,
+                "hints": 2,
+                "energy": 25,
+                "theme": "",
+                "boosters": {
+                  "addTime": 0,
+                  "undo": 1,
+                  "wildToPile": 1,
+                  "hammer": 1,
+                  "shuffle": 0
+                }
+              }
+            ]
+          },
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "title": "Daily gift enabled",
+              "label": {
+                "bs": "Dnevni poklon uključen",
+                "en": "Daily gift enabled"
+              }
+            },
+            "days": {
+              "minItems": 7,
+              "maxItems": 7,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "coins": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000,
+                    "title": "Day: 🪙",
+                    "label": {
+                      "bs": "Dan: 🪙",
+                      "en": "Day: 🪙"
+                    },
+                    "unit": "count"
+                  },
+                  "hints": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99,
+                    "title": "Day: 💡",
+                    "label": {
+                      "bs": "Dan: 💡",
+                      "en": "Day: 💡"
+                    },
+                    "unit": "count"
+                  },
+                  "energy": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 500,
+                    "title": "Day: ⚡",
+                    "label": {
+                      "bs": "Dan: ⚡",
+                      "en": "Day: ⚡"
+                    },
+                    "unit": "count"
+                  },
+                  "boosters": {
+                    "default": {
+                      "addTime": 0,
+                      "undo": 0,
+                      "wildToPile": 0,
+                      "hammer": 0,
+                      "shuffle": 0
+                    },
+                    "type": "object",
+                    "properties": {
+                      "addTime": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 99,
+                        "title": "Day: ⏱ add time",
+                        "label": {
+                          "bs": "Dan: ⏱ +vrijeme",
+                          "en": "Day: ⏱ add time"
+                        },
+                        "unit": "count"
+                      },
+                      "undo": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 99,
+                        "title": "Day: ↶ second chance",
+                        "label": {
+                          "bs": "Dan: ↶ druga šansa",
+                          "en": "Day: ↶ second chance"
+                        },
+                        "unit": "count"
+                      },
+                      "wildToPile": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 99,
+                        "title": "Day: 🃏 joker",
+                        "label": {
+                          "bs": "Dan: 🃏 džoker",
+                          "en": "Day: 🃏 joker"
+                        },
+                        "unit": "count"
+                      },
+                      "hammer": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 99,
+                        "title": "Day: 🔨 hammer",
+                        "label": {
+                          "bs": "Dan: 🔨 čekić",
+                          "en": "Day: 🔨 hammer"
+                        },
+                        "unit": "count"
+                      },
+                      "shuffle": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 99,
+                        "title": "Day: 🔄 new three",
+                        "label": {
+                          "bs": "Dan: 🔄 nova tri",
+                          "en": "Day: 🔄 new three"
+                        },
+                        "unit": "count"
+                      }
+                    },
+                    "required": [
+                      "addTime",
+                      "undo",
+                      "wildToPile",
+                      "hammer",
+                      "shuffle"
+                    ]
+                  },
+                  "theme": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 32,
+                    "pattern": "^([a-z][a-z0-9-]{1,31})?$",
+                    "title": "Day: theme (id, empty = none)",
+                    "label": {
+                      "bs": "Dan: tema (id, prazno = bez)",
+                      "en": "Day: theme (id, empty = none)"
+                    }
+                  }
+                },
+                "required": [
+                  "coins",
+                  "hints",
+                  "energy"
+                ],
+                "title": "Day",
+                "label": {
+                  "bs": "Dan",
+                  "en": "Day"
+                }
+              },
+              "title": "Gifts by day (1–7)",
+              "label": {
+                "bs": "Pokloni po danima (1–7)",
+                "en": "Gifts by day (1–7)"
+              }
+            }
+          },
+          "required": [
+            "enabled",
+            "days"
+          ],
+          "title": "Daily gift",
+          "label": {
+            "bs": "Dnevni poklon",
+            "en": "Daily gift"
+          }
+        },
+        "starterHours": {
+          "default": 48,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 720,
+          "title": "Starter pack: hours after account creation (0 = always)",
+          "label": {
+            "bs": "Početni paket: sati od otvaranja naloga (0 = uvijek)",
+            "en": "Starter pack: hours after account creation (0 = always)"
+          },
+          "unit": "count"
+        },
+        "pass": {
+          "default": {
+            "enabled": true,
+            "xpPerTier": 100,
+            "coins": 5000,
+            "tiers": [
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 150,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 5,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 1,
+                  "energy": 15,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 1,
+                    "shuffle": 1
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 100,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 1,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 150,
+                  "hints": 1,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 400,
+                  "hints": 2,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 1,
+                    "undo": 1,
+                    "wildToPile": 1,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 5,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 1,
+                  "energy": 15,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 1,
+                    "shuffle": 1
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 100,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 1,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 150,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 150,
+                  "hints": 1,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 400,
+                  "hints": 2,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 1,
+                    "undo": 1,
+                    "wildToPile": 1,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 1,
+                    "shuffle": 1
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 100,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 1,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 150,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 5,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 1,
+                  "energy": 15,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 150,
+                  "hints": 1,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 400,
+                  "hints": 2,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 1,
+                    "undo": 1,
+                    "wildToPile": 1,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 100,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 1,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 150,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 5,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 1,
+                  "energy": 15,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 1,
+                    "shuffle": 1
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 150,
+                  "hints": 1,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 400,
+                  "hints": 2,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 1,
+                    "undo": 1,
+                    "wildToPile": 1,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 150,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 5,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 1,
+                  "energy": 15,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 1,
+                    "shuffle": 1
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 100,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 1,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 150,
+                  "hints": 1,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 400,
+                  "hints": 2,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 1,
+                    "undo": 1,
+                    "wildToPile": 1,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 5,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 1,
+                  "energy": 15,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 1,
+                    "shuffle": 1
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 0,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 100,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 1,
+                    "undo": 1,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 50,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 150,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              },
+              {
+                "free": {
+                  "coins": 150,
+                  "hints": 1,
+                  "energy": 0,
+                  "theme": "",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                },
+                "premium": {
+                  "coins": 1000,
+                  "hints": 0,
+                  "energy": 0,
+                  "theme": "neon",
+                  "boosters": {
+                    "addTime": 0,
+                    "undo": 0,
+                    "wildToPile": 0,
+                    "hammer": 0,
+                    "shuffle": 0
+                  }
+                }
+              }
+            ]
+          },
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "title": "Pass enabled",
+              "label": {
+                "bs": "Propusnica uključena",
+                "en": "Pass enabled"
+              }
+            },
+            "xpPerTier": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 10000,
+              "title": "XP per tier",
+              "label": {
+                "bs": "XP po stepenici",
+                "en": "XP per tier"
+              },
+              "unit": "count"
+            },
+            "coins": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "title": "Premium track for coins (0 = store only)",
+              "label": {
+                "bs": "Plaćeni red za coinse (0 = samo store)",
+                "en": "Premium track for coins (0 = store only)"
+              },
+              "unit": "count"
+            },
+            "tiers": {
+              "minItems": 1,
+              "maxItems": 60,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "free": {
+                    "type": "object",
+                    "properties": {
+                      "coins": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100000,
+                        "title": "Free: 🪙",
+                        "label": {
+                          "bs": "Besplatno: 🪙",
+                          "en": "Free: 🪙"
+                        },
+                        "unit": "count"
+                      },
+                      "hints": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 99,
+                        "title": "Free: 💡",
+                        "label": {
+                          "bs": "Besplatno: 💡",
+                          "en": "Free: 💡"
+                        },
+                        "unit": "count"
+                      },
+                      "energy": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 500,
+                        "title": "Free: ⚡",
+                        "label": {
+                          "bs": "Besplatno: ⚡",
+                          "en": "Free: ⚡"
+                        },
+                        "unit": "count"
+                      },
+                      "boosters": {
+                        "default": {
+                          "addTime": 0,
+                          "undo": 0,
+                          "wildToPile": 0,
+                          "hammer": 0,
+                          "shuffle": 0
+                        },
+                        "type": "object",
+                        "properties": {
+                          "addTime": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 99,
+                            "title": "Free: ⏱ add time",
+                            "label": {
+                              "bs": "Besplatno: ⏱ +vrijeme",
+                              "en": "Free: ⏱ add time"
+                            },
+                            "unit": "count"
+                          },
+                          "undo": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 99,
+                            "title": "Free: ↶ second chance",
+                            "label": {
+                              "bs": "Besplatno: ↶ druga šansa",
+                              "en": "Free: ↶ second chance"
+                            },
+                            "unit": "count"
+                          },
+                          "wildToPile": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 99,
+                            "title": "Free: 🃏 joker",
+                            "label": {
+                              "bs": "Besplatno: 🃏 džoker",
+                              "en": "Free: 🃏 joker"
+                            },
+                            "unit": "count"
+                          },
+                          "hammer": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 99,
+                            "title": "Free: 🔨 hammer",
+                            "label": {
+                              "bs": "Besplatno: 🔨 čekić",
+                              "en": "Free: 🔨 hammer"
+                            },
+                            "unit": "count"
+                          },
+                          "shuffle": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 99,
+                            "title": "Free: 🔄 new three",
+                            "label": {
+                              "bs": "Besplatno: 🔄 nova tri",
+                              "en": "Free: 🔄 new three"
+                            },
+                            "unit": "count"
+                          }
+                        },
+                        "required": [
+                          "addTime",
+                          "undo",
+                          "wildToPile",
+                          "hammer",
+                          "shuffle"
+                        ]
+                      },
+                      "theme": {
+                        "default": "",
+                        "type": "string",
+                        "maxLength": 32,
+                        "pattern": "^([a-z][a-z0-9-]{1,31})?$",
+                        "title": "Free: theme (id, empty = none)",
+                        "label": {
+                          "bs": "Besplatno: tema (id, prazno = bez)",
+                          "en": "Free: theme (id, empty = none)"
+                        }
+                      }
+                    },
+                    "required": [
+                      "coins",
+                      "hints",
+                      "energy"
+                    ],
+                    "title": "Free",
+                    "label": {
+                      "bs": "Besplatno",
+                      "en": "Free"
+                    }
+                  },
+                  "premium": {
+                    "type": "object",
+                    "properties": {
+                      "coins": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100000,
+                        "title": "Premium: 🪙",
+                        "label": {
+                          "bs": "Plaćeno: 🪙",
+                          "en": "Premium: 🪙"
+                        },
+                        "unit": "count"
+                      },
+                      "hints": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 99,
+                        "title": "Premium: 💡",
+                        "label": {
+                          "bs": "Plaćeno: 💡",
+                          "en": "Premium: 💡"
+                        },
+                        "unit": "count"
+                      },
+                      "energy": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 500,
+                        "title": "Premium: ⚡",
+                        "label": {
+                          "bs": "Plaćeno: ⚡",
+                          "en": "Premium: ⚡"
+                        },
+                        "unit": "count"
+                      },
+                      "boosters": {
+                        "default": {
+                          "addTime": 0,
+                          "undo": 0,
+                          "wildToPile": 0,
+                          "hammer": 0,
+                          "shuffle": 0
+                        },
+                        "type": "object",
+                        "properties": {
+                          "addTime": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 99,
+                            "title": "Premium: ⏱ add time",
+                            "label": {
+                              "bs": "Plaćeno: ⏱ +vrijeme",
+                              "en": "Premium: ⏱ add time"
+                            },
+                            "unit": "count"
+                          },
+                          "undo": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 99,
+                            "title": "Premium: ↶ second chance",
+                            "label": {
+                              "bs": "Plaćeno: ↶ druga šansa",
+                              "en": "Premium: ↶ second chance"
+                            },
+                            "unit": "count"
+                          },
+                          "wildToPile": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 99,
+                            "title": "Premium: 🃏 joker",
+                            "label": {
+                              "bs": "Plaćeno: 🃏 džoker",
+                              "en": "Premium: 🃏 joker"
+                            },
+                            "unit": "count"
+                          },
+                          "hammer": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 99,
+                            "title": "Premium: 🔨 hammer",
+                            "label": {
+                              "bs": "Plaćeno: 🔨 čekić",
+                              "en": "Premium: 🔨 hammer"
+                            },
+                            "unit": "count"
+                          },
+                          "shuffle": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 99,
+                            "title": "Premium: 🔄 new three",
+                            "label": {
+                              "bs": "Plaćeno: 🔄 nova tri",
+                              "en": "Premium: 🔄 new three"
+                            },
+                            "unit": "count"
+                          }
+                        },
+                        "required": [
+                          "addTime",
+                          "undo",
+                          "wildToPile",
+                          "hammer",
+                          "shuffle"
+                        ]
+                      },
+                      "theme": {
+                        "default": "",
+                        "type": "string",
+                        "maxLength": 32,
+                        "pattern": "^([a-z][a-z0-9-]{1,31})?$",
+                        "title": "Premium: theme (id, empty = none)",
+                        "label": {
+                          "bs": "Plaćeno: tema (id, prazno = bez)",
+                          "en": "Premium: theme (id, empty = none)"
+                        }
+                      }
+                    },
+                    "required": [
+                      "coins",
+                      "hints",
+                      "energy"
+                    ],
+                    "title": "Premium",
+                    "label": {
+                      "bs": "Plaćeno",
+                      "en": "Premium"
+                    }
+                  }
+                },
+                "required": [
+                  "free",
+                  "premium"
+                ],
+                "title": "Tier",
+                "label": {
+                  "bs": "Stepenica",
+                  "en": "Tier"
+                }
+              },
+              "title": "Tiers",
+              "label": {
+                "bs": "Stepenice",
+                "en": "Tiers"
+              }
+            }
+          },
+          "required": [
+            "enabled",
+            "xpPerTier",
+            "coins",
+            "tiers"
+          ],
+          "title": "Season pass",
+          "label": {
+            "bs": "Sezonska propusnica",
+            "en": "Season pass"
+          }
         }
       },
       "required": [

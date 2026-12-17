@@ -116,12 +116,48 @@ export class EnergyService {
    * Početak nivoa kampanje: skine `campaignCost` i vrati kartu. Pređen nivo sa tom kartom vrati energiju (`refundCampaign`).
    * Bez dovoljno energije: NO_ENERGY.
    */
-  async spendCampaign(playerId: string, game: string, levelId: string): Promise<{ ticket: string | null; wallet: Wallet }> {
+  async spendCampaign(playerId: string, game: string, levelId: string): Promise<{ ticket: string | null; wallet: Wallet; free?: boolean }> {
     const cost = econ().campaignCost;
     if (cost <= 0 || (await this.unlimited(playerId))) return { ticket: null, wallet: await this.wallet(playerId) };
     const ticket = randomUUID();
-    await this.run((tx) => this.change(tx, playerId, 'energy-spend', ticket, -cost, `campaign:${game}:${levelId}`, cost));
+    const reason = `campaign:${game}:${levelId}`;
+    // PLAN A19.1: poslije n neuspjeha zaredom na istom nivou pokušaj je besplatan (zapis bez ⚡, karta se ne vraća)
+    const n = econ().freeRetryAfterFails;
+    if (n > 0 && (await this.failsInRow(playerId, reason, n)) >= n) {
+      const r = await this.run((tx) => tx.rewardLedger.create({ data: { playerId, source: 'energy-free', sourceId: ticket, coins: 0, xp: 0, hints: 0, energy: 0, reason } }));
+      if (r) return { ticket: null, wallet: await this.wallet(playerId), free: true };
+    }
+    await this.run((tx) => this.change(tx, playerId, 'energy-spend', ticket, -cost, reason, cost));
     return { ticket, wallet: await this.wallet(playerId) };
+  }
+
+  /**
+   * Neuspjesi zaredom na nivou (PLAN A19.1): plaćeni pokušaji (`energy-spend` bez povrata, `energy-offline`) od zadnjeg
+   * prelaska (karta vraćena) ili besplatnog pokušaja. Broji najviše do `limit`.
+   */
+  async failsInRow(playerId: string, reason: string, limit: number): Promise<number> {
+    const rows = await this.db.rewardLedger.findMany({
+      where: { playerId, reason, source: { in: ['energy-spend', 'energy-offline', 'energy-free'] } },
+      orderBy: { createdAt: 'desc' },
+      take: limit + 1,
+      select: { source: true, sourceId: true },
+    });
+    const tickets = rows.filter((r) => r.source === 'energy-spend').map((r) => `campaign:${r.sourceId}`);
+    const refunded = new Set(
+      tickets.length ? (await this.db.rewardLedger.findMany({ where: { playerId, source: 'energy-refund', sourceId: { in: tickets } }, select: { sourceId: true } })).map((r) => r.sourceId) : [],
+    );
+    let fails = 0;
+    for (const r of rows) {
+      if (r.source === 'energy-free' || (r.source === 'energy-spend' && refunded.has(`campaign:${r.sourceId}`))) break;
+      fails += 1;
+    }
+    return fails;
+  }
+
+  /** Sljedeći pokušaj nivoa je besplatan (PLAN A19.1; aplikacija to pokaže prije početka). */
+  async nextFree(playerId: string, game: string, levelId: string): Promise<boolean> {
+    const n = econ().freeRetryAfterFails;
+    return n > 0 && econ().campaignCost > 0 && (await this.failsInRow(playerId, `campaign:${game}:${levelId}`, n)) >= n;
   }
 
   /**
@@ -201,6 +237,14 @@ export async function energyRoutes(app: FastifyInstance, energy: EnergyService, 
     /** pokušaj odigran bez interneta (nije pređen); id pokušaja sa telefona */
     z.object({ kind: z.literal('offline'), game: z.string().min(1).max(20), levelId: z.string().min(1).max(80), attemptId: z.string().min(8).max(64) }),
   ]);
+  /** PLAN A19.1: je li sljedeći pokušaj nivoa besplatan (poslije neuspjeha zaredom) */
+  app.get('/energy/free', async (req, reply) => {
+    const id = await playerOf(req.headers.authorization);
+    if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    const q = z.object({ game: z.string().min(1).max(20), levelId: z.string().min(1).max(80) }).safeParse(req.query);
+    if (!q.success) return reply.code(400).send({ error: 'BAD_REQUEST' });
+    return { free: await energy.nextFree(id, q.data.game, q.data.levelId) };
+  });
   app.post('/energy/spend', async (req, reply) => {
     const id = await playerOf(req.headers.authorization);
     if (!id) return reply.code(401).send({ error: 'UNAUTHORIZED' });

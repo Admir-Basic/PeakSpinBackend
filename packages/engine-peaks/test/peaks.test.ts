@@ -69,11 +69,15 @@ test('slobodne pločice i legalni potezi na početku', () => {
   for (const a of legal) if (a.type === 'playTile') assert.ok(matchingPile(playing, s.tiles[a.tileId]!.card!));
 });
 
-test('drugo odlagalište: otvara se na streaku 5 ako je zatvoreno', () => {
+test('drugo odlagalište: otvara se na streaku 3 (zadano od 2026-12-17) ako je zatvoreno', () => {
   const s = PeaksEngine.createGame({ rules: PEAKS_DEFAULT_RULES, seed: 's', setup: { layout: layout(1) } });
-  assert.equal(shouldOpenSecondPile({ ...s, streak: 5 }), true);
-  assert.equal(shouldOpenSecondPile({ ...s, streak: 4 }), false);
-  assert.equal(shouldOpenSecondPile({ ...s, streak: 5, piles: { main: s.piles.main, second: [1] } }), false);
+  assert.equal(PEAKS_DEFAULT_RULES.secondPile.streakTrigger, 3);
+  assert.equal(shouldOpenSecondPile({ ...s, streak: 3 }), true);
+  assert.equal(shouldOpenSecondPile({ ...s, streak: 2 }), false);
+  assert.equal(shouldOpenSecondPile({ ...s, streak: 3, piles: { main: s.piles.main, second: [1] } }), false);
   const once = { ...PEAKS_DEFAULT_RULES, secondPile: { ...PEAKS_DEFAULT_RULES.secondPile, repeat: false } };
-  assert.equal(shouldOpenSecondPile({ ...s, rules: once, streak: 5, secondPileOpenings: 1 }), false);
+  assert.equal(shouldOpenSecondPile({ ...s, rules: once, streak: 3, secondPileOpenings: 1 }), false);
+  const five = { ...PEAKS_DEFAULT_RULES, secondPile: { ...PEAKS_DEFAULT_RULES.secondPile, streakTrigger: 5 } };
+  assert.equal(shouldOpenSecondPile({ ...s, rules: five, streak: 3 }), false);
+  assert.equal(shouldOpenSecondPile({ ...s, rules: five, streak: 5 }), true);
 });

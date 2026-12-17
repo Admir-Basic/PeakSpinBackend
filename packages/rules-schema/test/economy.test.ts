@@ -16,7 +16,7 @@ const O = { ...E, energyMax: 5, energyRegenMinutes: 30, energyHardCap: 99 };
 test('energija ×5: 25 max, +1 na 5 min, 5 po pokušaju (pokušaj za 25 min); paketi i reklama ×5', () => {
   assert.deepEqual([E.energyMax, E.energyRegenMinutes, E.campaignCost, E.onlineCost, E.energyHardCap], [25, 5, 5, 5, 495]);
   assert.equal(E.campaignCost * E.energyRegenMinutes, 25, 'pokušaj se vrati za 25 min');
-  assert.deepEqual([E.shop.energy1.energy, E.store.energy10.energy, E.store.energy30.energy, E.store.starter.energy, E.ads.energyAmount], [5, 50, 150, 100, 5]);
+  assert.deepEqual([E.shop.energy1.energy, E.store.energy10.energy, E.store.energy30.energy, E.store.starter.energy, E.ads.energyAmount], [5, 50, 150, 150, 5]);
   assert.equal(energyNow(0, 0, 25 * MIN, E).energy, 5);
   assert.equal(energyNow(0, 0, 999 * MIN, E).energy, 25);
 });

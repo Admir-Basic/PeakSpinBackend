@@ -1,4 +1,4 @@
-import { STORE_PRODUCT_KEYS, UNLIMITED_FOREVER_UNTIL, energyChange, storeProductById, type StoreProductKey } from '@peakspin/rules-schema';
+import { STORE_PRODUCT_KEYS, UNLIMITED_FOREVER_UNTIL, energyChange, passMonth, storeProductById, type StoreProductKey } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -60,6 +60,8 @@ export class IapService {
         // teme (PLAN A12): dodaj nove; paket jedne nove teme je odmah i izabrana (kao kupovina za coinse)
         const newThemes = product.themes.filter((t) => !p.themes.includes(t));
         await tx.rewardLedger.create({ data: { playerId, source: 'iap', sourceId: transactionId, coins: product.coins, xp: 0, hints: product.hints, energy: c.applied, reason: `iap:${key}` } });
+        // PLAN A19.6: sezonska propusnica za tekući mjesec (druga kupovina istog mjeseca ne ruši upis kupovine)
+        if (product.seasonPass) await tx.rewardLedger.createMany({ data: [{ playerId, source: 'season-pass', sourceId: passMonth(now).month, coins: 0, xp: 0, hints: 0, energy: 0, reason: `iap:${transactionId}` }], skipDuplicates: true });
         await tx.player.update({
           where: { id: playerId },
           data: {

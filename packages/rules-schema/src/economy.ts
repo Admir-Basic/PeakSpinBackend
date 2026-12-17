@@ -73,14 +73,16 @@ const storeProduct = (bs: string, en: string) =>
         .max(20)
         .meta(m(`${bs}: daje teme`, `${en}: gives themes`))
         .default([]),
+      /** sezonska propusnica (PLAN A19.6): otključa plaćeni red nagrada za tekući mjesec; dodano poslije: default false */
+      seasonPass: z.boolean().meta(m(`${bs}: sezonska propusnica (tekući mjesec)`, `${en}: season pass (current month)`)).default(false),
     })
     .meta(m(bs, en));
 export const StoreProductSchema = storeProduct('Proizvod', 'Product');
 export type StoreProduct = z.infer<typeof StoreProductSchema>;
-export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h', 'unlimited1d', 'unlimited30d', 'unlimitedForever', 'coinsSmall', 'coinsMedium', 'coinsLarge', 'themePicture', 'themeIce', 'themeForge', 'themeSpring', 'themeSailor', 'themeForest', 'themeGold', 'themeClock', 'themeStorm', 'themeDesert', 'themeFire', 'themeFestival', 'themeRoyal', 'themeAutumn', 'themeNight', 'themeNeon', 'themePackSeasons', 'themePackJourney', 'themePackSplendor', 'themePackAll'] as const;
+export const STORE_PRODUCT_KEYS = ['energy10', 'energy30', 'hints5', 'hints15', 'hints40', 'noAds', 'starter', 'unlimited1h', 'unlimited1d', 'unlimited30d', 'unlimitedForever', 'coinsSmall', 'coinsMedium', 'coinsLarge', 'themePicture', 'themeIce', 'themeForge', 'themeSpring', 'themeSailor', 'themeForest', 'themeGold', 'themeClock', 'themeStorm', 'themeDesert', 'themeFire', 'themeFestival', 'themeRoyal', 'themeAutumn', 'themeNight', 'themeNeon', 'themePackSeasons', 'themePackJourney', 'themePackSplendor', 'themePackAll', 'seasonPass'] as const;
 export type StoreProductKey = (typeof STORE_PRODUCT_KEYS)[number];
 
-const product = (productId: string, p: Partial<StoreProduct>): StoreProduct => ({ productId, coins: 0, energy: 0, hints: 0, noAds: false, unlimitedMinutes: 0, unlimitedForever: false, oncePerAccount: false, themes: [], ...p });
+const product = (productId: string, p: Partial<StoreProduct>): StoreProduct => ({ productId, coins: 0, energy: 0, hints: 0, noAds: false, unlimitedMinutes: 0, unlimitedForever: false, oncePerAccount: false, themes: [], seasonPass: false, ...p });
 /** id-jevi proizvoda moraju biti isti u Play Console / App Store Connect i RevenueCatu */
 export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   // energija je ×5 (2026-11-28): manji paket 50 ⚡, veći 150 ⚡ (ključevi energy10 / energy30 ostaju)
@@ -90,7 +92,8 @@ export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   hints15: product('peakspin_hints_15', { hints: 15 }),
   hints40: product('peakspin_hints_40', { hints: 40 }),
   noAds: product('peakspin_no_ads', { noAds: true, oncePerAccount: true }),
-  starter: product('peakspin_starter', { noAds: true, hints: 20, energy: 100, oncePerAccount: true }),
+  // PLAN A19.5 (2026-12-17): početni paket je veći (vrijednost ~11 € za 4,99 €), ali samo prvih `starterHours` sati naloga
+  starter: product('peakspin_starter', { noAds: true, hints: 25, energy: 150, coins: 3000, oncePerAccount: true }),
   // neograničena energija: 1 sat, 1 dan, 30 dana, zauvijek (jednom po nalogu)
   unlimited1h: product('peakspin_unlimited_1h', { unlimitedMinutes: 60 }),
   unlimited1d: product('peakspin_unlimited_1d', { unlimitedMinutes: 24 * 60 }),
@@ -124,6 +127,8 @@ export const DEFAULT_STORE_PRODUCTS: Record<StoreProductKey, StoreProduct> = {
   themePackSeasons: product('peakspin_theme_pack_seasons', { themes: ['spring', 'autumn', 'ice', 'storm'], oncePerAccount: true }),
   themePackJourney: product('peakspin_theme_pack_journey', { themes: ['sailor', 'forest', 'desert', 'clock'], oncePerAccount: true }),
   themePackSplendor: product('peakspin_theme_pack_splendor', { themes: ['gold', 'royal', 'festival', 'fire'], oncePerAccount: true }),
+  // PLAN A19.6: sezonska propusnica (plaćeni red nagrada za tekući mjesec; kupuje se svaki mjesec iznova)
+  seasonPass: product('peakspin_season_pass', { seasonPass: true }),
   themePackAll: product('peakspin_theme_pack_all', { themes: ['picture', 'ice', 'forge', 'spring', 'sailor', 'forest', 'gold', 'clock', 'storm', 'desert', 'fire', 'festival', 'royal', 'autumn', 'night', 'neon'], oncePerAccount: true }),
 };
 
@@ -167,6 +172,7 @@ export const PLANNED_STORE_PRICES_EUR: Record<StoreProductKey, number> = {
   themePackJourney: 4.99,
   themePackSplendor: 4.99,
   themePackAll: 12.99,
+  seasonPass: 4.99,
 };
 
 /** "Zauvijek" se upiše kao datum daleko u budućnosti; sve preko 10 godina telefon prikazuje kao zauvijek. */
@@ -179,6 +185,116 @@ export const DEFAULT_THEME_PRICES = { picture: 3000, ice: 4000, forge: 3500, spr
 export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, boostersPerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
 
 /** Stavke prodavnice za coinse (id je stabilan: aplikacija i server ga koriste). */
+/**
+ * Poklon (dnevni poklon i sezonska propusnica, PLAN A19): coinsi, 💡, ⚡, boosteri i (samo propusnica) tema.
+ * ⚡ iz poklona smije preći maksimum do `energyHardCap` (kao kupljena).
+ */
+const giftSchema = (bs: string, en: string) =>
+  z
+    .object({
+      coins: count(0, 100_000, `${bs}: 🪙`, `${en}: 🪙`),
+      hints: count(0, 99, `${bs}: 💡`, `${en}: 💡`),
+      energy: count(0, 500, `${bs}: ⚡`, `${en}: ⚡`),
+      boosters: z
+        .object({
+          addTime: count(0, 99, `${bs}: ⏱ +vrijeme`, `${en}: ⏱ add time`),
+          undo: count(0, 99, `${bs}: ↶ druga šansa`, `${en}: ↶ second chance`),
+          wildToPile: count(0, 99, `${bs}: 🃏 džoker`, `${en}: 🃏 joker`),
+          hammer: count(0, 99, `${bs}: 🔨 čekić`, `${en}: 🔨 hammer`),
+          shuffle: count(0, 99, `${bs}: 🔄 nova tri`, `${en}: 🔄 new three`),
+        })
+        .default(NO_BOOSTERS),
+      /** id teme ('' = bez); tema koju igrač već ima se preskače */
+      theme: z
+        .string()
+        .max(32)
+        .regex(/^([a-z][a-z0-9-]{1,31})?$/)
+        .meta(m(`${bs}: tema (id, prazno = bez)`, `${en}: theme (id, empty = none)`))
+        .default(''),
+    })
+    .meta(m(bs, en));
+export const GiftSchema = giftSchema('Poklon', 'Gift');
+export type Gift = z.infer<typeof GiftSchema>;
+export const gift = (g: Partial<Omit<Gift, 'boosters'>> & { boosters?: Partial<Gift['boosters']> } = {}): Gift => ({ coins: 0, hints: 0, energy: 0, theme: '', ...g, boosters: { ...NO_BOOSTERS, ...g.boosters } });
+export const giftEmpty = (g: Gift) => !g.coins && !g.hints && !g.energy && !g.theme && !Object.values(g.boosters).some((n) => n > 0);
+
+/** PLAN A19.4: sedam dana; sedmi je najveći, pa krug kreće ispočetka */
+export const DEFAULT_DAILY_GIFT = {
+  enabled: true,
+  days: [
+    gift({ coins: 100 }),
+    gift({ energy: 10 }),
+    gift({ hints: 1, coins: 100 }),
+    gift({ boosters: { undo: 1, addTime: 1 } }),
+    gift({ coins: 200, energy: 10 }),
+    gift({ hints: 2 }),
+    gift({ coins: 500, energy: 25, hints: 2, boosters: { undo: 1, wildToPile: 1, hammer: 1 } }),
+  ],
+};
+
+/**
+ * PLAN A19.6: sezonska propusnica = kalendarski mjesec (UTC, kao sezona). Napredak je XP zarađen u tom mjesecu,
+ * svaka stepenica traži `xpPerTier`. Besplatan red ima svako, plaćeni red se otključa kupovinom (coinsi ili store).
+ * Samo coinsi, 💡, ⚡, boosteri i teme: u rangiranim modovima ništa od toga ne daje prednost.
+ */
+export const PassRulesSchema = z
+  .object({
+    enabled: z.boolean().meta(m('Propusnica uključena', 'Pass enabled')),
+    xpPerTier: count(10, 10_000, 'XP po stepenici', 'XP per tier'),
+    coins: count(0, 1_000_000, 'Plaćeni red za coinse (0 = samo store)', 'Premium track for coins (0 = store only)'),
+    tiers: z
+      .array(z.object({ free: giftSchema('Besplatno', 'Free'), premium: giftSchema('Plaćeno', 'Premium') }).meta(m('Stepenica', 'Tier')))
+      .min(1)
+      .max(60)
+      .meta(m('Stepenice', 'Tiers')),
+  })
+  .meta(m('Sezonska propusnica', 'Season pass'));
+export type PassRules = z.infer<typeof PassRulesSchema>;
+
+/** 30 stepenica: besplatno malo svaki put, plaćeno više; peta stepenica je veća, zadnja plaćena daje temu */
+function defaultPassTiers(): PassRules['tiers'] {
+  const out: PassRules['tiers'] = [];
+  for (let i = 1; i <= 30; i++) {
+    const big = i % 5 === 0;
+    const k = i % 4;
+    const free = big ? gift({ coins: 150, hints: 1 }) : k === 1 ? gift({ coins: 50 }) : k === 2 ? gift({ energy: 5 }) : k === 3 ? gift({ coins: 50 }) : gift({ boosters: { undo: 1 } });
+    const premium =
+      i === 30
+        ? gift({ coins: 1000, theme: 'neon' })
+        : big
+          ? gift({ coins: 400, hints: 2, boosters: { addTime: 1, undo: 1, wildToPile: 1 } })
+          : k === 1
+            ? gift({ coins: 150 })
+            : k === 2
+              ? gift({ energy: 15, hints: 1 })
+              : k === 3
+                ? gift({ boosters: { hammer: 1, shuffle: 1 } })
+                : gift({ coins: 100, boosters: { undo: 1, addTime: 1 } });
+    out.push({ free, premium });
+  }
+  return out;
+}
+export const DEFAULT_PASS: PassRules = { enabled: true, xpPerTier: 100, coins: 5000, tiers: defaultPassTiers() };
+
+/** Mjesec propusnice (UTC) kao "2026-12" i ms do njegovog kraja. */
+export function passMonth(now: number): { month: string; endsInMs: number } {
+  const d = new Date(now);
+  const end = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1);
+  return { month: `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`, endsInMs: end - now };
+}
+/** Stepenice dostignute sa ovoliko XP-a u mjesecu. */
+export const passTiersReached = (xp: number, rules: Pick<PassRules, 'xpPerTier' | 'tiers'>) => Math.min(rules.tiers.length, Math.floor(Math.max(0, xp) / rules.xpPerTier));
+
+/**
+ * Procjena vrijednosti store proizvoda u eurima iz planiranih cijena (PLAN A19.5: oznaka "−n %" na početnom paketu).
+ * Uzima cijenu po jedinici iz većih paketa (najpovoljnije), pa popust nije napuhan.
+ */
+export function storeValueEur(p: Pick<StoreProduct, 'coins' | 'energy' | 'hints' | 'noAds'>, store: Pick<EconomyRules['store'], 'coinsLarge' | 'energy30' | 'hints40'> = DEFAULT_STORE_PRODUCTS): number {
+  const P = PLANNED_STORE_PRICES_EUR;
+  const v = (p.noAds ? P.noAds : 0) + (p.coins * P.coinsLarge) / Math.max(1, store.coinsLarge.coins) + (p.energy * P.energy30) / Math.max(1, store.energy30.energy) + (p.hints * P.hints40) / Math.max(1, store.hints40.hints);
+  return Math.round(v * 100) / 100;
+}
+
 export const SHOP_COIN_ITEM_IDS = ['energy1', 'energyRefill', 'hints3', 'unlimited1h', 'nameChange', 'boostTime', 'boostUndo', 'boostWild', 'boostHammer', 'boostShuffle'] as const;
 export type ShopCoinItemId = (typeof SHOP_COIN_ITEM_IDS)[number];
 
@@ -273,6 +389,7 @@ export const EconomyRulesSchema = z
         themePackJourney: storeProduct('Store paket tema Putovanje', 'Store theme pack Journey').default(DEFAULT_STORE_PRODUCTS.themePackJourney),
         themePackSplendor: storeProduct('Store paket tema Sjaj', 'Store theme pack Splendor').default(DEFAULT_STORE_PRODUCTS.themePackSplendor),
         themePackAll: storeProduct('Store paket Sve teme', 'Store pack All themes').default(DEFAULT_STORE_PRODUCTS.themePackAll),
+        seasonPass: storeProduct('Store sezonska propusnica', 'Store season pass').default(DEFAULT_STORE_PRODUCTS.seasonPass),
       })
       .meta(m('Proizvodi u storu', 'Store products'))
       .default(DEFAULT_STORE_PRODUCTS),
@@ -319,6 +436,28 @@ export const EconomyRulesSchema = z
       'Igrač koji završi poglavlje dobije temu tog poglavlja na probu (svaku temu jednom).',
       'A player who finishes a chapter gets that chapter theme on trial (each theme once).',
     ]).default(24),
+    /** PLAN A19.3: tema poglavlja postaje trajno igračeva kad skupi sve ★ tog poglavlja; dodano poslije, pa default */
+    themeStarsUnlock: z.boolean().meta(m('Tema poglavlja za sve ★ poglavlja', 'Chapter theme for all ★ of the chapter', { helpBs: 'Igrač koji skupi sve zvjezdice poglavlja dobije temu tog poglavlja zauvijek.', helpEn: 'A player who collects every star of a chapter keeps that chapter theme forever.' })).default(true),
+    /** PLAN A19.1: zaštita od frustracije; dodano poslije, pa default */
+    freeRetryAfterFails: count(0, 20, 'Kampanja: besplatan pokušaj poslije ovoliko neuspjeha zaredom (0 = bez)', 'Campaign: free attempt after this many failures in a row (0 = off)', [
+      'Neuspjesi na istom nivou se broje od zadnjeg prelaska ili besplatnog pokušaja.',
+      'Failures on the same level are counted since the last pass or free attempt.',
+    ]).default(3),
+    /** PLAN A19.2: novi nivo igrača i završeno poglavlje napune energiju do maksimuma; dodano poslije, pa default */
+    refillOnLevelUp: z.boolean().meta(m('Novi nivo igrača puni ⚡ do maksimuma', 'Player level up refills ⚡ to max')).default(true),
+    refillOnChapter: z.boolean().meta(m('Završeno poglavlje puni ⚡ do maksimuma', 'Finished chapter refills ⚡ to max')).default(true),
+    /** PLAN A19.4: dnevni poklon (kalendar od 7 dana; preskočen dan ne briše niz); dodano poslije, pa default */
+    dailyGift: z
+      .object({
+        enabled: z.boolean().meta(m('Dnevni poklon uključen', 'Daily gift enabled')),
+        days: z.array(giftSchema('Dan', 'Day')).length(7).meta(m('Pokloni po danima (1–7)', 'Gifts by day (1–7)')),
+      })
+      .meta(m('Dnevni poklon', 'Daily gift'))
+      .default(DEFAULT_DAILY_GIFT),
+    /** PLAN A19.5: početni paket se nudi samo toliko sati od otvaranja naloga (0 = uvijek); dodano poslije, pa default */
+    starterHours: count(0, 24 * 30, 'Početni paket: sati od otvaranja naloga (0 = uvijek)', 'Starter pack: hours after account creation (0 = always)').default(48),
+    /** PLAN A19.6: sezonska propusnica; dodano poslije, pa default */
+    pass: PassRulesSchema.default(DEFAULT_PASS),
   })
   .meta(m('Energija i prodavnica', 'Energy and shop'));
 export type EconomyRules = z.infer<typeof EconomyRulesSchema>;
@@ -348,6 +487,13 @@ export const DEFAULT_ECONOMY_RULES: EconomyRules = {
   themes: DEFAULT_THEME_PRICES,
   catalogThemes: [],
   themeTrialHours: 24,
+  themeStarsUnlock: true,
+  freeRetryAfterFails: 3,
+  refillOnLevelUp: true,
+  refillOnChapter: true,
+  dailyGift: DEFAULT_DAILY_GIFT,
+  starterHours: 48,
+  pass: DEFAULT_PASS,
 };
 
 export interface EnergyState {

@@ -270,7 +270,8 @@
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
         "oncePerAccount": false,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "energy30": {
         "productId": "peakspin_energy_150",
@@ -281,7 +282,8 @@
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
         "oncePerAccount": false,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "hints5": {
         "productId": "peakspin_hints_5",
@@ -292,7 +294,8 @@
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
         "oncePerAccount": false,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "hints15": {
         "productId": "peakspin_hints_15",
@@ -303,7 +306,8 @@
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
         "oncePerAccount": false,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "hints40": {
         "productId": "peakspin_hints_40",
@@ -314,7 +318,8 @@
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
         "oncePerAccount": false,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "noAds": {
         "productId": "peakspin_no_ads",
@@ -325,18 +330,20 @@
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
         "oncePerAccount": true,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "starter": {
         "productId": "peakspin_starter",
-        "coins": 0,
-        "energy": 100,
-        "hints": 20,
+        "coins": 3000,
+        "energy": 150,
+        "hints": 25,
         "noAds": true,
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
         "oncePerAccount": true,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "unlimited1h": {
         "productId": "peakspin_unlimited_1h",
@@ -347,7 +354,8 @@
         "unlimitedMinutes": 60,
         "unlimitedForever": false,
         "oncePerAccount": false,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "unlimited1d": {
         "productId": "peakspin_unlimited_1d",
@@ -358,7 +366,8 @@
         "unlimitedMinutes": 1440,
         "unlimitedForever": false,
         "oncePerAccount": false,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "unlimited30d": {
         "productId": "peakspin_unlimited_30d",
@@ -369,7 +378,8 @@
         "unlimitedMinutes": 43200,
         "unlimitedForever": false,
         "oncePerAccount": false,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "unlimitedForever": {
         "productId": "peakspin_unlimited_forever",
@@ -380,7 +390,8 @@
         "unlimitedMinutes": 0,
         "unlimitedForever": true,
         "oncePerAccount": true,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "coinsSmall": {
         "productId": "peakspin_coins_1000",
@@ -391,7 +402,8 @@
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
         "oncePerAccount": false,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "coinsMedium": {
         "productId": "peakspin_coins_3000",
@@ -402,7 +414,8 @@
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
         "oncePerAccount": false,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "coinsLarge": {
         "productId": "peakspin_coins_10000",
@@ -413,7 +426,8 @@
         "unlimitedMinutes": 0,
         "unlimitedForever": false,
         "oncePerAccount": false,
-        "themes": []
+        "themes": [],
+        "seasonPass": false
       },
       "themePicture": {
         "productId": "peakspin_theme_picture",
@@ -426,7 +440,8 @@
         "oncePerAccount": true,
         "themes": [
           "picture"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeIce": {
         "productId": "peakspin_theme_ice",
@@ -439,7 +454,8 @@
         "oncePerAccount": true,
         "themes": [
           "ice"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeForge": {
         "productId": "peakspin_theme_forge",
@@ -452,7 +468,8 @@
         "oncePerAccount": true,
         "themes": [
           "forge"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeSpring": {
         "productId": "peakspin_theme_spring",
@@ -465,7 +482,8 @@
         "oncePerAccount": true,
         "themes": [
           "spring"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeSailor": {
         "productId": "peakspin_theme_sailor",
@@ -478,7 +496,8 @@
         "oncePerAccount": true,
         "themes": [
           "sailor"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeForest": {
         "productId": "peakspin_theme_forest",
@@ -491,7 +510,8 @@
         "oncePerAccount": true,
         "themes": [
           "forest"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeGold": {
         "productId": "peakspin_theme_gold",
@@ -504,7 +524,8 @@
         "oncePerAccount": true,
         "themes": [
           "gold"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeClock": {
         "productId": "peakspin_theme_clock",
@@ -517,7 +538,8 @@
         "oncePerAccount": true,
         "themes": [
           "clock"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeStorm": {
         "productId": "peakspin_theme_storm",
@@ -530,7 +552,8 @@
         "oncePerAccount": true,
         "themes": [
           "storm"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeDesert": {
         "productId": "peakspin_theme_desert",
@@ -543,7 +566,8 @@
         "oncePerAccount": true,
         "themes": [
           "desert"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeFire": {
         "productId": "peakspin_theme_fire",
@@ -556,7 +580,8 @@
         "oncePerAccount": true,
         "themes": [
           "fire"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeFestival": {
         "productId": "peakspin_theme_festival",
@@ -569,7 +594,8 @@
         "oncePerAccount": true,
         "themes": [
           "festival"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeRoyal": {
         "productId": "peakspin_theme_royal",
@@ -582,7 +608,8 @@
         "oncePerAccount": true,
         "themes": [
           "royal"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeAutumn": {
         "productId": "peakspin_theme_autumn",
@@ -595,7 +622,8 @@
         "oncePerAccount": true,
         "themes": [
           "autumn"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeNight": {
         "productId": "peakspin_theme_night",
@@ -608,7 +636,8 @@
         "oncePerAccount": true,
         "themes": [
           "night"
-        ]
+        ],
+        "seasonPass": false
       },
       "themeNeon": {
         "productId": "peakspin_theme_neon",
@@ -621,7 +650,8 @@
         "oncePerAccount": true,
         "themes": [
           "neon"
-        ]
+        ],
+        "seasonPass": false
       },
       "themePackSeasons": {
         "productId": "peakspin_theme_pack_seasons",
@@ -637,7 +667,8 @@
           "autumn",
           "ice",
           "storm"
-        ]
+        ],
+        "seasonPass": false
       },
       "themePackJourney": {
         "productId": "peakspin_theme_pack_journey",
@@ -653,7 +684,8 @@
           "forest",
           "desert",
           "clock"
-        ]
+        ],
+        "seasonPass": false
       },
       "themePackSplendor": {
         "productId": "peakspin_theme_pack_splendor",
@@ -669,7 +701,8 @@
           "royal",
           "festival",
           "fire"
-        ]
+        ],
+        "seasonPass": false
       },
       "themePackAll": {
         "productId": "peakspin_theme_pack_all",
@@ -697,7 +730,20 @@
           "autumn",
           "night",
           "neon"
-        ]
+        ],
+        "seasonPass": false
+      },
+      "seasonPass": {
+        "productId": "peakspin_season_pass",
+        "coins": 0,
+        "energy": 0,
+        "hints": 0,
+        "noAds": false,
+        "unlimitedMinutes": 0,
+        "unlimitedForever": false,
+        "oncePerAccount": false,
+        "themes": [],
+        "seasonPass": true
       }
     },
     "themes": {
@@ -719,6 +765,954 @@
       "neon": 4500
     },
     "catalogThemes": [],
-    "themeTrialHours": 24
+    "themeTrialHours": 24,
+    "themeStarsUnlock": true,
+    "freeRetryAfterFails": 3,
+    "refillOnLevelUp": true,
+    "refillOnChapter": true,
+    "dailyGift": {
+      "enabled": true,
+      "days": [
+        {
+          "coins": 100,
+          "hints": 0,
+          "energy": 0,
+          "boosters": {
+            "addTime": 0,
+            "undo": 0,
+            "wildToPile": 0,
+            "hammer": 0,
+            "shuffle": 0
+          },
+          "theme": ""
+        },
+        {
+          "coins": 0,
+          "hints": 0,
+          "energy": 10,
+          "boosters": {
+            "addTime": 0,
+            "undo": 0,
+            "wildToPile": 0,
+            "hammer": 0,
+            "shuffle": 0
+          },
+          "theme": ""
+        },
+        {
+          "coins": 100,
+          "hints": 1,
+          "energy": 0,
+          "boosters": {
+            "addTime": 0,
+            "undo": 0,
+            "wildToPile": 0,
+            "hammer": 0,
+            "shuffle": 0
+          },
+          "theme": ""
+        },
+        {
+          "coins": 0,
+          "hints": 0,
+          "energy": 0,
+          "boosters": {
+            "addTime": 1,
+            "undo": 1,
+            "wildToPile": 0,
+            "hammer": 0,
+            "shuffle": 0
+          },
+          "theme": ""
+        },
+        {
+          "coins": 200,
+          "hints": 0,
+          "energy": 10,
+          "boosters": {
+            "addTime": 0,
+            "undo": 0,
+            "wildToPile": 0,
+            "hammer": 0,
+            "shuffle": 0
+          },
+          "theme": ""
+        },
+        {
+          "coins": 0,
+          "hints": 2,
+          "energy": 0,
+          "boosters": {
+            "addTime": 0,
+            "undo": 0,
+            "wildToPile": 0,
+            "hammer": 0,
+            "shuffle": 0
+          },
+          "theme": ""
+        },
+        {
+          "coins": 500,
+          "hints": 2,
+          "energy": 25,
+          "boosters": {
+            "addTime": 0,
+            "undo": 1,
+            "wildToPile": 1,
+            "hammer": 1,
+            "shuffle": 0
+          },
+          "theme": ""
+        }
+      ]
+    },
+    "starterHours": 48,
+    "pass": {
+      "enabled": true,
+      "xpPerTier": 100,
+      "coins": 5000,
+      "tiers": [
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 150,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 5,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 1,
+            "energy": 15,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 1,
+              "shuffle": 1
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 100,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 1,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 150,
+            "hints": 1,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 400,
+            "hints": 2,
+            "energy": 0,
+            "boosters": {
+              "addTime": 1,
+              "undo": 1,
+              "wildToPile": 1,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 5,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 1,
+            "energy": 15,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 1,
+              "shuffle": 1
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 100,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 1,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 150,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 150,
+            "hints": 1,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 400,
+            "hints": 2,
+            "energy": 0,
+            "boosters": {
+              "addTime": 1,
+              "undo": 1,
+              "wildToPile": 1,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 1,
+              "shuffle": 1
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 100,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 1,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 150,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 5,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 1,
+            "energy": 15,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 150,
+            "hints": 1,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 400,
+            "hints": 2,
+            "energy": 0,
+            "boosters": {
+              "addTime": 1,
+              "undo": 1,
+              "wildToPile": 1,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 100,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 1,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 150,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 5,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 1,
+            "energy": 15,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 1,
+              "shuffle": 1
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 150,
+            "hints": 1,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 400,
+            "hints": 2,
+            "energy": 0,
+            "boosters": {
+              "addTime": 1,
+              "undo": 1,
+              "wildToPile": 1,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 150,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 5,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 1,
+            "energy": 15,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 1,
+              "shuffle": 1
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 100,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 1,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 150,
+            "hints": 1,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 400,
+            "hints": 2,
+            "energy": 0,
+            "boosters": {
+              "addTime": 1,
+              "undo": 1,
+              "wildToPile": 1,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 5,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 1,
+            "energy": 15,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 1,
+              "shuffle": 1
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 0,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 100,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 1,
+              "undo": 1,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 50,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 150,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          }
+        },
+        {
+          "free": {
+            "coins": 150,
+            "hints": 1,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": ""
+          },
+          "premium": {
+            "coins": 1000,
+            "hints": 0,
+            "energy": 0,
+            "boosters": {
+              "addTime": 0,
+              "undo": 0,
+              "wildToPile": 0,
+              "hammer": 0,
+              "shuffle": 0
+            },
+            "theme": "neon"
+          }
+        }
+      ]
+    }
   }
 }

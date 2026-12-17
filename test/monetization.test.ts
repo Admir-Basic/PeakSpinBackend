@@ -105,7 +105,7 @@ test('IAP: webhook upiše proizvod iz kataloga jednom; Bez reklama i povrat novc
   assert.equal((await hook('CANCELLATION', 'peakspin_hints_5', 'gp-1')).body.done, 'refunded');
   me = (await call('GET', '/me', undefined, g.token)).body;
   assert.equal(me.wallet.noAds, true);
-  assert.equal(me.wallet.hints, g.wallet.hints + 20);
+  assert.equal(me.wallet.hints, g.wallet.hints + E.store.starter.hints);
 });
 
 test('neograničena energija: kampanja i online ne troše dok traje', async () => {

@@ -22,7 +22,7 @@ export const DEFAULT_ROOM: RoomRules = {
 export const PEAKS_DEFAULT_RULES: PeaksRules = {
   deck: { deckCount: 1, aceWraps: true },
   play: { pilePriority: 1, wrongTapPenalty: 1000, wrongTapBreaksStreak: false, scoreFloor: 0 },
-  secondPile: { enabled: true, streakTrigger: 5, repeat: true },
+  secondPile: { enabled: true, streakTrigger: 3, repeat: true },
   scoring: {
     cardPoints: { A: 1100, '2': 200, '3': 300, '4': 400, '5': 500, '6': 600, '7': 700, '8': 800, '9': 900, '10': 1000, J: 1000, Q: 1000, K: 1400 },
     streakCapEnabled: true,

@@ -1,4 +1,4 @@
-import { BoardIdSchema, boardSums, DEFAULT_REWARD_RULES, RewardRulesSchema, boostersTotal, energyNow, isThemeKey, levelFromXp, setThemeCatalog, themeDef, type BoardId, type RewardRules, type WalletBooster } from '@peakspin/rules-schema';
+import { BoardIdSchema, boardSums, DEFAULT_REWARD_RULES, RewardRulesSchema, boostersTotal, energyChange, energyNow, isThemeKey, levelFromXp, setThemeCatalog, themeDef, type BoardId, type RewardRules, type WalletBooster } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { displayName, type TokenService } from './auth/tokens';
@@ -22,7 +22,10 @@ export type RewardSource =
   | 'tournament'
   | 'tournament-prize'
   | 'season-prize'
-  | 'daily';
+  | 'daily'
+  | 'daily-gift'
+  | 'pass'
+  | 'theme-stars';
 
 /** Šta je dodijeljeno (0 ako je već dodijeljeno). */
 export interface Granted {
@@ -47,6 +50,8 @@ export interface RewardItem {
   boosters?: Partial<Record<WalletBooster, number>>;
   /** teme (PLAN A12): nagrada poglavlja, mjesto u sezoni; u ledgeru kao `theme:<id>` u razlogu (povrat kupovine je ne skida) */
   themes?: string[];
+  /** energija (PLAN A19: dnevni poklon, propusnica); smije preći maksimum do `energyHardCap` */
+  energy?: number;
   reason: string;
 }
 
@@ -87,6 +92,8 @@ export interface Wallet {
   theme: string;
   /** proba teme (PLAN A12.3): ms do kraja po temi; 0 = proba je bila i istekla (svaka tema jednom) */
   themeTrialMs: Record<string, number>;
+  /** PLAN A19.5: ms do kraja ponude početnog paketa (0 = istekla); null = ponuda bez roka */
+  starterMs: number | null;
   level: number;
   xpIntoLevel: number;
   xpForNext: number;
@@ -114,7 +121,7 @@ export function hasTheme(p: { themes: string[]; themeTrials?: unknown }, theme: 
 }
 
 export const walletOf = (
-  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean; nameChanges?: number; boostAddTime?: number; boostUndo?: number; boostWild?: number; boostHammer?: number; boostShuffle?: number; themes?: string[]; theme?: string; themeTrials?: unknown },
+  p: { coins: number; xp: number; hints?: number; energy?: number; energyAt?: Date; energyUnlimitedUntil?: Date | null; noAds?: boolean; nameChanges?: number; boostAddTime?: number; boostUndo?: number; boostWild?: number; boostHammer?: number; boostShuffle?: number; themes?: string[]; theme?: string; themeTrials?: unknown; createdAt?: Date },
   rules: RewardRules = current,
 ): Wallet => {
   const now = Date.now();
@@ -136,6 +143,7 @@ export const walletOf = (
     // izabrana tema čija je proba istekla (a nije kupljena) crta se kao osnovna
     theme: p.theme && hasTheme({ themes: p.themes ?? [], themeTrials: p.themeTrials }, p.theme, now) ? p.theme : 'classic',
     themeTrialMs: Object.fromEntries(Object.entries(themeTrialsOf(p.themeTrials)).map(([t, until]) => [t, Math.max(0, until - now)])),
+    starterMs: rules.economy.starterHours > 0 && p.createdAt ? Math.max(0, p.createdAt.getTime() + rules.economy.starterHours * 3_600_000 - now) : null,
     ...levelFromXp(p.xp, rules.xpPerLevel),
   };
 };
@@ -143,6 +151,27 @@ export const walletOf = (
 export class RewardRulesError extends Error {
   constructor(readonly issues: unknown) {
     super('INVALID');
+  }
+}
+
+/**
+ * Energija do maksimuma (PLAN A19.2: novi nivo igrača, završeno poglavlje). Jednom po (source, sourceId);
+ * energija iznad maksimuma (kupljena) ostaje. null = već dato.
+ */
+export async function refillEnergy(db: Db, playerId: string, source: string, sourceId: string, reason: string) {
+  try {
+    return await db.$transaction(async (tx) => {
+      const p = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
+      const E = current.economy;
+      const now = Date.now();
+      const cur = energyChange(p.energy, p.energyAt.getTime(), now, 0, E).energy;
+      const c = energyChange(p.energy, p.energyAt.getTime(), now, Math.max(0, E.energyMax - cur), E);
+      await tx.rewardLedger.create({ data: { playerId, source, sourceId, coins: 0, xp: 0, hints: 0, energy: c.applied, reason } });
+      return tx.player.update({ where: { id: playerId }, data: { energy: c.energy, energyAt: new Date(c.at) } });
+    });
+  } catch (e) {
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') return null;
+    throw e;
   }
 }
 
@@ -199,15 +228,16 @@ export class RewardService {
     let coins = items.reduce((n, i) => n + i.coins, 0);
     const xp = items.reduce((n, i) => n + i.xp, 0);
     const hints = items.reduce((n, i) => n + (i.hints ?? 0), 0);
+    const energy = items.reduce((n, i) => n + (i.energy ?? 0), 0);
     const boosters: WalletBoosters = { addTime: 0, undo: 0, wildToPile: 0, hammer: 0, shuffle: 0 };
     for (const i of items) for (const k of Object.keys(boosters) as WalletBooster[]) boosters[k] += i.boosters?.[k] ?? 0;
     const hasBoosters = boostersTotal(boosters) > 0;
-    const reasons = items.filter((i) => i.coins || i.xp || i.hints || (i.boosters && boostersTotal(i.boosters) > 0) || i.themes?.length).map((i) => i.reason);
+    const reasons = items.filter((i) => i.coins || i.xp || i.hints || i.energy || (i.boosters && boostersTotal(i.boosters) > 0) || i.themes?.length).map((i) => i.reason);
     // nepoznata tema (npr. uklonjena iz kataloga) se ne daje
     const wantThemes = [...new Set(items.flatMap((i) => i.themes ?? []))].filter((t) => isThemeKey(t) && !themeDef(t)?.free);
     let themes: string[] = [];
     try {
-      const player = await this.db.$transaction(async (tx) => {
+      let player = await this.db.$transaction(async (tx) => {
         if (wantThemes.length) {
           const p = await tx.player.findUniqueOrThrow({ where: { id: playerId }, select: { themes: true } });
           themes = wantThemes.filter((t) => !p.themes.includes(t));
@@ -217,10 +247,23 @@ export class RewardService {
           const today = await tx.rewardLedger.aggregate({ where: { playerId, source: { in: CAPPED }, createdAt: { gte: dayStart } }, _sum: { coins: true } });
           coins = Math.max(0, Math.min(coins, this.rules.offlineDailyCapCoins - (today._sum.coins ?? 0)));
         }
-        await tx.rewardLedger.create({ data: { playerId, source, sourceId, coins, xp, hints, ...(hasBoosters ? { boosters } : {}), reason: [...reasons, ...themes.map((t) => `theme:${t}`)].join(',') || 'none' } });
-        return tx.player.update({ where: { id: playerId }, data: { coins: { increment: coins }, xp: { increment: xp }, hints: { increment: hints }, ...boosterIncrement(boosters), ...(themes.length ? { themes: { push: themes } } : {}) } });
+        let energyData = {};
+        let energyApplied = 0;
+        if (energy > 0) {
+          const p = await tx.player.findUniqueOrThrow({ where: { id: playerId }, select: { energy: true, energyAt: true } });
+          const c = energyChange(p.energy, p.energyAt.getTime(), Date.now(), energy, this.rules.economy);
+          energyApplied = c.applied;
+          energyData = { energy: c.energy, energyAt: new Date(c.at) };
+        }
+        await tx.rewardLedger.create({ data: { playerId, source, sourceId, coins, xp, hints, energy: energyApplied, ...(hasBoosters ? { boosters } : {}), reason: [...reasons, ...themes.map((t) => `theme:${t}`)].join(',') || 'none' } });
+        return tx.player.update({ where: { id: playerId }, data: { coins: { increment: coins }, xp: { increment: xp }, hints: { increment: hints }, ...energyData, ...boosterIncrement(boosters), ...(themes.length ? { themes: { push: themes } } : {}) } });
       });
       if (xp > 0) await this.xpListener?.addPoints(playerId, xp).catch((e) => console.error('[league]', e));
+      // PLAN A19.2: novi nivo igrača napuni energiju (jednom po nivou)
+      if (xp > 0 && this.rules.economy.refillOnLevelUp) {
+        const after = levelFromXp(player.xp, this.rules.xpPerLevel).level;
+        if (after > levelFromXp(player.xp - xp, this.rules.xpPerLevel).level) player = (await refillEnergy(this.db, playerId, 'energy-levelup', `level:${after}`, 'levelUp')) ?? player;
+      }
       return { granted: { coins, xp, hints, reasons, ...(themes.length ? { themes } : {}) }, wallet: walletOf(player, this.rules) };
     } catch (e) {
       if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {

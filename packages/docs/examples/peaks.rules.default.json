@@ -11,7 +11,7 @@
   },
   "secondPile": {
     "enabled": true,
-    "streakTrigger": 5,
+    "streakTrigger": 3,
     "repeat": true
   },
   "scoring": {

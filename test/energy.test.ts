@@ -41,7 +41,7 @@ test('energija: novi igrač je pun, kampanja skida ⚡ na početku, bez energije
 
   let last: any;
   for (let i = 0; i < E.energyMax / E.campaignCost; i++) {
-    last = await call('POST', '/energy/spend', { kind: 'campaign', game: 'peaks', levelId: 'proto-1' }, g.accessToken);
+    last = await call('POST', '/energy/spend', { kind: 'campaign', game: 'peaks', levelId: `proto-${i}` }, g.accessToken);
     assert.equal(last.status, 200);
     assert.ok(last.body.ticket);
   }

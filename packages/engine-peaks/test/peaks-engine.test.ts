@@ -67,11 +67,14 @@ test('As se veže na K i na 2', () => {
   assert.equal(has(r.ev, 'tilePlayed')?.type, 'tilePlayed');
 });
 
+/** pravila sa okidačem 5 (ovi testovi su pisani za stari zadani niz) */
+const R5: PeaksRules = { ...PEAKS_DEFAULT_RULES, secondPile: { ...PEAKS_DEFAULT_RULES.secondPile, streakTrigger: 5 } };
+
 test('streak 5 otvara drugo odlagalište, vučenje ga spaja i prekida streak', () => {
   const ids = ['t2', 't3', 't4', 't5', 't6', 'tq'];
   const tiles = ids.map((id, i) => tile(id, i * 2, 0));
   const cards = { t2: c(2), t3: c(3), t4: c(4), t5: c(5), t6: c(6), tq: c(12) };
-  let s = table(tiles, cards, { main: [c(1)], deck: [c(9, 1), c(10, 1), c(11, 2)] });
+  let s = table(tiles, cards, { main: [c(1)], deck: [c(9, 1), c(10, 1), c(11, 2)], rules: R5 });
   let ev: PeaksEvent[] = [];
   for (const [i, id] of ['t2', 't3', 't4', 't5', 't6'].entries()) ({ s, ev } = act(s, { type: 'playTile', at: (i + 1) * 100, tileId: id }));
   assert.deepEqual(has(ev, 'secondPileOpened'), { type: 'secondPileOpened', card: c(11, 2), deckLeft: 2 });
@@ -86,7 +89,7 @@ test('streak 5 otvara drugo odlagalište, vučenje ga spaja i prekida streak', (
 test('vučenje: drugo odlagalište se spaja, vučena karta je na vrhu, streak = 0', () => {
   const ids = ['t2', 't3', 't4', 't5', 't6', 'tz'];
   const tiles = ids.map((id, i) => tile(id, i * 2, 0));
-  let s = table(tiles, { t2: c(2), t3: c(3), t4: c(4), t5: c(5), t6: c(6), tz: c(9, 2) }, { main: [c(1)], deck: [c(13, 1), c(10, 1), c(11, 2)] });
+  let s = table(tiles, { t2: c(2), t3: c(3), t4: c(4), t5: c(5), t6: c(6), tz: c(9, 2) }, { main: [c(1)], deck: [c(13, 1), c(10, 1), c(11, 2)], rules: R5 });
   for (const [i, id] of ['t2', 't3', 't4', 't5', 't6'].entries()) s = act(s, { type: 'playTile', at: (i + 1) * 100, tileId: id }).s;
   const r = act(s, { type: 'draw', at: 1000 });
   assert.equal(r.s.piles.second, null);

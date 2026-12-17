@@ -12,6 +12,7 @@ import { AuthService, type Mailer } from './auth/service';
 import { TokenService, displayName } from './auth/tokens';
 import { CampaignService, campaignRoutes } from './campaign';
 import { EnergyService, energyRoutes } from './energy';
+import { GiftService, giftRoutes } from './gifts';
 import { AdService, adRoutes, admobKeys, type KeyProvider } from './ads';
 import { IapService, iapRoutes } from './iap';
 import { economyAdminRoutes } from './economy-admin';
@@ -135,6 +136,8 @@ export async function createServer(
   const admobReport = new AdmobReportService(db, config.admobReport, deps.admobFetch);
   await campaignRoutes(http, campaign, tokens);
   await energyRoutes(http, energy, tokens);
+  // PLAN A19.4, A19.6: dnevni poklon i sezonska propusnica
+  await giftRoutes(http, new GiftService(db, rewards), tokens);
   // PLAN A9.3 / A9.4: nagrađene reklame (AdMob SSV) i kupovine u storu (RevenueCat)
   const ads = new AdService(db);
   await adRoutes(http, ads, tokens, { keys: deps.admobKeys ?? admobKeys(config.admobKeysUrl), devRewards: config.devRewards });

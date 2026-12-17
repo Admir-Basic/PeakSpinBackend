@@ -8,6 +8,7 @@ import {
   campaignStars,
   campaignWon,
   chapterComplete,
+  chapterStars,
   findCampaignLevel,
   mergeRules,
   withBoosters,
@@ -43,7 +44,7 @@ import { ReplayError, replayFiveBots, replayGame, replayTictacBot, replayLudoBot
 import type { LudoResult } from '@peakspin/engine-ludo';
 import type { FiveResult } from '@peakspin/engine-five';
 import type { TictacResult } from '@peakspin/engine-tictac';
-import { walletOf, type Granted, type RewardService, type Wallet } from './rewards';
+import { refillEnergy, walletOf, type Granted, type RewardService, type Wallet } from './rewards';
 
 /**
  * Rezultat nivoa kampanje (PLAN A8). Stara aplikacija šalje samo `layoutId` i `layoutVersion`
@@ -237,12 +238,14 @@ export class CampaignService {
       : await this.db.campaignProgress.update({ where: key, data: { ...agg, attempts: { increment: 1 } } });
 
     // nagrade: partija (seed → dnevni limit; fiksno dijeljenje daje jednom), prva zvjezdica (jednom zauvijek), poglavlje (jednom)
+    const newStarsHere = Math.max(0, agg.stars - (prev && sameVersion ? prev.stars : 0));
     const legacy = game === 'peaks' || game === 'mahjong'; // isti sourceId kao prije A8, da se nagrada ne dobije ponovo
     const ref = legacy ? level.id : `${game}:${level.id}`;
     let granted: Granted | undefined;
     let wallet: Wallet | undefined;
     let chapterDone: string | null = null;
     let chapterFinished = false;
+    let themeUnlocked: string | null = null;
     if (this.rewards) {
       const facts = missionFacts(engine, result);
       const add = (g: { granted: Granted; wallet: Wallet }) => {
@@ -256,10 +259,17 @@ export class CampaignService {
       if (won && level.boss) add(await this.rewards.grant(playerId, 'campaign-boss', ref, [{ coins: 0, xp: 0, boosters: { undo: 1 }, reason: 'boss' }]));
       // prve 3★ na nivou: pomoć (PLAN A8.6), jednom zauvijek
       if (stars === 3 && this.rewards.rules.campaignThreeStarsHints > 0) add(await this.rewards.grant(playerId, 'campaign-3star', ref, [{ coins: 0, xp: 0, hints: this.rewards.rules.campaignThreeStarsHints, reason: 'threeStars' }]));
-      if (won) {
+      if (won || newStarsHere > 0) {
         const rows = await this.db.campaignProgress.findMany({ where: { playerId, game, levelId: { in: chapter.levels.map((l) => l.id) } } });
         const map = Object.fromEntries(rows.map((r) => [r.levelId, { levelId: r.levelId, levelVersion: r.levelVersion, stars: r.stars, bestScore: r.bestScore, won: r.cleared }]));
-        if (chapterComplete(chapter, map)) {
+        // PLAN A19.3: sve ★ poglavlja = tema poglavlja zauvijek (jednom; tema koju igrač već ima se preskače)
+        const st = chapterStars(chapter, map);
+        if (chapter.theme && this.rewards.rules.economy.themeStarsUnlock && st.max > 0 && st.have >= st.max) {
+          const g = await this.rewards.grant(playerId, 'theme-stars', `${campaign.id}:${chapter.id}`, [{ coins: 0, xp: 0, themes: [chapter.theme], reason: 'themeStars' }]);
+          if (g.granted.themes?.length) themeUnlocked = chapter.theme;
+          add(g);
+        }
+        if (won && chapterComplete(chapter, map)) {
           chapterFinished = true;
           const r = chapter.reward;
           const g = await this.rewards.grant(playerId, 'campaign-chapter', `${campaign.id}:${chapter.id}`, [{ coins: r.coins, xp: r.xp, hints: r.hints, ...(r.theme ? { themes: [r.theme] } : {}), reason: 'chapter' }]);
@@ -287,6 +297,15 @@ export class CampaignService {
       for (const t of new Set(input.energyTickets)) if (await this.energy.refundCampaign(playerId, t, game, level.id)) energyRefunded = true;
       if (energyRefunded) wallet = walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } }));
     }
+    // PLAN A19.2: prvi put završeno poglavlje napuni energiju do maksimuma (poslije povrata, da ga povrat ne pojede)
+    let energyRefilled = false;
+    if (chapterDone && this.rewards?.rules.economy.refillOnChapter) {
+      const p = await refillEnergy(this.db, playerId, 'energy-chapter', `${campaign.id}:${chapter.id}`, 'chapter');
+      if (p) {
+        energyRefilled = true;
+        wallet = walletOf(p);
+      }
+    }
     // misije: partija (ako je prvi put nagrađena) + nove zvjezdice na nivou
     let completed: Completed[] = [];
     const newStars = Math.max(0, agg.stars - (prev && sameVersion ? prev.stars : 0));
@@ -297,7 +316,7 @@ export class CampaignService {
     if (this.missions && (fresh || newStars > 0 || chaptersCompleted || perfectLevels))
       completed = await this.missions.record(playerId, { ...missionFacts(engine, result), newStars, chaptersCompleted, perfectLevels, countsAsGame: fresh });
     if (completed.length) wallet = walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } }));
-    return { game, levelId: level.id, progress: toRow(row), score, stars, cleared, won, passed: won, improved: better, granted, wallet, completed, chapterCompleted: chapterDone, themeTrial, energyRefunded };
+    return { game, levelId: level.id, progress: toRow(row), score, stars, cleared, won, passed: won, improved: better, granted, wallet, completed, chapterCompleted: chapterDone, themeTrial, energyRefunded, energyRefilled, themeUnlocked };
   }
 
   /**

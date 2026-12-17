@@ -313,7 +313,7 @@ test('proba teme (PLAN A12.3): završeno poglavlje sa temom daje probu 24 h, jed
   // admin doda poglavlje u Ledenoj temi sa jednim nivoom
   const cur = (await call('GET', '/admin/campaigns/freecell-luka', undefined, undefined, true)).body.current;
   const next = structuredClone(cur.campaign as Campaign);
-  next.chapters.push({ id: 'ledeno-pogl', name: { bs: 'Led', en: 'Ice' }, starsToUnlock: 0, theme: 'ice', levels: [{ id: 'fc-led-1', version: 1, name: { bs: 'Led 1', en: 'Ice 1' }, seed: 'campaign-fc-led-1', goals: [{ metric: 'solved', op: 'gte', value: 1 }] }], reward: { coins: 0, xp: 0, hints: 0 } });
+  next.chapters.push({ id: 'ledeno-pogl', name: { bs: 'Led', en: 'Ice' }, starsToUnlock: 0, theme: 'ice', levels: [{ id: 'fc-led-1', version: 1, name: { bs: 'Led 1', en: 'Ice 1' }, seed: 'campaign-fc-led-1', goals: [{ metric: 'solved', op: 'gte', value: 1 }, { metric: 'solved', op: 'gte', value: 2 }] }], reward: { coins: 0, xp: 0, hints: 0 } });
   assert.equal((await call('PUT', '/admin/campaigns/freecell-luka', next, undefined, true)).status, 200);
   assert.equal((await call('POST', '/admin/campaigns/freecell-luka/publish', {}, undefined, true)).status, 200);
   const content = (await fetch(`${HTTP}/content`).then((r) => r.json())) as any;

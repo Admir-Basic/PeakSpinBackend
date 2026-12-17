@@ -561,6 +561,21 @@ export const campaignTotalStars = (c: Campaign, progress: CampaignProgressMap) =
 
 export const campaignMaxStars = (c: Campaign) => c.chapters.reduce((n, ch) => n + ch.levels.length * 3, 0);
 
+/**
+ * Zvjezdice poglavlja (PLAN A19.3: tema poglavlja za sve ★): koliko igrač ima i koliko se najviše može
+ * (nivo daje onoliko ★ koliko ima ciljeva, najviše 3).
+ */
+export function chapterStars(ch: Pick<CampaignChapter, 'levels'>, progress: CampaignProgressMap): { have: number; max: number } {
+  let have = 0;
+  let max = 0;
+  for (const l of ch.levels) {
+    const most = Math.min(3, l.goals.length);
+    max += most;
+    have += Math.min(most, progress[l.id]?.stars ?? 0);
+  }
+  return { have, max };
+}
+
 export const chapterComplete = (ch: CampaignChapter, progress: CampaignProgressMap) => ch.levels.every((l) => campaignLevelPassed(progress[l.id]));
 
 /** Prvo poglavlje je otvoreno; ostala kad je prethodno pređeno i ima dovoljno zvjezdica. */
