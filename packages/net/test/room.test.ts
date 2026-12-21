@@ -525,7 +525,7 @@ test('Serija partija (A13.2): 3 partije, tabela poslije svake, pauza ili Dalje, 
   const build = (s: any, game?: { index: number; of: number; seed: string }): MatchSetup => ({
     gameId: 'peaks',
     rules: applyRoomSettings('peaks', base, s),
-    setup: { layout: game ? seriesLayout({ variant: s.sub, seed: game.seed, index: game.index, of: game.of, obstacles: s.series?.obstacles ?? [] }) : layout },
+    setup: { layout: game ? seriesLayout({ variant: s.sub, seed: game.seed, index: game.index, of: game.of, obstacles: s.series?.obstacles ?? [], keys: s.series?.keys }) : layout },
   });
   const settings = { ...defaultRoomSettings('peaks', base, 'tripeaks'), series: { games: 3, timeStepSec: 15, obstacles: ['ice', 'keys', 'group'] as const } };
   const ends: { ranking: any[]; replays: any[]; match: MatchSetup; matchId: string; seed: string }[] = [];

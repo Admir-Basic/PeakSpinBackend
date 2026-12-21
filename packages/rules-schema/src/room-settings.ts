@@ -29,6 +29,15 @@ export const SERIES_OBSTACLES = ['wild', 'ice', 'gold', 'clock', 'keys', 'suitLo
 export type SeriesObstacle = (typeof SERIES_OBSTACLES)[number];
 
 /**
+ * Broj ključeva u seriji (Admir 2026-12-19): 1, 2 ili 3 = najviše toliko u zadnjoj partiji (prve partije sa ključem
+ * imaju manje, od 1 naviše), `random` = svaka partija sa ključem slučajno od 1 do granice za tu partiju (najviše 3).
+ * Bez polja = 2.
+ */
+export const SERIES_KEY_OPTIONS = [1, 2, 3, 'random'] as const;
+export type SeriesKeys = (typeof SERIES_KEY_OPTIONS)[number];
+export const SERIES_KEYS_DEFAULT: SeriesKeys = 2;
+
+/**
  * Serija partija (PLAN A13.2; sve igre od 2026-12-15): više partija zaredom, bodovi se sabiraju.
  * Solitaire: sto raste (`seriesLayout`), Mahjong: raspored po veličini, FreeCell i Spider: `ramp` = težina raste,
  * ostale igre: novo dijeljenje u svakoj partiji.
@@ -40,6 +49,8 @@ export const RoomSeriesSchema = z.object({
   timeStepSec: z.number().int().min(0).max(30),
   /** izabrane prepreke (prazno = samo karte) */
   obstacles: z.array(z.enum(SERIES_OBSTACLES)).max(SERIES_OBSTACLES.length),
+  /** broj ključeva kad je prepreka `keys` izabrana (`SERIES_KEY_OPTIONS`; bez polja = 2) */
+  keys: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal('random')]).optional(),
   /** FreeCell i Spider: svaka sljedeća partija teža (od izabrane težine do Teško u zadnjoj) */
   ramp: z.boolean().optional(),
 });

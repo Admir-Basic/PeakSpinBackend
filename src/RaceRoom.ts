@@ -124,7 +124,7 @@ export class RaceRoom extends Room {
       const rules = applyRoomSettings(gameId, rs.rules, s) as never;
       // serija (A13.2): sto partije iz generatora (isti kao na LAN-u), od manjeg ka većem sa izabranim preprekama
       if (gameId === 'peaks' && game && s.sub && s.sub !== 'mahjong') {
-        return { gameId, rules, setup: { layout: seriesLayout({ variant: s.sub as SeriesVariant, seed: game.seed, index: game.index, of: game.of, obstacles: s.series?.obstacles ?? [] }) } };
+        return { gameId, rules, setup: { layout: seriesLayout({ variant: s.sub as SeriesVariant, seed: game.seed, index: game.index, of: game.of, obstacles: s.series?.obstacles ?? [], keys: s.series?.keys }) } };
       }
       if (gameId === 'peaks') {
         const layouts = layoutsFor(s);

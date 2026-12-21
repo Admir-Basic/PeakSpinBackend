@@ -1,5 +1,5 @@
 import { createRng, type Rng } from '@peakspin/rng';
-import { SERIES_OBSTACLES, compileLayout, tilesOverlap, validateLayoutStructure, type PeaksLayout, type PeaksTileDraft, type SeriesObstacle } from '@peakspin/rules-schema';
+import { SERIES_KEYS_DEFAULT, SERIES_OBSTACLES, compileLayout, tilesOverlap, validateLayoutStructure, type PeaksLayout, type PeaksTileDraft, type SeriesKeys, type SeriesObstacle } from '@peakspin/rules-schema';
 
 /**
  * Oblici stolova i prepreke (deterministički iz seeda). Koriste ih generator kampanje (`gen-campaign.ts`)
@@ -42,8 +42,11 @@ export function pyramidTiles(widths: number[], cx = 4.5, prefix = 'p'): PeaksTil
   return tiles;
 }
 
-/** Prepreke na obliku. `group`: koliko karata jedan ključ zaključa odjednom (grupni lanac, PLAN A13.4). */
-export type Deco = { ice?: number; bombs?: number; locks?: number; keys?: number; gold?: number; clocks?: number; wild?: boolean; group?: number };
+/**
+ * Prepreke na obliku. `group`: koliko karata jedan ključ zaključa odjednom (grupni lanac, PLAN A13.4).
+ * `keyLocks`: koliko karata zaključa svaki ključ iz `keys` (zadano 2).
+ */
+export type Deco = { ice?: number; bombs?: number; locks?: number; keys?: number; keyLocks?: number; gold?: number; clocks?: number; wild?: boolean; group?: number };
 
 /**
  * Grupni lanac (PLAN A13.4): vrh jednog brda (od vrha nadolje, dok ne bude `n` karata) pod jednim ključem.
@@ -95,7 +98,7 @@ export function decorate(tiles: PeaksTileDraft[], d: Deco, seed: string): PeaksT
     const key = pick(mid, 1)[0];
     if (!key) break;
     key.kind = 'key';
-    for (const c of pick((x) => x.z < key.z, 2)) c.lockedByKey = key.id;
+    for (const c of pick((x) => x.z < key.z, d.keyLocks ?? 2)) c.lockedByKey = key.id;
   }
   for (const c of pick(top, d.ice ?? 0)) c.ice = 1 + rng.int(0, 1);
   for (const c of pick(mid, d.bombs ?? 0)) c.bomb = 10 + rng.int(0, 4);
@@ -153,11 +156,28 @@ function seriesShape(variant: SeriesVariant, d: number, rng: Rng): PeaksTileDraf
   return peaksTiles(sized[rng.int(0, 1)]!.p);
 }
 
-/** Prepreke partije: izabrane redom od lakše ka težoj, broj vrsta i komada raste sa težinom. */
-function seriesDeco(variant: SeriesVariant, chosen: readonly SeriesObstacle[], index: number, of: number, cards: number): Deco {
+/**
+ * Ključevi partije (Admir 2026-12-19): izabrani broj je granica u zadnjoj partiji, ranije partije imaju manje
+ * (od 1 naviše); `random` = slučajno od 1 do granice za tu partiju (granica raste do 3). Svaki ključ zaključa
+ * 1 kartu na početku serije, a do 3 u zadnjoj partiji.
+ */
+export function seriesKeyCount(keys: SeriesKeys, index: number, of: number, seed: string): { keys: number; keyLocks: number } {
+  const d = seriesDifficulty(index, of);
+  const max = keys === 'random' ? 3 : keys;
+  const cap = Math.max(1, Math.round(max * d));
+  const n = keys === 'random' ? createRng(seed, 'series-keys', index).int(1, cap) : cap;
+  return { keys: n, keyLocks: 1 + Math.round(1.5 * d) };
+}
+
+/**
+ * Prepreke partije: izabrane redom od lakše ka težoj, broj vrsta i komada raste sa težinom.
+ * Prva partija serije je bez prepreka, zadnja ima sve izabrane.
+ */
+function seriesDeco(variant: SeriesVariant, chosen: readonly SeriesObstacle[], index: number, of: number, cards: number, keys: SeriesKeys, seed: string): Deco {
   const list = SERIES_OBSTACLES.filter((o) => chosen.includes(o));
   const d = seriesDifficulty(index, of);
-  const kinds = of === 1 ? Math.round(list.length / 2) : index >= of - 1 ? list.length : Math.round(d * list.length);
+  // prva partija bez prepreka, od druge bar prva izabrana (Admir 2026-12-19: od lakših ka težim), zadnja sve
+  const kinds = of === 1 ? Math.round(list.length / 2) : index >= of - 1 ? list.length : index === 0 ? 0 : Math.max(1, Math.round(d * list.length));
   const on = new Set(list.slice(0, kinds));
   const more = (base: number, extra: number) => base + Math.round(extra * d);
   return {
@@ -165,7 +185,7 @@ function seriesDeco(variant: SeriesVariant, chosen: readonly SeriesObstacle[], i
     ...(on.has('ice') ? { ice: more(2, 3) } : {}),
     ...(on.has('gold') ? { gold: more(1, 2) } : {}),
     ...(on.has('clock') ? { clocks: more(1, 2) } : {}),
-    ...(on.has('keys') ? { keys: more(1, 1) } : {}),
+    ...(on.has('keys') ? seriesKeyCount(keys, index, of, seed) : {}),
     ...(on.has('suitLock') ? { locks: more(1, 1) } : {}),
     ...(on.has('group') ? { group: variant === 'golf' ? more(3, 1) : cards >= 21 ? 6 : 3 } : {}),
     ...(on.has('bombs') ? { bombs: more(1, 1) } : {}),
@@ -177,10 +197,10 @@ function seriesDeco(variant: SeriesVariant, chosen: readonly SeriesObstacle[], i
  * Čista funkcija od seeda partije: server i LAN domaćin dobiju isti raspored. Raspored sa preprekama koji ne prođe
  * provjeru (npr. ključ ispod svoje grupe) pokuša se sa drugim seedom, a na kraju ide bez prepreka.
  */
-export function seriesLayout(o: { variant: SeriesVariant; seed: string; index: number; of: number; obstacles: readonly SeriesObstacle[] }): PeaksLayout {
+export function seriesLayout(o: { variant: SeriesVariant; seed: string; index: number; of: number; obstacles: readonly SeriesObstacle[]; keys?: SeriesKeys }): PeaksLayout {
   const rng = createRng(o.seed, 'series-shape', o.index);
   const shape = seriesShape(o.variant, seriesDifficulty(o.index, o.of), rng);
-  const deco = seriesDeco(o.variant, o.obstacles, o.index, o.of, shape.length);
+  const deco = seriesDeco(o.variant, o.obstacles, o.index, o.of, shape.length, o.keys ?? SERIES_KEYS_DEFAULT, o.seed);
   const base = {
     id: `series-${o.variant}-${o.index + 1}`,
     name: { bs: `Partija ${o.index + 1}`, en: `Game ${o.index + 1}` },

@@ -110,7 +110,7 @@ Svako polje u šemi nosi metapodatke (`label.bs/en`, `help`, `unit`, `lockedInRa
 |---|---|---|
 | deck | `deckCount`, `aceWraps` | 1, true |
 | play | `pilePriority`, `wrongTapPenalty`, `wrongTapBreaksStreak`, `scoreFloor` | 1, 1000, false, 0 |
-| secondPile | `enabled`, `streakTrigger`, `repeat` | true, 5, true |
+| secondPile | `enabled`, `streakTrigger`, `repeat` | true, 3, true |
 | scoring | `cardPoints` (A..K), `streakCapEnabled`, `streakMultiplierCap` | 2–9: ×100, 10/J/Q 1000, A 1100, K 1400; true; 10 |
 | endBonus | `onlyWhenCleared`, `timeBonusEnabled`, `timeBonusPerSecond`, `deckBonusEnabled`, `deckCardBonus` | true, true, 500, true, 1000 |
 | keys | `keyCountsForStreak`, `keyBreaksStreak` | false, false |
@@ -181,7 +181,7 @@ Koordinate su u **kartama** (1 = širina/visina karte), korak 0.5, a `z` je sloj
   - **grupni lanac** (PLAN A13.4): više karata sa istim `lockedByKey`; engine ih otključa sve odjednom (`keyUsed.unchained`), a aplikacija od 3 karte naviše crta jedan lanac oko grupe
   - postoji bar jedna slobodna pločica
   - karata na stolu + 1 ≤ 52 × `deckCount`
-- **Raspored za seriju partija** (PLAN A13.2): `seriesLayout({ variant, seed, index, of, obstacles })` u `engine-peaks/src/series.ts` (čista funkcija, `@peakspin/rng` iz seeda partije). Težina `seriesDifficulty(index, of)` = index / (of − 1) (jedna partija 0,5) bira veličinu stola (TriPeaks oko 15 + 20·d karata, Golf 5×3 → 7×5, Piramida 4 → 7 redova) i prepreke (`seriesDeco`: od lakše ka težoj, zadnja partija sve izabrane). Raspored uvijek prolazi `validateLayoutStructure` (do 5 pokušaja, inače bez prepreka). Isti fajl ima oblike i `decorate` / `groupLock` koje koristi i `gen-campaign.ts`. Engine se ne mijenja (nije pravilo igre), pa nema nove verzije.
+- **Raspored za seriju partija** (PLAN A13.2): `seriesLayout({ variant, seed, index, of, obstacles, keys? })` u `engine-peaks/src/series.ts` (čista funkcija, `@peakspin/rng` iz seeda partije). Težina `seriesDifficulty(index, of)` = index / (of − 1) (jedna partija 0,5) bira veličinu stola (TriPeaks oko 15 + 20·d karata, Golf 5×3 → 7×5, Piramida 4 → 7 redova) i prepreke (`seriesDeco`: od lakše ka težoj; prva partija serije bez prepreka, od druge bar prva izabrana, zadnja sve izabrane). Ključevi (`seriesKeyCount`, 2026-12-19): `series.keys` = 1 | 2 | 3 (najviše, u zadnjoj partiji; ranije `max(1, round(n·d))`) ili `random` (slučajno 1 do `max(1, round(3·d))` iz seeda partije); bez polja 2. Svaki ključ zaključa `1 + round(1,5·d)` karata (`Deco.keyLocks`, kampanja zadržava 2). Raspored uvijek prolazi `validateLayoutStructure` (do 5 pokušaja, inače bez prepreka). Isti fajl ima oblike i `decorate` / `groupLock` koje koristi i `gen-campaign.ts`. Engine se ne mijenja (nije pravilo igre), pa nema nove verzije.
 - **Konvertovani prototipni nivoi** su u `packages/docs/examples/layouts/proto-{1,2,3}.json`. Automatsko računanje pokrivanja daje **iste zavisnosti** kao ručno pisani nivoi (0 razlika na sva tri), pa format i pravilo preklapanja odgovaraju onome što već imaš.
 
 | Nivo | Pločica | Slojeva | Ključ |
@@ -238,7 +238,7 @@ Za sve akcije važe i NOT_STARTED, ENDED i TIME_ORDER.
 Kako engine radi (`engine.ts`):
 - Svaka akcija prvo provjeri vrijeme: ako je `at ≥ timeLimitMs`, partija završava sa `timeUp` i akcija se ne primjenjuje.
 - Dodir na pokrivenu ili zaključanu pločicu se **odbija** bez kazne. Dodir na slobodnu kartu koja ne odgovara je `wrongTap` (−1000, streak ostaje).
-- Poslije svakog poteza redom: očišćen sto → bonusi i kraj; streak = 5 i drugo odlagalište zatvoreno → otvara se sa vrha špila; prazan špil i nema poteza → `noMoves`.
+- Poslije svakog poteza redom: očišćen sto → bonusi i kraj; streak = `secondPile.streakTrigger` (zadano 3) i drugo odlagalište zatvoreno → otvara se sa vrha špila; prazan špil i nema poteza → `noMoves`.
 - Vučenje: drugo odlagalište se spaja u glavno, vučena karta ide na vrh, streak se prekida.
 - Ključ: uklanja se, otključava karte pod svojim lancem, ne mijenja streak.
 - Prepreke (`obstaclesAfterMove`, poslije svakog poteza): led skida sloj sa karata koje su bile slobodne **prije** poteza, ali samo kad je potez sa stola (karta, par, ključ, džoker); lokot boje broji karte te boje odigrane sa stola (i dok je karta pokrivena); bombe koje su bile slobodne odbroje svaki potez (i vučenje, ponovno dijeljenje), a na nuli: `obstacles.bombPenalty` + prekid streaka, ili kraj `exploded` uz `obstacles.bombEndsGame`. Led i lokot odbijaju dodir (`TILE_FROZEN`, `TILE_LOCKED`), bomba ne. Zlatna daje `obstacles.goldPoints`, sat `obstacles.clockSec` (u `clockMs`, pa ga undo vraća). Džoker sa stola: TriPeaks/Golf ostavi džoker na odlagalištu (`wildTop`), Piramida ga samo ukloni; streak po `obstacles.wildCountsForStreak`.

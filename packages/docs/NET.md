@@ -144,7 +144,7 @@ pnpm lan:bot online quick spinyamb   # bot traži brzi meč
 - Tok (`RoomHost`): `start` → partija → `end` sa `series` (tabela) → pauza `SERIES_PAUSE_MS` (10 s) ili `{ t: 'next' }` vlasnika (drugi dobiju `startFailed` `NOT_HOST`) → novi `start` (`start.series = { game, of }`) → … → zadnji `end` sa `series.final`, kad je `ranking` konačni poredak po zbiru, a status `ended` (Igraj opet kao i inače).
 - Svaka partija je običan meč: novi seed i `matchId` iz `onRematch` (`configure(settings, { index, of, seed })` pravi sto), `onEnd` za svaku (server provjeri replay i dijeli nagrade po partiji). Dok traje pauza akcije se odbijaju; igrač koji uđe ponovo dobije zadnji `end`.
 - `SeriesTable`: `{ game, of, rows: [{ playerId, name, place, gameScore, total, move }], nextInMs: number | null, final }` (`move` = pomak u ukupnom poretku od prošle partije, + = gore).
-- Sto partije: `seriesLayout({ variant, seed, index, of, obstacles })` iz `@peakspin/engine-peaks` (čisto, iz seeda partije), pa server i LAN domaćin prave isti sto i bez interneta.
+- Sto partije: `seriesLayout({ variant, seed, index, of, obstacles, keys })` (`series.keys`: broj ključeva 1 / 2 / 3 / `random`, bez polja 2; stari klijent polje ignoriše) iz `@peakspin/engine-peaks` (čisto, iz seeda partije), pa server i LAN domaćin prave isti sto i bez interneta.
 - Tema domaćina je samo kozmetika: klijent je crta (`useThemeOverride` u `match.ts`) dok soba nije u lobiju; server je ne provjerava osim oblika ključa.
 - Lista soba: `RoomListingMeta.games`, `GET /rooms/open` vraća `games` kad je serija.
 - Bot: `pnpm lan:bot online create forest 3` pravi privatnu Peaks sobu sa temom i serijom i kreće 8 s poslije ulaska drugog igrača; bot koji ulazi (`online KOD`) ostaje kroz cijelu seriju.
