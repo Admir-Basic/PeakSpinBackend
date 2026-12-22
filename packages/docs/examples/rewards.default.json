@@ -252,14 +252,20 @@
     "ads": {
       "enabled": true,
       "energyAmount": 5,
-      "energyPerDay": 5,
-      "hintsPerDay": 3,
-      "coinsDoublePerDay": 3,
-      "boostersPerDay": 3,
+      "energyPerDay": 8,
+      "hintsPerDay": 5,
+      "coinsDoublePerDay": 5,
+      "boostersPerDay": 5,
+      "coinsAmount": 50,
+      "coinsPerDay": 5,
+      "giftDouble": true,
+      "themeTrialsPerDay": 1,
+      "themeTrialHours": 24,
       "interstitialEveryGames": 3,
       "interstitialMinSeconds": 180,
       "interstitialGraceGames": 5
     },
+    "storeEnabled": false,
     "store": {
       "energy10": {
         "productId": "peakspin_energy_50",

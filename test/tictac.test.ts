@@ -51,6 +51,7 @@ function playTictac(rules: typeof TICTAC_SOLO_RULES, seed: string, level: Tictac
 
 test('Iks-oks: solo u sva tri načina ide na rang listu sa zbirom bodova, lažan potez bota odbijen', async () => {
   const g = (await call('POST', '/auth/guest', {})).body.accessToken as string;
+  await call('POST', '/me/rank-listed', { listed: true }, g);
   let total = 0;
   for (const mode of ['classic', 'nesting', 'ultimate'] as TictacMode[]) {
     const st = (await call('POST', '/solo/start', { gameId: 'tictac' }, g)).body;
@@ -76,6 +77,7 @@ test('Iks-oks: solo u sva tri načina ide na rang listu sa zbirom bodova, lažan
 
 test('Iks-oks: kampanja, prvi nivo i zagonetka sa ugrađenim pravilima', async () => {
   const g = (await call('POST', '/auth/guest', {})).body.accessToken as string;
+  await call('POST', '/me/rank-listed', { listed: true }, g);
   const content = (await call('GET', '/content', undefined, g)).body;
   const camp = content.campaigns.find((c: { game: string }) => c.game === 'tictac');
   assert.ok(camp, 'kampanja Iks-oks postoji');

@@ -1012,14 +1012,20 @@
         "ads": {
           "enabled": true,
           "energyAmount": 5,
-          "energyPerDay": 5,
-          "hintsPerDay": 3,
-          "coinsDoublePerDay": 3,
-          "boostersPerDay": 3,
+          "energyPerDay": 8,
+          "hintsPerDay": 5,
+          "coinsDoublePerDay": 5,
+          "boostersPerDay": 5,
+          "coinsAmount": 50,
+          "coinsPerDay": 5,
+          "giftDouble": true,
+          "themeTrialsPerDay": 1,
+          "themeTrialHours": 24,
           "interstitialEveryGames": 3,
           "interstitialMinSeconds": 180,
           "interstitialGraceGames": 5
         },
+        "storeEnabled": false,
         "store": {
           "energy10": {
             "productId": "peakspin_energy_50",
@@ -4230,10 +4236,15 @@
           "default": {
             "enabled": true,
             "energyAmount": 5,
-            "energyPerDay": 5,
-            "hintsPerDay": 3,
-            "coinsDoublePerDay": 3,
-            "boostersPerDay": 3,
+            "energyPerDay": 8,
+            "hintsPerDay": 5,
+            "coinsDoublePerDay": 5,
+            "boostersPerDay": 5,
+            "coinsAmount": 50,
+            "coinsPerDay": 5,
+            "giftDouble": true,
+            "themeTrialsPerDay": 1,
+            "themeTrialHours": 24,
             "interstitialEveryGames": 3,
             "interstitialMinSeconds": 180,
             "interstitialGraceGames": 5
@@ -4302,7 +4313,7 @@
               "unit": "count"
             },
             "boostersPerDay": {
-              "default": 3,
+              "default": 5,
               "type": "integer",
               "minimum": 0,
               "maximum": 50,
@@ -4310,6 +4321,67 @@
               "label": {
                 "bs": "Reklama za +1 booster: puta dnevno",
                 "en": "Ad for +1 booster: times per day"
+              },
+              "unit": "count"
+            },
+            "coinsAmount": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "title": "Ad for 🪙: how many coins it gives",
+              "label": {
+                "bs": "Reklama za 🪙: koliko coinsa daje",
+                "en": "Ad for 🪙: how many coins it gives"
+              },
+              "unit": "count"
+            },
+            "coinsPerDay": {
+              "default": 5,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50,
+              "title": "Ad for 🪙: times per day",
+              "label": {
+                "bs": "Reklama za 🪙: puta dnevno",
+                "en": "Ad for 🪙: times per day"
+              },
+              "unit": "count"
+            },
+            "giftDouble": {
+              "default": true,
+              "type": "boolean",
+              "title": "Ad doubles the daily gift",
+              "label": {
+                "bs": "Reklama udvostruči dnevni poklon",
+                "en": "Ad doubles the daily gift"
+              },
+              "help": {
+                "bs": "Jednom dnevno, poslije preuzetog poklona.",
+                "en": "Once a day, after the gift is claimed."
+              }
+            },
+            "themeTrialsPerDay": {
+              "default": 1,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10,
+              "title": "Ad for a theme trial: times per day",
+              "label": {
+                "bs": "Reklama za probu teme: puta dnevno",
+                "en": "Ad for a theme trial: times per day"
+              },
+              "unit": "count"
+            },
+            "themeTrialHours": {
+              "default": 24,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 168,
+              "title": "Ad for a theme trial: hours",
+              "label": {
+                "bs": "Reklama za probu teme: sati",
+                "en": "Ad for a theme trial: hours"
               },
               "unit": "count"
             },
@@ -4360,6 +4432,19 @@
           "label": {
             "bs": "Reklame",
             "en": "Ads"
+          }
+        },
+        "storeEnabled": {
+          "default": false,
+          "type": "boolean",
+          "title": "Real-money purchases enabled",
+          "label": {
+            "bs": "Kupovina za novac uključena",
+            "en": "Real-money purchases enabled"
+          },
+          "help": {
+            "bs": "Isključeno: prodavnica pokazuje samo stavke za coinse i reklame.",
+            "en": "Off: the shop only shows items for coins and ads."
           }
         },
         "store": {

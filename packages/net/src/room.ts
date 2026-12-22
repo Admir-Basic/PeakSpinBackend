@@ -36,7 +36,7 @@ import {
   type SeriesTable,
   type WireAction,
 } from '@peakspin/protocol';
-import { ludoColors, playerSeed, seriesGameSettings, seriesGames, type RoomSettings } from '@peakspin/rules-schema';
+import { lockCompetition, ludoColors, playerSeed, seriesGameSettings, seriesGames, type RoomSettings } from '@peakspin/rules-schema';
 import type { Clock } from './clock';
 import { FiveTurn, LudoTurn, TictacTurn, type TurnGame, type TurnSeat } from './turn';
 
@@ -109,8 +109,10 @@ export interface RoomHostOptions {
    * `game`: partija serije (A13.2) sa seedom te partije (raspored iz `seriesLayout`); bez njega = lobi / obična utrka.
    */
   configure?: (settings: RoomSettings, game?: { index: number; of: number; seed: string }) => MatchSetup | null;
-  /** Igraj opet: novi seed i id meča (isti igrači, nova partija) */
-  onRematch?: () => { seed: string; matchId: string };
+  /** Igraj opet: novi seed i id meča (isti igrači, nova partija); `game` = partija serije (od 1), bez njega novi meč */
+  onRematch?: (game?: number) => { seed: string; matchId: string };
+  /** solo serija na telefonu (takmičenje i zabava bez protivnika): dovoljan je jedan igrač */
+  solo?: boolean;
   /** kraj meča: poredak i replay svakog igrača (server ih verifikuje i čuva) */
   onEnd?: (ranking: RankingRow[], replays: MatchReplay[]) => void;
 }
@@ -178,6 +180,8 @@ export class RoomHost {
   /** vremena pogrešnih pokušaja (po igraču i za cijelu sobu) */
   private readonly wrongTries = new Map<string, number[]>();
   private roomWrongTries: number[] = [];
+  /** karta takmičenja sa servera (LAN i solo) */
+  private ticket: string | undefined;
   // serija partija (A13.2)
   private seriesIndex = 0;
   /** zbir po igraču (ostaje i kad igrač izađe) */
@@ -202,7 +206,7 @@ export class RoomHost {
     this._match = RoomHost.normalize(o.match);
     this._seed = o.seed;
     this._matchId = o.matchId;
-    this._settings = o.settings;
+    this._settings = o.settings && lockCompetition(this._match.gameId, o.settings);
     this.countdownMs = o.countdownMs ?? (this._match.gameId === 'spinyamb' ? this._match.rules.sync.countdownSec * 1000 : 3000);
     this.graceMs = o.tickGraceMs ?? 1500;
   }
@@ -272,6 +276,7 @@ export class RoomHost {
    * popune botovi); javni meč i dalje čeka drugog čovjeka.
    */
   private get minPlayers(): number {
+    if (this.o.solo) return 1;
     return isTurnGame(this.match.gameId) && this._settings?.bots && this.o.editable ? 1 : this.match.rules.room.minPlayers;
   }
 
@@ -337,9 +342,10 @@ export class RoomHost {
    * Vlasnik mijenja postavke u lobiju: nova partija po njima (pravila, raspored), svi vide promjenu.
    * Zaključana soba traži šifru (nova ili ostaje stara); druga vidljivost je briše. Ko je već u sobi ostaje.
    */
-  changeSettings(settings: RoomSettings, password?: string): string | null {
+  changeSettings(wanted: RoomSettings, password?: string): string | null {
     if (!this.o.editable || !this.o.configure) return 'NOT_EDITABLE';
     if (this._status !== 'lobby') return 'NOT_IN_LOBBY';
+    const settings = lockCompetition(this.match.gameId, wanted);
     const pw = settings.visibility === 'locked' ? (password?.trim() || this.password) : null;
     if (settings.visibility === 'locked' && !pw) return 'NO_PASSWORD';
     const m = this.o.configure(settings);
@@ -753,6 +759,7 @@ export class RoomHost {
       startsInMs: this.matchStartWall - this.clock.now(),
       ...(rejoin ? { actions: [...slot.log] } : {}),
       ...(this.seriesOf > 1 ? { series: { game: this.seriesIndex + 1, of: this.seriesOf } } : {}),
+      ...(this.ticket ? { ticket: this.ticket } : {}),
     };
   }
 
@@ -1013,6 +1020,21 @@ export class RoomHost {
 
   // ─────────────────────────── serija partija (A13.2) ───────────────────────────
 
+  /** partija serije koja traje (od 0) */
+  get seriesGame(): number {
+    return this.seriesIndex;
+  }
+
+  /**
+   * Takmičenje na LAN-u i solo: karta sa servera (seed i potpis) prije starta. Karta ide svima u `start`,
+   * pa svaki igrač sam šalje svoje partije na rang listu. `null` = bez karte (nema interneta), partija je za zabavu.
+   */
+  setTicket(t: { ticket: string; seed: string } | null) {
+    if (this._status !== 'lobby') return;
+    this.ticket = t?.ticket;
+    if (t) this._seed = t.seed;
+  }
+
   /** broj partija u seriji (1 = obična utrka) */
   get seriesOf(): number {
     return seriesGames(this.match.gameId, this._settings);
@@ -1078,7 +1100,7 @@ export class RoomHost {
     for (const t of this.timers) this.clock.clearTimeout(t);
     this.timers.clear();
     const index = this.seriesIndex + 1;
-    const next = this.o.onRematch?.() ?? { seed: `${this._seed}~${index}`, matchId: `${this._matchId}-${index}` };
+    const next = this.o.onRematch?.(index) ?? { seed: `${this._seed}~${index}`, matchId: `${this._matchId}-${index}` };
     const prev = { seed: this._seed, matchId: this._matchId };
     this._seed = next.seed;
     this._matchId = next.matchId;

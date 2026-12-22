@@ -94,6 +94,11 @@ export const RoomSettingsSchema = z.object({
   powers: z.boolean().optional(),
   /** Ne ljuti se: zamke na stazi, bomba i krevet (bez polja = kako kažu pravila; zadano uključeno) */
   traps: z.boolean().optional(),
+  /**
+   * takmičenje (2026-12-21): zaključane postavke `competitionSettings` (Solitaire: 10 rundi, 1 ključ, svaka runda teža,
+   * isti raspored za cijelu grupu); zbir rundi ide na rang listu. Bez polja = za zabavu, ne ide na listu.
+   */
+  ranked: z.boolean().optional(),
 });
 export type RoomSettings = z.infer<typeof RoomSettingsSchema>;
 export type RoomVisibility = NonNullable<RoomSettings['visibility']>;
@@ -338,3 +343,41 @@ export function validRoomSub(game: RoomGame, sub: string | undefined): boolean {
   if (game === 'spinyamb') return sub === 'sprint' || sub === 'classic';
   return false;
 }
+
+// ─────────────────────────── takmičenje (Admir 2026-12-21) ───────────────────────────
+
+/** Takmičenje u Solitaireu: 10 rundi, jedan ključ, prva runda 90 s, svaka sljedeća 5 s kraća (ukupno oko 11 min). */
+export const COMPETITION = { games: 10, keys: 1, timeSec: 90, timeStepSec: 5 } as const;
+export const COMPETITION_SUBS = ['tripeaks', 'golf', 'pyramid'] as const;
+export type CompetitionSub = (typeof COMPETITION_SUBS)[number];
+
+/** Igre čija rang lista prima samo takmičenje od 10 rundi (Solitaire bez Mahjonga). */
+export const isCompetitionGame = (game: string, sub: string | undefined): sub is CompetitionSub => game === 'peaks' && (COMPETITION_SUBS as readonly string[]).includes(sub ?? '');
+
+/** Postavke takmičenja; `ranked: false` = iste polazne postavke za zabavu (igrač ih može mijenjati). */
+export function competitionSettings(sub: CompetitionSub, ranked = true): RoomSettings {
+  return {
+    sub,
+    sameDeal: true,
+    timeSec: COMPETITION.timeSec,
+    firstEnds: false,
+    series: { games: COMPETITION.games, timeStepSec: COMPETITION.timeStepSec, obstacles: [...SERIES_OBSTACLES], keys: COMPETITION.keys },
+    ...(ranked ? { ranked: true } : {}),
+  };
+}
+
+/** Takmičenje: sve što utiče na igru vraća se na zadano (domaćin bira samo način, vidljivost sobe i temu). */
+export function lockCompetition(game: string, s: RoomSettings): RoomSettings {
+  if (!s.ranked) return s;
+  if (!isCompetitionGame(game, s.sub)) {
+    const { ranked: _drop, ...rest } = s;
+    return rest;
+  }
+  return { ...competitionSettings(s.sub), ...(s.visibility ? { visibility: s.visibility } : {}), ...(s.hostTheme ? { hostTheme: s.hostTheme } : {}) };
+}
+
+/** Polazne postavke nove sobe: Solitaire kreće kao takmičenje, ostale igre kako kažu pravila utrke. */
+export const startRoomSettings = (game: RoomGame, rules: unknown, sub?: string): RoomSettings => (isCompetitionGame(game, sub) ? competitionSettings(sub) : defaultRoomSettings(game, rules, sub));
+
+/** Seed runde `index` (od 0) u seriji sa kartom: izvodi se iz seeda karte, pa ga server ponovi. */
+export const seriesSeed = (seed: string, index: number) => (index === 0 ? seed : `${seed}~${index}`);

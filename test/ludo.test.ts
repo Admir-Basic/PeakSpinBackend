@@ -57,6 +57,7 @@ function playLudo(seed: string, bots: number, level: LudoBotLevel, fun = false, 
 
 test('Ne ljuti se: solo protiv botova ide na rang listu sa zbirom bodova, lažan potez bota odbijen', async () => {
   const g = (await call('POST', '/auth/guest', {})).body.accessToken as string;
+  await call('POST', '/me/rank-listed', { listed: true }, g);
   let total = 0;
   for (const [bots, level] of [[3, 'hard'], [1, 'easy']] as const) {
     const st = (await call('POST', '/solo/start', { gameId: 'ludo' }, g)).body;
@@ -91,6 +92,7 @@ test('Ne ljuti se: solo protiv botova ide na rang listu sa zbirom bodova, lažan
 
   // drugi igrač sa jednom partijom: `me` i redoslijed po zbiru; starija aplikacija (botovi igraju do kraja) i dalje prolazi
   const g2 = (await call('POST', '/auth/guest', {})).body.accessToken as string;
+  await call('POST', '/me/rank-listed', { listed: true }, g2);
   const s2 = (await call('POST', '/solo/start', { gameId: 'ludo' }, g2)).body;
   const r2 = playLudo(s2.seed, 3, 'medium', false, 'easy', false);
   const p2 = await call('POST', '/solo/results', { token: s2.token, gameId: 'ludo', ruleSetId: 'builtin', rulesVersion: 0, seed: s2.seed, actions: r2.actions, ludo: { bots: 3, level: 'medium' } }, g2);

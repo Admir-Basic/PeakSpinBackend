@@ -232,6 +232,8 @@ export const HostMessageSchema = z.discriminatedUnion('t', [
     actions: z.array(WireActionSchema).optional(),
     /** serija (A13.2): koja je ovo partija (od 1) od koliko */
     series: z.object({ game: z.number().int().min(1), of: z.number().int().min(1) }).optional(),
+    /** takmičenje na LAN-u i solo: karta sa servera; igrač uz nju šalje svoje partije na rang listu */
+    ticket: z.string().max(2000).optional(),
   }),
   z.object({ t: z.literal('progress'), players: z.array(ProgressSchema) }),
   /** akcija koju je host odbio: klijent je van sinhronizacije (ne bi trebalo da se desi) */

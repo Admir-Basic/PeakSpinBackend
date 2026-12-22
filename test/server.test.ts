@@ -15,7 +15,7 @@ let server: Awaited<ReturnType<typeof createServer>>;
 
 before(async () => {
   const { db } = await testDatabase('server');
-  server = await createServer({ gamePort: GAME_PORT, httpPort: HTTP_PORT, host: '127.0.0.1', quickStartMs: 300 }, { db });
+  server = await createServer({ gamePort: GAME_PORT, httpPort: HTTP_PORT, host: '127.0.0.1', raceCountdownMs: 300, quickStartMs: 300 }, { db });
   await server.listen();
 });
 after(async () => {
@@ -99,6 +99,10 @@ test('privatna Peaks soba: kod = roomId, samo vlasnik pokreće, kraj + verifikov
 
   b.tr.send({ t: 'start' });
   assert.equal((await b.waitFor('startFailed')).reason, 'NOT_HOST');
+  // nova Solitaire soba je takmičenje; ovdje se igra jedna partija za zabavu
+  assert.equal(welcome.room.settings?.ranked, true);
+  const { ranked: _r, series: _s, ...single } = welcome.room.settings!;
+  a.tr.send({ t: 'settings', settings: single });
   a.tr.send({ t: 'start' });
   const start = await a.waitFor('start');
   await b.waitFor('start');
@@ -192,7 +196,7 @@ test('serija partija (A13.2): privatna Golf soba, sto iz generatora, tabela, Dal
   await b.waitFor('welcome');
 
   a.inbox = [];
-  a.tr.send({ t: 'settings', settings: { ...w.room.settings!, visibility: 'open', hostTheme: 'forest', series: { games: 2, timeStepSec: 10, obstacles: ['ice'] } } });
+  a.tr.send({ t: 'settings', settings: { ...w.room.settings!, ranked: undefined, visibility: 'open', hostTheme: 'forest', series: { games: 2, timeStepSec: 10, obstacles: ['ice'] } } });
   const room = await a.waitFor('room');
   assert.equal(room.room.settings?.series?.games, 2);
   assert.equal(room.room.settings?.hostTheme, 'forest');
@@ -364,4 +368,39 @@ test('POST /replays: ispravan LAN meč se prihvata (neverifikovan), podmetnut se
   assert.equal(bad.status, 422);
   const badBody = (await bad.json()) as { verdicts: { valid: boolean; reason?: string }[] };
   assert.equal(badBody.verdicts[0]!.reason, 'RESULT_MISMATCH');
+});
+
+test('takmičenje online: 10 rundi, postavke zaključane, zbir na rang listi jednom po igraču', async () => {
+  const [ga, gb] = [await guest(), await guest()];
+  const roomA = await client().create(ONLINE_ROOM, { gameId: 'peaks', mode: 'private', variant: 'pyramid', accessToken: ga.token });
+  const a = new Player(ga.id).attach(roomA as unknown as OnlineRoomLike);
+  const w = await a.waitFor('welcome');
+  const b = new Player(gb.id).attach((await client().joinById(roomA.roomId, { accessToken: gb.token })) as unknown as OnlineRoomLike);
+  await b.waitFor('welcome');
+  a.inbox = [];
+  // pokušaj izmjene (više vremena, 3 ključa) uz uključeno takmičenje: ostaje zadano
+  a.tr.send({ t: 'settings', settings: { ...w.room.settings!, timeSec: 600, series: { games: 3, timeStepSec: 0, obstacles: [], keys: 3 } } });
+  const s = (await a.waitFor('room')).room.settings!;
+  assert.deepEqual([s.timeSec, s.series?.games, s.series?.keys, s.ranked], [90, 10, 1, true]);
+  const totals = { [ga.id]: 0, [gb.id]: 0 } as Record<string, number>;
+  for (let game = 1; game <= 10; game++) {
+    for (const p of [a, b]) p.inbox = [];
+    a.tr.send({ t: game === 1 ? 'start' : 'next' });
+    const [sa, sb] = [await a.waitFor('start'), await b.waitFor('start')];
+    assert.equal(sa.seed, sb.seed, 'isti raspored za sve u sobi');
+    await sleep(Math.max(0, sa.startsInMs) + 30);
+    const tile = (PeaksEngine.getLegalActions(a.state as PeaksState) as PeaksAction[]).find((x) => x.type === 'playPile' || x.type === 'playTile');
+    if (tile?.type === 'playTile') a.act({ type: 'playTile', tileId: tile.tileId });
+    a.act({ type: 'forfeit' });
+    b.act({ type: 'forfeit' });
+    const end = await a.waitFor('end');
+    for (const r of end.series!.rows) totals[r.playerId] = r.total;
+  }
+  let rows: { playerId: string; score: number }[] = [];
+  for (let i = 0; i < 50 && rows.length < 2; i++) {
+    await sleep(100);
+    rows = await server.db.scoreEntry.findMany({ where: { gameId: 'peaks-pyramid' } });
+  }
+  assert.deepEqual(Object.fromEntries(rows.map((r) => [r.playerId, r.score])), totals);
+  await roomA.leave();
 });

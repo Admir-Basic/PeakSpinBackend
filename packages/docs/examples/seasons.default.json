@@ -1,27 +1,43 @@
 {
   "enabled": true,
-  "countBest": 10,
-  "minGames": 3,
+  "countBest": 5,
+  "minGames": 1,
   "prizes": [
     {
       "upToRank": 1,
-      "coins": 1000,
+      "coins": 2000,
+      "xp": 300,
+      "theme": "gold"
+    },
+    {
+      "upToRank": 2,
+      "coins": 1200,
       "xp": 200
     },
     {
       "upToRank": 3,
-      "coins": 600,
-      "xp": 120
+      "coins": 800,
+      "xp": 150
     },
     {
       "upToRank": 10,
-      "coins": 300,
-      "xp": 60
+      "coins": 400,
+      "xp": 80
+    },
+    {
+      "upToRank": 25,
+      "coins": 200,
+      "xp": 40
     },
     {
       "upToRank": 50,
       "coins": 100,
       "xp": 20
+    },
+    {
+      "upToRank": 100,
+      "coins": 50,
+      "xp": 10
     }
   ]
 }

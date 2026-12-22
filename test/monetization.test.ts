@@ -246,3 +246,30 @@ test('paket više tema (A12.5): da sve teme iz paketa, izabrana ostaje; povrat s
   me = (await call('GET', '/me', undefined, g.token)).body;
   assert.deepEqual(me.wallet.themes, ['autumn']);
 });
+
+test('više nagrada za reklame (2026-12-21): coinsi, dupli dnevni poklon, proba teme; kupovina za novac isključena', async () => {
+  const g = await guest();
+  const ad = async (kind: string) => (await call('POST', '/ads/dev-reward', { kind }, g.token)).body;
+  const c0 = (await call('GET', '/me', undefined, g.token)).body.wallet.coins;
+  for (let i = 0; i < E.ads.coinsPerDay; i++) assert.equal((await ad('coins')).granted, true);
+  const over = await ad('coins');
+  assert.deepEqual([over.granted, over.wallet.coins], [false, c0 + E.ads.coinsPerDay * E.ads.coinsAmount]);
+
+  assert.equal((await ad('gift2x')).granted, false, 'poklon još nije preuzet');
+  const claimed = (await call('POST', '/gift/claim', {}, g.token)).body;
+  const before = claimed.wallet;
+  const twice = await ad('gift2x');
+  assert.equal(twice.granted, true);
+  const day1 = E.dailyGift.days[0]!;
+  assert.equal(twice.wallet.coins - before.coins, day1.coins);
+  assert.equal(twice.wallet.hints - before.hints, day1.hints);
+  assert.equal((await ad('gift2x')).granted, false, 'jednom dnevno');
+
+  assert.equal((await ad('theme:ice')).granted, true);
+  const me = (await call('GET', '/me', undefined, g.token)).body.wallet;
+  assert.ok(me.themeTrialMs.ice > 23 * 3_600_000);
+  assert.equal((await ad('theme:gold')).granted, false, 'dnevni limit važi za sve teme');
+  assert.equal((await call('POST', '/ads/dev-reward', { kind: 'theme:nema' }, g.token)).status, 400);
+  assert.equal((await call('POST', '/ads/dev-reward', { kind: 'theme' }, g.token)).status, 400);
+  assert.equal(E.storeEnabled, false);
+});

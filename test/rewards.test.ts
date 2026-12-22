@@ -30,7 +30,11 @@ const call = async (method: string, path: string, body?: unknown, token?: string
   });
   return { status: res.status, body: (await res.json().catch(() => ({}))) as any };
 };
-const guest = async () => (await call('POST', '/auth/guest', {})).body as { accessToken: string; player: { id: string } };
+const guest = async () => {
+  const s = (await call('POST', '/auth/guest', {})).body as { accessToken: string; player: { id: string } };
+  await call('POST', '/me/rank-listed', { listed: true }, s.accessToken); // na rang listi su samo oni koji to izaberu
+  return s;
+};
 
 /** Odigraj solo partiju kao telefon: server daje seed (i nivo), bot igra, replay ide nazad. */
 async function playSolo(token: string, gameId: 'peaks' | 'spinyamb', offline = false) {
@@ -54,7 +58,7 @@ test('solo: server daje seed i nivo; replay daje nagrade i rang listu; isti repl
   assert.equal(res.body.score, pr.score);
   const expected = DEFAULT_REWARD_RULES.soloFinished.coins + (pr.cleared ? DEFAULT_REWARD_RULES.peaksCleared.coins : 0);
   assert.equal(res.body.granted.coins, expected);
-  assert.equal(res.body.leaderboard, true);
+  assert.equal(res.body.leaderboard, false, 'jedna partija Solitairea je za zabavu; na listu ide takmičenje');
   // novčanik = nagrada za partiju + misije/dostignuća koje je ta partija završila (npr. "Očisti sto")
   const missions = (res.body.completed as { coins: number }[]).reduce((s, c) => s + c.coins, 0);
   assert.equal(res.body.wallet.coins, expected + missions);
@@ -98,7 +102,7 @@ test('rang lista: najbolji po igraču, isto mjesto za isti rezultat, moje mjesto
   // direktno u bazu (rezultati su već provjereni gore): tri igrača sa poznatim bodovima
   const db = server.db;
   const mk = async (nick: string) => {
-    const p = await db.player.create({ data: { nickname: nick, nicknameKey: nick.toLowerCase() } });
+    const p = await db.player.create({ data: { nickname: nick, nicknameKey: nick.toLowerCase(), rankListed: true } });
     await db.identity.create({ data: { playerId: p.id, provider: 'email', subject: `${nick}@x.com` } });
     return p;
   };
@@ -136,9 +140,10 @@ test('načini Peaksa: tiket iz skupa izabranog načina, rezultat na rang listi t
     const body = { token: start.token, gameId: 'peaks', ruleSetId: 'builtin', rulesVersion: 0, seed: start.seed, layoutId: layout.id, layoutVersion: layout.version, actions: run.actions };
     const res = await call('POST', '/solo/results', body, g.accessToken);
     assert.equal(res.status, 200, JSON.stringify(res.body));
-    assert.equal(res.body.leaderboard, true);
+    // na listu od jedne partije ide samo Mahjong; Golf i Piramida kroz takmičenje od 10 rundi (competition.test.ts)
+    assert.equal(res.body.leaderboard, variant === 'mahjong');
     const board = (await call('GET', `/leaderboard?game=peaks-${variant}&period=all`)).body;
-    assert.ok(board.rows.some((r: any) => r.playerId === g.player.id && r.score === run.result.score));
+    assert.equal(variant === 'mahjong', board.rows.some((r: any) => r.playerId === g.player.id && r.score === run.result.score));
   }
   // na TriPeaks listi ovaj igrač nema rezultata
   const tri = (await call('GET', '/leaderboard?game=peaks&period=all')).body;

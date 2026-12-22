@@ -58,7 +58,7 @@ test('katalog storea i međureklame (PLAN A9.3, A9.4)', async () => {
   // stara snimljena ekonomija (bez reklama i storea) dobije defaulte
   const { ads: _a, store: _s, ...old } = E;
   const parsed = EconomyRulesSchema.parse({ ...old, shop: { energy1: { coins: 1, energy: 1, hints: 0, refill: false }, energyRefill: E.shop.energyRefill, hints3: E.shop.hints3 } });
-  assert.equal(parsed.ads.energyPerDay, 5);
+  assert.equal(parsed.ads.energyPerDay, DEFAULT_ADS.energyPerDay);
   assert.equal(parsed.ads.energyAmount, 5, 'stara snimljena pravila: reklama daje 5 ⚡');
   assert.equal(parsed.store.starter.oncePerAccount, true);
   assert.equal(parsed.shop.unlimited1h.unlimitedMinutes, 60);

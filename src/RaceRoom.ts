@@ -4,7 +4,7 @@ import { ONLINE_MESSAGE, RoomHost, randomRoomCode, systemClock, type PeerHandle 
 import { ClientMessageSchema, VOICE_MESSAGE, VoiceClientMessageSchema, type ClientMessage, type MatchSetup, type RoomInfo, type VoiceHostMessage } from '@peakspin/protocol';
 import { generateSeed } from '@peakspin/rng';
 import { seriesLayout, type SeriesVariant } from '@peakspin/engine-peaks';
-import { applyRoomSettings, defaultRoomSettings, fivePoints, ludoPoints, tictacPoints, seriesMahjongLayout, seriesRampGame, validRoomSub, type PeaksVariant, type RoomSettings } from '@peakspin/rules-schema';
+import { applyRoomSettings, startRoomSettings, isCompetitionGame, peaksBoard, fivePoints, ludoPoints, tictacPoints, seriesMahjongLayout, seriesRampGame, validRoomSub, type BoardId, type PeaksVariant, type RoomSettings } from '@peakspin/rules-schema';
 import type { ServerConfig } from './config';
 import type { ContentStore } from './content';
 import type { ResultStore } from './results';
@@ -47,6 +47,8 @@ export interface RoomListingMeta {
   games?: number;
   /** zabavni mod (A13.5) */
   fun?: boolean;
+  /** takmičenje (10 rundi, ide na rang listu) */
+  ranked?: boolean;
 }
 
 /** Ko je igrač (iz access tokena), postavlja se u onAuth. */
@@ -72,8 +74,14 @@ export interface RaceRoomDeps {
   voice?: VoiceService;
   /** pozivi u sobu: pozvani ulazi u zaključanu sobu bez šifre */
   social?: { invitedTo(toId: string, roomCode: string, fromIds: string[]): Promise<boolean> };
-  /** rang lista Ne ljuti se (zbir bodova): upis bodova online partije; bez njega (testovi) nema upisa */
-  scores?: { add(playerId: string, board: 'ludo' | 'five' | 'tictac', score: number, seed: string): Promise<void> };
+  /** rang liste (Ne ljuti se, Pet u nizu, Iks-oks, takmičenje u Solitaireu): upis bodova online partije; bez njega (testovi) nema upisa */
+  scores?: { add(playerId: string, board: BoardId, score: number, seed: string): Promise<void> };
+}
+
+interface SeriesRun {
+  firstMatchId: string;
+  games: Promise<void>[];
+  totals: Map<string, { score: number; clean: number }>;
 }
 
 /** Deps se postavljaju jednom pri pokretanju servera (Colyseus sam pravi instance soba). */
@@ -139,7 +147,8 @@ export class RaceRoom extends Room {
       if (gameId === 'five' || gameId === 'tictac') return { gameId, rules, setup: { colors: [0, 1] } } as MatchSetup;
       return { gameId, rules, setup: {} } as MatchSetup;
     };
-    const settings = defaultRoomSettings(gameId, rs.rules, sub);
+    // Solitaire: i javni meč i nova soba kreću kao takmičenje (10 rundi, 1 ključ, isti raspored za sve)
+    const settings = startRoomSettings(gameId, rs.rules, sub);
     const match = buildMatch(settings);
     // privatna soba: vlasnik mijenja postavke (način ostaje u istoj igri: Mahjong soba ostaje Mahjong)
     const configure = (s: RoomSettings, game?: { index: number; of: number; seed: string }): MatchSetup | null => {
@@ -162,9 +171,11 @@ export class RaceRoom extends Room {
       match,
       settings,
       editable: this.mode === 'private',
-      configure: this.mode === 'private' ? configure : undefined,
+      // javni meč: postavke se ne mijenjaju (editable), ali serija takmičenja slaže svaku rundu
+      configure: this.mode === 'private' || settings.series ? configure : undefined,
       onRematch: () => ({ seed: generateSeed(), matchId: `on-${code}-${Date.now().toString(36)}` }),
       clock: systemClock,
+      ...(deps.config.raceCountdownMs !== undefined ? { countdownMs: deps.config.raceCountdownMs } : {}),
       onChange: (room) => {
         if (this.mode === 'private') this.updateListing(room);
         if (room.status !== 'lobby') {
@@ -185,15 +196,26 @@ export class RaceRoom extends Room {
         const five = h.match.gameId === 'five' ? this.host.fiveOutcome : null;
         // Iks-oks (PLAN A18.4): bodovi po načinu i protivniku (Klasik neriješeno 0, Tabla u tabli ×2)
         const tictac = h.match.gameId === 'tictac' ? this.host.tictacOutcome : null;
-        void results
+        const of = this.host.seriesOf;
+        const index = this.host.seriesGame;
+        if (index === 0) this.seriesRun = { firstMatchId: h.matchId, games: [], totals: new Map() };
+        const run = this.seriesRun;
+        const ranked = h.match.gameId === 'peaks' && !!this.host.settings?.ranked && isCompetitionGame('peaks', this.host.settings.sub) ? this.host.settings.sub : null;
+        const saved = results
           .record({ matchId: h.matchId, seed: h.seed, rulesVersion: h.rulesVersion, ruleSetId: ruleSet.id, match: h.match }, 'online', ranking, replays, this.accounts)
           .then(async (rec) => {
             console.log(`[race] ${rec.matchId} kraj, verifikovano=${rec.verified}, sumnjivo=${rec.suspicious}`);
             const valid = new Map(rec.verdicts.map((v) => [v.playerId, v.valid]));
+            for (const r of ranking) {
+              const t = run.totals.get(r.playerId) ?? { score: 0, clean: 0 };
+              t.score += r.score;
+              if (rec.verdicts.some((v) => v.playerId === r.playerId && v.valid && !v.suspicious)) t.clean += 1;
+              run.totals.set(r.playerId, t);
+            }
             const rows = ranking.map((r) => ({ playerId: r.playerId, place: r.place, valid: valid.get(r.playerId) === true }));
             await deps!.rewards.grantRace(rec.matchId, rows, this.accounts);
-            // javni meč: pobjednik dobije ⚡ nazad (PLAN A9.1)
-            if (this.mode === 'quick' && rows.length > 1)
+            // javni meč: pobjednik dobije ⚡ nazad (PLAN A9.1); serija: pobjednik po zbiru, na kraju
+            if (of === 1 && this.mode === 'quick' && rows.length > 1)
               for (const r of rows) if (r.place === 1 && r.valid) await deps!.energy?.refundOnline(r.playerId, h.matchId).catch((e) => console.error('[energy]', e));
             for (const r of rows) {
               if (!r.valid || !this.accounts.has(r.playerId)) continue;
@@ -220,6 +242,8 @@ export class RaceRoom extends Room {
             }
           })
           .catch((e) => console.error('[race] rezultat nije sačuvan', e));
+        run.games.push(saved);
+        if (of > 1 && index === of - 1) void Promise.all(run.games).then(() => this.finishRun(run, of, ranked)).catch((e) => console.error('[race] takmičenje', e));
       },
     });
     const meta: RoomListingMeta = { gameId, variant: options.variant, sub, mode: this.mode, code };
@@ -317,6 +341,7 @@ export class RaceRoom extends Room {
       ...(s ? { timeSec: s.timeSec, sameDeal: s.sameDeal, firstEnds: s.firstEnds, sub: s.sub } : {}),
       games: s?.series && s.series.games > 1 ? s.series.games : undefined,
       fun: s?.fun ? true : undefined,
+      ranked: s?.ranked ? true : undefined,
     };
     void this.setMetadata(meta);
   }
@@ -380,6 +405,18 @@ export class RaceRoom extends Room {
 
   /** Javni meč je počeo: svakom igraču jednom skini ⚡ (koliko ima; ulaz je provjeren u onAuth). */
   private charged = false;
+  /** serija u toku: upisi partija i zbir po igraču (`clean` = partije sa ispravnim i nesumnjivim replayem) */
+  private seriesRun: SeriesRun = { firstMatchId: '', games: [], totals: new Map() };
+
+  /** Kraj serije: takmičenje ide na rang listu (zbir svih rundi), pobjednik javnog meča dobije ⚡ nazad. */
+  private async finishRun(run: SeriesRun, of: number, ranked: PeaksVariant | null) {
+    const list = [...run.totals].filter(([id]) => this.accounts.has(id));
+    if (ranked) for (const [id, t] of list) if (t.clean === of) await deps!.scores?.add(id, peaksBoard(ranked), t.score, `race:${run.firstMatchId}:${id}`);
+    if (this.mode !== 'quick' || list.length < 2) return;
+    const best = Math.max(...list.map(([, t]) => t.score));
+    for (const [id, t] of list) if (t.score === best && t.clean > 0) await deps!.energy?.refundOnline(id, run.firstMatchId);
+  }
+
   private chargeEnergy(playerIds: string[]) {
     if (this.charged || this.mode !== 'quick' || !deps!.energy) return;
     this.charged = true;

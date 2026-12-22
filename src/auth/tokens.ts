@@ -23,6 +23,18 @@ export interface SoloClaims {
   layoutId?: string;
 }
 
+/** Takmičenje od 10 rundi (Solitaire): seed i pravila sa servera; `group` = LAN karta za cijelu sobu. */
+export interface CompetitionClaims {
+  playerId: string;
+  sub: 'tripeaks' | 'golf' | 'pyramid';
+  seed: string;
+  ruleSetId: string;
+  rulesVersion: number;
+  group: boolean;
+  /** kad je karta izdata (ms) */
+  issuedAt: number;
+}
+
 /** Dnevni izazov: seed, nivo i pravila koje je server dao za taj dan (PLAN A5.3). */
 export interface DailyClaims {
   playerId: string;
@@ -68,6 +80,26 @@ export class TokenService {
       const { payload: p } = await jwtVerify(token, this.key, { issuer: 'peakspin-solo', algorithms: ['HS256'] });
       if (typeof p.sub !== 'string' || (p.g !== 'peaks' && p.g !== 'spinyamb' && p.g !== 'freecell' && p.g !== 'kockice' && p.g !== 'spider' && p.g !== 'blocks' && p.g !== 'blockfit' && p.g !== 'ludo' && p.g !== 'hexa' && p.g !== 'five' && p.g !== 'tictac') || typeof p.s !== 'string') return null;
       return { playerId: p.sub, gameId: p.g, seed: p.s, layoutId: typeof p.l === 'string' ? p.l : undefined };
+    } catch {
+      return null;
+    }
+  }
+
+  async signCompetition(c: Omit<CompetitionClaims, 'issuedAt'>): Promise<string> {
+    return new SignJWT({ v: c.sub, s: c.seed, r: c.ruleSetId, n: c.rulesVersion, ...(c.group ? { g: 1 } : {}) })
+      .setProtectedHeader({ alg: 'HS256' })
+      .setSubject(c.playerId)
+      .setIssuedAt()
+      .setIssuer('peakspin-competition')
+      .setExpirationTime('24h')
+      .sign(this.key);
+  }
+
+  async verifyCompetition(token: string): Promise<CompetitionClaims | null> {
+    try {
+      const { payload: p } = await jwtVerify(token, this.key, { issuer: 'peakspin-competition', algorithms: ['HS256'] });
+      if (typeof p.sub !== 'string' || (p.v !== 'tripeaks' && p.v !== 'golf' && p.v !== 'pyramid') || typeof p.s !== 'string' || typeof p.r !== 'string' || typeof p.n !== 'number') return null;
+      return { playerId: p.sub, sub: p.v, seed: p.s, ruleSetId: p.r, rulesVersion: p.n, group: p.g === 1, issuedAt: (p.iat ?? 0) * 1000 };
     } catch {
       return null;
     }

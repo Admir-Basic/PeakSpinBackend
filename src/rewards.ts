@@ -1,4 +1,4 @@
-import { BoardIdSchema, boardSums, DEFAULT_REWARD_RULES, RewardRulesSchema, boostersTotal, energyChange, energyNow, isThemeKey, levelFromXp, setThemeCatalog, themeDef, type BoardId, type RewardRules, type WalletBooster } from '@peakspin/rules-schema';
+import { BoardIdSchema, RANK_LIST_SIZE, boardSums, DEFAULT_REWARD_RULES, RewardRulesSchema, boostersTotal, energyChange, energyNow, isThemeKey, levelFromXp, setThemeCatalog, themeDef, type BoardId, type RewardRules, type WalletBooster } from '@peakspin/rules-schema';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { displayName, type TokenService } from './auth/tokens';
@@ -410,12 +410,14 @@ export class LeaderboardService {
   async board(input: { gameId: BoardId; period: Period; scope: Scope; groupId?: string; me: string | null; limit?: number }) {
     const since = periodStart(input.period);
     const ids = await this.scopeIds(input.me, input.scope, input.groupId);
-    const where: Prisma.ScoreEntryWhereInput = { gameId: input.gameId, ...(since ? { createdAt: { gte: since } } : {}), ...(ids ? { playerId: { in: ids } } : {}) };
+    const own: Prisma.ScoreEntryWhereInput = { gameId: input.gameId, ...(since ? { createdAt: { gte: since } } : {}) };
+    // na listi su samo igrači koji su to izabrali (Player.rankListed); `me` ima mjesto koje bi imao i kad nije na listi
+    const where: Prisma.ScoreEntryWhereInput = { ...own, player: { rankListed: true }, ...(ids ? { playerId: { in: ids } } : {}) };
     // Ne ljuti se (`boardSums`): zbir bodova u periodu; ostale liste: najbolji rezultat
     const sum = boardSums(input.gameId);
     const best = sum
-      ? (await this.db.scoreEntry.groupBy({ by: ['playerId'], where, _sum: { score: true }, orderBy: { _sum: { score: 'desc' } }, take: input.limit ?? 50 })).map((b) => ({ playerId: b.playerId, score: b._sum.score ?? 0 }))
-      : (await this.db.scoreEntry.groupBy({ by: ['playerId'], where, _max: { score: true }, orderBy: { _max: { score: 'desc' } }, take: input.limit ?? 50 })).map((b) => ({ playerId: b.playerId, score: b._max.score ?? 0 }));
+      ? (await this.db.scoreEntry.groupBy({ by: ['playerId'], where, _sum: { score: true }, orderBy: { _sum: { score: 'desc' } }, take: input.limit ?? RANK_LIST_SIZE })).map((b) => ({ playerId: b.playerId, score: b._sum.score ?? 0 }))
+      : (await this.db.scoreEntry.groupBy({ by: ['playerId'], where, _max: { score: true }, orderBy: { _max: { score: 'desc' } }, take: input.limit ?? RANK_LIST_SIZE })).map((b) => ({ playerId: b.playerId, score: b._max.score ?? 0 }));
     const players = await this.db.player.findMany({ where: { id: { in: best.map((b) => b.playerId) } } });
     const byId = new Map(players.map((p) => [p.id, p]));
     // isti rezultat = isto mjesto
@@ -426,7 +428,7 @@ export class LeaderboardService {
 
     let me: LeaderboardRow | null = rows.find((r) => r.playerId === input.me) ?? null;
     if (!me && input.me) {
-      const mine = await this.db.scoreEntry.aggregate({ where: { ...where, playerId: input.me }, _max: { score: true }, _sum: { score: true } });
+      const mine = await this.db.scoreEntry.aggregate({ where: { ...own, playerId: input.me }, _max: { score: true }, _sum: { score: true } });
       const myBest = sum ? mine._sum.score : mine._max.score;
       if (myBest !== null) {
         const better = await this.db.scoreEntry.groupBy({ by: ['playerId'], where, having: { score: sum ? { _sum: { gt: myBest } } : { _max: { gt: myBest } } } });

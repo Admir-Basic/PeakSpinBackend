@@ -118,19 +118,39 @@ test('varijante ciljeva: primjena, prepoznavanje i ispravnost', async () => {
   assert.equal(detectGoalPreset({ ...medium, timer: { ...medium.timer, roundSec: 41 } }), 'custom');
 });
 
-test('sezone: kalendarski mjesec u UTC, id, nagrada po mjestu', async () => {
+test('ciklus rang liste: mjesec do kraja 2026, pa od 1. i 16. (UTC); nagrade do 100. mjesta', async () => {
   const { seasonOf, seasonById, seasonPrize, SeasonRulesSchema, DEFAULT_SEASON_RULES } = await import('@peakspin/rules-schema');
   const s = seasonOf(new Date(Date.UTC(2026, 11, 31, 23, 59)));
   assert.equal(s.id, '2026-12');
   assert.equal(s.endsAt.toISOString(), '2027-01-01T00:00:00.000Z');
-  assert.equal(seasonOf(new Date(Date.UTC(2027, 0, 15)), -1).id, '2026-12');
+  const jan = (d: number, off = 0) => seasonOf(new Date(Date.UTC(2027, 0, d)), off);
+  assert.deepEqual([jan(1).id, jan(15).id, jan(16).id, jan(31).id], ['2027-01-1', '2027-01-1', '2027-01-2', '2027-01-2']);
+  assert.deepEqual([jan(1, -1).id, jan(20, -1).id, jan(20, 1).id, jan(20, -2).id], ['2026-12', '2027-01-1', '2027-02-1', '2026-12']);
+  assert.equal(jan(1).endsAt.toISOString(), '2027-01-16T00:00:00.000Z');
   assert.equal(seasonById('2026-02')!.endsAt.toISOString(), '2026-03-01T00:00:00.000Z');
-  assert.equal(seasonById('2026-13'), null);
+  assert.equal(seasonById('2027-02-2')!.endsAt.toISOString(), '2027-03-01T00:00:00.000Z');
+  for (const bad of ['2026-13', '2026-12-1', '2027-01', '2027-01-3']) assert.equal(seasonById(bad), null, bad);
   assert.ok(SeasonRulesSchema.safeParse(DEFAULT_SEASON_RULES).success);
-  assert.equal(seasonPrize(DEFAULT_SEASON_RULES.prizes, 1)!.coins, 1000);
-  assert.equal(seasonPrize(DEFAULT_SEASON_RULES.prizes, 2)!.coins, 600);
-  assert.equal(seasonPrize(DEFAULT_SEASON_RULES.prizes, 50)!.coins, 100);
-  assert.equal(seasonPrize(DEFAULT_SEASON_RULES.prizes, 51), null);
+  const at = (r: number) => seasonPrize(DEFAULT_SEASON_RULES.prizes, r)?.coins;
+  assert.deepEqual([1, 2, 3, 4, 10, 11, 25, 26, 50, 51, 100, 101].map(at), [2000, 1200, 800, 400, 400, 200, 200, 100, 100, 50, 50, undefined]);
+  assert.deepEqual(DEFAULT_SEASON_RULES.prizes.map((p) => p.theme), ['gold', undefined, undefined, undefined, undefined, undefined, undefined]);
+});
+
+test('takmičenje: zaključane postavke, zabava kreće od istih, ostale igre ga nemaju', async () => {
+  const { competitionSettings, lockCompetition, startRoomSettings, isCompetitionGame, seriesGameSettings, RoomSettingsSchema, PEAKS_DEFAULT_RULES } = await import('@peakspin/rules-schema');
+  const c = competitionSettings('golf');
+  assert.ok(RoomSettingsSchema.safeParse(c).success);
+  assert.deepEqual([c.series?.games, c.series?.keys, c.sameDeal, c.ranked], [10, 1, true, true]);
+  assert.deepEqual([0, 1, 9].map((i) => seriesGameSettings(c, i, 'peaks', 10).timeSec), [90, 85, 45]);
+  const { ranked: _r, ...same } = c;
+  assert.deepEqual(competitionSettings('golf', false), same);
+  assert.deepEqual(lockCompetition('peaks', { ...c, timeSec: 900, fun: true, visibility: 'open', series: { games: 1, timeStepSec: 0, obstacles: [] } }), { ...c, visibility: 'open' });
+  const free = { ...same, timeSec: 900 };
+  assert.equal(lockCompetition('peaks', free), free);
+  assert.equal(lockCompetition('peaks', { ...c, sub: 'mahjong' }).ranked, undefined);
+  assert.equal(startRoomSettings('peaks', PEAKS_DEFAULT_RULES, 'tripeaks').ranked, true);
+  assert.equal(startRoomSettings('peaks', PEAKS_DEFAULT_RULES, 'mahjong').ranked, undefined);
+  assert.equal(isCompetitionGame('freecell', 'easy'), false);
 });
 
 test('težina brze igre: Spider boje, FreeCell ćelije, rang lista po težini', () => {
@@ -159,7 +179,7 @@ test('teme kao nagrada (PLAN A12): mjesto u sezoni i poglavlje mogu dati temu, s
   const { SeasonRulesSchema, DEFAULT_SEASON_RULES, CampaignRewardSchema } = await import('@peakspin/rules-schema');
   const withTheme = { ...DEFAULT_SEASON_RULES, prizes: [{ upToRank: 1, coins: 1000, xp: 200, theme: 'ice' }, ...DEFAULT_SEASON_RULES.prizes.slice(1)] };
   assert.equal(SeasonRulesSchema.parse(withTheme).prizes[0]!.theme, 'ice');
-  assert.equal(SeasonRulesSchema.parse(DEFAULT_SEASON_RULES).prizes[0]!.theme, undefined);
+  assert.equal(SeasonRulesSchema.parse({ ...DEFAULT_SEASON_RULES, prizes: [{ upToRank: 1, coins: 1000, xp: 200 }] }).prizes[0]!.theme, undefined);
   // tema iz kataloga (bez nove verzije aplikacije) prolazi šemu; nepoznatu tema server ne daje (rewards.grant)
   assert.equal(SeasonRulesSchema.parse({ ...withTheme, prizes: [{ upToRank: 1, coins: 0, xp: 0, theme: 'livada' }] }).prizes[0]!.theme, 'livada');
   assert.ok(!SeasonRulesSchema.safeParse({ ...withTheme, prizes: [{ upToRank: 1, coins: 0, xp: 0, theme: 'Nema je!' }] }).success);

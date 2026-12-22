@@ -17,6 +17,7 @@ import { AdService, adRoutes, admobKeys, type KeyProvider } from './ads';
 import { IapService, iapRoutes } from './iap';
 import { economyAdminRoutes } from './economy-admin';
 import { ActivityService, activityAdminRoutes, activityRoutes } from './activity';
+import { EventService, eventAdminRoutes, eventRoutes } from './events';
 import { AdmobReportService } from './admob-report';
 import { mmdbLookup, type GeoLookup } from './geo';
 import { SocialService, socialRoutes } from './social';
@@ -26,7 +27,8 @@ import { DailyService, dailyRoutes } from './daily';
 import { ProgressService, progressRoutes } from './progress';
 import { LeagueService, leagueRoutes } from './leagues';
 import { TournamentError, TournamentInputSchema, TournamentService, tournamentRoutes } from './tournaments';
-import { SeasonService, seasonRoutes } from './seasons';
+import { SeasonService, rankListedRoute, seasonRoutes } from './seasons';
+import { CompetitionService, competitionRoutes } from './competition';
 import { defaultConfig, type ServerConfig } from './config';
 import { createPrisma, type Db } from './db';
 import { AdminAuthService, adminAccountRoutes } from './admin-auth';
@@ -132,6 +134,9 @@ export async function createServer(
   // stari zapisi napretka: koji ciljevi su ispunjeni (jednom, u pozadini)
   void campaign.backfillGoals().then((n) => n && http.log.info(`kampanja: ispunjeni ciljevi dopunjeni za ${n} zapisa`)).catch(() => {});
   await activityRoutes(http, activity, tokens, { geo: deps.geo ?? mmdbLookup(config.geoDbPath), geoHeader: config.geoHeader });
+  // PLAN A21: analitika korištenja (ekrani, dugmad, partije, nivoi, reklame)
+  const events = new EventService(db);
+  await eventRoutes(http, events, tokens);
   // PLAN A14.2: službeni AdMob izvještaj (samo kad su podešeni ADMOB_* ključevi)
   const admobReport = new AdmobReportService(db, config.admobReport, deps.admobFetch);
   await campaignRoutes(http, campaign, tokens);
@@ -148,6 +153,9 @@ export async function createServer(
   const solo = new SoloService(db, content, tokens, rewards, progress);
   solo.activity = activity;
   await soloRoutes(http, solo, tokens);
+  const competition = new CompetitionService(db, content, tokens, rewards, progress);
+  competition.activity = activity;
+  await competitionRoutes(http, competition, tokens);
   const daily = new DailyService(db, content, tokens, solo, rewards, `daily:${config.jwtSecret}`, progress);
   daily.activity = activity;
   await dailyRoutes(http, daily, tokens);
@@ -160,6 +168,7 @@ export async function createServer(
   await leaderboardRoutes(http, boards, tokens);
   const seasons = new SeasonService(db, rewards);
   await seasons.load();
+  await rankListedRoute(http, db, tokens);
   await seasonRoutes(http, seasons, tokens, (me, scope, groupId) => boards.scopeIds(me, scope, groupId));
   const contact = new ContactService(db, deps.contactNotifier ?? createContactNotifier(config));
   const adminAuth = new AdminAuthService(db, { adminToken: config.adminToken, owner: config.adminAccounts.owner });
@@ -189,7 +198,7 @@ export async function createServer(
       .slice(0, 50)
       .map((r) => {
         const m = r.metadata as RoomListingMeta;
-        return { code: m.code, gameId: m.gameId, sub: m.sub, hostName: m.hostName ?? '?', clients: r.clients, maxClients: r.maxClients, locked: m.visibility === 'locked', timeSec: m.timeSec, sameDeal: m.sameDeal, firstEnds: m.firstEnds, ...(m.games ? { games: m.games } : {}), ...(m.fun ? { fun: true } : {}) };
+        return { code: m.code, gameId: m.gameId, sub: m.sub, hostName: m.hostName ?? '?', clients: r.clients, maxClients: r.maxClients, locked: m.visibility === 'locked', timeSec: m.timeSec, sameDeal: m.sameDeal, firstEnds: m.firstEnds, ...(m.games ? { games: m.games } : {}), ...(m.fun ? { fun: true } : {}), ...(m.ranked ? { ranked: true } : {}) };
       });
   });
 
@@ -339,6 +348,8 @@ export async function createServer(
       },
       admobReport,
     );
+    // analitika korištenja: izvještaji i vremenska linija igrača
+    await eventAdminRoutes(admin, events, content);
     // pravila nagrada (forma iz packages/docs/schema/rewards.schema.json)
     admin.get('/rewards', async () => rewards.load());
     admin.put('/rewards', async (req, reply) => {
@@ -363,6 +374,7 @@ export async function createServer(
     progress,
     leagues,
     solo,
+    competition,
     tournaments,
     seasons,
     appVersion,

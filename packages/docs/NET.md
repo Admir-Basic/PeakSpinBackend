@@ -139,6 +139,13 @@ pnpm lan:bot online quick spinyamb   # bot traži brzi meč
 - LAN: domaćin objavljuje mDNS `txt.lock = '1'` za zaključanu sobu; soba `code` i soba u meču se ne objavljuju (promjena vidljivosti, načina ili statusa = unpublish + publish). `FoundRoom.locked`.
 - Aplikacija: red "Ko vidi sobu" u `RoomSettingsPanel` (vlasnik vidi svoju šifru i može je promijeniti), lista **Sobe** na ekranu Online (`listOpenRooms`, osvježava se svakih 5 s), 🔒 u listi LAN soba i uz kod sobe, `PasswordPrompt` (dodir na zaključanu sobu, ili poslije `WRONG_PASSWORD` kod ulaza kodom ili QR-om: `MatchStore.lastJoin`).
 
+## Takmičenje (2026-12-21, PLAN A20)
+- `RoomSettings.ranked` (samo Peaks TriPeaks / Golf / Piramida, `isCompetitionGame`): `lockCompetition` u `RoomHost` tada drži zadane postavke (`COMPETITION`: 10 rundi, 1 ključ, 90 s, −5 s po rundi), a slobodni ostaju način, vidljivost i tema domaćina. `startRoomSettings` = polazne postavke sobe; `competitionSettings(sub, false)` = iste postavke za zabavu.
+- Karta: `POST /competition/start { variant, group? }` → `{ ticket, seed, ruleSetId, rulesVersion, rules }`. Domaćin (LAN ili solo) prije `start()` zove `RoomHost.setTicket({ ticket, seed })`, a karta ide svima u `start.ticket`. Seed runde `i` (od 0) je `seriesSeed(seed, i)`; `onRematch(i)` ga vraća za sljedeću rundu, a bez argumenta je nova igra.
+- Rezultat: svaki igrač sam šalje svoje akcije svih rundi na `POST /competition/results { ticket, ruleSetId, rulesVersion, seed, games: [{ actions }] }`; server ponovi sve runde i upiše jedan zbir. Bez karte (`settings`) ili sa manje rundi = samo nagrada. Online sobu upisuje sam server (`RaceRoom`).
+- `RoomHostOptions.solo` = soba za jednog igrača (solo serija u aplikaciji preko `LoopbackTransport`).
+- `RoomListingMeta.ranked`, `GET /rooms/open` vraća `ranked`.
+
 ## Serija partija i tema domaćina (protokol v11, 2026-12-06, PLAN A13.2 i A13.3)
 - `RoomSettings.series` (`{ games: 1–10, timeStepSec: 0–30, obstacles: SeriesObstacle[] }`; aplikacija nudi 1 / 3 / 5 / 10 i 0 / 5 / 10 / 15 s) i `RoomSettings.hostTheme` (ključ teme). Za sada samo Peaks bez Mahjonga (`seriesGames(game, s)`; `configure` u `RaceRoom` i LAN domaćinu skida `series` drugim igrama). `seriesGameSettings(s, i)` daje postavke partije `i`: `timeSec - timeStepSec * i`, nikad ispod 30 s (ni ispod početnog ako je ono kraće).
 - Tok (`RoomHost`): `start` → partija → `end` sa `series` (tabela) → pauza `SERIES_PAUSE_MS` (10 s) ili `{ t: 'next' }` vlasnika (drugi dobiju `startFailed` `NOT_HOST`) → novi `start` (`start.series = { game, of }`) → … → zadnji `end` sa `series.final`, kad je `ranking` konačni poredak po zbiru, a status `ended` (Igraj opet kao i inače).

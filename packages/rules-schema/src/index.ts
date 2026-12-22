@@ -24,3 +24,4 @@ export * from './campaign-defaults';
 export * from './room-settings';
 export * from './boosters';
 export * from './cosmetics';
+export * from './analytics';

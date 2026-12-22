@@ -42,6 +42,8 @@ export interface ServerConfig {
   campaignSeed: CampaignSeed;
   /** brzi meč: koliko čekati na još igrača kad ih ima dovoljno (ms) */
   quickStartMs: number;
+  /** odbrojavanje prije svake partije u sobi (ms); bez polja = zadano (3 s), testovi ga skrate */
+  raceCountdownMs?: number;
   /** Postgres (Prisma); lokalno `pnpm db:up` */
   databaseUrl: string;
   /** potpis access tokena (HS256); u produkciji obavezno iz okruženja */

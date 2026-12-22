@@ -104,6 +104,23 @@ export class SoloError extends Error {
   }
 }
 
+/** Ponovo odigra jednu partiju Solitairea ili Mahjonga (brza igra, turnir, runda takmičenja). */
+export function replayPeaksGame(rules: PeaksRules, layout: import('@peakspin/rules-schema').PeaksLayout, seed: string, actions: SoloResultInput['actions']): GameFacts & { score: number; board: BoardId } {
+  let s = PeaksEngine.createGame({ rules, seed, setup: { layout } });
+  let last = 0;
+  for (const [i, a] of actions.entries()) {
+    if (a.at < last) throw new SoloError('INVALID_REPLAY', `akcija #${i}: vrijeme ide unazad`);
+    last = a.at;
+    const r = PeaksEngine.applyAction(s, a as PeaksAction);
+    if (!r.ok) throw new SoloError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
+    s = r.state;
+  }
+  const res = PeaksEngine.getResult(s);
+  if (!res) throw new SoloError('NOT_FINISHED');
+  // rang lista po načinu (nivo određuje način, ne klijent)
+  return { gameId: 'peaks', board: peaksBoard(layout.variant ?? 'tripeaks'), score: res.score, cleared: res.cleared, maxStreak: res.maxStreak };
+}
+
 /**
  * Solo partije (Peaks brza igra, Spin Yamb solo). Server daje seed (i nivo), telefon igra,
  * pa šalje replay; server ga odigra, dodijeli nagrade i upiše rezultat u rang listu.
@@ -211,19 +228,7 @@ export class SoloService {
         }
         if (layout.version !== input.layoutVersion) throw new SoloError('LAYOUT_CHANGED');
       }
-      let s = PeaksEngine.createGame({ rules: this.rules('peaks', input.ruleSetId, input.rulesVersion, mode), seed: input.seed, setup: { layout } });
-      let last = 0;
-      for (const [i, a] of input.actions.entries()) {
-        check(i, a.at, last);
-        last = a.at;
-        const r = PeaksEngine.applyAction(s, a as PeaksAction);
-        if (!r.ok) throw new SoloError('INVALID_REPLAY', `akcija #${i}: ${r.error.code}`);
-        s = r.state;
-      }
-      const res = PeaksEngine.getResult(s);
-      if (!res) throw new SoloError('NOT_FINISHED');
-      // rang lista po načinu (nivo određuje način, ne klijent)
-      return { gameId: 'peaks', board: peaksBoard(layout.variant ?? 'tripeaks'), score: res.score, cleared: res.cleared, maxStreak: res.maxStreak };
+      return replayPeaksGame(this.rules('peaks', input.ruleSetId, input.rulesVersion, mode), layout, input.seed, input.actions);
     }
     if (input.gameId === 'freecell') {
       // težinu bira igrač samo u brzoj igri; izazov dana, turnir i kampanja igraju pravila kakva jesu
@@ -429,7 +434,9 @@ export class SoloService {
     // partija sa boosterom ne ide na rang listu (kao ni partija sa pomoći)
     const boostersUsed = countBoosters(input.actions);
     // Ne ljuti se: rangirano je samo Klasik (Zabava bez rang liste)
-    if (ranked && !suspicious && !fun && boostersTotal(boostersUsed) === 0) {
+    // Solitaire: na listu ide samo takmičenje od 10 rundi (competition.ts), jedna partija je za zabavu; Mahjong ostaje
+    const single = input.gameId === 'peaks' && board !== 'peaks-mahjong';
+    if (ranked && !suspicious && !fun && !single && boostersTotal(boostersUsed) === 0) {
       try {
         await this.db.scoreEntry.create({ data: { playerId, gameId: board, score: r.score, seed: input.seed } });
         leaderboard = true;
@@ -444,7 +451,7 @@ export class SoloService {
     const spent = input.hintsUsed ? await this.rewards.spendHints(playerId, `solo:${input.gameId}:${input.seed}:${hashJson(input.actions)}`, input.hintsUsed) : null;
     const spentBoosters = await this.rewards.spendBoosters(playerId, `solo:${input.gameId}:${input.seed}:${hashJson(input.actions)}`, boostersUsed);
     const after = completed.length || (spent && spentBoosters) ? walletOf(await this.db.player.findUniqueOrThrow({ where: { id: playerId } })) : (spentBoosters ?? spent ?? wallet);
-    return { score: r.score, granted, wallet: after, leaderboard, completed };
+    return { score: r.score, granted, wallet: after, leaderboard, board, completed };
   }
 }
 

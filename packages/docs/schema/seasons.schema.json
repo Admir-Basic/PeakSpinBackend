@@ -20,8 +20,8 @@
         "en": "Number of best games that count"
       },
       "help": {
-        "bs": "Bodovi sezone su zbir ovoliko najboljih rezultata u mjesecu (po igri).",
-        "en": "Season points are the sum of this many best results in the month (per game)."
+        "bs": "Bodovi sezone su zbir ovoliko najboljih rezultata u ciklusu od 15 dana (po igri). Igre koje sabiraju bodove (Ne ljuti se, Pet u nizu, Iks-oks) broje sve partije.",
+        "en": "Season points are the sum of this many best results in the 15-day cycle (per game). Games that add up points (Don’t Get Mad, Five in a Row, Tic-Tac-Toe) count every game."
       },
       "unit": "count"
     },
@@ -103,8 +103,8 @@
         "en": "Prizes by rank (per game)"
       },
       "help": {
-        "bs": "Prvi red čiji je \"do mjesta\" ≥ mjesto igrača. Isti bodovi = isto mjesto.",
-        "en": "The first row whose \"up to rank\" ≥ the player rank applies. Equal points = equal rank."
+        "bs": "Prvi red čiji je \"do mjesta\" ≥ mjesto igrača. Isti bodovi: bolje mjesto ima ko ih je prije skupio.",
+        "en": "The first row whose \"up to rank\" ≥ the player rank applies. Equal points: whoever got them first ranks higher."
       }
     }
   },

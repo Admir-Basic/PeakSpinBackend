@@ -182,7 +182,7 @@ export const isUnlimitedForever = (msLeft: number | null) => msLeft !== null && 
 /** cijene tema u coinsima (PLAN A12) */
 export const DEFAULT_THEME_PRICES = { picture: 3000, ice: 4000, forge: 3500, spring: 3500, sailor: 4000, forest: 4000, gold: 4500, clock: 4000, storm: 4000, desert: 4000, fire: 4000, festival: 4500, royal: 4500, autumn: 3500, night: 6000, neon: 4500 };
 
-export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 5, hintsPerDay: 3, coinsDoublePerDay: 3, boostersPerDay: 3, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
+export const DEFAULT_ADS = { enabled: true, energyAmount: 5, energyPerDay: 8, hintsPerDay: 5, coinsDoublePerDay: 5, boostersPerDay: 5, coinsAmount: 50, coinsPerDay: 5, giftDouble: true, themeTrialsPerDay: 1, themeTrialHours: 24, interstitialEveryGames: 3, interstitialMinSeconds: 180, interstitialGraceGames: 5 };
 
 /** Stavke prodavnice za coinse (id je stabilan: aplikacija i server ga koriste). */
 /**
@@ -344,13 +344,27 @@ export const EconomyRulesSchema = z
           'On the result screen of a solo game or campaign level; doubles the coins of that game (last 15 min).',
         ]),
         /** dodano poslije (boosteri, PLAN A10): default za stara snimljena pravila */
-        boostersPerDay: count(0, 50, 'Reklama za +1 booster: puta dnevno', 'Ad for +1 booster: times per day').default(3),
+        boostersPerDay: count(0, 50, 'Reklama za +1 booster: puta dnevno', 'Ad for +1 booster: times per day').default(5),
+        /** 2026-12-21: više nagrada za reklame dok nema kupovine za novac; ništa od ovoga ne utiče na rang listu */
+        coinsAmount: count(1, 1000, 'Reklama za 🪙: koliko coinsa daje', 'Ad for 🪙: how many coins it gives').default(50),
+        coinsPerDay: count(0, 50, 'Reklama za 🪙: puta dnevno', 'Ad for 🪙: times per day').default(5),
+        giftDouble: z.boolean().meta(m('Reklama udvostruči dnevni poklon', 'Ad doubles the daily gift', { helpBs: 'Jednom dnevno, poslije preuzetog poklona.', helpEn: 'Once a day, after the gift is claimed.' })).default(true),
+        themeTrialsPerDay: count(0, 10, 'Reklama za probu teme: puta dnevno', 'Ad for a theme trial: times per day').default(1),
+        themeTrialHours: count(1, 168, 'Reklama za probu teme: sati', 'Ad for a theme trial: hours').default(24),
         interstitialEveryGames: count(1, 50, 'Međureklama: najviše jedna na ovoliko završenih partija', 'Interstitial: at most one per this many finished games'),
         interstitialMinSeconds: count(0, 3600, 'Međureklama: najmanje sekundi između dvije', 'Interstitial: minimum seconds between two'),
         interstitialGraceGames: count(0, 100, 'Međureklama: ne u prvih ovoliko partija novog igrača', 'Interstitial: not in the first games of a new player'),
       })
       .meta(m('Reklame', 'Ads'))
       .default(DEFAULT_ADS),
+    /**
+     * Kupovina za novac u aplikaciji (2026-12-21: isključena na Androidu i iOS-u). Isključeno: aplikacija ne pokazuje
+     * nijednu cijenu u novcu, ostaju coinsi i reklame. Webhook i dalje upiše kupovinu koja stigne.
+     */
+    storeEnabled: z
+      .boolean()
+      .meta(m('Kupovina za novac uključena', 'Real-money purchases enabled', { helpBs: 'Isključeno: prodavnica pokazuje samo stavke za coinse i reklame.', helpEn: 'Off: the shop only shows items for coins and ads.' }))
+      .default(false),
     /** PLAN A9.4: proizvodi u storu (RevenueCat); šta svaki daje, server upiše kad kupovina stigne (webhook) */
     store: z
       .object({
@@ -483,6 +497,7 @@ export const DEFAULT_ECONOMY_RULES: EconomyRules = {
     ...DEFAULT_SHOP_BOOSTERS,
   },
   ads: DEFAULT_ADS,
+  storeEnabled: false,
   store: DEFAULT_STORE_PRODUCTS,
   themes: DEFAULT_THEME_PRICES,
   catalogThemes: [],
