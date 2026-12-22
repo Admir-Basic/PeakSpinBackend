@@ -51,6 +51,11 @@ export const RoomSeriesSchema = z.object({
   obstacles: z.array(z.enum(SERIES_OBSTACLES)).max(SERIES_OBSTACLES.length),
   /** broj ključeva kad je prepreka `keys` izabrana (`SERIES_KEY_OPTIONS`; bez polja = 2) */
   keys: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal('random')]).optional(),
+  /**
+   * Kad se katanac pojavljuje (Admir 2026-12-22, takmičenje): prije partije `maybe` nikad, od nje slučajno,
+   * a od partije `always` uvijek (partije se broje od 1). Bez polja = po rasporedu prepreka (od druge partije).
+   */
+  keyFrom: z.object({ maybe: z.number().int().min(1).max(10), always: z.number().int().min(1).max(10) }).optional(),
   /** FreeCell i Spider: svaka sljedeća partija teža (od izabrane težine do Teško u zadnjoj) */
   ramp: z.boolean().optional(),
 });
@@ -95,7 +100,7 @@ export const RoomSettingsSchema = z.object({
   /** Ne ljuti se: zamke na stazi, bomba i krevet (bez polja = kako kažu pravila; zadano uključeno) */
   traps: z.boolean().optional(),
   /**
-   * takmičenje (2026-12-21): zaključane postavke `competitionSettings` (Solitaire: 10 rundi, 1 ključ, svaka runda teža,
+   * takmičenje (2026-12-21): zaključane postavke `competitionSettings` (Solitaire: 10 rundi, samo katanac sa 1 ključem, svaka runda teža,
    * isti raspored za cijelu grupu); zbir rundi ide na rang listu. Bez polja = za zabavu, ne ide na listu.
    */
   ranked: z.boolean().optional(),
@@ -346,8 +351,11 @@ export function validRoomSub(game: RoomGame, sub: string | undefined): boolean {
 
 // ─────────────────────────── takmičenje (Admir 2026-12-21) ───────────────────────────
 
-/** Takmičenje u Solitaireu: 10 rundi, jedan ključ, prva runda 90 s, svaka sljedeća 5 s kraća (ukupno oko 11 min). */
-export const COMPETITION = { games: 10, keys: 1, timeSec: 90, timeStepSec: 5 } as const;
+/**
+ * Takmičenje u Solitaireu: 10 rundi, prva runda 90 s, svaka sljedeća 5 s kraća (ukupno oko 11 min). Jedina prepreka je
+ * katanac sa jednim ključem (Admir 2026-12-22): runde 1–2 bez njega, 3–6 slučajno, od 7. uvijek.
+ */
+export const COMPETITION = { games: 10, obstacles: ['keys'], keys: 1, keyFrom: { maybe: 3, always: 7 }, timeSec: 90, timeStepSec: 5 } as const;
 export const COMPETITION_SUBS = ['tripeaks', 'golf', 'pyramid'] as const;
 export type CompetitionSub = (typeof COMPETITION_SUBS)[number];
 
@@ -361,7 +369,7 @@ export function competitionSettings(sub: CompetitionSub, ranked = true): RoomSet
     sameDeal: true,
     timeSec: COMPETITION.timeSec,
     firstEnds: false,
-    series: { games: COMPETITION.games, timeStepSec: COMPETITION.timeStepSec, obstacles: [...SERIES_OBSTACLES], keys: COMPETITION.keys },
+    series: { games: COMPETITION.games, timeStepSec: COMPETITION.timeStepSec, obstacles: [...COMPETITION.obstacles], keys: COMPETITION.keys, keyFrom: { ...COMPETITION.keyFrom } },
     ...(ranked ? { ranked: true } : {}),
   };
 }

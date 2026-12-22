@@ -141,6 +141,7 @@ test('takmičenje: zaključane postavke, zabava kreće od istih, ostale igre ga 
   const c = competitionSettings('golf');
   assert.ok(RoomSettingsSchema.safeParse(c).success);
   assert.deepEqual([c.series?.games, c.series?.keys, c.sameDeal, c.ranked], [10, 1, true, true]);
+  assert.deepEqual([c.series?.obstacles, c.series?.keyFrom], [['keys'], { maybe: 3, always: 7 }], 'jedina prepreka je katanac');
   assert.deepEqual([0, 1, 9].map((i) => seriesGameSettings(c, i, 'peaks', 10).timeSec), [90, 85, 45]);
   const { ranked: _r, ...same } = c;
   assert.deepEqual(competitionSettings('golf', false), same);

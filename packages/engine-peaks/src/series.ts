@@ -1,5 +1,5 @@
 import { createRng, type Rng } from '@peakspin/rng';
-import { SERIES_KEYS_DEFAULT, SERIES_OBSTACLES, compileLayout, tilesOverlap, validateLayoutStructure, type PeaksLayout, type PeaksTileDraft, type SeriesKeys, type SeriesObstacle } from '@peakspin/rules-schema';
+import { SERIES_KEYS_DEFAULT, SERIES_OBSTACLES, compileLayout, tilesOverlap, validateLayoutStructure, type PeaksLayout, type PeaksTileDraft, type RoomSeries, type SeriesKeys, type SeriesObstacle } from '@peakspin/rules-schema';
 
 /**
  * Oblici stolova i prepreke (deterministički iz seeda). Koriste ih generator kampanje (`gen-campaign.ts`)
@@ -169,16 +169,27 @@ export function seriesKeyCount(keys: SeriesKeys, index: number, of: number, seed
   return { keys: n, keyLocks: 1 + Math.round(1.5 * d) };
 }
 
+/** Ima li partija `index` (od 0) katanac kad je zadano `keyFrom` (takmičenje): prije nikad, pa slučajno (pola partija), pa uvijek. */
+export function seriesHasKey(from: NonNullable<RoomSeries['keyFrom']>, index: number, seed: string): boolean {
+  const game = index + 1;
+  if (game >= from.always) return true;
+  return game >= from.maybe && createRng(seed, 'series-key-on', index).next() < 0.5;
+}
+
 /**
  * Prepreke partije: izabrane redom od lakše ka težoj, broj vrsta i komada raste sa težinom.
  * Prva partija serije je bez prepreka, zadnja ima sve izabrane.
  */
-function seriesDeco(variant: SeriesVariant, chosen: readonly SeriesObstacle[], index: number, of: number, cards: number, keys: SeriesKeys, seed: string): Deco {
+function seriesDeco(variant: SeriesVariant, chosen: readonly SeriesObstacle[], index: number, of: number, cards: number, keys: SeriesKeys, seed: string, keyFrom?: RoomSeries['keyFrom']): Deco {
   const list = SERIES_OBSTACLES.filter((o) => chosen.includes(o));
   const d = seriesDifficulty(index, of);
   // prva partija bez prepreka, od druge bar prva izabrana (Admir 2026-12-19: od lakših ka težim), zadnja sve
   const kinds = of === 1 ? Math.round(list.length / 2) : index >= of - 1 ? list.length : index === 0 ? 0 : Math.max(1, Math.round(d * list.length));
   const on = new Set(list.slice(0, kinds));
+  if (keyFrom && chosen.includes('keys')) {
+    if (seriesHasKey(keyFrom, index, seed)) on.add('keys');
+    else on.delete('keys');
+  }
   const more = (base: number, extra: number) => base + Math.round(extra * d);
   return {
     ...(on.has('wild') ? { wild: true } : {}),
@@ -197,10 +208,10 @@ function seriesDeco(variant: SeriesVariant, chosen: readonly SeriesObstacle[], i
  * Čista funkcija od seeda partije: server i LAN domaćin dobiju isti raspored. Raspored sa preprekama koji ne prođe
  * provjeru (npr. ključ ispod svoje grupe) pokuša se sa drugim seedom, a na kraju ide bez prepreka.
  */
-export function seriesLayout(o: { variant: SeriesVariant; seed: string; index: number; of: number; obstacles: readonly SeriesObstacle[]; keys?: SeriesKeys }): PeaksLayout {
+export function seriesLayout(o: { variant: SeriesVariant; seed: string; index: number; of: number; obstacles: readonly SeriesObstacle[]; keys?: SeriesKeys; keyFrom?: RoomSeries['keyFrom'] }): PeaksLayout {
   const rng = createRng(o.seed, 'series-shape', o.index);
   const shape = seriesShape(o.variant, seriesDifficulty(o.index, o.of), rng);
-  const deco = seriesDeco(o.variant, o.obstacles, o.index, o.of, shape.length, o.keys ?? SERIES_KEYS_DEFAULT, o.seed);
+  const deco = seriesDeco(o.variant, o.obstacles, o.index, o.of, shape.length, o.keys ?? SERIES_KEYS_DEFAULT, o.seed, o.keyFrom);
   const base = {
     id: `series-${o.variant}-${o.index + 1}`,
     name: { bs: `Partija ${o.index + 1}`, en: `Game ${o.index + 1}` },

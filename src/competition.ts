@@ -30,7 +30,7 @@ export type CompetitionResultInput = z.infer<typeof CompetitionResultSchema>;
 const PLAY_TOLERANCE_MS = 5000;
 
 /**
- * Takmičenje u Solitaireu (Admir 2026-12-21): 10 rundi, 1 ključ, svaka runda teža. Server izda kartu sa seedom,
+ * Takmičenje u Solitaireu (Admir 2026-12-21): 10 rundi, samo katanac sa jednim ključem, svaka runda teža. Server izda kartu sa seedom,
  * telefon odigra i pošalje replay svih rundi, a server ponovo izračuna stolove i bodove i zbir upiše na rang listu.
  * Solo karta važi za jednog igrača, LAN karta (`group`) za svakoga u sobi (svako šalje svoje partije, jednom).
  * Online takmičenje ne ide ovuda: tamo je server domaćin (`RaceRoom.finishRun`).
@@ -80,7 +80,7 @@ export class CompetitionService {
     const base = this.rules(ruleSetId, rulesVersion);
     const games = input.games.map((g, index) => {
       const s = seriesSeed(seed, index);
-      const layout = seriesLayout({ variant: sub, seed: s, index, of, obstacles: settings.series!.obstacles, keys: settings.series!.keys });
+      const layout = seriesLayout({ variant: sub, seed: s, index, of, obstacles: settings.series!.obstacles, keys: settings.series!.keys, keyFrom: settings.series!.keyFrom });
       return replayPeaksGame(applyRoomSettings('peaks', base, seriesGameSettings(settings, index, 'peaks', of)), layout, s, g.actions);
     });
     const total = games.reduce((n, g) => n + g.score, 0);

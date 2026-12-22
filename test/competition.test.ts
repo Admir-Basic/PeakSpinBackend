@@ -37,7 +37,7 @@ function play(settings: RoomSettings, seed: string, rules = PEAKS_DEFAULT_RULES,
   const of = settings.series!.games;
   const runs = Array.from({ length: count }, (_, i) => {
     const s = seriesSeed(seed, i);
-    const layout = seriesLayout({ variant: settings.sub as 'golf', seed: s, index: i, of, obstacles: settings.series!.obstacles, keys: settings.series!.keys });
+    const layout = seriesLayout({ variant: settings.sub as 'golf', seed: s, index: i, of, obstacles: settings.series!.obstacles, keys: settings.series!.keys, keyFrom: settings.series!.keyFrom });
     return playPeaks(applyRoomSettings('peaks', rules, seriesGameSettings(settings, i, 'peaks', of)), layout, s, { msPerMove: 600 });
   });
   return { games: runs.map((r) => ({ actions: r.actions })), total: runs.reduce((n, r) => n + (r.result as { score: number }).score, 0) };

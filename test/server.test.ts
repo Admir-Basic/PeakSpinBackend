@@ -382,12 +382,16 @@ test('takmičenje online: 10 rundi, postavke zaključane, zbir na rang listi jed
   a.tr.send({ t: 'settings', settings: { ...w.room.settings!, timeSec: 600, series: { games: 3, timeStepSec: 0, obstacles: [], keys: 3 } } });
   const s = (await a.waitFor('room')).room.settings!;
   assert.deepEqual([s.timeSec, s.series?.games, s.series?.keys, s.ranked], [90, 10, 1, true]);
+  const locked: boolean[] = [];
   const totals = { [ga.id]: 0, [gb.id]: 0 } as Record<string, number>;
   for (let game = 1; game <= 10; game++) {
     for (const p of [a, b]) p.inbox = [];
     a.tr.send({ t: game === 1 ? 'start' : 'next' });
     const [sa, sb] = [await a.waitFor('start'), await b.waitFor('start')];
     assert.equal(sa.seed, sb.seed, 'isti raspored za sve u sobi');
+    const { tiles } = (sa.match.setup as any).layout as { tiles: any[] };
+    assert.ok(tiles.every((x) => (x.kind === 'card' || x.kind === 'key') && !x.ice && !x.bomb && !x.suitLock && !x.gold && !x.clock), `runda ${game}: samo katanac`);
+    locked.push(tiles.some((x) => x.lockedByKey));
     await sleep(Math.max(0, sa.startsInMs) + 30);
     const tile = (PeaksEngine.getLegalActions(a.state as PeaksState) as PeaksAction[]).find((x) => x.type === 'playPile' || x.type === 'playTile');
     if (tile?.type === 'playTile') a.act({ type: 'playTile', tileId: tile.tileId });
@@ -396,6 +400,7 @@ test('takmičenje online: 10 rundi, postavke zaključane, zbir na rang listi jed
     const end = await a.waitFor('end');
     for (const r of end.series!.rows) totals[r.playerId] = r.total;
   }
+  assert.deepEqual([locked.slice(0, 2), locked.slice(6)], [[false, false], [true, true, true, true]], 'katanac: prve dvije runde bez, od 7. uvijek');
   let rows: { playerId: string; score: number }[] = [];
   for (let i = 0; i < 50 && rows.length < 2; i++) {
     await sleep(100);
